@@ -1,0 +1,21 @@
+{
+  "name": "Bhagyashree Nandoskar",
+  "location": "San Francisco, CA",
+  "metrics": {
+    "followers": 50000,
+    "reachMillions": 2.39,
+    "brandDeals": 75000,
+    "ctaShare": 95,
+    "likes": 35000,
+    "adoption": 40,
+    "conversion": 30,
+    "engagement": 45,
+    "productLines": 10,
+    "tiers": [
+      9,
+      19,
+      69,
+      99
+    ]
+  }
+}
