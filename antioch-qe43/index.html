@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antioch · Bhagyashree Nandoskar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#0b0b0c;--ink:#f2f2f0;--accent:#c8f560;--radius:2px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+p{margin:0}
+.for{font-size:13px;color:var(--muted);margin-bottom:26px}
+.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
+.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
+.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
+.sec{margin-top:var(--gap)}
+.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
+.cell{height:8px;border-radius:2px;background:var(--line)}
+.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
+.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
+.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+.ba-box.next{border-color:var(--accent)}
+.ba .ti{font-size:24px}
+.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.vfly .ti{font-size:20px}
+.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
+.step .ti{display:block;font-size:24px;margin-bottom:6px}
+.step.last{border-color:var(--accent);color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
+.card .ti{font-size:22px}
+.card ul{margin:0;padding-left:18px}
+.hook{font-family:var(--display);font-size:19px;line-height:1.3}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
+.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
+.ff{display:flex;flex-direction:column;gap:10px}
+.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
+.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
+.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
+.bench-row{display:contents}
+.bench-source{margin-top:14px}
+.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
+.bench-bar{background:var(--accent);height:100%}
+.pos{width:100%;border-collapse:collapse;font-size:14px}
+.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
+.pos .win{color:var(--accent);font-weight:600}
+.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.week{border-top:3px solid var(--accent);padding-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-size:26px;font-weight:650}
+.stat span{font-size:13px;color:var(--muted)}
+.nw{white-space:nowrap}
+footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.who b{display:block}
+.who span,.cta{font-size:14px;color:var(--muted)}
+.cta{margin-left:auto}
+@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
+@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+</style>
+</head>
+<body>
+<main>
+<p class="for">For Alex and Harry at Antioch</p>
+<header class="hero"><p class="kicker"><span class="nw">High-fidelity</span> simulation for Physical AI, at cloud scale</p><p class="label">Antioch's goal right now</p><h1>Ship autonomous systems with confidence, entirely in simulation</h1><div class="ba"><div class="ba-box"><span class="muted small">Now</span><p>One physical experiment at a time</p></div><i class="ti ti-arrow-right accent" aria-hidden="true"></i><div class="ba-box next"><span class="small accent">Next</span><p>Thousands of calibrated simulated evaluations in parallel</p></div></div></header>
+<section class="sec sec-case-study"><p class="label">A customer story to tell</p><p class="hook">Amazon&#39;s Ring</p><ol class="story"><li><span class="num">1</span><b>Calibrate</b><p>Simulation tuned to the customer&#39;s own hardware</p></li><li><span class="num">2</span><b>Hold out</b><p>Some scenarios deliberately kept out of calibration</p></li><li><span class="num">3</span><b>Result</b><p>Sims matched Ring&#39;s physical tests, <span class="nw">held-out</span> cases included</p></li></ol></section>
+<section class="sec sec-sequence"><p class="label">A <span class="nw">three-touch</span> outreach sequence</p><ol class="timeline"><li><span class="accent small"><b>Day 1</b> · LinkedIn</span><p>Ring&#39;s sims matched <span class="nw">held-out</span> physical tests. Want the <span class="nw">sim-to-real</span> report?</p></li><li><span class="accent small"><b>Day 4</b> · Email</span><p>Report: one physical test, then thousands of parallel runs</p></li><li><span class="accent small"><b>Day 9</b> · Email</span><p>Reply PILOT to scope a calibrated twin of your robot</p></li></ol></section>
+<section class="sec sec-thirty-days"><p class="label">My first 30 days</p><div class="weeks"><article class="week"><span class="accent small"><b>Week 1</b></span><p>Ring proof turned into a <span class="nw">one-pager</span></p></article><article class="week"><span class="accent small"><b>Week 2</b></span><p><span class="nw">Sim-to-real</span> report drafted from published results</p></article><article class="week"><span class="accent small"><b>Week 3</b></span><p>Report sent to aerial, ground and industrial teams</p></article><article class="week"><span class="accent small"><b>Week 4</b></span><p>Demo bookings tracked by segment</p></article></div></section>
+<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>10+</b><span>product lines launched at Shoppers Stop</span></div><div class="stat"><b>~$75K</b><span>brand partnerships in 6 months</span></div></div></section>
+<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+</main>
+</body>
+</html>
