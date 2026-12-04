@@ -301,7 +301,7 @@
   }
 
   function reveals(gsap) {
-    const groups = ['#work .section-head', '#demand .demand-copy', '.demand-steps > li', '#feed .section-head', '.about-photo', '.about-copy', '.contact > *'];
+    const groups = ['#work .section-head', '#demand .demand-copy', '.demand-steps > li', '#built .section-head', '.built-card', '#feed .section-head', '.about-photo', '.about-copy', '.contact > *'];
     groups.forEach((sel) => {
       $$(sel).forEach((el) => {
         gsap.from(el, { y: 36, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
