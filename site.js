@@ -164,57 +164,6 @@
     });
   });
 
-  /* ---------- Comment-to-DM demo ---------- */
-  const form = $('.funnel-form');
-  const thread = $('.funnel-thread');
-  const input = $('#funnel-input');
-  const error = $('.funnel-error');
-  const keyword = 'HIRE';
-  const later = (ms) => new Promise((r) => setTimeout(r, motionOK() ? ms : 120));
-
-  function bubble(cls, who, text) {
-    const p = document.createElement('p');
-    p.className = `bubble ${cls}`;
-    const b = document.createElement('b');
-    b.textContent = who;
-    p.append(b, ` ${text}`);
-    return p;
-  }
-  function push(node) {
-    thread.append(node);
-    while (thread.children.length > 6) thread.firstElementChild.remove();
-    if (motionOK()) window.gsap.from(node, { y: 14, opacity: 0, duration: 0.45, ease: 'power3.out' });
-  }
-  function typing() {
-    const t = document.createElement('p');
-    t.className = 'bubble bubble-reply typing';
-    t.setAttribute('aria-hidden', 'true');
-    t.textContent = '…';
-    return t;
-  }
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (!text) { error.hidden = false; input.focus(); return; }
-    error.hidden = true;
-    input.value = '';
-    push(bubble('bubble-you', 'you', text));
-    const dots = typing();
-    await later(500);
-    push(dots);
-    await later(700);
-    dots.remove();
-    if (text.toUpperCase().replace(/[^A-Z]/g, '') !== keyword) {
-      push(bubble('bubble-reply', 'tinysoho', `Almost! The keyword is ${keyword}. Try again?`));
-      return;
-    }
-    push($('#reply-template').content.firstElementChild.cloneNode(true));
-    await later(900);
-    push($('#dm-template').content.firstElementChild.cloneNode(true));
-  });
-  input?.addEventListener('input', () => { error.hidden = true; });
-
   /* ---------- Motion (GSAP) ---------- */
   let ctx = null;
   let lenis = null;
@@ -352,12 +301,14 @@
   }
 
   function reveals(gsap) {
-    const groups = ['#work .section-head', '#funnel .funnel-copy', '#funnel .phone', '#feed .section-head', '.about-photo', '.about-copy', '.contact > *'];
+    const groups = ['#work .section-head', '#demand .demand-copy', '.demand-steps > li', '#feed .section-head', '.about-photo', '.about-copy', '.contact > *'];
     groups.forEach((sel) => {
       $$(sel).forEach((el) => {
         gsap.from(el, { y: 36, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
     });
+    // Demand chart: each bar grows from zero to its count, biggest first.
+    gsap.from('.kw-bars .bar i', { scaleX: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: '.demand-chart', start: 'top 85%', once: true } });
     if (!desktopQuery.matches) {
       $$('.case').forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
     }
