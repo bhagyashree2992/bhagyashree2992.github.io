@@ -301,15 +301,17 @@
   }
 
   function reveals(gsap) {
-    const groups = ['#work .section-head', '#launches .section-head', '.launch-card', '#feed .section-head', '.about-photo', '.about-copy', '.contact > *'];
+    const groups = ['#work .section-head', '#launches .section-head', '.pmm-flow li', '.launch-card', '#feed .section-head', '.about-photo', '.about-copy', '.contact > *'];
     groups.forEach((sel) => {
       $$(sel).forEach((el) => {
         gsap.from(el, { y: 36, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
     });
-    // Launch cards: the six steps of each launch rise in order.
+    // Launch cards: the four highlights rise in order, then the product visuals settle into place.
     $$('.launch-card').forEach((card) => {
-      gsap.from(card.querySelectorAll('.launch-steps li'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 78%', once: true } });
+      const st = { trigger: card, start: 'top 78%', once: true };
+      gsap.from(card.querySelectorAll('.launch-stats li'), { y: 18, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out', scrollTrigger: st });
+      gsap.from(card.querySelectorAll('.launch-visual img'), { y: 50, opacity: 0, duration: 1.1, stagger: 0.12, ease: 'expo.out', scrollTrigger: st });
     });
     if (!desktopQuery.matches) {
       $$('.case').forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
