@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Restate · Bhagyashree Nandoskar</title>
+<link rel="icon" href="assets/logo.ico">
+<style>
+:root{
+  --paper:#f5f8fc; --ink:#14151a; --ink-2:#4b4f5c; --rule:#dee0e3; --white:#ffffff;
+  --blue:#1a45ff; --link:#4468e8; --th:#2d4287; --navy:#001880; --navy-2:#c3ccff; --tint:#eaefff;
+  --text:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --gut:200px; --pad:44px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--blue)}
+p{margin:0}
+h1,h2,h3{margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fn{font:500 12px/1 var(--mono);color:var(--link);text-decoration:none;position:relative;top:-.45em;margin-left:1px;white-space:nowrap}
+.fn:hover{text-decoration:underline}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── the document sheet ───────────────────────── */
+.doc{width:min(1240px,100% - 40px);margin:20px auto 30px;background:var(--white);border:1px solid var(--rule)}
+.in{padding:0 var(--pad)}
+
+/* doc header */
+.dochead{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;padding:16px var(--pad);border-bottom:1px solid var(--rule)}
+.doc-id{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 520px}
+.doc-id img{width:28px;height:28px;flex:none}
+.doc-title{font:600 16px/1.3 var(--text)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:5px;font:400 13px/1.5 var(--mono);color:var(--ink-2)}
+.meta b{font-weight:500;color:var(--ink)}
+.meta .dot{color:#8a8e99}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:6px;font:600 15px/1 var(--text);text-decoration:none;border:1px solid transparent;transition:background-color .2s,border-color .2s,color .2s}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#0f35d6;color:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink);background:var(--white)}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:500 12.5px/1.4 var(--mono);white-space:nowrap;border:1px solid var(--blue);color:var(--blue);background:var(--white);width:max-content}
+.pill::before{content:"";width:6px;height:6px;background:currentColor}
+.pill.ready{background:var(--blue);color:#fff}
+.pill.wait{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ── first screen ─────────────────────────────── */
+.lead{display:grid;grid-template-columns:var(--gut) minmax(0,1fr);padding:28px 0 22px}
+.lead .gstamp{font:400 13px/1.5 var(--mono);color:var(--ink-2);padding-top:12px}
+h1{font:700 clamp(2rem,3.9vw,3.1rem)/1.08 var(--text);letter-spacing:-.022em;max-width:30ch}
+h1 span{color:var(--blue)}
+.fields{margin:0}
+.frow{display:grid;grid-template-columns:var(--gut) minmax(0,1fr);border-top:1px solid var(--rule);padding:12px 0}
+.frow dt{font:500 13px/1.6 var(--mono);color:var(--th);padding-top:2px}
+.frow dd{margin:0;max-width:80ch}
+.frow dd.wide{max-width:none}
+.factors{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.factors a{display:inline-flex;gap:12px;align-items:baseline;color:var(--ink);text-decoration:none}
+.factors a:hover .ft{text-decoration:underline;text-underline-offset:3px}
+.factors .k{font:500 13px/1 var(--mono);color:var(--blue)}
+.factors .ft{font-weight:600}
+
+/* horizontal timeline */
+.tl{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1fr)}
+.ev{position:relative;padding-right:14px}
+.ev .d{display:block;height:20px;font:500 13px/20px var(--mono);color:var(--ink-2);white-space:nowrap}
+.ev .sq{display:block;width:14px;height:14px;margin-top:12px;background:var(--ink);position:relative;z-index:1}
+.ev .seg{position:absolute;left:14px;top:38px;width:calc(100% - 14px);height:2px;background:var(--ink);transform-origin:left center}
+.ev p{margin-top:12px;font-size:15px;line-height:1.35}
+.ev.now .sq{background:var(--blue);box-shadow:0 0 0 3px var(--white),0 0 0 4.5px var(--blue)}
+.ev.now .d,.ev.now p{color:var(--blue)}
+.ev.now .seg{background:repeating-linear-gradient(90deg,var(--blue) 0 7px,transparent 7px 12px)}
+.ev .lab{position:absolute;left:calc(50% + 7px);top:39px;transform:translate(-50%,-50%);z-index:2;padding:1px 8px;background:var(--white);font:600 13px/1.4 var(--mono);color:var(--blue);white-space:nowrap}
+.ev.goal .sq{background:var(--white);border:2px dashed var(--blue)}
+.ev.goal .d{color:var(--blue)}
+
+/* ── body sections + vertical rail ────────────── */
+.body{position:relative;padding-bottom:20px}
+.rail{position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--rule)}
+.rail i{position:absolute;inset:0;background:var(--ink);transform-origin:top center}
+.sec{padding-top:60px}
+.main{margin-left:var(--gut);position:relative}
+.node{position:absolute;left:calc(var(--gut) * -1 + 7px);top:12px;width:14px;height:14px;background:var(--ink);z-index:1}
+.node.pending{background:var(--white);box-shadow:inset 0 0 0 2px var(--rule)}
+.stamp{position:absolute;left:calc(var(--gut) * -1 + 38px);top:8px;width:calc(var(--gut) - 46px);font:400 13px/1.55 var(--mono);color:var(--ink-2)}
+.stamp .t{display:block;min-height:1.55em}
+.stamp .t:first-child{color:var(--ink);font-weight:500}
+h2{font:700 clamp(1.55rem,2.5vw,2.1rem)/1.15 var(--text);letter-spacing:-.015em;max-width:34ch}
+.lede{margin-top:12px;max-width:72ch;color:var(--ink-2)}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"ev con" "mv con";gap:18px 24px;margin-top:24px;align-items:start}
+.pair>.card{grid-area:ev}
+.pair>.concept{grid-area:con}
+.pair>.move{grid-area:mv}
+.card{border:1px solid var(--rule);background:var(--white)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.card-h h3{font:600 16px/1.3 var(--text)}
+.card-h a{font:400 12.5px/1.3 var(--mono);color:var(--th);white-space:nowrap}
+.card-b{padding:16px}
+.urlchip{display:flex;align-items:center;gap:8px;font:500 13.5px/1.3 var(--mono);color:var(--ink);padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);width:fit-content;max-width:100%}
+.urlchip .ic{width:16px;height:16px;color:var(--th)}
+.obs{margin-top:10px;font-size:15.5px;color:var(--ink-2)}
+.cap{margin-top:10px;font:400 12.5px/1.5 var(--mono);color:var(--ink-2)}
+.radar{width:100%;max-width:340px;height:auto}
+
+/* redrawn HN comment */
+.hn{margin:16px 0 0;border:1px solid var(--rule);background:#f6f6ef;font-family:Verdana,Geneva,sans-serif}
+.hn-bar{display:flex;align-items:center;gap:8px;padding:4px 8px;background:#ff6600;color:#000;font-size:13px}
+.hn-y{display:grid;place-items:center;width:18px;height:18px;border:1px solid #fff;color:#fff;font-weight:700;font-size:13px}
+.hn-c{padding:12px 14px 14px 26px;position:relative}
+.hn-c::before{content:"▲";position:absolute;left:10px;top:13px;font-size:12px;color:#9a9a9a}
+.hn-m{font-size:12px;color:#828282}
+.hn-t{margin-top:6px;font-size:16px;line-height:1.4;color:#000}
+
+/* redrawn homepage hero */
+.site{margin:0;padding:16px 18px 18px;border:1px solid var(--rule);background:#e4f2fb}
+.site-url{font:400 13px/1.3 var(--mono);color:var(--ink-2)}
+.site-t{margin-top:8px;font:700 1.35rem/1.2 var(--text);letter-spacing:-.015em;color:var(--ink)}
+.site-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.site-btn{display:inline-flex;align-items:center;padding:9px 14px;border-radius:6px;background:var(--ink);color:#fff;font:600 14.5px/1 var(--text)}
+.site-btn.line{background:var(--white);color:var(--ink);border:1px solid var(--ink)}
+
+/* 3 × 5 = 15 */
+.prod{margin-top:14px;display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:8px 12px;align-items:start}
+.prow .lb{font:500 13px/1.3 var(--mono);color:var(--th);padding-top:6px}
+.prow .lb em{font-style:normal;font-weight:600;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12.5px/1 var(--mono);padding:7px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--white);color:var(--ink);white-space:nowrap}
+.eq{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--rule)}
+.eq b{font:800 2rem/1 var(--text);letter-spacing:-.02em}
+.eq span{color:var(--ink-2);font-size:15px}
+
+/* concept frames */
+.concept{background:var(--navy);border-radius:10px;padding:8px;color:#fff}
+.c-bar{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;font:400 12.5px/1.3 var(--mono);color:var(--navy-2);min-width:0}
+.c-tag{flex:none;display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#fff;color:var(--navy);font:600 12px/1.4 var(--mono)}
+.c-bar .url{min-width:0;overflow-wrap:anywhere}
+.c-screen{background:var(--white);color:var(--ink);border-radius:5px;padding:20px}
+.c-screen h4{margin:0;font:700 clamp(1.3rem,2.1vw,1.55rem)/1.15 var(--text);letter-spacing:-.015em}
+.c-screen .sub{margin-top:8px;font-size:15px;color:var(--ink-2)}
+.c-src{padding:10px 6px 4px;font:400 13px/1.5 var(--mono);color:#eef1ff}
+.c-src a{color:#fff}
+.vs{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.vs li{display:grid;grid-template-columns:8.6rem minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.35}
+.vs li b{font-weight:700}
+.vs li span{color:var(--ink-2)}
+.vs li i{font:500 12.5px/1 var(--mono);font-style:normal;color:var(--blue);white-space:nowrap}
+.c-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.c-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:6px;background:var(--blue);color:#fff;font:600 14.5px/1 var(--text)}
+.c-btn.ghost{background:var(--white);color:var(--ink);border:1px solid var(--ink)}
+.c-note{font-size:13.5px;color:var(--ink-2)}
+.steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:11px 12px;border:1px solid var(--rule);border-radius:6px}
+.steps li:first-child{border-color:var(--blue);background:var(--tint)}
+.steps .n{display:grid;place-items:center;width:28px;height:28px;background:var(--ink);color:#fff;font:600 13px/1 var(--mono)}
+.steps li:first-child .n{background:var(--blue)}
+.steps b{display:block;font-size:15.5px;line-height:1.3}
+.steps span{display:block;margin-top:2px;font-size:14px;color:var(--ink-2);line-height:1.4}
+.mailhead{display:grid;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+.mailhead b{color:var(--ink);font-weight:600}
+.faq{margin:12px 0 0;display:grid;gap:10px}
+.faq dt{font-weight:700;font-size:15.5px}
+.faq dd{margin:2px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.faq .lic{display:inline-block;font:600 12px/1 var(--mono);padding:4px 6px;border-radius:3px;background:var(--tint);color:var(--th);margin-right:6px;vertical-align:1px}
+
+.move{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;padding-top:12px;border-top:1px dashed var(--rule)}
+.move .k{font:500 13px/1.4 var(--mono);color:var(--th)}
+.move p{font-weight:600}
+
+/* action items */
+.ai{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
+.ai th{text-align:left;font:500 13px/1.4 var(--mono);color:var(--th);padding:9px 12px;border-bottom:1.5px solid var(--th);background:var(--paper)}
+.ai td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.4}
+.ai td:first-child,.ai td.wk{font:500 13px/1.6 var(--mono);color:var(--ink-2);white-space:nowrap}
+.ai td.metric{color:var(--ink-2)}
+.ai tr.gtm td{background:var(--tint)}
+.ai tr.gtm .fn{color:var(--blue)}
+.owner{white-space:nowrap}
+.owner s{text-decoration:none;color:var(--ink-2);background:linear-gradient(currentColor,currentColor) 0 58%/100% 1.5px no-repeat;transition:background-size .5s ease}
+.owner s.live{background-size:0 1.5px}
+.owner b{display:inline-block;font-weight:700;color:var(--ink);margin-left:4px}
+
+/* what went well */
+.roles{margin-top:12px;max-width:80ch;color:var(--ink-2)}
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.story{border-top:2px solid var(--ink);padding-top:14px}
+.story h3{font:700 1.2rem/1.25 var(--text)}
+.story dl{margin:10px 0 0;display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:6px 14px;font-size:15.5px;line-height:1.45}
+.story dt{font:500 13px/1.75 var(--mono);color:var(--th)}
+.story dd{margin:0;color:var(--ink-2)}
+.story dd strong{color:var(--ink);font-weight:700}
+.bridge{margin-top:10px;font-weight:600}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule)}
+.proof div{padding:16px 18px 14px;border-left:1px solid var(--rule)}
+.proof div:nth-child(odd){border-left:0}
+.proof div:nth-child(n+3){border-top:1px solid var(--rule)}
+.proof b{display:block;font:800 clamp(1.6rem,2.6vw,2rem)/1 var(--text);letter-spacing:-.02em}
+.proof span{display:block;margin-top:6px;font-size:15px;color:var(--ink-2);line-height:1.35}
+
+/* close */
+.close h2{font-size:clamp(1.8rem,3.2vw,2.4rem)}
+.close .acts{margin-top:20px}
+.sources{margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px;font:400 13px/1.5 var(--mono);color:var(--ink-2);counter-reset:s}
+.sources li{display:grid;grid-template-columns:2.8rem minmax(0,1fr);scroll-margin-top:80px}
+.sources li::before{counter-increment:s;content:"[" counter(s) "]";color:var(--th)}
+.sources a{overflow-wrap:anywhere}
+.sources li:target{background:var(--tint)}
+.sources li:target a{color:var(--blue)}
+
+@media (max-width:1000px){
+  :root{--gut:168px;--pad:28px}
+  .pair{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"ev" "con" "mv"}
+  .stories{grid-template-columns:1fr}
+  .sources{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  :root{--gut:0px;--pad:16px}
+  body{font-size:16px}
+  .doc{width:100%;margin:0;border:0;overflow-x:clip}
+  .dochead{padding:12px var(--pad);gap:10px}
+  .doc-id{flex-basis:100%;align-items:flex-start;gap:10px}
+  .doc-id img{width:22px;height:22px;margin-top:2px}
+  .doc-title{font-size:15px}
+  .fn{font-size:13px}
+  .meta{font-size:13px;gap:2px 8px;margin-top:4px}
+  .meta .for{display:none}
+  .pill{font-size:13px}
+  .acts{width:100%}
+  .acts .btn{flex:1 1 auto;justify-content:center}
+  .lead{grid-template-columns:1fr;padding:14px 0 10px}
+  .lead .gstamp{display:none}
+  h1{font-size:26px;line-height:1.1}
+  .frow{display:block;padding:8px 0}
+  .frow dt{display:inline;font-size:13px;margin-right:8px;padding:0}
+  .frow dd{display:inline;font-size:15px;line-height:1.5}
+  .frow dd.wide,.frow dd.blk{display:block;margin-top:2px}
+  .factors{gap:2px;line-height:1.35}
+  .factors a{gap:10px}
+  .factors .k{font-size:13px}
+  .tl{display:block;margin-top:4px}
+  .ev{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:8px;padding:0 0 4px 24px;min-height:0}
+  .ev .d{height:auto;font-size:13px;line-height:20px}
+  .ev .sq{position:absolute;left:0;top:4px;margin:0;width:12px;height:12px}
+  .ev .seg{left:5px;top:16px;width:2px;height:calc(100% - 12px);transform-origin:center top}
+  .ev p{margin:0;font-size:14.5px;line-height:20px}
+  .ev.now{padding-bottom:30px}
+  .ev.now .seg{background:repeating-linear-gradient(180deg,var(--blue) 0 6px,transparent 6px 10px)}
+  .ev .lab{left:24px;top:auto;bottom:2px;transform:none;padding:0;font-size:13px}
+  .ev.now .sq{box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--blue)}
+  .ev.goal{padding-bottom:0}
+  .body .rail{left:0}
+  .main{margin-left:22px;margin-right:22px}
+  .node{left:-27px;top:9px;width:12px;height:12px}
+  .stamp{position:static;width:auto;margin-top:8px;font-size:13px}
+  .stamp{display:flex;flex-wrap:wrap}
+  .stamp .t{min-height:0;white-space:nowrap}
+  .stamp .t+.t::before{content:"\00a0·\00a0"}
+  .sec{padding-top:48px}
+  .pair{margin-top:18px;gap:16px}
+  .card-h{flex-wrap:wrap;padding:10px 12px}
+  .card-h a,.cap,.chip,.c-bar,.c-tag,.vs li i,.faq .lic,.hn-m,.hn-c::before{font-size:13px}
+  .card-b{padding:14px 12px}
+  .hn-t{font-size:15px}
+  .prow{grid-template-columns:1fr;gap:6px}
+  .prow .lb{padding:0}
+  .c-screen{padding:16px 14px}
+  .vs li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .vs li span{grid-column:1/-1;grid-row:2}
+  .ai thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ai,.ai tbody,.ai tr,.ai td{display:block}
+  .ai{margin-top:16px}
+  .ai tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+  .ai tr.gtm{background:var(--tint);padding:10px}
+  .ai tr.gtm td{background:none}
+  .ai td{border:0;padding:3px 0;display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:10px;align-items:start}
+  .ai td>*{justify-self:start}
+  .ai td::before{content:attr(data-k);font:500 13px/1.6 var(--mono);color:var(--th)}
+  .story dl{grid-template-columns:1fr;gap:2px}
+  .story dd{margin-bottom:6px}
+  .proof div{padding:14px 12px 12px}
+  .proof b{font-size:1.5rem}
+  .proof span{font-size:14px}
+  .sources{grid-template-columns:1fr;font-size:13px}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Restate's US growth problem written as a blameless growth review in the format platform teams trust. Refuses hero + three cards + testimonials.
+OWN-WORLD: incident doc on a 12-col grid, hairline tables, UTC stamps in a left gutter, Restate-blue status pills, square-node timeline rail, footnote markers to sources. Schibsted Grotesk + Red Hat Mono.
+MOTION: rail draws with ScrollTrigger scrub; nodes stamp as mono stamps type; pills flip Open to Concept ready. No 3D.
+-->
+<a class="sr" href="#cf1">Skip to contributing factor 1</a>
+
+<article class="doc">
+  <header class="dochead">
+    <div class="doc-id">
+      <img src="assets/logo.ico" alt="Restate logo" width="28" height="28">
+      <div>
+        <p class="doc-title">Growth review: where AI agent builders stall before Restate Cloud</p>
+        <p class="meta">
+          <span>Status: <span class="pill">Open</span></span><span class="dot" aria-hidden="true">·</span>
+          <span>Type: <b>Growth review</b></span><span class="dot" aria-hidden="true">·</span>
+          <span>Author: <b>Bhagyashree Nandoskar</b></span><span class="dot" aria-hidden="true">·</span>
+          <span class="for">For: <b>Stephan, Till, Igal, Ahmed</b> <span class="dot" aria-hidden="true">·</span></span>
+          <time datetime="2026-12-05">Dec 5, 2026</time>
+        </p>
+      </div>
+    </div>
+    <div class="acts">
+      <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Restate%20growth%20review">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Reply by email</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13.2c0-1.7 1-2.7 2.3-2.7s2.2.9 2.2 2.7V16"/></svg>LinkedIn</a>
+    </div>
+  </header>
+
+  <div class="in">
+    <div class="lead">
+      <p class="gstamp" aria-hidden="true">2026-12-05</p>
+      <h1 id="h1">You raised $20M to win US agent builders. I wrote up <span>where they stall</span> before Restate Cloud.</h1>
+    </div>
+
+    <dl class="fields">
+      <div class="frow">
+        <dt>Summary</dt>
+        <dd>Restate raised a $20M Series A<a class="fn" href="#s1">[1]</a> to open a San Francisco hub<a class="fn" href="#s2">[2]</a> and hire a go-to-market team<a class="fn" href="#s3">[3]</a>.</dd>
+      </div>
+      <div class="frow">
+        <dt>Impact</dt>
+        <dd>Temporal raised a $550M Series E<a class="fn" href="#s3">[3]</a>. A builder who stalls is one it can reach first.</dd>
+      </div>
+      <div class="frow">
+        <dt>Timeline</dt>
+        <dd class="wide">
+          <ol class="tl" aria-label="Restate timeline in 2026">
+            <li class="ev"><time class="d" datetime="2026-07-07">2026-07-07</time><i class="sq"></i><span class="seg"></span><p>BYOC launches<a class="fn" href="#s4">[4]</a></p></li>
+            <li class="ev"><time class="d" datetime="2026-09-30">2026-09-30</time><i class="sq"></i><span class="seg"></span><p>$20M Series A<a class="fn" href="#s5">[5]</a></p></li>
+            <li class="ev"><time class="d" datetime="2026-11-17">2026-11-17</time><i class="sq"></i><span class="seg"></span><p>GitHub and Linear webhooks<a class="fn" href="#s6">[6]</a></p></li>
+            <li class="ev"><time class="d" datetime="2026-11">2026-11</time><i class="sq"></i><span class="seg"></span><p>Thoughtworks Radar: Trial<a class="fn" href="#s7">[7]</a></p></li>
+            <li class="ev"><time class="d" datetime="2026-12-03">2026-12-03</time><i class="sq"></i><span class="seg"></span><p>TypeScript agent harness<a class="fn" href="#s8">[8]</a></p></li>
+            <li class="ev now"><time class="d" datetime="2026-12-05">2026-12-05</time><i class="sq"></i><span class="seg"></span><b class="lab">stalls here</b><p>Now: this review</p></li>
+            <li class="ev goal"><span class="d">goal</span><i class="sq"></i><p>A first durable run on Cloud</p></li>
+          </ol>
+        </dd>
+      </div>
+      <div class="frow">
+        <dt>Contributing factors</dt>
+        <dd class="blk">
+          <ol class="factors">
+            <li><a href="#cf1"><span class="k">CF-1</span><span class="ft">Judged as the follower of Temporal.</span></a></li>
+            <li><a href="#cf2"><span class="k">CF-2</span><span class="ft">Too many choices before the first run.</span></a></li>
+            <li><a href="#cf3"><span class="k">CF-3</span><span class="ft">The license question goes unanswered.</span></a></li>
+          </ol>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="rail" aria-hidden="true"><i></i></div>
+
+      <!-- CF-1 -->
+      <section class="sec" id="cf1" aria-labelledby="h-cf1">
+        <div class="main">
+          <span class="node" aria-hidden="true"></span>
+          <h2 id="h-cf1">Builders judge Restate as the follower of Temporal</h2>
+          <p class="stamp" aria-hidden="true"><span class="t">CF-1</span><span class="t">HN, /vs/temporal</span><span class="t">read 2026-12-04</span></p>
+          <p class="lede fade">Replit moved Replit Agent from Temporal to Restate<a class="fn" href="#s9">[9]</a>. Builders weighing DBOS, BullMQ or their own retry code find no page written for them.</p>
+          <div class="pair">
+            <div class="card fade">
+              <div class="card-h"><h3>What your buyers see today</h3><a href="#s10">news.ycombinator.com [10]</a></div>
+              <div class="card-b">
+                <figure class="hn" aria-label="Hacker News comment, redrawn">
+                  <div class="hn-bar"><span class="hn-y" aria-hidden="true">Y</span><b>Hacker News</b></div>
+                  <div class="hn-c">
+                    <p class="hn-m">comment in the thread on Temporal's funding</p>
+                    <p class="hn-t">“Restate is directly inspired by Temporal” …</p>
+                  </div>
+                </figure>
+                <p class="cap">Redrawn from item 49696335, read 2026-12-04. The comment credits Temporal's head start in battle-testing.</p>
+                <p class="obs"><span class="urlchip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></svg>restate.dev/vs/temporal</span></p>
+                <p class="obs">The only head-to-head page. It names no other alternative.<a class="fn" href="#s9">[9]</a></p>
+              </div>
+            </div>
+            <div class="concept fade" data-concept>
+              <div class="c-bar"><span class="c-tag">Concept</span><span class="url">restate.dev/vs</span></div>
+              <div class="c-screen">
+                <h4>Already running something? See what changes with Restate.</h4>
+                <ul class="vs">
+                  <li><b>Temporal</b><span>Replit moved Replit Agent from Temporal to Restate.</span><i>Compare →</i></li>
+                  <li><b>DBOS</b><span>Side by side: how each one runs your workflows.</span><i>Compare →</i></li>
+                  <li><b>BullMQ</b><span>DOSS moved for better latency, failure handling and debugging.</span><i>Compare →</i></li>
+                  <li><b>Your own retry code</b><span>For anyone who has “accidentally built a poor-man's workflow engine”.</span><i>Compare →</i></li>
+                </ul>
+                <div class="c-cta"><span class="c-btn">Start free on Restate Cloud</span><span class="c-note">100k durable actions a month, no credit card</span></div>
+              </div>
+              <p class="c-src">Facts in this concept: <a href="#s9">[9]</a> <a href="#s5">[5]</a> <a href="#s13">[13]</a></p>
+            </div>
+            <div class="move fade"><span class="k">Number to move</span><p>Comparison-page visits that become Cloud signups.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CF-2 -->
+      <section class="sec" id="cf2" aria-labelledby="h-cf2">
+        <div class="main">
+          <span class="node" aria-hidden="true"></span>
+          <h2 id="h-cf2">Too many choices come before the first run</h2>
+          <p class="stamp" aria-hidden="true"><span class="t">CF-2</span><span class="t">restate.dev, docs</span><span class="t">read 2026-12-04</span></p>
+          <p class="lede fade">The homepage asks builders to talk to an expert or read the docs<a class="fn" href="#s12">[12]</a>. The docs then ask them to choose before they see one durable run<a class="fn" href="#s11">[11]</a>.</p>
+          <div class="pair">
+            <div class="card fade">
+              <div class="card-h"><h3>What your buyers see today</h3><a href="#s12">restate.dev [12]</a></div>
+              <div class="card-b">
+                <figure class="site" aria-label="restate.dev homepage hero, redrawn">
+                  <p class="site-url">restate.dev</p>
+                  <p class="site-t">The Durable Runtime for your Agents and Backends.</p>
+                  <div class="site-b"><span class="site-btn">Talk to an expert</span><span class="site-btn line">Read the docs</span></div>
+                </figure>
+                <p class="cap">Redrawn from the restate.dev hero, read 2026-12-04.</p>
+                <div class="prod" aria-label="3 hosting models times 5 agent paths equals 15 ways to start">
+                  <div class="prow"><span class="lb"><em>3</em> hosting models</span><div class="chips"><span class="chip">Cloud</span><span class="chip">BYOC</span><span class="chip">Self-hosted</span></div></div>
+                  <div class="prow"><span class="lb"><em>× 5</em> agent paths</span><div class="chips"><span class="chip">Restate Harness</span><span class="chip">Vercel AI</span><span class="chip">OpenAI</span><span class="chip">Pydantic AI</span><span class="chip">LangChain</span></div></div>
+                  <p class="eq"><b>= 15</b><span>ways to start, from docs.restate.dev<a class="fn" href="#s11">[11]</a></span></p>
+                </div>
+              </div>
+            </div>
+            <div class="concept fade" data-concept>
+              <div class="c-bar"><span class="c-tag">Concept</span><span class="url">Cloud · first session</span></div>
+              <div class="c-screen">
+                <h4>Building an agent?</h4>
+                <p class="sub">One path from signup to your first durable run.</p>
+                <ol class="steps">
+                  <li><span class="n">1</span><div><b>Create a free Cloud environment</b><span>100k durable actions a month. No credit card.</span></div></li>
+                  <li><span class="n">2</span><div><b>Start from the TypeScript agent harness</b><span>Open source, built on Restate's durable execution.</span></div></li>
+                  <li><span class="n">3</span><div><b>Trigger a run from a GitHub webhook</b><span>GitHub wants a reply in seconds. Your agent can take minutes.</span></div></li>
+                </ol>
+                <div class="c-cta"><span class="c-btn">Start the agent path →</span><span class="c-note">Python, Java or BYOC? See every option.</span></div>
+              </div>
+              <p class="c-src">Facts in this concept: <a href="#s13">[13]</a> <a href="#s8">[8]</a> <a href="#s6">[6]</a></p>
+            </div>
+            <div class="move fade"><span class="k">Number to move</span><p>Share of new signups who run a first durable action in their first session.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CF-3 -->
+      <section class="sec" id="cf3" aria-labelledby="h-cf3">
+        <div class="main">
+          <span class="node" aria-hidden="true"></span>
+          <h2 id="h-cf3">The license question goes unanswered</h2>
+          <p class="stamp" aria-hidden="true"><span class="t">CF-3</span><span class="t">Thoughtworks Radar</span><span class="t">Nov 2026 edition</span></p>
+          <p class="lede fade">Thoughtworks rates Restate Trial with one caveat: the server is under the Business Source License, and only the SDKs are MIT<a class="fn" href="#s7">[7]</a>. Platform leads need an answer they can forward to legal.</p>
+          <div class="pair">
+            <div class="card fade">
+              <div class="card-h"><h3>What your buyers see today</h3><a href="#s7">thoughtworks.com [7]</a></div>
+              <div class="card-b">
+                <svg class="radar" viewBox="0 0 320 236" role="img" aria-label="Thoughtworks Technology Radar, Platforms quadrant, with Restate in the Trial ring">
+                  <path d="M10 226V21A205 205 0 0 1 215 226Z" fill="#fff" stroke="#dee0e3"/>
+                  <path d="M10 226V66A160 160 0 0 1 170 226Z" fill="#fff" stroke="#dee0e3"/>
+                  <path d="M10 226V116A110 110 0 0 1 120 226Z" fill="#eaefff" stroke="#2d4287" stroke-width="1.5"/>
+                  <path d="M10 226V166A60 60 0 0 1 70 226Z" fill="#fff" stroke="#dee0e3"/>
+                  <line x1="10" y1="226" x2="310" y2="226" stroke="#14151a"/>
+                  <g font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#4b4f5c">
+                    <text x="16" y="218">Adopt</text><text x="16" y="160" fill="#2d4287" font-weight="600">Trial</text><text x="16" y="108">Assess</text><text x="16" y="58">Hold</text>
+                  </g>
+                  <circle cx="84" cy="168" r="8" fill="#1a45ff"/>
+                  <path d="M92 162 L150 104 H166" fill="none" stroke="#14151a"/>
+                  <text x="170" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="#14151a">Restate</text>
+                  <text x="170" y="122" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#4b4f5c">Platforms</text>
+                  <text x="170" y="141" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#4b4f5c">Nov 2026</text>
+                </svg>
+                <p class="obs">Cited use: a large insurance system where Restate automates an entire business process.</p>
+                <p class="cap">Redrawn from the Thoughtworks Technology Radar</p>
+              </div>
+            </div>
+            <div class="concept fade" data-concept>
+              <div class="c-bar"><span class="c-tag">Concept</span><span class="url">Email · license FAQ</span></div>
+              <div class="c-screen">
+                <div class="mailhead"><span>From <b>Restate</b></span><span>Subject <b>Restate's license, in plain English</b></span></div>
+                <dl class="faq">
+                  <div><dt><span class="lic">MIT</span>What is MIT licensed?</dt><dd>The SDKs you import.</dd></div>
+                  <div><dt><span class="lic">BSL</span>What is under the Business Source License?</dt><dd>The Restate server.</dd></div>
+                  <div><dt>Where can my team run it?</dt><dd>Self-hosted, on Restate Cloud, or as BYOC in your own cloud account and VPC.</dd></div>
+                </dl>
+                <div class="c-cta"><span class="c-btn">Start on Cloud free</span><span class="c-btn ghost">Ask about BYOC</span></div>
+              </div>
+              <p class="c-src">Facts in this concept: <a href="#s7">[7]</a> <a href="#s12">[12]</a> <a href="#s13">[13]</a></p>
+            </div>
+            <div class="move fade"><span class="k">Number to move</span><p>Cloud and BYOC trials from teams that bring up the license.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action items + 30-day plan -->
+      <section class="sec" id="actions" aria-labelledby="h-ai">
+        <div class="main">
+          <span class="node" aria-hidden="true"></span>
+          <h2 id="h-ai">Action items: three concepts ready, one owner missing</h2>
+          <p class="stamp" aria-hidden="true"><span class="t">Actions</span><span class="t">Day 1 to 30</span></p>
+          <table class="ai fade">
+            <thead><tr><th scope="col">ID</th><th scope="col">Action</th><th scope="col">Owner</th><th scope="col">When</th><th scope="col">Status</th><th scope="col">Metric</th></tr></thead>
+            <tbody>
+              <tr class="gtm"><td data-k="ID">GTM</td><td data-k="Action"><span>Own growth marketing. Start with interviews in Discord and Slack, plus a signup audit. The only GTM opening is Developer Relations Lead<a class="fn" href="#s14">[14]</a></span></td><td data-k="Owner"><span class="owner"><s>unassigned</s> <b>Bhagyashree</b></span></td><td data-k="When" class="wk">Week 1</td><td data-k="Status"><span class="pill wait" data-from="Open">Awaiting reply</span></td><td data-k="Metric" class="metric">All three below</td></tr>
+              <tr><td data-k="ID">AI-1</td><td data-k="Action">Publish a /vs/ hub: Temporal, DBOS, BullMQ, own retry code</td><td data-k="Owner">GTM</td><td data-k="When" class="wk">Week 2</td><td data-k="Status"><span class="pill ready" data-from="Open">Concept ready</span></td><td data-k="Metric" class="metric">Comparison visits → Cloud signups</td></tr>
+              <tr><td data-k="ID">AI-2</td><td data-k="Action">One first-run path for agent builders</td><td data-k="Owner">GTM</td><td data-k="When" class="wk">Week 3</td><td data-k="Status"><span class="pill ready" data-from="Open">Concept ready</span></td><td data-k="Metric" class="metric">First durable action in session one</td></tr>
+              <tr><td data-k="ID">AI-3</td><td data-k="Action">Ship the license FAQ, then report the numbers</td><td data-k="Owner">GTM</td><td data-k="When" class="wk">Week 4</td><td data-k="Status"><span class="pill ready" data-from="Open">Concept ready</span></td><td data-k="Metric" class="metric">Trials from teams that ask about the license</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- What went well -->
+      <section class="sec" id="well" aria-labelledby="h-well">
+        <div class="main">
+          <span class="node" aria-hidden="true"></span>
+          <h2 id="h-well">What went well: I have done this before</h2>
+          <p class="stamp" aria-hidden="true"><span class="t">Prior work</span></p>
+          <p class="roles fade">I run Nibble &amp; Nurture LLC, doing product marketing and go-to-market. Before that: independent product marketing strategist, digital marketing analyst at Urbanholds, product development and launch at Shoppers Stop.</p>
+          <div class="stories">
+            <article class="story fade">
+              <h3>Urbanholds: the gap between signup and use</h3>
+              <dl>
+                <dt>What I did</dt><dd>Mapped drop-off by persona and reworked onboarding and lifecycle messages.</dd>
+                <dt>Result</dt><dd><strong>+40% product adoption at Urbanholds</strong> and <strong>+30% conversion at Urbanholds</strong>.</dd>
+              </dl>
+              <p class="bridge">For Restate: the first durable run wins the user.</p>
+            </article>
+            <div class="proof fade">
+              <div><b>0 → 50K</b><span>followers grown</span></div>
+              <div><b>~$75K</b><span>brand partnerships in 6 months</span></div>
+              <div><b>70,000+</b><span>downloads of My Curated Haven</span></div>
+              <div><b>+40%</b><span>product adoption at Urbanholds</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Close -->
+      <section class="sec close" id="close" aria-labelledby="h-close">
+        <div class="main">
+          <span class="node" aria-hidden="true"></span>
+          <h2 id="h-close">Close this review with a reply</h2>
+          <p class="stamp" aria-hidden="true"><span class="t">Awaiting reply</span></p>
+          <p class="lede">I am in San Francisco, where the new hub is going<a class="fn" href="#s2">[2]</a>. Reply and I will start on the GTM row.</p>
+          <div class="acts">
+            <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Restate%20growth%20review">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Reply by email</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13.2c0-1.7 1-2.7 2.3-2.7s2.2.9 2.2 2.7V16"/></svg>Message on LinkedIn</a>
+            <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)</a>
+          </div>
+          <ol class="sources" aria-label="Sources, read 2026-12-04">
+            <li id="s1"><a href="https://www.financialcontent.com/article/bizwire-2026-9-30-restate-raises-20m-series-a-to-define-the-infrastructure-layer-for-ai-agents-and-workflows" rel="noopener">Business Wire</a></li>
+            <li id="s2"><a href="https://tech.eu/2026/09/30/berlin-based-restate-raises-20m/" rel="noopener">tech.eu</a></li>
+            <li id="s3"><a href="https://techcrunch.com/2026/09/30/restate-lands-20m-as-the-need-for-durable-infrastructure-increases-with-ai-agents/" rel="noopener">TechCrunch</a></li>
+            <li id="s4"><a href="https://restate.dev/blog/announcing-restate-byoc" rel="noopener">Restate blog: BYOC</a></li>
+            <li id="s5"><a href="https://restate.dev/blog/announcing-series-a" rel="noopener">Restate blog: Series A</a></li>
+            <li id="s6"><a href="https://restate.dev/blog/webhooks" rel="noopener">Restate blog: webhooks</a></li>
+            <li id="s7"><a href="https://www.thoughtworks.com/en-in/radar/platforms/restate" rel="noopener">Thoughtworks Radar</a></li>
+            <li id="s8"><a href="https://restate.dev/blog" rel="noopener">Restate blog</a></li>
+            <li id="s9"><a href="https://restate.dev/vs/temporal" rel="noopener">restate.dev/vs/temporal</a></li>
+            <li id="s10"><a href="https://news.ycombinator.com/item?id=49696335" rel="noopener">Hacker News thread</a></li>
+            <li id="s11"><a href="https://docs.restate.dev" rel="noopener">docs.restate.dev</a></li>
+            <li id="s12"><a href="https://restate.dev" rel="noopener">restate.dev</a></li>
+            <li id="s13"><a href="https://restate.dev/pricing" rel="noopener">restate.dev/pricing</a></li>
+            <li id="s14"><a href="https://api.ashbyhq.com/posting-api/job-board/restate" rel="noopener">Restate jobs (Ashby)</a></li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+  var narrow = window.matchMedia('(max-width: 760px)').matches;
+
+  // Smooth scroll, kept in step with ScrollTrigger
+  if (window.Lenis) {
+    var lenis = new Lenis({ anchors: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Mono stamps type themselves
+  function blank(el){ el.setAttribute('data-full', el.textContent); el.textContent = ''; }
+  function typer(el){
+    var full = el.getAttribute('data-full') || '';
+    var o = { n: 0 };
+    return gsap.to(o, { n: full.length, duration: Math.min(.7, .04 * full.length), ease: 'none',
+      onUpdate: function(){ el.textContent = full.slice(0, Math.round(o.n)); } });
+  }
+
+  // Headline: quiet line fade once fonts set the line breaks
+  var h1 = document.getElementById('h1');
+  gsap.set(h1, { autoAlpha: 0 });
+  document.fonts.ready.then(function(){
+    gsap.set(h1, { autoAlpha: 1 });
+    if (window.SplitText) {
+      SplitText.create(h1, { type: 'lines', autoSplit: true, onSplit: function(self){
+        return gsap.from(self.lines, { opacity: 0, y: 8, duration: .7, stagger: .09, ease: 'power2.out' });
+      }});
+    } else {
+      gsap.from(h1, { opacity: 0, y: 8, duration: .7, ease: 'power2.out' });
+    }
+    ScrollTrigger.refresh();
+  });
+
+  // First-screen timeline: each node stamps in as its date types
+  var htl = gsap.timeline({ delay: .5 });
+  // The goal node and the full-blue "stalls here" label stay put from frame one
+  gsap.utils.toArray('.tl .ev:not(.goal)').forEach(function(li, i){
+    var d = li.querySelector('.d'), sq = li.querySelector('.sq'), seg = li.querySelector('.seg'), p = li.querySelector('p');
+    blank(d);
+    gsap.set(sq, { opacity: 0, scale: 1.8 });
+    gsap.set(p, { opacity: 0, y: 8 });
+    if (seg) gsap.set(seg, narrow ? { scaleY: 0 } : { scaleX: 0 });
+    var at = i * .3;
+    htl.add(typer(d), at)
+       .to(sq, { opacity: 1, scale: 1, duration: .22, ease: 'power2.in' }, at + .12)
+       .to(p, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, at + .2);
+    if (seg) htl.to(seg, narrow ? { scaleY: 1, duration: .3, ease: 'none' } : { scaleX: 1, duration: .3, ease: 'none' }, at + .3);
+  });
+
+  // Vertical rail: spans first node to last node, drawn by scroll
+  var body = document.querySelector('.body'), rail = body.querySelector('.rail'), fill = rail.querySelector('i');
+  var nodes = gsap.utils.toArray('.body .node');
+  function layoutRail(){
+    var b = body.getBoundingClientRect(), f = nodes[0].getBoundingClientRect(), l = nodes[nodes.length - 1].getBoundingClientRect();
+    rail.style.top = (f.top - b.top + 7) + 'px';
+    rail.style.bottom = 'auto';
+    rail.style.height = Math.max(0, l.top - f.top) + 'px';
+  }
+  layoutRail();
+  ScrollTrigger.addEventListener('refreshInit', layoutRail);
+  gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: 'none',
+    scrollTrigger: { trigger: rail, start: 'top 60%', end: 'bottom 60%', scrub: .4 } });
+
+  nodes.forEach(function(node){
+    var lines = Array.prototype.slice.call(node.parentNode.querySelectorAll('.stamp .t'));
+    lines.forEach(blank);
+    node.classList.add('pending');
+    ScrollTrigger.create({ trigger: node, start: 'top 60%', once: true, onEnter: function(){
+      node.classList.remove('pending');
+      gsap.fromTo(node, { scale: 1.7 }, { scale: 1, duration: .24, ease: 'power2.in' });
+      var t = gsap.timeline({ delay: .1 });
+      lines.forEach(function(l){ t.add(typer(l)); });
+    }});
+  });
+
+  // Status pills flip from Open as the action items arrive
+  var table = document.querySelector('.ai');
+  var pills = Array.prototype.slice.call(table.querySelectorAll('.pill[data-from]'));
+  pills.forEach(function(p){
+    p.setAttribute('data-to', p.textContent); p.setAttribute('data-cls', p.className);
+    p.textContent = p.getAttribute('data-from'); p.className = 'pill';
+  });
+  gsap.set(pills, { transformPerspective: 400 });
+  var was = table.querySelector('.owner s'), who = table.querySelector('.owner b');
+  was.classList.add('live');
+  gsap.set(who, { opacity: 0, y: 4 });
+  ScrollTrigger.create({ trigger: table, start: 'top 72%', once: true, onEnter: function(){
+    var t = gsap.timeline({ delay: .2 });
+    pills.forEach(function(p, i){
+      var at = i * .35;
+      t.to(p, { rotationX: 90, duration: .14, ease: 'power1.in', onComplete: function(){
+          p.textContent = p.getAttribute('data-to'); p.className = p.getAttribute('data-cls');
+        } }, at)
+       .to(p, { rotationX: 0, duration: .2, ease: 'power1.out' }, at + .14);
+    });
+    var end = (pills.length - 1) * .35;
+    t.add(function(){ was.classList.remove('live'); }, end - .1)
+     .to(who, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' }, end + .3);
+  }});
+
+  // Quiet 8px reveals
+  gsap.utils.toArray('.fade').forEach(function(el){
+    gsap.from(el, { opacity: 0, y: 8, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+})();
+</script>
+</body>
+</html>

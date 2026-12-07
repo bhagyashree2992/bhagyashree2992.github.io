@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caretta · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#e9e5e4; --panel:#ffffff; --rule:#e5e5e5; --ink:#1b1b1b; --ink-2:#5c5654; --ink-3:#6b6462;
+  --green:#0fa958; --green-ink:#0a6e3a; --green-soft:#e3f5ea; --live:#22c55e;
+  --red:#ef4444; --red-ink:#b42318; --red-soft:#fdecec;
+  --bar-dim:#cfc8c6; --chev:#efecea;
+  --ui:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono)}
+
+/* ── buttons ─────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:6px;font:700 15px/1 var(--ui);text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-go{background:var(--green);color:var(--ink)}
+.btn-go:hover{transform:translateY(-1px);background:#12bb63}
+.btn-ghost{color:#fff;border:1px solid #4a4544}
+.btn-ghost:hover{border-color:#fff}
+.btn-line{border:1px solid var(--ink);color:var(--ink);background:#fff}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-lg{min-height:52px;padding:0 22px;font-size:16px}
+
+/* ── record header bar ───────────────────── */
+.bar{background:var(--ink);color:#fff}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;min-height:68px;padding-block:12px;flex-wrap:wrap}
+.ident{display:flex;align-items:center;gap:14px;min-width:0}
+.ident img{width:36px;height:36px;border-radius:8px;flex:none}
+.ident span{display:block;font:500 13px/1.3 var(--mono);color:var(--bar-dim)}
+.ident b{display:block;font:800 20px/1.2 var(--ui);letter-spacing:-.01em}
+.bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ── record head ─────────────────────────── */
+.rec{padding:20px 0}
+.rec-grid{display:grid;grid-template-columns:340px minmax(0,1fr);background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.fields{padding:18px 24px;border-right:1px solid var(--rule)}
+.fields summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fields summary::-webkit-details-marker{display:none}
+.fields summary svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.fields[open] summary svg{transform:rotate(180deg)}
+.fields h2{font:800 15px/1.3 var(--ui);margin:0;letter-spacing:0}
+.fields dl{margin:4px 0 0}
+.fld{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule)}
+.fld:last-child{border-bottom:0}
+.fld dt,.lbl{display:block;font:600 13px/1.3 var(--ui);color:var(--ink-2)}
+.lbl{margin-bottom:3px}
+.fld dd{margin:0;font:500 14.5px/1.45 var(--mono)}
+.rec-main{padding:28px 36px 30px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.owner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.who{display:flex;align-items:center;gap:12px}
+.av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/1 var(--mono);flex:none}
+.who b{display:block;font:700 16px/1.25 var(--ui)}
+.who span{font:500 13.5px/1.3 var(--mono);color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:6px;font:600 13px/1 var(--mono);white-space:nowrap}
+.pill-open{background:var(--green-soft);color:var(--green-ink)}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--live);flex:none}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--live);opacity:0;animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+h1{font:800 clamp(2rem,3.7vw,3.15rem)/1.16 var(--ui);letter-spacing:-.028em;margin:0;text-wrap:balance}
+/* highlight starts below the line above, so its descenders stay clear */
+h1 mark{background:linear-gradient(transparent .3em,var(--red-soft) .3em);color:inherit;padding:0 4px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{max-width:60ch;font-size:1.06rem;color:var(--ink-2)}
+
+/* ── stage path (sticky) ─────────────────── */
+.path{position:sticky;top:0;z-index:40;background:var(--panel);border-block:1px solid var(--rule)}
+.path ol{display:flex;list-style:none;margin:0 auto;padding:10px 0}
+.st{flex:1 1 0;min-width:0;position:relative;display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 28px;background:var(--chev);color:var(--ink);font:700 13.5px/1.2 var(--ui);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);transition:background-color .45s var(--ease)}
+.st+.st{margin-left:-12px}
+.st:first-child{padding-left:16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+.st .n{flex:none;font:600 13px/1 var(--mono);color:var(--ink-2)}
+.st .ck,.st .bx{display:none;width:15px;height:15px;flex:none}
+.st.done{background:var(--green)}
+.st.done .n{display:none}
+.st.done .ck{display:block}
+.st.blocked{background:var(--red)}
+.st.blocked .n{display:none}
+.st.blocked .bx{display:block}
+.st .dot{margin-left:auto}
+.path-cap{display:none}
+
+/* ── blockers hanging beneath ────────────── */
+.blockers{padding:30px 0 36px}
+.blockers .wrap{position:relative}
+.wires{position:absolute;left:0;top:-30px;width:100%;height:30px;color:var(--red)}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.bl{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.bl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag-red{background:var(--red-soft);color:var(--red-ink)}
+.tag-red::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.bl-st{font:500 13px/1 var(--mono);color:var(--ink-2)}
+.bl p{font:600 16px/1.45 var(--ui)}
+.src-l{font:500 13px/1.4 var(--mono);color:var(--ink-2);text-decoration:underline;text-decoration-color:#c9c2c0;text-underline-offset:3px;overflow-wrap:anywhere}
+.src-l:hover{color:var(--ink)}
+
+/* ── stage panels ────────────────────────── */
+.stage{padding:20px 0}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.p-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 28px;border-bottom:1px solid var(--rule)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 22px 0 14px;background:var(--chev);font:600 13px/1 var(--mono);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);white-space:nowrap;justify-self:start}
+h2{font:800 clamp(1.5rem,2.6vw,2.1rem)/1.15 var(--ui);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.p-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.p-col{min-width:0;padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+.p-col > *{min-width:0;max-width:100%}
+.p-col+.p-col{border-left:1px solid var(--rule);background:#faf9f8}
+h3{font:700 18px/1.3 var(--ui);margin:0}
+.ev-note{font-size:16px;color:var(--ink-2)}
+.ev-note b{color:var(--ink);font-weight:700}
+.ev-row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.ev-row .code{flex:none;font:600 13px/1 var(--mono);padding:6px 8px;border-radius:6px;background:var(--ink);color:#fff}
+.ev-row p{font-size:15.5px;line-height:1.45}
+.ev-row q{font-weight:700}
+.p-foot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-top:1px solid var(--rule)}
+.p-foot > div{padding:18px 28px}
+.p-foot > div+div{border-left:1px solid var(--rule)}
+.lbl-row{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.lbl-row .lbl{margin:0}
+.upd{font:600 13px/1 var(--mono);padding:5px 8px;border-radius:6px;background:var(--green-soft);color:var(--green-ink)}
+.ns{position:relative;font:500 15.5px/1.5 var(--mono)}
+.ns .live{position:absolute;inset:0}
+.motion .ns.wait .ghost{color:var(--ink-3)}
+.ns.typing .live::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--ink);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.metric{font:600 15.5px/1.5 var(--mono);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.metric svg{width:16px;height:16px;color:var(--green-ink)}
+
+/* browser frame (evidence + concept landing) */
+.bw{margin:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.bw-top{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:#f4f2f1;border-bottom:1px solid var(--rule)}
+.bw-top i{width:9px;height:9px;border-radius:50%;background:#d6d1cf;flex:none}
+.bw-top .url{margin-left:6px;font:500 13px/1 var(--mono);color:var(--ink-2);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:5px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bw-top .redrawn{margin-left:auto;flex:none;font:500 13px/1 var(--mono);color:var(--ink-2);border:1px dashed #b7b0ae;border-radius:6px;padding:5px 8px}
+/* crops of the 1280×800 homepage screenshot: --x --y --w --h in source pixels */
+.crop{position:relative;width:100%;overflow:hidden;aspect-ratio:var(--w)/var(--h)}
+.crop img{position:absolute;max-width:none;width:calc(100% * 1280 / var(--w));left:calc(-100% * var(--x) / var(--w));top:calc(-100% * var(--y) / var(--h) * 1);height:auto}
+.crop-d{--x:160;--y:165;--w:960;--h:440}
+.crop-m1{--x:285;--y:172;--w:710;--h:196;display:none}
+.crop-m2{--x:425;--y:522;--w:430;--h:76;display:none;border-top:1px solid var(--rule)}
+
+.cpill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:6px;background:var(--ink);color:#fff;font:600 13px/1 var(--mono);letter-spacing:.02em;white-space:nowrap}
+.bw-top .cpill{margin-left:auto;flex:none}
+
+/* concept: proof page */
+.lp{padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.lp-h{font:800 22px/1.2 var(--ui);letter-spacing:-.015em}
+.quote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;border-radius:10px;background:var(--canvas)}
+.quote .av{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+.quote p{font:600 16px/1.45 var(--ui)}
+.quote small{display:block;margin-top:6px;font:500 14px/1.4 var(--mono);color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slots span{display:grid;place-items:center;height:44px;border:1.5px dashed #c9c2c0;border-radius:8px;font:500 13px/1 var(--mono);color:var(--ink-3)}
+.blank{display:flex;align-items:center;gap:10px;font:500 13.5px/1.4 var(--mono);color:var(--ink-2)}
+.blank i{flex:1;min-width:40px;height:30px;border:1.5px dashed #c9c2c0;border-radius:6px}
+.fake-btn{align-self:flex-start;display:inline-flex;padding:10px 16px;border-radius:6px;background:var(--ink);color:#fff;font:700 14px/1 var(--ui);white-space:nowrap}
+
+/* evidence: download screen */
+.dl{display:grid;place-items:center;gap:14px;padding:46px 20px 50px;text-align:center}
+.dl img{width:44px;height:44px;border-radius:10px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--ink);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dl p{font:700 20px/1.3 var(--ui)}
+
+/* concept: email */
+.mail{background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.mail-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.mail-h img{width:36px;height:36px;border-radius:8px}
+.mail-h .lbl{margin:0}
+.mail-h b{display:block;font:700 16px/1.3 var(--ui)}
+.mail-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:1.5}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:8px}
+.steps .k{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:600 13px/1 var(--mono)}
+.steps .t{font:500 13px/1 var(--mono);color:var(--ink-2);white-space:nowrap}
+
+/* evidence: footer + plan */
+.foot-mock{padding:22px 22px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.foot-mock div{display:flex;flex-direction:column;gap:10px}
+.foot-mock s{display:block;height:8px;border-radius:6px;background:#ece9e8;text-decoration:none}
+.foot-real{display:flex;align-items:center;gap:8px;font:600 15px/1 var(--ui)}
+.soon{font:600 13px/1 var(--mono);padding:4px 7px;border-radius:6px;background:var(--red-soft);color:var(--red-ink)}
+.plan{border:1px solid var(--rule);border-radius:10px;background:#fff;padding:16px 18px}
+.plan b{display:block;font:800 17px/1.3 var(--ui)}
+.plan .mono{display:block;font-size:13.5px;color:var(--ink-2);margin:2px 0 10px}
+.feat{display:flex;flex-wrap:wrap;gap:8px}
+.feat span{font:600 13px/1 var(--mono);padding:7px 9px;border-radius:6px;background:var(--canvas)}
+
+/* concept: security one-pager */
+.doc{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:22px}
+.doc-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.doc-h img{width:32px;height:32px;border-radius:7px;flex:none}
+.doc-h b{display:block;font:800 18px/1.25 var(--ui)}
+.doc-h span{font:500 13px/1.3 var(--mono);color:var(--ink-2)}
+.doc-h .cpill{margin-left:auto;color:#fff}
+.doc-q{font:800 22px/1.2 var(--ui);letter-spacing:-.015em;margin:16px 0 6px}
+.doc dl{margin:0}
+.sec-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.sec-row:last-child{border-bottom:0}
+.sec-row dt{font:700 15px/1.4 var(--mono)}
+.sec-row dd{margin:0;font-size:15px;line-height:1.45}
+.fill{display:inline-block;margin-top:6px;padding:4px 8px;border:1.5px dashed #8f8886;border-radius:6px;font:500 14px/1.3 var(--mono);color:var(--ink)}
+
+/* ── activity timeline ───────────────────── */
+.log-sec{padding:44px 0 28px}
+.log-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:22px}
+.log-head p{max-width:50ch;color:var(--ink-2)}
+.log{list-style:none;margin:0;padding:0;position:relative}
+.log::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:1px;background:#cbc5c3}
+.entry{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding-bottom:22px}
+.entry:last-child{padding-bottom:0}
+.ico{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--rule)}
+.ico svg{width:20px;height:20px}
+.ico.g{background:var(--green);border-color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.card-h .when{font:500 13px/1.3 var(--mono);color:var(--ink-2)}
+.card-b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.card-b > div{padding:20px 24px}
+.card-b > div+div{border-left:1px solid var(--rule);background:#faf9f8;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.trio{display:flex;flex-direction:column;gap:12px;margin:0}
+.trio dt{font:600 13px/1.3 var(--ui);color:var(--ink-2);margin-bottom:2px}
+.trio dd{margin:0;font-size:16px;line-height:1.5}
+.big{font:600 clamp(1.9rem,3.4vw,2.5rem)/1 var(--mono);letter-spacing:-.02em}
+.big-cap{margin-top:6px!important;font:500 14px/1.4 var(--mono);color:var(--ink-2)}
+.bridge{display:flex;gap:10px;align-items:flex-start;padding:14px 24px;border-top:1px solid var(--rule);font-size:16px}
+.bridge svg{flex:none;width:18px;height:18px;margin-top:4px;color:var(--green-ink)}
+.bridge b{font-weight:700}
+
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flow span{font:600 13px/1 var(--mono);padding:9px 10px;border-radius:6px;border:1px solid var(--rule);background:#fff}
+.flow svg{width:16px;height:16px;color:var(--ink-3)}
+.flow .on{background:var(--green);border-color:var(--green)}
+
+
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof div{padding:20px 22px}
+.proof div+div{border-left:1px solid var(--rule)}
+.proof b{display:block;font:600 clamp(1.6rem,2.6vw,2.1rem)/1 var(--mono);letter-spacing:-.02em;margin-bottom:8px}
+.proof span{display:block;font-size:15px;line-height:1.4;color:var(--ink-2)}
+
+/* ── next steps: first 30 days ───────────── */
+.plan30{padding:20px 0 0}
+.t-head{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding:22px 28px;border-bottom:1px solid var(--rule)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 28px;border-bottom:1px solid var(--rule)}
+.task:nth-child(even){border-left:1px solid var(--rule)}
+.task:nth-last-child(-n+2){border-bottom:0}
+.task .box{width:20px;height:20px;border:1.5px solid #b7b0ae;border-radius:6px;flex:none}
+.task p{font:600 16px/1.45 var(--ui)}
+.due{font:600 13px/1 var(--mono);padding:6px 8px;border-radius:6px;background:var(--canvas);white-space:nowrap}
+
+/* ── close ───────────────────────────────── */
+.close{padding:28px 0 56px}
+.close-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:36px 40px}
+.close-in h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.close-in p{margin-top:10px;color:var(--bar-dim);max-width:62ch}
+.close-in .acts{display:flex;flex-direction:column;gap:10px}
+.close-in .btn-line{background:transparent;color:#fff;border-color:#5a5452}
+.close-in .btn-line:hover{background:#fff;color:var(--ink)}
+.sources{margin-top:22px;padding:22px 4px 0;border-top:1px solid #cfc8c6;font:400 13px/1.6 var(--mono);color:var(--ink-2)}
+.sources p{margin-bottom:8px}
+.sources ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
+.sources a{color:var(--ink-2);text-underline-offset:3px;text-decoration-color:#bdb6b4;overflow-wrap:anywhere}
+.sources a:hover{color:var(--ink)}
+
+@media (max-width:980px){
+  .rec-grid{grid-template-columns:minmax(0,1fr)}
+  .fields{border-right:0;border-top:1px solid var(--rule);order:2}
+  .p-body,.card-b{grid-template-columns:minmax(0,1fr)}
+  .p-col+.p-col,.card-b > div+div{border-left:0;border-top:1px solid var(--rule)}
+  .close-in{grid-template-columns:minmax(0,1fr)}
+  .close-in .acts{flex-direction:row;flex-wrap:wrap}
+  .sources ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .st .l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .st{justify-content:center;padding:0 10px 0 20px;height:44px}
+  .st:first-child{padding-left:10px}
+  .st .dot{margin-left:0}
+  .path ol{padding:8px 0 4px}
+  .st.blocked .n{display:block;color:var(--ink);font-weight:700}
+  .st.blocked .bx{display:none}
+  .path-cap{display:block;padding:4px 0 12px;font:600 14px/1.3 var(--mono);color:var(--ink)}
+  .crop-d{display:none}
+  .crop-m1,.crop-m2{display:block}
+  .wires{display:none}
+  .blockers{padding:18px 0 28px}
+  .bl-grid{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .bar-in{padding-block:14px}
+  .ident b{font-size:18px}
+  .bar .acts{width:100%}
+  .bar .btn{flex:1;justify-content:center;padding:0 12px}
+  .rec{padding:16px 0}
+  .rec-main{padding:22px 20px;gap:16px}
+  .fields{padding:14px 20px}
+  .path{position:relative}
+  .p-head{grid-template-columns:1fr;gap:12px;padding:20px}
+  .p-head .pill{justify-self:start}
+  .p-col{padding:20px}
+  .p-foot{grid-template-columns:1fr}
+  .p-foot > div{padding:16px 20px}
+  .p-foot > div+div{border-left:0;border-top:1px solid var(--rule)}
+  .lede{display:none}
+  /* phone first screen: headline, stages, then the three blockers as one line each */
+  .rec-main > .owner{flex-wrap:nowrap;gap:10px;margin-bottom:-4px}
+  .rec-main > .owner .pill{display:none}
+  .owner .av{width:32px;height:32px;font-size:12px}
+  .owner .who{gap:10px}
+  .owner .who b{font-size:14.5px}
+  .owner .who span{font-size:12px}
+  .owner .own-k{display:none}
+  .path-cap{padding-bottom:6px}
+  .blockers{padding-top:8px}
+  .bl-grid{gap:8px}
+  /* one line per blocker: red stage number (matches the path) + the problem */
+  .bl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;padding:8px 12px}
+  .bl::before{content:attr(data-n);content:attr(data-n) / "";display:grid;place-items:center;width:24px;height:24px;margin-top:-.5px;border-radius:6px;background:var(--red);color:var(--ink);font:700 13px/1 var(--mono)}
+  .bl-top{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bl-top .pill,.bl .src-l{display:none}
+  .bl-st{color:var(--red-ink)}
+  .metric{flex-wrap:nowrap;align-items:flex-start}
+  .metric svg{flex:none;margin-top:4px}
+  .blank{flex-direction:column;align-items:stretch;gap:6px}
+  .blank i{flex:none;width:100%}
+  .stage{padding:16px 0}
+  .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-mock{grid-template-columns:1fr 1fr}
+  .foot-mock div:nth-child(3){display:none}
+  .mail-h{grid-template-columns:auto minmax(0,1fr)}
+  .mail-h .cpill{grid-column:1/-1;justify-self:start}
+  .doc{padding:18px}
+  .doc-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+  .doc-h > div{display:contents}
+  .doc-h div b,.doc-h div span{grid-column:1/-1}
+  .doc-h .cpill{grid-row:1;grid-column:2;justify-self:end;margin-left:0}
+  .sec-row{grid-template-columns:1fr}
+  .log::before{left:17px}
+  .entry{grid-template-columns:36px minmax(0,1fr);gap:12px}
+  .ico{width:36px;height:36px}
+  .ico svg{width:17px;height:17px}
+  .card-h,.card-b > div,.bridge{padding-inline:18px}
+  .t-head{padding:20px}
+  .tasks{grid-template-columns:minmax(0,1fr)}
+  .task{grid-template-columns:auto minmax(0,1fr);gap:8px 12px;padding:14px 20px}
+  .task:nth-child(even){border-left:0}
+  .task:nth-last-child(2){border-bottom:1px solid var(--rule)}
+  .task .due{grid-column:2;justify-self:start}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div{padding:16px 18px}
+  .proof div:nth-child(3){border-left:0}
+  .proof div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .close-in{padding:28px 22px}
+  .close-in .btn{flex:1 1 100%;justify-content:center}
+  .sources ul{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: The page is one CRM deal record, "Caretta: Founding GTM". Bhagyashree works the job like a deal: stages, blockers, next steps, a logged history. Refuses hero + three feature cards + testimonial + footer.
+OWN-WORLD: Caretta's own palette as a CRM record. Warm canvas #e9e5e4, white record panels, #e5e5e5 field rules, #1b1b1b header bar, #0fa958 completed stages, #22c55e live dot, #ef4444 blockers. Manrope labels and headlines, JetBrains Mono values, numbers and timestamps. Chevrons, 6px pills, the live dot and the red blocker tag.
+STORY: founders see Caretta loses buyers before the first live call; agree the fixes are measurable marketing jobs (proof, a faster first call, a Security page); reply.
+MOTION: sticky stage path (static on phones); blocker stages 2, 3 and 7 stay red, and stages 4 to 6 stay unfilled behind the download blocker. At each blocker the chevrons pulse, the Next step field types her fix over its grey draft and a "Field updated" pill fades in. Timeline entries slide in like logged calls. No Three.js. Reduced motion shows the final state.
+-->
+<a class="sr" href="#s-home">Skip to the stages</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="ident">
+      <img src="assets/logo.webp" alt="Caretta logo" width="36" height="36">
+      <div><span>Opportunities /</span><b>Caretta: Founding GTM</b></div>
+    </div>
+    <div class="acts">
+      <a class="btn btn-go" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Caretta%20Founding%20GTM">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        Reply to Bhagyashree
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.5 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="rec" aria-label="Deal record">
+  <div class="wrap rec-grid">
+    <details class="fields" id="fields" open>
+      <summary><h2>Account fields</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <dl>
+        <div class="fld"><dt>Batch</dt><dd>YC Winter 2026</dd></div>
+        <div class="fld"><dt>Funding</dt><dd>$1.3M pre-seed, led by YC</dd></div>
+        <div class="fld"><dt>Team Size</dt><dd>4</dd></div>
+        <div class="fld"><dt>Location</dt><dd>San Francisco</dd></div>
+        <div class="fld"><dt>Founders</dt><dd>Kayra, Omar, Pavlos</dd></div>
+        <div class="fld"><dt>Plans</dt><dd>Basic: free<br>Pro: $99 per seat per month<br>Enterprise: custom</dd></div>
+        <div class="fld"><dt>Competitors</dt><dd>Gong, Fathom, Otter</dd></div>
+      </dl>
+    </details>
+    <script>if (window.matchMedia('(max-width:980px)').matches) document.getElementById('fields').open = false;</script>
+    <div class="rec-main">
+      <div class="owner">
+        <div class="who"><span class="av" aria-hidden="true">BN</span><div><b>Bhagyashree Nandoskar</b><span><span class="own-k">Owner · </span>growth and product marketer, SF</span></div></div>
+        <span class="pill pill-open"><span class="dot" aria-hidden="true"></span>Open</span>
+      </div>
+      <h1 id="hl">I want to move teams off Gong, Fathom and Otter. Right now your deals <mark>stall before the first live call.</mark></h1>
+      <p class="lede">I read your site, pricing, blog and YC page, then worked Caretta like a deal I own: seven stages, three blockers, one fix for each that I can measure.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="path" aria-label="Buyer stages from blog post to Pro">
+  <div class="wrap">
+    <ol>
+      <li class="st done" data-i="1"><span class="n">1</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="l">Blog post</span></li>
+      <li class="st blocked" data-i="2"><span class="n">2</span><svg class="bx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="l">Homepage</span><span class="sr"> (blocked)</span></li>
+      <li class="st blocked" data-i="3"><span class="n">3</span><svg class="bx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="l">Create an account</span><span class="sr"> (blocked)</span></li>
+      <li class="st" data-i="4"><span class="n">4</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="l">Preparing your download…</span></li>
+      <li class="st" data-i="5"><span class="n">5</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="l">First live call</span><span class="dot" aria-hidden="true"></span></li>
+      <li class="st" data-i="6"><span class="n">6</span><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="l">3 free calls used</span></li>
+      <li class="st blocked" data-i="7"><span class="n">7</span><svg class="bx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span class="l">Pro</span><span class="sr"> (blocked)</span></li>
+    </ol>
+    <div class="path-cap" aria-hidden="true">
+      <p><span id="pc">1</span> of 7 clear · 3 blockers</p>
+    </div>
+  </div>
+</nav>
+
+<div class="blockers">
+  <div class="wrap">
+    <svg class="wires" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M161 30V15H214V0M500 30V15H357V0M839 30V15H929V0" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <ul class="bl-grid" aria-label="Three blockers">
+      <li class="bl" data-n="2"><div class="bl-top"><span class="pill tag-red">Blocker</span><span class="bl-st">Stage 2 · Homepage</span></div>
+        <p>No proof on the homepage, and /customers returns a 404.</p>
+        <a class="src-l" href="https://www.caretta.so/" rel="noopener">caretta.so</a></li>
+      <li class="bl" data-n="3"><div class="bl-top"><span class="pill tag-red">Blocker</span><span class="bl-st">Stage 3 · Create an account</span></div>
+        <p>Create an account starts a download, not a trial.</p>
+        <a class="src-l" href="https://www.caretta.so/signup" rel="noopener">caretta.so/signup</a></li>
+      <li class="bl" data-n="7"><div class="bl-top"><span class="pill tag-red">Blocker</span><span class="bl-st">Stage 7 · Pro to Enterprise</span></div>
+        <p>Security says "Soon", but Enterprise is sold on SSO and SCIM.</p>
+        <a class="src-l" href="https://www.caretta.so/pricing" rel="noopener">caretta.so/pricing</a></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+<!-- ── Stage 2: Homepage ── -->
+<section class="stage" id="s-home" data-fill="" data-alert="2">
+  <div class="wrap">
+    <article class="panel">
+      <div class="p-head">
+        <span class="chip">2 · Homepage</span>
+        <h2>Put customer proof on the homepage.</h2>
+        <span class="pill tag-red">Blocker</span>
+      </div>
+      <div class="p-body">
+        <div class="p-col">
+          <h3>What your buyers see today</h3>
+          <figure class="bw">
+            <div class="bw-top"><i></i><i></i><i></i><span class="url">caretta.so</span></div>
+            <div class="crop crop-d"><img src="assets/site.webp" alt="Screenshot of the caretta.so homepage: headline 'Never get stuck on a sales call again', Download and Talk to sales buttons, and a 'Backed by' row of investor logos" width="1280" height="800" loading="lazy"></div>
+            <div class="crop crop-m1"><img src="assets/site.webp" alt="caretta.so homepage headline: 'Never get stuck on a sales call again'" width="1280" height="800" loading="lazy"></div>
+            <div class="crop crop-m2"><img src="assets/site.webp" alt="caretta.so 'Backed by' row: Y Combinator, Robinhood, Long Journey" width="1280" height="800" loading="lazy"></div>
+          </figure>
+          <p class="ev-note">Investor logos, but <b>no customer logos, quotes or numbers.</b> /customers is a 404. <a class="src-l" href="https://www.caretta.so/" rel="noopener">caretta.so</a> · <a class="src-l" href="https://www.caretta.so/integrations" rel="noopener">menu</a></p>
+          <div class="ev-row"><span class="code">Carly</span><p>A competitor describes you first: its comparison page found no independent customer reviews of Caretta. <a class="src-l" href="https://www.usecarly.com/blog/caretta-alternatives/" rel="noopener">usecarly.com</a></p></div>
+        </div>
+        <div class="p-col">
+          <h3>My fix: a proof section</h3>
+          <div class="bw" data-concept>
+            <div class="bw-top"><i></i><i></i><i></i><span class="url">caretta.so/customers</span><span class="cpill">Concept</span></div>
+            <div class="lp">
+              <p class="lp-h">Teams that left post-call tools for help during the call.</p>
+              <div class="quote">
+                <span class="av" aria-hidden="true">AR</span>
+                <div><p>Uses Caretta for sales, hiring and even personal calls. Calls it perfect for founders and their teams.</p>
+                <small>Alberto Rosas, CEO, Didit · paraphrased from caretta.so · startups</small></div>
+              </div>
+              <div class="slots" aria-label="Empty customer logo slots"><span>logo</span><span>logo</span><span>logo</span><span>logo</span></div>
+              <div class="blank">Switched from Gong, Fathom or Otter, with result: <i></i></div>
+              <span class="fake-btn">Create an account</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <div>
+          <div class="lbl-row"><span class="lbl">Next step</span><span class="upd">Field updated</span></div>
+          <p class="ns"><span class="ghost">Ship a proof page around the Didit quote, collect logos and one number from current users, and link it from the homepage.</span><span class="live" aria-hidden="true"></span></p>
+        </div>
+        <div>
+          <span class="lbl">Number it should move</span>
+          <p class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>Homepage visit → account created</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Stages 3 to 6: download to first live call ── -->
+<section class="stage" id="s-call" data-fill="" data-alert="3,4,5,6">
+  <div class="wrap">
+    <article class="panel">
+      <div class="p-head">
+        <span class="chip">3 → 6 · First live call</span>
+        <h2>Turn the download into a first live call.</h2>
+        <span class="pill tag-red">Blocker</span>
+      </div>
+      <div class="p-body">
+        <div class="p-col">
+          <h3>What your buyers see today</h3>
+          <figure class="bw">
+            <div class="bw-top"><i></i><i></i><i></i><span class="url">caretta.so/signup</span><span class="redrawn">Redrawn</span></div>
+            <div class="dl">
+              <img src="assets/logo.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="spin" aria-hidden="true"></span>
+              <p>Preparing your download…</p>
+            </div>
+          </figure>
+          <p class="ev-note"><b>Create an account installs a desktop app.</b> There is nothing to try in the browser first. <a class="src-l" href="https://www.caretta.so/signup" rel="noopener">caretta.so/signup</a></p>
+          <div class="ev-row"><span class="code">3</span><p>Basic is free and includes 3 Pro calls a month with the live features. <a class="src-l" href="https://www.caretta.so/pricing" rel="noopener">caretta.so/pricing</a></p></div>
+        </div>
+        <div class="p-col">
+          <h3>My fix: a first-call email</h3>
+          <div class="mail" data-concept>
+            <div class="mail-h">
+              <img src="assets/logo.webp" alt="" width="36" height="36" loading="lazy">
+              <div><span class="lbl">Caretta · sent after the download</span><b>Your first live call in 10 minutes</b></div>
+              <span class="cpill">Concept</span>
+            </div>
+            <div class="mail-b">
+              <p>Caretta is installed. Three steps before your next call:</p>
+              <ol class="steps">
+                <li><span class="k">1</span><span>Connect Zoom, Google Meet or Microsoft Teams</span><span class="t">2 min</span></li>
+                <li><span class="k">2</span><span>Connect HubSpot, Salesforce, Attio or Pipedrive</span><span class="t">3 min</span></li>
+                <li><span class="k">3</span><span>Join a call. Answers show up while the prospect is still talking.</span><span class="t">5 min</span></li>
+              </ol>
+              <span class="fake-btn">Open Caretta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <div>
+          <div class="lbl-row"><span class="lbl">Next step</span><span class="upd">Field updated</span></div>
+          <p class="ns"><span class="ghost">Send a welcome email that gets a first live call done within 10 minutes of the download, then a Pro nudge when the 3 free calls run out.</span><span class="live" aria-hidden="true"></span></p>
+        </div>
+        <div>
+          <span class="lbl">Number it should move</span>
+          <p class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>Download → first live call</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Stage 7: Pro to Enterprise ── -->
+<section class="stage" id="s-sec" data-fill="" data-alert="7">
+  <div class="wrap">
+    <article class="panel">
+      <div class="p-head">
+        <span class="chip">7 · Pro → Enterprise</span>
+        <h2>Give Enterprise a Security page, not "Soon".</h2>
+        <span class="pill tag-red">Blocker</span>
+      </div>
+      <div class="p-body">
+        <div class="p-col">
+          <h3>What your buyers see today</h3>
+          <figure class="bw">
+            <div class="bw-top"><i></i><i></i><i></i><span class="url">caretta.so · footer</span><span class="redrawn">Redrawn</span></div>
+            <div class="foot-mock">
+              <div><s style="width:60%"></s><s style="width:80%"></s><s style="width:50%"></s></div>
+              <div><s style="width:70%"></s><span class="foot-real">Security <span class="soon">Soon</span></span><s style="width:55%"></s></div>
+              <div><s style="width:65%"></s><s style="width:45%"></s><s style="width:75%"></s></div>
+            </div>
+          </figure>
+          <div class="plan">
+            <b>Enterprise</b>
+            <span class="mono">Custom, priced annually per team</span>
+            <div class="feat"><span>SSO</span><span>SCIM</span><span>Private deployment</span></div>
+          </div>
+          <p class="ev-note">Your site pitches <b>cybersecurity and insurance teams</b>, and the page their reviewers ask for says "Soon". <a class="src-l" href="https://www.caretta.so/pricing" rel="noopener">pricing</a> · <a class="src-l" href="https://www.caretta.so/integrations" rel="noopener">footer</a></p>
+        </div>
+        <div class="p-col">
+          <h3>My fix: a security one-pager</h3>
+          <div class="doc" data-concept>
+            <div class="doc-h">
+              <img src="assets/logo.webp" alt="" width="32" height="32" loading="lazy">
+              <div><b>Caretta for security reviews</b><span>For cybersecurity and insurance teams</span></div>
+              <span class="cpill">Concept</span>
+            </div>
+            <p class="doc-q">What happens to the data from your calls?</p>
+            <dl>
+              <div class="sec-row"><dt>SSO</dt><dd>Your team signs in through your identity provider.<br><span class="fill">Providers supported: team to fill</span></dd></div>
+              <div class="sec-row"><dt>SCIM</dt><dd>Users are added and removed from your directory.<br><span class="fill">Directories supported: team to fill</span></dd></div>
+              <div class="sec-row"><dt>Private deployment</dt><dd>Caretta runs in an environment you control.<br><span class="fill">Where it runs: team to fill</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <div>
+          <div class="lbl-row"><span class="lbl">Next step</span><span class="upd">Field updated</span></div>
+          <p class="ns"><span class="ghost">Publish a Security page that answers the buyer's data question with SSO, SCIM and private deployment, written for security reviewers.</span><span class="live" aria-hidden="true"></span></p>
+        </div>
+        <div>
+          <span class="lbl">Number it should move</span>
+          <p class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>Enterprise demo requests</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── Activity timeline ── -->
+<section class="log-sec" id="log">
+  <div class="wrap">
+    <div class="log-head">
+      <h2>I have done this before</h2>
+      <p>Logged from my own work: the signup gap I closed at Urbanholds, and the results behind my own company.</p>
+    </div>
+    <ol class="log">
+      <li class="entry">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8Z"/></svg></span>
+        <article class="card">
+          <div class="card-h"><h3>Signups that never became users</h3><span class="when">Urbanholds · digital marketing analyst</span></div>
+          <div class="card-b">
+            <div>
+              <dl class="trio">
+                <div><dt>Problem</dt><dd>People signed up, then dropped off before they used the product.</dd></div>
+                <div><dt>What I did</dt><dd>Found the step where they stopped, rewrote onboarding and lifecycle messages for each persona, and tracked every step.</dd></div>
+              </dl>
+            </div>
+            <div>
+              <div class="flow" aria-hidden="true"><span>Sign up</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>First use</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="on">Converted</span></div>
+              <div><p class="big">+30%</p><p class="big-cap">conversion at Urbanholds</p></div>
+            </div>
+          </div>
+          <p class="bridge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>For Caretta:</b> the same work, aimed at the gap between a download and a first live call.</span></p>
+        </article>
+      </li>
+      <li class="entry">
+        <span class="ico g" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <article class="card">
+          <div class="card-h"><h3>Results on record</h3><span class="when">Nibble &amp; Nurture LLC · Urbanholds</span></div>
+          <div class="proof">
+            <div><b>0 → 50K</b><span>followers grown</span></div>
+            <div><b>2.39M</b><span>accounts reached in 30 days</span></div>
+            <div><b>+30%</b><span>conversion at Urbanholds</span></div>
+            <div><b>~$250K</b><span>in Amazon affiliate commissions from product picks inside the AI chat</span></div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── Next steps: first 30 days ── -->
+<section class="plan30" id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="panel">
+      <div class="t-head">
+        <h2 id="plan-h">Next steps: my first 30 days</h2>
+        <span class="pill pill-open">4 open tasks</span>
+      </div>
+      <ol class="tasks">
+        <li class="task"><span class="box" aria-hidden="true"></span><p>Ship the proof page around the Didit quote and link it from the homepage.</p><span class="due">Due · Week 1</span></li>
+        <li class="task"><span class="box" aria-hidden="true"></span><p>Send the first-call email after every download, plus the Pro nudge.</p><span class="due">Due · Week 2</span></li>
+        <li class="task"><span class="box" aria-hidden="true"></span><p>Publish the Security page for Enterprise reviewers.</p><span class="due">Due · Week 3</span></li>
+        <li class="task"><span class="box" aria-hidden="true"></span><p>Restart the blog with switching stories for Gong, Fathom and Otter users.</p><span class="due">Due · Week 4</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="close" id="reply">
+  <div class="wrap">
+    <div class="close-in">
+      <div>
+        <h2>If this deal looks right, reply.</h2>
+        <p>Reply to my email or message me on LinkedIn.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-go btn-lg" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Caretta%20Founding%20GTM">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          Reply by email
+        </a>
+        <a class="btn btn-line btn-lg" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.5 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg>
+          Message on LinkedIn
+        </a>
+        <a class="btn btn-line btn-lg" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          Resume (PDF)
+        </a>
+      </div>
+    </div>
+
+    <div class="sources">
+      <p>Concept marks a draft I made for this page, not a Caretta asset. Redrawn panels copy caretta.so text. Sources, read December 4, 2026:</p>
+      <ul>
+        <li><a href="https://www.caretta.so/" rel="noopener">caretta.so: homepage</a></li>
+        <li><a href="https://www.caretta.so/about" rel="noopener">caretta.so/about: founders, funding</a></li>
+        <li><a href="https://www.ycombinator.com/companies/caretta" rel="noopener">ycombinator.com/companies/caretta</a></li>
+        <li><a href="https://www.caretta.so/pricing" rel="noopener">caretta.so/pricing: plans</a></li>
+        <li><a href="https://www.caretta.so/integrations" rel="noopener">caretta.so/integrations: "Soon" pages</a></li>
+        <li><a href="https://www.caretta.so/signup" rel="noopener">caretta.so/signup: the download</a></li>
+        <li><a href="https://www.caretta.so/industries/startups" rel="noopener">caretta.so/industries/startups: Didit</a></li>
+        <li><a href="https://www.usecarly.com/blog/caretta-alternatives/" rel="noopener">usecarly.com/blog/caretta-alternatives</a></li>
+        <li><a href="https://www.caretta.so/blog" rel="noopener">caretta.so/blog: competitor posts</a></li>
+        <li><a href="https://www.caretta.so/careers" rel="noopener">caretta.so/careers: Founding GTM</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chevs = Array.prototype.slice.call(document.querySelectorAll('.st'));
+  var pc = document.getElementById('pc');
+  function chev(i){ return chevs[i-1]; }
+  // clear = green; stages 2, 3 and 7 stay red; 4 to 6 stay unfilled until the download is fixed
+  function count(){ pc.textContent = chevs.filter(function(c){ return c.classList.contains('done'); }).length; }
+  function nums(s){ return (s || '').split(',').filter(Boolean).map(Number); }
+  var stages = Array.prototype.slice.call(document.querySelectorAll('[data-fill]'));
+  var fills = [];
+  stages.forEach(function(sec){ fills = fills.concat(nums(sec.dataset.fill)); });
+
+  // Reduced motion: every stage in its final colour, every field already filled
+  if (reduce){ fills.forEach(function(i){ chev(i).classList.add('done'); }); count(); return; }
+  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.documentElement.classList.add('motion');
+
+  // Headline: one line-by-line reveal
+  var hl = document.getElementById('hl');
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){
+    var split = SplitText.create(hl, { type: 'lines', mask: 'lines' });
+    gsap.from(split.lines, { yPercent: 105, duration: .9, ease: 'expo.out', stagger: .09, onComplete: function(){ split.revert(); } });
+  });
+
+  // Blockers hang in under the path
+  gsap.from('.bl', { y: -14, opacity: 0, duration: .6, ease: 'power3.out', stagger: .12, delay: .5 });
+  gsap.from('.wires', { opacity: 0, duration: .6, ease: 'power2.out', delay: .35 });
+
+  // Each stage: chevron pulses red, Next step types the fix, "Field updated" fades in, chevrons fill green
+  stages.forEach(function(sec){
+    var ns = sec.querySelector('.ns'), ghost = ns.querySelector('.ghost'), live = ns.querySelector('.live');
+    var full = ghost.textContent, upd = sec.querySelector('.upd');
+    ns.classList.add('wait');
+    gsap.set(upd, { opacity: 0, y: 4 });
+
+    var tl = gsap.timeline({ paused: true });
+    nums(sec.dataset.alert).forEach(function(i){
+      tl.to(chev(i), { opacity: .35, duration: .2, repeat: 3, yoyo: true, ease: 'power1.inOut' }, 0);
+    });
+    tl.call(function(){ ns.classList.add('typing'); }, null, '>');
+    var o = { n: 0 };
+    tl.to(o, { n: full.length, duration: Math.min(2.6, full.length * .022), ease: 'none', onUpdate: function(){ live.textContent = full.slice(0, Math.round(o.n)); } });
+    tl.call(function(){ ns.classList.remove('typing','wait'); live.textContent = ''; });
+    tl.to(upd, { opacity: 1, y: 0, duration: .4, ease: 'power2.out' });
+    nums(sec.dataset.fill).forEach(function(i, k){
+      tl.call(function(){ chev(i).classList.add('done'); count(); }, null, k === 0 ? '<' : '>+.22');
+    });
+
+    ScrollTrigger.create({ trigger: sec.querySelector('.p-foot'), start: 'top 88%', once: true, onEnter: function(){ tl.play(); } });
+  });
+
+  // Tasks drop into the plan one by one
+  gsap.from('.task', { y: 10, opacity: 0, duration: .5, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: '.tasks', start: 'top 88%', once: true } });
+
+  // Timeline entries slide in like logged calls
+  gsap.utils.toArray('.entry').forEach(function(e){
+    var st = { trigger: e, start: 'top 85%', once: true };
+    gsap.from(e.querySelector('.card'), { x: -28, opacity: 0, duration: .7, ease: 'power3.out', scrollTrigger: st });
+    gsap.from(e.querySelector('.ico'), { scale: .4, opacity: 0, duration: .5, ease: 'back.out(2)', scrollTrigger: { trigger: e, start: 'top 85%', once: true } });
+  });
+})();
+</script>
+</body>
+</html>

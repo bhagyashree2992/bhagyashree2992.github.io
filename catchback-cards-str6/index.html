@@ -5,89 +5,863 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>CatchBack Cards · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b12;--ink:#f4f4f7;--accent:#8b5cf6;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --bg:#0a0a0f; --panel:#000000; --hit:#1ce479; --live:#ef4444; --ink:#ffffff;
+  --chat:#9ca3af; --time:#8b93a0; --rule:#cacaca; --line:rgba(202,202,202,.22); --line-2:rgba(202,202,202,.38);
+  --bubble:#111216; --soft:#d5d8de;
+  --title:'Anton',Impact,'Arial Narrow',sans-serif; --text:'Barlow',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --body:18px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body)/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:50;background:var(--hit);color:#000;padding:10px 14px;border-radius:6px}
+:focus-visible{outline:2px solid var(--hit);outline-offset:3px;border-radius:4px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ── overlay parts ──────────────────────────── */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-title{margin:0;font:400 22px/1 var(--title);letter-spacing:.05em;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:6px;background:var(--live);color:#0a0a0f;font:400 14px/1 var(--title);letter-spacing:.1em;padding:6px 9px 5px;border-radius:5px;text-transform:uppercase}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#0a0a0f}
+.count{display:inline-flex;align-items:center;gap:6px;background:#000;color:var(--live);border:1px solid rgba(239,68,68,.55);font:400 14px/1 var(--title);letter-spacing:.06em;padding:5px 9px 4px;border-radius:5px;text-transform:uppercase}
+.count .ic{width:16px;height:16px}
+.src{font:500 14px/1.4 var(--text);color:var(--time);text-decoration:underline;text-decoration-color:rgba(202,202,202,.35);text-underline-offset:3px}
+.src:hover{color:var(--ink)}
+.handle{font-weight:700;color:var(--ink)}
+.handle.me{color:var(--hit)}
+.meta{font:500 14px/1.3 var(--text);color:var(--time)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:8px;font:700 var(--body)/1 var(--text);text-decoration:none;transition:transform .3s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn .ic{width:19px;height:19px}
+.btn-hit{background:var(--hit);color:#000}
+.btn-hit:hover{transform:translateY(-2px)}
+.btn-line{border:1px solid var(--line-2);color:var(--ink)}
+.btn-line:hover{border-color:var(--hit);color:var(--hit)}
+
+.pinned{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:14px 16px;border:1px solid rgba(28,228,121,.45);border-radius:10px;background:#04130b}
+.pinned .ic{color:var(--hit);margin-top:3px}
+.pinned .who{display:block;font:600 14px/1.3 var(--text);color:var(--hit);margin-bottom:3px}
+.pinned p{color:#e8f5ee}
+.pinned .src{color:#9ccfb2}
+
+/* ── scene bar ──────────────────────────────── */
+.scenebar{border-bottom:1px solid var(--line);background:#000}
+.scenebar .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;min-height:52px;padding-block:8px;font:600 14px/1.3 var(--text);letter-spacing:.04em;text-transform:uppercase;color:var(--chat)}
+.scenebar .for{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.scenebar img{width:28px;height:28px;border-radius:7px;border:1px solid var(--line)}
+
+/* ── stream (first screen) ──────────────────── */
+.stream{padding:22px 0 30px}
+.stage{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;grid-template-areas:"track cam chat";gap:22px;align-items:start}
+.cam{grid-area:cam;min-width:0}
+.cam h1{font:400 clamp(2.3rem,3.9vw,3.4rem)/1.03 var(--title);letter-spacing:.005em;margin:0 0 16px;text-wrap:balance}
+.cam h1 em{font-style:normal;color:var(--hit)}
+.camframe{margin:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#000}
+.camframe .cam-full{width:100%;height:auto;aspect-ratio:1280/540;object-fit:cover;object-position:top}
+.cam-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line)}
+.cam-top .url{margin-left:auto;font:600 14px/1 var(--text);color:var(--chat)}
+.lower{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);font:500 14px/1.3 var(--text);color:var(--chat)}
+.lower b{color:var(--ink);font-weight:600}
+
+.left{grid-area:track;display:flex;flex-direction:column;gap:16px}
+.hits{list-style:none;margin:0;padding:8px}
+.hits li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 8px;font:600 var(--body)/1.2 var(--text);color:var(--chat)}
+.hits li+li{border-top:1px solid #15161b}
+.hits .n{font:400 14px/1 var(--title);color:var(--time)}
+.hits .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #3a3d45;margin-right:6px}
+.hits .st{font:400 14px/1 var(--title);letter-spacing:.1em;text-transform:uppercase;padding:5px 7px 4px;border-radius:4px;border:1px solid var(--ink);color:var(--ink)}
+.hits .stuck{color:var(--ink)}
+.hits .stuck .st{animation:stuck 1.4s steps(1) infinite}
+.hits .stuck+.stuck .st{animation-delay:-.7s}
+@keyframes stuck{50%{background:var(--ink);color:#000}}
+.goal{padding:14px 16px 16px}
+.goal .panel-title{margin-bottom:10px}
+.goal p{line-height:1.45;color:var(--chat)}
+.goal p+p{margin-top:10px}
+.goal b{color:var(--ink);font-weight:600}
+
+.chat{grid-area:chat;display:flex;flex-direction:column}
+.chat .pinned{margin:12px 12px 4px}
+.msgs{list-style:none;margin:0;padding:6px 12px 10px;display:flex;flex-direction:column;gap:4px}
+.msg{padding:9px 6px;line-height:1.4;color:var(--chat)}
+.msg .handle{margin-right:6px}
+.msg .src{display:block;margin-top:2px}
+.composer{display:grid;gap:8px;padding:12px;border-top:1px solid var(--line)}
+/* ── scenes ─────────────────────────────────── */
+.scene{padding:34px 0}
+.scene+.scene{border-top:1px solid #15161b}
+.scene-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end;margin-bottom:24px}
+h2{font:400 clamp(2rem,3.6vw,3rem)/1.05 var(--title);letter-spacing:.005em;margin:0;text-wrap:balance}
+h2 em{font-style:normal;color:var(--hit)}
+.trk{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:12px;padding:10px 12px 10px 14px;border:1px solid var(--line-2);border-radius:8px;background:#000;transition:border-color .4s}
+.trk-n{font:400 14px/1 var(--title);color:var(--time)}
+.trk-name{font:600 var(--body)/1 var(--text)}
+.trk-state{font:400 14px/1 var(--title);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px 5px;border-radius:4px;border:1px solid var(--ink);color:var(--ink);min-width:62px;text-align:center}
+.trk.solo{grid-template-columns:auto auto}
+.trk.is-hit{border-color:rgba(28,228,121,.6)}
+.trk.is-hit .trk-state{background:var(--hit);border-color:var(--hit);color:#000}
+.trk.flash .trk-state{animation:hit .7s var(--ease)}
+@keyframes hit{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+
+.scene-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:32px;align-items:start}
+.scene-grid.wide{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.flip .today{order:2}
+.today{display:flex;flex-direction:column;gap:14px;min-width:0}
+.today h3{margin:0;font:400 22px/1 var(--title);letter-spacing:.05em;text-transform:uppercase;color:var(--chat)}
+.bubble{background:var(--bubble);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:14px 16px}
+.bubble-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px}
+.bubble p{color:var(--soft)}
+.bubble q{quotes:"\201C" "\201D"}
+.bubble .src{display:inline-block;margin-top:8px}
+.bubble.reply{margin-left:28px;border-radius:14px 4px 14px 14px}
+.stars{display:flex;gap:2px}
+.stars svg{width:16px;height:16px}
+
+.concept-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.moves{display:flex;align-items:flex-start;gap:10px;color:var(--chat)}
+.moves .ic{color:var(--hit);margin-top:3px}
+.moves b{color:var(--ink);font-weight:600}
+
+/* ── graded slab ────────────────────────────── */
+.slab{position:relative;border:1px solid var(--rule);border-radius:20px;background:#000;padding:10px}
+.slab-band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;color:#0a0a0f;border-radius:12px 12px 4px 4px;padding:10px 14px}
+.ctag{font:400 14px/1 var(--title);letter-spacing:.1em;text-transform:uppercase;background:var(--hit);color:#000;padding:7px 9px 6px;border-radius:4px}
+.band-t b{display:block;font:400 22px/1.1 var(--title);letter-spacing:.02em;text-transform:uppercase}
+.band-t span{display:block;font:600 14px/1.25 var(--text);color:#3b3f47}
+.band-no{font:400 28px/1 var(--title);letter-spacing:.02em}
+.well{margin-top:10px;border:1px solid var(--line);border-radius:6px 6px 12px 12px;padding:18px;background:var(--bg)}
+
+/* pack foil: built by JS only when motion is allowed */
+.foil{position:absolute;inset:-2px;z-index:6;border-radius:21px;display:grid;place-items:center;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(10,10,15,.16) 0 2px,transparent 2px 7px) top/100% 26px no-repeat,
+    repeating-linear-gradient(90deg,rgba(10,10,15,.16) 0 2px,transparent 2px 7px) bottom/100% 26px no-repeat,
+    linear-gradient(118deg,#c4c8cf 0%,#f3f4f6 20%,#9aa0a9 38%,#e7e9ec 56%,#a3a8b0 76%,#eceef1 100%)}
+.foil-face{display:flex;flex-direction:column;align-items:center;gap:8px;background:#0a0a0f;border-radius:12px;padding:18px 28px 16px;text-align:center}
+.foil-face b{font:400 clamp(1.8rem,3.4vw,2.8rem)/1 var(--title);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.foil-face span{font:600 14px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--hit)}
+
+/* phone frame */
+.phone{width:236px;aspect-ratio:9/17.6;border-radius:30px;border:1px solid var(--rule);padding:8px;background:#000;flex:none}
+.screen{position:relative;height:100%;border-radius:23px;overflow:hidden;background:#121318;color:#fff}
+.chapters{position:absolute;left:12px;right:12px;top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.chapters i{height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+.chapters i:first-child{background:var(--hit)}
+.cap{position:absolute;left:12px;right:12px;top:26px;font:700 var(--body)/1.2 var(--text)}
+.cap span{background:#fff;color:#000;padding:2px 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap small{display:block;margin-top:8px;font:600 14px/1.25 var(--text)}
+.cap small span{background:#000;color:#fff}
+.rail{position:absolute;right:9px;bottom:130px;display:flex;flex-direction:column;gap:14px;color:#fff}
+.rail .ic{width:26px;height:26px;stroke-width:1.9}
+.acct{position:absolute;left:12px;right:46px;bottom:84px;display:flex;align-items:center;gap:8px;font:700 14px/1.2 var(--text)}
+.acct img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.acct .av{width:28px;height:28px;border-radius:50%;background:#2b2e36;border:1px solid rgba(255,255,255,.4);flex:none}
+.kw{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;color:#0a0a0f;border-radius:12px;padding:8px 10px;font:500 14px/1.25 var(--text)}
+.kw b{font:400 14px/1 var(--title);letter-spacing:.05em;color:#000}
+
+/* concept 1: odds reel */
+.reel-set{display:flex;gap:20px;align-items:flex-start}
+.reel-set .phone{width:272px}
+.odds{position:absolute;left:12px;right:12px;top:120px;background:#000;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px 10px}
+.odds-h{font:400 14px/1 var(--title);letter-spacing:.06em;text-transform:uppercase;color:var(--hit);margin-bottom:9px;white-space:nowrap}
+.ochk{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ochk li{display:flex;align-items:flex-start;gap:6px;font:500 14px/1.25 var(--text);color:#e6e8ec}
+.ochk .ic{width:15px;height:15px;color:var(--hit);margin-top:1px}
+.pull{position:absolute;left:12px;right:50px;bottom:122px;display:flex;align-items:flex-end;gap:10px}
+.pull svg{width:84px;height:124px;flex:none}
+.pull p{font:500 14px/1.25 var(--text);color:#e6e8ec}
+.pull b{display:block;font:400 14px/1 var(--title);letter-spacing:.06em;text-transform:uppercase;color:var(--hit);margin-bottom:5px}
+.frames{display:flex;flex-direction:column;gap:14px;flex:1;min-width:0}
+.frame{border:1px solid var(--line);border-radius:12px;padding:14px;background:#000}
+.frame-h{display:flex;align-items:center;gap:8px;font:400 22px/1 var(--title);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.frame-h i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:4px;background:#1b1d23;font-size:14px;color:var(--hit)}
+.frame p{line-height:1.4;color:var(--soft)}
+.calls{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.calls li{display:flex;align-items:flex-start;gap:8px;line-height:1.35;color:var(--soft)}
+.calls .ic{width:18px;height:18px;color:var(--hit);margin-top:1px}
+
+/* concept 2: landing */
+.browser{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#000}
+.b-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.b-bar i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line-2)}
+.b-bar span{margin-left:10px;flex:1;background:#121318;border-radius:6px;padding:5px 10px;font:500 14px/1 var(--text);color:var(--chat)}
+.lp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;align-items:center;padding:24px 22px 18px;background:var(--bg)}
+.lp-brand{display:flex;align-items:center;gap:10px;font:400 28px/1 var(--title);letter-spacing:.08em;margin-bottom:12px}
+.lp-brand img{width:30px;height:30px;border-radius:50%}
+.lp h4{margin:0 0 16px;font:700 22px/1.2 var(--text)}
+.lp-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.store{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid var(--rule);border-radius:9px;padding:7px 14px 7px 10px;color:#fff}
+.store .ic{width:24px;height:24px}
+.store small{display:block;font:500 14px/1 var(--text);letter-spacing:.02em}
+.store b{display:block;font:700 22px/1.05 var(--text)}
+.webbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border:1px solid var(--line-2);border-radius:9px;font:600 14px/1 var(--text);color:#fff}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/1.3 var(--text);color:var(--soft)}
+.lp-art{width:100%;height:auto}
+.trust{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 18px;background:var(--bg)}
+.trust span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:600 14px/1 var(--text);color:var(--soft)}
+.trust .ic{width:16px;height:16px;color:var(--hit)}
+.ticker{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line);background:#000}
+.ticker .live{flex:none}
+.tk-row{flex:1;min-width:0;font:500 14px/1.35 var(--text);color:var(--soft)}
+.tk-row b{color:#fff;font-weight:600}
+.ex{display:inline-block;margin-right:6px;padding:2px 6px;border:1px solid var(--line-2);border-radius:4px;font:600 14px/1.2 var(--text);color:var(--chat);text-transform:uppercase;letter-spacing:.06em}
+
+/* concept 3: creators */
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start}
+.brief{background:#fff;color:#0a0a0f;border-radius:10px;padding:18px 18px 16px}
+.brief-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid #d9dbe0}
+.brief-h img{width:34px;height:34px;border-radius:50%}
+.brief-h b{display:block;font:400 22px/1.05 var(--title);letter-spacing:.03em;text-transform:uppercase}
+.brief-h span{font:600 14px/1.2 var(--text);color:#4a4f58}
+.brief dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr)}
+.brief dt,.brief dd{padding:9px 0;border-bottom:1px solid #eceef1}
+.brief dt{font:400 14px/1.3 var(--title);letter-spacing:.06em;text-transform:uppercase}
+.brief dd{margin:0;font-size:14px;line-height:1.4;color:#24272d}
+.brief dd:last-of-type,.brief dt:last-of-type{border-bottom:0}
+.sug{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:4px;background:#e6faf0;color:#0a5c32;font:700 14px/1.3 var(--text)}
+.phone.sm{width:206px}
+.phone.sm .rail{bottom:140px}
+.phone.sm .acct{bottom:100px}
+.post-art{position:absolute;left:4%;top:92px;width:78%;height:auto}
+
+/* ── end card ───────────────────────────────── */
+.end{padding:34px 0 32px;border-top:1px solid #15161b}
+.endcard{border:1px solid var(--line-2);border-radius:14px;background:#000;padding:30px}
+.endcard>h2{margin-bottom:10px}
+.who-line{max-width:70ch;color:var(--chat);margin-bottom:24px}
+.who-line b{color:var(--ink);font-weight:600}
+.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.clip{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+.clip h3{margin:0 0 10px;font:400 22px/1.1 var(--title);letter-spacing:.02em;text-transform:uppercase}
+.clip dl{margin:0;display:grid;gap:8px}
+.clip dt{font:400 14px/1 var(--title);letter-spacing:.1em;text-transform:uppercase;color:var(--hit)}
+.clip dd{margin:0;line-height:1.45;color:var(--soft)}
+.clip dd.num{color:var(--ink);font-weight:700}
+.clip .bridge{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink)}
+
+.proof{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.proof li{padding:16px 18px 18px;line-height:1.4;color:var(--chat)}
+.proof li+li{border-left:1px solid var(--line)}
+.proof b{display:block;font:400 clamp(2rem,3vw,2.6rem)/1 var(--title);color:var(--ink);letter-spacing:.01em;margin-bottom:8px}
+.proof .ic{display:inline-block;vertical-align:-3px;width:17px;height:17px;color:var(--hit);margin-right:4px}
+
+.finish{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;margin-top:24px;align-items:stretch}
+.plan h3,.close h3{margin:0 0 12px;font:400 28px/1.1 var(--title);letter-spacing:.03em;text-transform:uppercase}
+.weeks{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.weeks li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;color:var(--soft)}
+.weeks li+li{border-top:1px solid var(--line)}
+.weeks .wk{font:400 22px/1 var(--title);color:var(--time)}
+.weeks b{font:400 22px/1 var(--title);color:var(--hit);letter-spacing:.02em}
+.close{display:flex;flex-direction:column;border:1px solid rgba(28,228,121,.45);border-radius:12px;padding:20px;background:#04130b}
+.close p{color:#e8f5ee;margin-bottom:18px}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+
+footer{padding:28px 0 40px;color:var(--chat);font-size:14px}
+footer .wrap{display:grid;gap:14px}
+.me{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:var(--body)}
+.me i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--hit);color:var(--hit);font:400 14px/1 var(--title);font-style:normal;letter-spacing:.06em}
+.sources{margin:0;padding:16px 0 0 18px;border-top:1px solid #15161b;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 36px}
+.sources li{font-size:14px;line-height:1.45;color:var(--time)}
+.sources a{color:var(--chat);text-decoration:underline;text-decoration-color:rgba(202,202,202,.3);text-underline-offset:3px;overflow-wrap:anywhere}
+.sources a:hover{color:var(--ink)}
+
+/* homepage screenshot crops */
+.evi{display:flex;flex-direction:column;gap:8px}
+.crop{position:relative;overflow:hidden;border:1px solid var(--line-2);border-radius:8px;background:#000}
+.crop img{position:absolute;max-width:none;height:auto}
+.crop-a{aspect-ratio:218/52;max-width:380px}
+.crop-a img{width:587.16%;left:-473.39%;top:-11.54%}
+.crop-b{aspect-ratio:680/250}
+.crop-b img{width:188.24%;left:-2.94%;top:-112%}
+.k{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--hit);color:#000;font:400 14px/1 var(--title)}
+.crop .k{position:absolute;border:2px solid #000}
+.pin-note{display:flex;gap:10px;align-items:flex-start;line-height:1.4;color:var(--soft)}
+.empty{border:1px solid var(--line);border-radius:10px;background:#000;overflow:hidden}
+.empty-h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font:600 14px/1.2 var(--text);color:var(--chat);overflow-wrap:anywhere}
+.empty-h .ic{width:17px;height:17px}
+.empty-b{margin:14px;border:1px dashed var(--line-2);border-radius:8px;padding:20px 16px;text-align:center;color:var(--soft)}
+.empty-b b{display:block;font:400 22px/1.1 var(--title);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+
+@media (max-width:1100px){
+  .stage{grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"cam chat" "track chat"}
+  .left{flex-direction:row}
+  .left>*{flex:1}
+  .reel-set{flex-direction:column;align-items:center}
+  .frames{width:100%}
+}
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;grid-template-areas:"cam" "chat" "track"}
+  .left{flex-direction:column}
+  .scene-grid,.scene-grid.wide,.cr{grid-template-columns:1fr}
+  .flip .today{order:0}
+  .clips,.finish{grid-template-columns:1fr}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof li:nth-child(3){border-left:0;grid-column:1/-1}
+  .proof li:nth-child(n+3){border-top:1px solid var(--line)}
+  .cr .phone{margin-inline:auto}
+}
+@media (max-width:640px){
+  :root{--body:17px}
+  .wrap{width:min(1200px,100% - 28px)}
+  .scenebar .role{display:none}
+  .stream{padding:16px 0 24px}
+  /* phones: headline, a short camera strip with the LIVE pill, a one-row hits tracker showing where it is stuck,
+     the pinned problem and the three one-line problems, reply button, then the stream goal. */
+  .stage{grid-template-areas:"cam" "track" "chat" "goal";gap:12px}
+  .cam h1{margin:0 0 12px}
+  .cam-top{padding:8px 10px}
+  .cam-top .url,.lower{display:none}
+  .camframe .cam-full{aspect-ratio:auto;height:100px;object-position:center 30%}
+  .m-cut{display:none}
+  .chat>.panel-head{display:none}
+  .chat .pinned{margin:10px 10px 2px;padding:10px 12px}
+  .msgs{padding:4px 10px 8px;gap:0}
+  .msg{padding:5px 4px}
+  .msg .handle{display:none}
+  .msg .src{display:inline;margin:0 0 0 6px}
+  .left{display:contents}
+  .hits-panel{grid-area:track}
+  .left .goal{grid-area:goal;padding:12px 14px}
+  .goal .panel-title{display:inline;margin:0 8px 0 0}
+  .goal .goal-line{display:inline}
+  .goal .goal-more{display:none}
+  .hits-panel .panel-head{display:none}
+  .hits{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;align-items:start;gap:0 6px;padding:7px 10px}
+  .hits li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;font-size:14px;line-height:1.15;white-space:nowrap}
+  .hits li+li{border-top:0}
+  .hits .n{display:none}
+  .hits .dot{margin:3px 0 0}
+  .hits .st{padding:3px 5px 2px;letter-spacing:.04em}
+  .composer{position:sticky;bottom:0;z-index:5;padding:10px;background:var(--panel);border-radius:0 0 10px 10px;box-shadow:0 -12px 20px rgba(0,0,0,.7)}
+  .scene{padding:32px 0}
+  .today h3{display:none}
+  .scene-head{grid-template-columns:1fr;margin-bottom:20px}
+  .scene-head .trk{justify-self:start}
+  .well{padding:14px}
+  .slab-band{grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .band-no{display:none}
+  .lp{grid-template-columns:1fr;padding:20px 16px 14px}
+  .lp-art{display:none}
+  .trust{padding:0 16px 16px}
+  .ticker{align-items:flex-start}
+  .end{padding:36px 0 32px}
+  .endcard{padding:22px 16px}
+  .clip{padding:16px}
+  .proof li{padding:14px 12px 16px}
+  .proof b{font-size:2rem}
+  .sources{grid-template-columns:1fr}
+  .bubble.reply{margin-left:0;max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: CatchBack's funnel as a live pack-break stream overlay: hits tracker, camera, chat, pinned messages, graded slabs.
+NOTE: research lists "0 online" from a text fetch of the homepage, but the screenshot shows "259 online".
+The red counter reads "0 testimonials" instead, which both sources support.
+-->
+<a class="sr skip" href="#trust">Skip to the fixes</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 5.5 3.2 3.2V14H6.8v-1.8L10 9 9 3.5Z"/><path d="M12 14v6.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z"/><path d="M11.5 13.5 20 4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9 3.8C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4V5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l6 6-6 6v-3.5c-5 0-8 1.5-10 5 .8-5 3.8-9.5 10-10.5V5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01"/></symbol>
+  <symbol id="i-vault" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v1M12 14.5v1M8.5 12h1M14.5 12h1M6.5 19.5v1.5M17.5 19.5v1.5"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8-9-9Z"/><circle cx="8" cy="9" r="1.3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4v-9Z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5L7 4.5Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.4 17 13.5V17"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/></symbol>
+</svg>
+
+<div class="scenebar">
+  <div class="wrap">
+    <span class="for"><img src="assets/app-icon.webp" alt="CatchBack app icon" width="28" height="28">For Joseph and Sophia at CatchBack Cards</span>
+    <span>From Bhagyashree Nandoskar<span class="role"> · Growth and product marketer · San Francisco</span></span>
+  </div>
+</div>
+
+<header class="stream">
+  <div class="wrap stage">
+    <div class="cam">
+      <h1>More rips start with trusting the rip. <em>I'd market that trust.</em></h1>
+      <figure class="camframe">
+        <div class="cam-top">
+          <span class="live">Live</span>
+          <span class="count"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>0 testimonials</span>
+          <a class="src url" href="https://catchbackcards.com" rel="noopener">catchbackcards.com</a>
+        </div>
+        <img class="cam-full" src="assets/site.webp" alt="The catchbackcards.com homepage header and hero: CatchBack, a Create Your First Pack button, no App Store link" width="1280" height="800" fetchpriority="high">
+        <figcaption class="lower"><span><b>Your homepage</b>, 3 Dec 2026</span><a class="src" href="https://catchbackcards.com" rel="noopener">Source<span class="m-cut">: catchbackcards.com</span></a></figcaption>
+      </figure>
+    </div>
+
+    <aside class="chat panel" aria-label="Stream chat">
+      <div class="panel-head"><p class="panel-title">Stream chat</p></div>
+      <div class="pinned">
+        <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+        <p><span class="who">Pinned by bhagyashree</span>Collectors want the rip. Trust and proof stop them.<span class="m-cut"> Three fixes below.</span></p>
+      </div>
+      <ul class="msgs">
+        <li class="msg"><span class="handle me">bhagyashree</span>Ads promise more than a $1 opening pulls.<a class="src" href="https://apps.apple.com/app/id6757721002" rel="noopener">App Store reviews</a></li>
+        <li class="msg"><span class="handle me">bhagyashree</span>No App Store button, no testimonials.<a class="src" href="https://catchbackcards.com" rel="noopener">catchbackcards.com</a></li>
+        <li class="msg"><span class="handle me">bhagyashree</span>Creator Program page is empty.<a class="src" href="https://catchbackcards.com/creator-program" rel="noopener">/creator-program</a></li>
+      </ul>
+      <div class="composer">
+        <a class="btn btn-hit" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=CatchBack%20Cards%3A%20marketing%20the%20trust%20in%20the%20rip"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Reply to Bhagyashree</a>
+      </div>
+    </aside>
+
+    <div class="left">
+      <div class="panel hits-panel">
+        <div class="panel-head"><p class="panel-title">Hits tracker</p></div>
+        <ol class="hits" aria-label="Viewer to collector, today">
+          <li><span class="n">01</span>Watch<span class="dot" aria-hidden="true"></span></li>
+          <li class="stuck"><span class="n">02</span>Trust<span class="st">Stuck</span></li>
+          <li class="stuck"><span class="n">03</span>Download<span class="st">Stuck</span></li>
+          <li><span class="n">04</span><span>Open<span class="m-cut"> a pack</span></span><span class="dot" aria-hidden="true"></span></li>
+          <li><span class="n">05</span>Come back<span class="dot" aria-hidden="true"></span></li>
+        </ol>
+      </div>
+      <div class="panel goal">
+        <p class="panel-title">Stream goal</p>
+        <p class="goal-line"><b>More pack openings</b> after the $7.8 million seed.</p>
+        <p class="goal-more">Downloaders rate the app 4.6 out of 5 (1.2K Ratings). The leak is before the download.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main>
-<p class="for">For Joseph and Sophia at CatchBack Cards</p>
-<header class="hero"><p class="kicker">Create your customized pack. Chase your grails.</p><p class="label">CatchBack Cards's goal right now</p><h1>Turn daily pack rips into first deposits</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Daily rip clip</div><div class="vf-stage" style="width:88%">Comment PACK</div><div class="vf-stage" style="width:75%">DM referral link</div><div class="vf-stage" style="width:63%">First deposit</div><div class="vf-stage" style="width:50%">Two free starters</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. TikTok</span><p class="hook">Custom pack, odds on screen, pulled live</p><span class="accent small">Comment PACK</span></article><article class="card"><span class="muted">2. Reel</span><p class="hook">Pulled a chase, instant buyback to Venmo</p><span class="accent small">Comment CASH</span></article><article class="card"><span class="muted">3. Discord clip</span><p class="hook">Today&#39;s daily drop pull: ship or sell?</p><span class="accent small">Claim daily drop</span></article></div></section>
-<section class="sec sec-seeding"><p class="label">Creators I&#39;d seed first</p><div class="cards"><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Pokemon pack opening TikTokers</b><p class="muted">Rip videos match the daily clip format</p></article><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Sports card breakers</b><p class="muted">Their fans already buy sports packs</p></article><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>TCG Discord server mods</b><p class="muted">Daily drops bring members back</p></article></div></section>
-<section class="sec sec-thirty-days"><p class="label">My first 30 days</p><div class="weeks"><article class="week"><span class="accent small"><b>Week 1</b></span><p>DM flow live, five clips posted</p></article><article class="week"><span class="accent small"><b>Week 2</b></span><p>Ten creators seeded with packs</p></article><article class="week"><span class="accent small"><b>Week 3</b></span><p>Top two hooks doubled</p></article><article class="week"><span class="accent small"><b>Week 4</b></span><p>Referral deposits per clip reported</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>~$75K</b><span>brand partnerships in 6 months</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!-- 2 · Trust -->
+<section class="scene" id="trust">
+  <div class="wrap">
+    <div class="scene-head">
+      <h2>Trust: ads oversell a <em>$1 opening</em></h2>
+      <div class="trk is-hit" data-trk data-from="Stuck"><span class="trk-n">02</span><span class="trk-name">Trust</span><span class="trk-state">Hit</span></div>
+    </div>
+    <div class="scene-grid wide">
+      <div class="today">
+        <h3>What your buyers see today</h3>
+        <div class="bubble">
+          <div class="bubble-top"><span class="handle">App Store review</span>
+            <span class="stars" role="img" aria-label="1 star out of 5">
+              <svg viewBox="0 0 24 24"><path fill="#ffffff" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="#8b93a0" stroke-width="1.6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="#8b93a0" stroke-width="1.6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="#8b93a0" stroke-width="1.6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+              <svg viewBox="0 0 24 24"><path fill="none" stroke="#8b93a0" stroke-width="1.6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+            </span>
+          </div>
+          <p><q>a complete scam</q> that <q>drained $21 from my account in seconds</q>. The ads were <q>completely misleading and fake</q>.</p>
+          <a class="src" href="https://apps.apple.com/app/id6757721002" rel="noopener">apps.apple.com/app/id6757721002</a>
+        </div>
+        <div class="bubble">
+          <div class="bubble-top"><span class="handle">Product Hunt commenter</span><span class="meta">question, in short</span></div>
+          <p>Are the physical cards vaulted and authenticated by PSA or CGC?</p>
+          <a class="src" href="https://www.producthunt.com/products/catchback-cards" rel="noopener">producthunt.com/products/catchback-cards</a>
+        </div>
+        <div class="pinned">
+          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+          <p><span class="who">Pinned by bhagyashree</span>Your How it works page already answers both: odds up front, verifiable randomness, authenticated graded cards in your vault. I'd put that inside the ad. <a class="src" href="https://catchbackcards.com/how-it-works" rel="noopener">How it works</a></p>
+        </div>
+        <p class="moves"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Number it should move: <b>the share of App Store reviews that mention misleading ads.</b></span></p>
+      </div>
+
+      <div class="concept-col">
+        <div class="slab" data-concept>
+          <div class="slab-body">
+            <div class="slab-band">
+              <span class="ctag">Concept</span>
+              <span class="band-t"><b>What a Starter pack really pulls</b><span>TikTok reel · 3 chapters · ends on a keyword</span></span>
+              <span class="band-no">01</span>
+            </div>
+            <div class="well">
+              <div class="reel-set">
+                <div class="phone" role="img" aria-label="Concept TikTok reel: What a Starter pack really pulls. Before the rip: odds and possible hits shown up front, randomness you can check, 100% sell-back for 5 minutes. The pull: a graded card, straight to the vault. Then comment ODDS for the full odds page.">
+                  <div class="screen">
+                    <div class="chapters" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <p class="cap"><span>What a Starter pack really pulls</span><small><span>Odds on screen before I rip.</span></small></p>
+                    <div class="odds">
+                      <div class="odds-h">Before the rip</div>
+                      <ul class="ochk">
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Odds and possible hits, up front</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg>Randomness you can check</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg>100% sell-back for 5 minutes</li>
+                      </ul>
+                    </div>
+                    <div class="pull" aria-hidden="true">
+                      <svg viewBox="0 0 84 124" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                        <rect x="1" y="1" width="82" height="122" rx="8" fill="#0a0a0f" stroke="#cacaca" stroke-width="1.6"/>
+                        <rect x="7" y="7" width="70" height="22" rx="3" fill="#ffffff"/>
+                        <path d="M12 15h34M12 22h22" stroke="#0a0a0f" stroke-width="2"/>
+                        <rect x="60" y="11" width="13" height="14" rx="2" fill="#1ce479"/>
+                        <rect x="11" y="35" width="62" height="82" rx="4" fill="#121318" stroke="#1ce479" stroke-width="1.6"/>
+                        <circle cx="42" cy="68" r="13" stroke="#1ce479" stroke-width="1.6"/>
+                        <path d="M24 104h36" stroke="#1ce479" stroke-width="1.6"/>
+                      </svg>
+                      <p><b>The pull</b>Graded card, straight to the vault</p>
+                    </div>
+                    <div class="rail" aria-hidden="true">
+                      <svg class="ic"><use href="#i-heart"/></svg>
+                      <svg class="ic"><use href="#i-chat"/></svg>
+                      <svg class="ic"><use href="#i-share"/></svg>
+                    </div>
+                    <div class="acct"><img src="assets/app-icon.webp" alt="" width="28" height="28" loading="lazy">CatchBack</div>
+                    <p class="kw"><b>Comment ODDS</b> and get the full odds page in your DMs</p>
+                  </div>
+                </div>
+                <div class="frames">
+                  <div class="frame">
+                    <div class="frame-h"><i>2</i>Vault check</div>
+                    <p>Every pull is a real, authenticated graded card held in the vault. Show one on camera.</p>
+                  </div>
+                  <div class="frame">
+                    <div class="frame-h"><i>3</i>Your call</div>
+                    <ul class="calls">
+                      <li><svg class="ic" aria-hidden="true"><use href="#i-cash"/></svg>Sell it back: 100% sell-back on every pull for 5 minutes</li>
+                      <li><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg>Keep it in the vault</li>
+                      <li><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>List it on the $1 fee marketplace</li>
+                      <li><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Ship it home</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Download -->
+<section class="scene flip" id="download">
+  <div class="wrap">
+    <div class="scene-head">
+      <h2>Download: <em>no door</em> to the app</h2>
+      <div class="trk is-hit" data-trk data-from="Stuck"><span class="trk-n">03</span><span class="trk-name">Download</span><span class="trk-state">Hit</span></div>
+    </div>
+    <div class="scene-grid">
+      <div class="today">
+        <h3>What your buyers see today</h3>
+        <div class="evi">
+          <div class="crop crop-a"><img src="assets/site.webp" alt="Homepage header, right side: $0.00 wallet, cart, notifications and profile, with no App Store button" width="1280" height="800" loading="lazy" decoding="async"></div>
+          <p class="pin-note"><span class="k" aria-hidden="true">1</span>Header: wallet, cart, alerts, profile. No App Store or Google Play button.</p>
+        </div>
+        <div class="evi">
+          <div class="crop crop-b"><img src="assets/site.webp" alt="Homepage hero: CATCHBACK, Create customized mystery packs. Trade on collectibles, and a Create Your First Pack button" width="1280" height="800" loading="lazy" decoding="async"><span class="k" style="right:10px;bottom:10px" aria-hidden="true">2</span></div>
+          <p class="pin-note"><span class="k" aria-hidden="true">2</span>Hero: one button, no rating, no testimonials.</p>
+        </div>
+        <div class="pinned">
+          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+          <p><span class="who">Pinned by bhagyashree</span>Collectors already rate the app 4.6 out of 5 (1.2K Ratings). I'd put that rating and an App Store badge where a first-time visitor looks first. <a class="src" href="https://apps.apple.com/app/id6757721002" rel="noopener">App Store listing</a></p>
+        </div>
+        <p class="moves"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Number it should move: <b>taps from catchbackcards.com to the App Store.</b></span></p>
+      </div>
+
+      <div class="concept-col">
+        <div class="slab" data-concept>
+          <div class="slab-body">
+            <div class="slab-band">
+              <span class="ctag">Concept</span>
+              <span class="band-t"><b>Homepage hero with a door to the app</b><span>Landing page · App Store badge · live pulls</span></span>
+              <span class="band-no">02</span>
+            </div>
+            <div class="well">
+              <div class="browser">
+                <div class="b-bar" aria-hidden="true"><i></i><i></i><i></i><span>catchbackcards.com</span></div>
+                <div class="lp">
+                  <div>
+                    <div class="lp-brand"><img src="assets/app-icon.webp" alt="" width="30" height="30" loading="lazy">CATCHBACK</div>
+                    <h4>Create customized mystery packs. Trade on collectibles.</h4>
+                    <div class="lp-cta">
+                      <span class="store"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Download on the</small><b>App Store</b></span></span>
+                    </div>
+                    <div class="rate">
+                      <span class="stars" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path fill="#1ce479" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#1ce479" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#1ce479" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path fill="#1ce479" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                        <svg viewBox="0 0 24 24"><defs><linearGradient id="six"><stop offset="60%" stop-color="#1ce479"/><stop offset="60%" stop-color="#2a2c33"/></linearGradient></defs><path fill="url(#six)" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                      </span>
+                      4.6 out of 5 (1.2K Ratings) on the App Store
+                    </div>
+                  </div>
+                  <svg class="lp-art" viewBox="0 0 160 170" aria-hidden="true" fill="none" stroke-linejoin="round">
+                    <rect x="8" y="22" width="82" height="118" rx="9" stroke="#8b93a0" stroke-width="1.6" transform="rotate(-9 49 81)"/>
+                    <rect x="66" y="26" width="82" height="118" rx="9" stroke="#8b93a0" stroke-width="1.6" transform="rotate(9 107 85)"/>
+                    <rect x="38" y="30" width="84" height="122" rx="9" fill="#000" stroke="#cacaca" stroke-width="1.8"/>
+                    <rect x="45" y="37" width="70" height="20" rx="4" fill="#ffffff"/>
+                    <path d="M51 47h34M51 52h20" stroke="#0a0a0f" stroke-width="2"/>
+                    <rect x="99" y="41" width="12" height="12" rx="2" fill="#1ce479"/>
+                    <rect x="50" y="64" width="60" height="78" rx="4" stroke="#1ce479" stroke-width="1.6"/>
+                    <circle cx="80" cy="96" r="14" stroke="#1ce479" stroke-width="1.6"/>
+                    <path d="M66 128h28" stroke="#1ce479" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="trust">
+                  <span><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Odds shown up front</span>
+                  <span><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg>Verifiable randomness</span>
+                  <span><svg class="ic" aria-hidden="true"><use href="#i-vault"/></svg>Graded cards in the vault</span>
+                </div>
+                <div class="ticker">
+                  <span class="live">Live pulls</span>
+                  <p class="tk-row"><span class="ex">Example</span>A collector pulled a <b>graded Pokémon card</b> from a starter pack, just now</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Creators -->
+<section class="scene" id="creators">
+  <div class="wrap">
+    <div class="scene-head">
+      <h2>Creators: the Creator Program is <em>empty</em></h2>
+      <div class="trk solo is-hit" data-trk data-from="Empty"><span class="trk-name">Creators</span><span class="trk-state">Hit</span></div>
+    </div>
+    <div class="scene-grid">
+      <div class="today">
+        <h3>What your buyers see today</h3>
+        <div class="empty evi">
+          <div class="empty-h"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>catchbackcards.com/creator-program</div>
+          <div class="empty-b"><b>Nothing to join yet</b>Navigation and branding only. No rewards, no requirements, no way to apply.</div>
+        </div>
+        <div class="bubble">
+          <p>Same for the Ambassadors page, also in your footer: no program details.</p>
+          <a class="src" href="https://catchbackcards.com/creator-program" rel="noopener">/creator-program</a> · <a class="src" href="https://catchbackcards.com/ambassadors" rel="noopener">/ambassadors</a>
+        </div>
+        <div class="pinned">
+          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+          <p><span class="who">Pinned by bhagyashree</span>Your footer already promises a Creator Program. I'd fill it with a one-page brief and get the first 10 creators ripping on camera.</p>
+        </div>
+        <p class="moves"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Number it should move: <b>creator posts per week.</b></span></p>
+      </div>
+
+      <div class="concept-col">
+        <div class="slab" data-concept>
+          <div class="slab-body">
+            <div class="slab-band">
+              <span class="ctag">Concept</span>
+              <span class="band-t"><b>Creator brief and first post</b><span>One-page brief · creator reel with a keyword ask</span></span>
+              <span class="band-no">03</span>
+            </div>
+            <div class="well">
+              <div class="cr">
+                <div class="brief">
+                  <div class="brief-h"><img src="assets/app-icon.webp" alt="" width="34" height="34" loading="lazy"><div><b>CatchBack Creator Program</b><span>One-page brief</span></div></div>
+                  <dl>
+                    <dt>Who</dt><dd>Collectors who already rip on TikTok, Instagram or Discord. 18+ only.</dd>
+                    <dt>Format</dt><dd>1. Show the odds screen. 2. Rip. 3. Show your call: sell back, vault or ship.</dd>
+                    <dt>Ask</dt><dd>End with a comment keyword. Commenters get your referral: a free starter pack for both of you on their first deposit.</dd>
+                    <dt>Rules</dt><dd>Never promise a pull. Odds on screen, every time.</dd>
+                    <dt>Rewards</dt><dd><span class="sug">Suggestion</span>Free pack credit for every post that follows the format, plus a bonus at 10 posts.</dd>
+                    <dt>Apply</dt><dd>One short form, linked from the footer.</dd>
+                  </dl>
+                </div>
+                <div class="phone sm" role="img" aria-label="Concept creator reel: Starter pack drop, odds first, then the rip. Comment RIP for a referral link.">
+                  <div class="screen">
+                    <div class="chapters" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <p class="cap"><span>Starter pack drop.</span><small><span>Odds first, then the rip.</span></small></p>
+                    <svg class="post-art" viewBox="0 0 190 170" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                      <path d="M22 40 L36 30 L50 40 L64 30 L78 40 L92 30 L92 150 L22 150 Z" fill="#c4c8cf" transform="rotate(-8 57 90)"/>
+                      <path d="M30 80h50M30 92h34" stroke="#0a0a0f" stroke-width="3" transform="rotate(-8 57 90)"/>
+                      <rect x="92" y="26" width="76" height="112" rx="9" fill="#000" stroke="#cacaca" stroke-width="1.8" transform="rotate(6 130 82)"/>
+                      <rect x="99" y="34" width="62" height="18" rx="3" fill="#ffffff" transform="rotate(6 130 82)"/>
+                      <rect x="102" y="60" width="56" height="70" rx="4" stroke="#1ce479" stroke-width="1.6" transform="rotate(6 130 82)"/>
+                    </svg>
+                    <div class="rail" aria-hidden="true">
+                      <svg class="ic"><use href="#i-heart"/></svg>
+                      <svg class="ic"><use href="#i-chat"/></svg>
+                      <svg class="ic"><use href="#i-share"/></svg>
+                    </div>
+                    <div class="acct"><span class="av"></span>@yourcreator</div>
+                    <p class="kw"><b>Comment RIP</b> for my link: a free starter pack for both of us on your first deposit</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · End card -->
+<section class="end" id="proof">
+  <div class="wrap">
+    <div class="endcard">
+      <h2>I have done this before: reels people share, and <em>an ask that turns viewers into followers</em></h2>
+      <p class="who-line">Founder of <b>Nibble &amp; Nurture LLC</b>, where I run product marketing and go-to-market. Before that: +40% product adoption at Urbanholds and 10+ product lines launched at Shoppers Stop.</p>
+
+      <div class="clips">
+        <article class="clip">
+          <div>
+            <h3>A content system made for saves and shares</h3>
+            <dl>
+              <dt>Number</dt><dd class="num">1.41M views and 36,722 shares on one reel</dd>
+            </dl>
+            <p class="bridge">A rip is already a reveal people want to send. I'd build your reels around the odds screen and the pull.</p>
+          </div>
+        </article>
+        <article class="clip">
+          <div>
+            <h3>Comment a keyword, get a guide</h3>
+            <dl>
+              <dt>Number</dt><dd class="num">9,453 parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers</dd>
+            </dl>
+            <p class="bridge">Comment ODDS, get the odds page by DM: the same loop, built for collectors.</p>
+          </div>
+        </article>
+      </div>
+
+      <ul class="proof">
+        <li><b>239,529</b><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>accounts reached and 12,463 comments on one keyword carousel</li>
+        <li><b>1.4%</b><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</li>
+        <li><b>0 → 50K</b><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>followers grown</li>
+      </ul>
+
+      <div class="finish">
+        <div class="plan">
+          <h3>My first 30 days</h3>
+          <ol class="weeks">
+            <li><span class="wk">W1</span><span>Post <b>3</b> odds reels, Starter pack first, and publish a vault FAQ.</span></li>
+            <li><span class="wk">W2</span><span>Put the App Store badge and the <b>4.6</b> rating on the homepage.</span></li>
+            <li><span class="wk">W3</span><span>Creator brief live, first <b>10</b> creators posting.</span></li>
+            <li><span class="wk">W4</span><span>Measure all <b>3</b> fixes, then double the best format.</span></li>
+          </ol>
+        </div>
+        <div class="close" id="reply">
+          <h3>Reply to Bhagyashree</h3>
+          <p>If this reads right for CatchBack, reply. I'd start with the odds reel in week one.</p>
+          <div class="acts">
+            <a class="btn btn-hit" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=CatchBack%20Cards%3A%20marketing%20the%20trust%20in%20the%20rip"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Reply by email</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>Message on LinkedIn</a>
+            <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Resume (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="me"><i aria-hidden="true">BN</i><span><b>Bhagyashree Nandoskar</b> · Growth and product marketer · San Francisco</span></div>
+    <p>Slabs marked Concept are drafts I made for this page, not CatchBack assets.</p>
+    <ol class="sources">
+      <li><a href="https://catchbackcards.com" rel="noopener">catchbackcards.com</a>: screenshot, headline, footer links, $1 fee marketplace, referral offer</li>
+      <li><a href="https://catchbackcards.com/how-it-works" rel="noopener">catchbackcards.com/how-it-works</a>: odds up front, verifiable randomness, graded cards in the vault</li>
+      <li><a href="https://catchbackcards.com/patch-notes" rel="noopener">catchbackcards.com/patch-notes</a>: 100% sell-back for 5 minutes</li>
+      <li><a href="https://catchbackcards.com/creator-program" rel="noopener">/creator-program</a> and <a href="https://catchbackcards.com/ambassadors" rel="noopener">/ambassadors</a>: no program details when fetched</li>
+      <li><a href="https://apps.apple.com/app/id6757721002" rel="noopener">App Store listing</a>: rating, 18+, the 1-star review and reply (checked 3 Dec 2026)</li>
+      <li><a href="https://www.producthunt.com/products/catchback-cards" rel="noopener">Product Hunt</a>: the PSA or CGC question</li>
+      <li><a href="https://fundraiseinsider.com/blog/foundation-capital-leads-catchbacks-7-8m-seed-for-collectibles-trading/" rel="noopener">Fundraise Insider</a>: the seed round</li>
+    </ol>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Headline: lines rise out of a mask once the fonts are in
+  var h1 = document.querySelector('.cam h1');
+  document.fonts.ready.then(function(){
+    var split = SplitText.create(h1, {type:'lines', mask:'lines'});
+    gsap.from(split.lines, {yPercent:105, duration:.85, stagger:.09, ease:'power3.out'});
+    ScrollTrigger.refresh();
+  });
+
+  // First-screen chat: the pin drops in, the three problems post one by one
+  gsap.from('.chat .pinned', {y:-18, opacity:0, duration:.5, delay:.35, ease:'power2.out'});
+  gsap.from('.chat .msg', {y:14, opacity:0, duration:.45, stagger:.5, delay:.8, ease:'power2.out'});
+
+  // Scene chat: evidence posts in, then the pinned fix drops
+  document.querySelectorAll('.today').forEach(function(t){
+    var tl = gsap.timeline({scrollTrigger:{trigger:t, start:'top 80%', once:true}});
+    tl.from(t.querySelectorAll('.bubble, .evi'), {y:16, opacity:0, duration:.5, stagger:.28, ease:'power2.out'})
+      .from(t.querySelector('.pinned'), {y:-20, opacity:0, duration:.5, ease:'power2.out'}, '-=.1');
+  });
+
+  // Signature: pack-rip reveal. The foil tears along a jagged edge, the slab slides up, the scene's row ticks HIT.
+  var N = 16, J = 2.4;
+  function edge(p){ var a = []; for (var i = 0; i <= N; i++){ a.push((i / N * 100) + '% ' + (p + (i % 2 ? J : -J)) + '%'); } return a; }
+  function below(p){ return 'polygon(' + edge(p).join(',') + ',100% 100%,0% 100%)'; }
+  function above(p){ return 'polygon(0% 0%,100% 0%,' + edge(p).reverse().join(',') + ')'; }
+
+  document.querySelectorAll('.slab').forEach(function(slab){
+    var scene = slab.closest('.scene');
+    var trk = scene && scene.querySelector('[data-trk]');
+    var state = trk && trk.querySelector('.trk-state');
+    if (trk){ trk.classList.remove('is-hit'); state.textContent = trk.dataset.from; }
+
+    var foil = document.createElement('div');
+    foil.className = 'foil';
+    foil.setAttribute('aria-hidden', 'true');
+    foil.innerHTML = '<div class="foil-face"><b>Concept pack</b><span>Rip to open</span></div>';
+    var flap = foil.cloneNode(true);
+    var p0 = 9, s = {p:p0};
+    foil.style.clipPath = below(p0);
+    flap.style.clipPath = above(p0);
+    slab.appendChild(foil);
+    slab.appendChild(flap);
+
+    var body = slab.querySelector('.slab-body');
+    gsap.set(body, {y:40});
+
+    var tl = gsap.timeline({scrollTrigger:{trigger:slab, start:'top 70%', once:true}});
+    tl.to(flap, {yPercent:-14, xPercent:6, rotation:-7, opacity:0, duration:.55, ease:'power2.in', transformOrigin:'0% 0%'})
+      .to(s, {p:112, duration:1, ease:'power2.inOut', onUpdate:function(){ foil.style.clipPath = below(s.p); }}, '-=.2')
+      .to(body, {y:0, duration:1, ease:'power3.out'}, '<')
+      .add(function(){
+        if (!trk) return;
+        state.textContent = 'Hit';
+        trk.classList.add('is-hit', 'flash');
+      }, '-=.35')
+      .add(function(){ foil.remove(); flap.remove(); });
+  });
+})();
+</script>
 </body>
 </html>

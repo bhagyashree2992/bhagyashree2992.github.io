@@ -5,89 +5,805 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Relace · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--accent:#2f5bea;--radius:2px;--gap:30px;--pad:12px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --page:#fffef2; --pane:#f3f2e7; --ink:#000; --chrome:#191918; --muted:#555; --link:#0000ee; --amber:#fcaa2d; --white:#fff;
+  --rule:#d9d7c6; --rule-2:#e8e6d6; --on-chrome:#fffef2; --on-chrome-2:#c4c1ae;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--page);color:var(--ink);font:400 19px/1.5 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+code,.mono{font-family:var(--mono);font-size:14px;letter-spacing:-.01em}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.vfly{flex-wrap:nowrap;gap:6px}.fly-step{gap:6px;min-width:0;white-space:normal}.vfly .node{font-size:12px;padding:6px 8px;text-align:center;white-space:normal}.vfly .ti{font-size:16px;flex:none}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:0;white-space:nowrap;flex:none}
+.pill svg{width:13px;height:13px}
+.p-open{background:var(--chrome);color:var(--on-chrome)}
+.p-stuck{background:var(--chrome);color:var(--amber)}
+.p-works{border:1px solid var(--ink);color:var(--ink)}
+.p-merged{background:var(--amber);color:var(--ink)}
+.p-concept{background:var(--amber);color:var(--ink);font-weight:700}
+
+/* ── repo chrome ───────────────────────────── */
+.top{background:var(--chrome);color:var(--on-chrome)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:52px;flex-wrap:wrap;padding-block:8px}
+.repo{display:flex;align-items:center;gap:12px;color:var(--on-chrome);text-decoration:none}
+.ava{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--page);flex:none}
+.ava img{width:18px;height:18px}
+.repo .mono b{font-weight:700}
+.by{font-size:16px;color:var(--on-chrome-2)}
+.by b{color:var(--on-chrome);font-weight:500}
+
+.prhead{padding:24px 0 16px}
+.pr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.pr-title{font:500 clamp(1.4rem,2.3vw,1.85rem)/1.2 var(--serif);letter-spacing:-.01em}
+.pr-title .num{font:400 clamp(1.1rem,2vw,1.5rem)/1 var(--mono);color:var(--muted);margin-right:8px}
+.pr-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:10px;font-size:17px;color:var(--muted)}
+.pr-meta b{color:var(--ink);font-weight:600}
+.pr-meta code{background:var(--pane);color:var(--ink);padding:2px 7px;border-radius:5px;font-size:13px}
+
+/* merge split button */
+.merge-wrap{flex:none}
+.merge{position:relative;display:inline-flex}
+.merge-btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;background:var(--amber);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px 0 0 999px;font:700 15px/1 var(--mono);text-decoration:none;transition:background-color .2s}
+.merge-btn svg{width:18px;height:18px}
+.merge-btn:hover{background:#ffbd55}
+.merge-more summary{list-style:none;display:grid;place-items:center;width:44px;height:46px;background:var(--amber);border:1.5px solid var(--ink);border-left:0;border-radius:0 999px 999px 0;cursor:pointer}
+.merge-more summary::-webkit-details-marker{display:none}
+.merge-more summary svg{width:16px;height:16px;transition:transform .2s}
+.merge-more[open] summary svg{transform:rotate(180deg)}
+.menu{position:absolute;right:0;top:54px;z-index:30;width:300px;max-width:calc(100vw - 32px);background:var(--white);border:1.5px solid var(--ink);border-radius:12px;padding:6px;box-shadow:0 18px 36px -18px rgba(0,0,0,.35)}
+.menu a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.3}
+.menu a:hover{background:var(--pane)}
+.menu svg{width:20px;height:20px;flex:none;margin-top:1px}
+.menu small{display:block;font:400 13px/1.4 var(--mono);color:var(--muted);margin-top:3px;word-break:break-all}
+.merge-note{margin-top:7px;font:400 13px/1.3 var(--mono);color:var(--muted);text-align:right}
+
+/* tabs (sticky) */
+.tabs{position:sticky;top:0;z-index:20;background:var(--page);border-bottom:1px solid var(--rule)}
+.tabs-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tablist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0;padding:0;list-style:none}
+.tablist::-webkit-scrollbar{display:none}
+.tablist a{display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;color:var(--ink);text-decoration:none;font:500 14px/1 var(--mono);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tablist a:hover{border-bottom-color:var(--rule)}
+.tablist a[aria-current="true"]{border-bottom-color:var(--amber)}
+.tablist .ct{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--pane);font-size:13px}
+.mini-merge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:var(--amber);border:1.5px solid var(--ink);color:var(--ink);font:700 13px/1 var(--mono);text-decoration:none;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .25s,transform .25s;flex:none}
+.mini-merge svg{width:15px;height:15px}
+.tabs.stuck .mini-merge{opacity:1;pointer-events:auto;transform:none}
+
+/* ── conversation (hero) ───────────────────── */
+.hero{padding:22px 0 48px}
+.hero h1{font:500 clamp(2.05rem,4.1vw,3.3rem)/1.08 var(--serif);letter-spacing:-.022em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:40px;margin-top:22px;align-items:start}
+.box{border:1px solid var(--rule);border-radius:12px;background:var(--page);overflow:hidden}
+.box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:8px 16px;background:var(--pane);border-bottom:1px solid var(--rule);font:500 13px/1.3 var(--mono);color:var(--ink)}
+.box-head span{color:var(--muted)}
+.commits ol{list-style:none;margin:0;padding:0}
+.c{position:relative;display:grid;grid-template-columns:22px 70px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 16px 9px 14px;border-bottom:1px solid var(--rule-2)}
+.c:last-child{border-bottom:0}
+.c::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--rule)}
+.c:first-child::before{top:50%}.c:last-child::before{bottom:50%}
+.node{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--amber);justify-self:center}
+.c.is-stuck .node{background:var(--page)}
+.c.is-stuck .node::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:var(--ink)}
+.hash{color:var(--muted);font-size:13px}
+.msg b{display:block;font-weight:600;font-size:18px;line-height:1.25}
+.msg span{display:block;font-size:16px;line-height:1.35;color:var(--muted)}
+.c.is-stuck .msg span{color:var(--ink)}
+.msg a{font:400 13px/1 var(--mono);margin-left:4px}
+.c.is-stuck .msg b a{font:inherit;margin:0;color:var(--ink);text-decoration-color:var(--rule)}
+
+.target-body{padding:16px 20px 16px}
+.big{font:500 clamp(1.2rem,1.9vw,1.45rem)/1.3 var(--serif)}
+.big b{display:block;font:500 clamp(3rem,5.6vw,4.2rem)/.95 var(--serif);letter-spacing:-.03em;margin-bottom:6px}
+.big a{font:400 14px/1 var(--mono);white-space:nowrap}
+.graph{margin:12px -4px 0}
+.graph .pend{stroke-dasharray:5 6}
+.target-note{margin-top:10px;padding-top:12px;border-top:1px solid var(--rule-2);font-size:18px;line-height:1.4}
+
+/* ── files changed ─────────────────────────── */
+.file{padding:48px 0}
+.file + .file{border-top:1px solid var(--rule)}
+.file h2,.proof h2{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.018em;max-width:34ch}
+.why{max-width:64ch;margin:10px 0 20px;font-size:20px}
+.pane{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--page)}
+.pane-head{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;min-height:48px;padding:8px 16px;background:var(--pane);border-bottom:1px solid var(--rule)}
+.pane-head svg{width:18px;height:18px;flex:none}
+.pane-head code{font-weight:500;color:var(--ink)}
+.mv{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.3}
+.mv code{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.mv svg{width:15px;height:15px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols > *{min-width:0}
+.colhead{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--rule-2);font:500 13px/1.3 var(--mono);color:var(--muted)}
+.colhead + .colhead{border-left:1px solid var(--rule-2)}
+.colhead b{font-weight:700;color:var(--ink);font-size:15px}
+
+.ln{position:relative;display:grid;grid-template-columns:40px 20px minmax(0,1fr);align-items:start;border-bottom:1px solid var(--rule-2);--fold:0}
+.ln .no,.ln .sign{padding-top:calc(12px + var(--fold)*12px);font:400 13px/1.9 var(--mono);color:var(--muted);text-align:right;user-select:none}
+.ln .no{padding-right:6px;border-right:1px solid var(--rule-2);align-self:stretch}
+.ln .sign{text-align:center;font-weight:700;color:var(--ink)}
+.ln .txt{padding:calc(12px + var(--fold)*12px) 18px calc(12px + var(--fold)*12px) 4px}
+.del{background:var(--pane);color:var(--muted)}
+.del .q{font-size:20px;line-height:1.4;text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) 0 58%/var(--s,100%) 1.5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.add{background:var(--white)}
+.add::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--amber);transform-origin:top;transform:scaleY(var(--bar,1))}
+.add .q{font-size:20px;line-height:1.4;color:var(--ink);font-weight:500}
+.add .pill{margin:0 0 8px}
+.foot{display:block;margin-top:6px;font:400 13px/1.45 var(--mono);color:var(--muted);word-break:break-word}
+.foot a{color:var(--link)}
+.cols > .ln.add{border-left:1px solid var(--rule-2)}
+.cols:last-child > .ln{border-bottom:0}
+.today{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--rule);display:grid;gap:6px;font-size:17px;line-height:1.4}
+
+/* review comment bubble */
+.rc{position:relative;margin:16px 0 4px 12px;background:var(--white);border:1px solid var(--rule);border-radius:12px;color:var(--ink)}
+.rc::before{content:"";position:absolute;left:-8px;top:18px;width:14px;height:14px;background:var(--white);border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:rotate(45deg)}
+.rc-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule-2);font:500 13px/1.3 var(--mono)}
+.rc-head .who{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--chrome);color:var(--on-chrome);font:700 13px/1 var(--mono);letter-spacing:-.04em}
+.rc-body{padding:12px 14px;font-size:18px;line-height:1.45}
+.rc-foot{padding:9px 14px;border-top:1px solid var(--rule-2);background:var(--pane);border-radius:0 0 12px 12px;font:400 13px/1.4 var(--mono);word-break:break-word}
+
+/* concept: landing hero */
+.mock{position:relative;border:1.5px solid var(--ink);border-radius:12px;background:var(--white);overflow:hidden}
+.mock > .p-concept{position:absolute;top:10px;right:10px;z-index:2}
+.addr{display:flex;align-items:center;gap:10px;height:42px;padding:0 104px 0 12px;background:var(--pane);border-bottom:1px solid var(--rule)}
+.addr span{flex:1;min-width:0;height:26px;display:flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--white);font:400 13px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.lp{padding:22px 26px 24px;background:var(--page)}
+.lp-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.lp-brand{display:flex;align-items:center;gap:8px;font:600 22px/1 var(--serif)}
+.lp-brand img{width:22px;height:22px}
+.lp-nav nav{display:flex;gap:14px;font-size:16px}
+.lp-nav nav span{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.lp h3{font-size:clamp(1.5rem,2.5vw,1.95rem);line-height:1.12;letter-spacing:-.015em}
+.lp p{margin-top:12px;font-size:17px;line-height:1.45}
+.lp-proof{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding:12px 0;border-block:1px solid var(--rule);font-size:16px}
+.lp-proof b{font:600 20px/1 var(--serif)}
+.lp-proof small{font:400 13px/1.3 var(--mono);color:var(--muted)}
+.lp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.lp-cta .k{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--page);font:500 16px/1 var(--serif)}
+.lp-cta .e{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-size:16px}
+
+/* concept: pricing table */
+.ptab{padding:20px 20px 18px}
+.ptab h3{font-size:22px;line-height:1.2;padding-right:96px}
+.ptab .sub{margin-top:4px;font-size:16px;color:var(--muted)}
+.prow{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule-2);font-size:17px}
+.prow.h{font:500 13px/1.3 var(--mono);color:var(--muted);border-bottom-color:var(--rule);padding-top:16px}
+.prow .m{font-weight:600}
+.prow .v{font-variant-numeric:tabular-nums}
+.prow .live{grid-column:2/-1;display:flex;align-items:center;gap:8px;font:400 13px/1.3 var(--mono);color:var(--muted)}
+.prow .live i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber);border:1px solid var(--ink)}
+.prow.real{box-shadow:inset 4px 0 0 var(--amber);background:var(--page);margin-inline:-20px;padding-left:32px;padding-right:20px}
+.ptab .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font:400 13px/1 var(--mono)}
+.ptab .steps span{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:var(--page)}
+.ptab .steps b{font-weight:700}
+.ptab .cite{margin-top:12px;font:400 13px/1.4 var(--mono);color:var(--muted)}
+
+/* ── proof ─────────────────────────────────── */
+.proof{padding:48px 0 32px;border-top:1px solid var(--rule)}
+.proof h2{margin-bottom:20px}
+.merged{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:4px}
+.mc-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 16px;background:var(--pane);border-bottom:1px solid var(--rule)}
+.mc-head h3{font-size:21px;line-height:1.2;letter-spacing:-.01em;flex:1 1 220px}
+.mc-head code{font-size:13px;color:var(--muted)}
+.mc-body{padding:16px 20px 20px}
+.mc dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px;font-size:18px;line-height:1.4}
+.mc dt{font:500 13px/1.9 var(--mono);color:var(--muted)}
+.mc dd{margin:0}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule-2)}
+.res p{font:500 clamp(1.4rem,2.3vw,1.7rem)/1.15 var(--serif);letter-spacing:-.01em}
+.res svg{width:210px;max-width:100%;height:auto}
+
+.ci-plan{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:start}
+.ci-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.ci-head .okc{width:36px;height:36px}
+.ci-head .okc svg{width:18px;height:18px}
+.ci-head .t{font:600 19px/1.2 var(--serif)}
+.ci-head .s{display:block;font:400 13px/1.3 var(--mono);color:var(--muted);margin-top:2px}
+.ci-head .run{display:none}
+.ci[data-state="running"] .ci-head .run{display:inline}
+.ci[data-state="running"] .ci-head .done{display:none}
+.chk{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 12px;align-items:start;padding:10px 16px;border-bottom:1px solid var(--rule-2)}
+.chk:last-child{border-bottom:0}
+.chk code{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.chk p{font-size:18px;line-height:1.35}
+.ico{position:relative;width:24px;height:24px;margin-top:2px}
+.ico svg{position:absolute;inset:0;width:24px;height:24px;transition:opacity .25s,transform .35s var(--ease)}
+.ico .spin,.ico .q{opacity:0}
+.chk[data-state="run"] .spin{opacity:1;animation:spin .8s linear infinite}
+.chk[data-state="run"] .tick,.chk[data-state="queued"] .tick{opacity:0;transform:scale(.6)}
+.chk[data-state="queued"] .q{opacity:1}
+.chk[data-state="queued"] p,.chk[data-state="run"] p{color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.plan ol{list-style:none;margin:0;padding:0}
+.plan li{position:relative;display:grid;grid-template-columns:22px 60px minmax(0,1fr);gap:12px;align-items:start;padding:12px 16px 12px 14px;border-bottom:1px solid var(--rule-2)}
+.plan li:last-child{border-bottom:0}
+.plan li::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--rule)}
+.plan li:first-child::before{top:22px}.plan li:last-child::before{bottom:calc(100% - 22px)}
+.plan .node{margin-top:5px;background:var(--page)}
+.plan code{font-size:13px;color:var(--muted);line-height:1.9}
+.plan p{font-size:18px;line-height:1.4}
+.plan p b{font-weight:600;background:linear-gradient(transparent 62%,rgba(252,170,45,.55) 62%)}
+
+.mergebox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 24px;align-items:center;margin-top:28px;padding:24px;border:1.5px solid var(--ink);border-radius:14px;background:var(--white)}
+.okc{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);flex:none}
+.okc svg{width:26px;height:26px}
+.mergebox h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+.mergebox p{margin-top:4px;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);background:var(--page);font:700 14px/1 var(--mono);text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .2s}
+.btn svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-1px)}
+.btn-a{background:var(--amber)}
+.btn-a:hover{background:#ffbd55}
+.btn-l:hover{background:var(--pane)}
+
+.sources{margin-top:28px;padding:16px 0 0;border-top:1px solid var(--rule);font:400 13px/1.7 var(--mono);color:var(--muted)}
+.sources a{word-break:break-word}
+footer{padding:22px 0 40px;font-size:16px;color:var(--muted)}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .merged,.ci-plan{grid-template-columns:1fr}
+  .mergebox{grid-template-columns:auto minmax(0,1fr)}
+  .acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:760px){
+  body{font-size:18px}
+  .wrap{width:min(1200px,100% - 32px)}
+  .top-in{min-height:48px;padding-block:8px}
+  .by{display:none}
+  .prhead{padding:14px 0 12px}
+  .pr-row{gap:12px}
+  .merge-btn{height:40px;padding:0 14px;gap:8px}
+  .merge-more summary{width:36px;height:40px}
+  .menu{top:48px}
+  .merge-note{display:none}
+  .plan .box-head .cadence{display:none}
+  .pr-meta{margin-top:8px;font-size:16px}
+  .pr-meta .branch{display:none}
+  .tablist .wide{display:none}
+  .tablist a{padding:0 9px;font-size:13px}
+  .mini-merge{display:none}
+  .hero{padding:16px 0 40px}
+  .hero-grid{margin-top:18px}
+  .c{grid-template-columns:22px minmax(0,1fr) auto;padding-right:12px}
+  .c .hash{display:none}
+  .c .msg{display:contents}
+  .c .node{grid-column:1;grid-row:1/3}
+  .c .msg b{grid-column:2;grid-row:1}
+  .c > .pill{grid-column:3;grid-row:1}
+  .c .msg span{grid-column:2/4;grid-row:2}
+  .file{padding:40px 0}
+  .proof{padding:40px 0 28px}
+  .why{font-size:19px;margin-bottom:18px}
+  .cols{grid-template-columns:1fr}
+  .colrow{display:none}
+  .cols > .ln.add{border-left:0}
+  .ln{grid-template-columns:30px 18px minmax(0,1fr)}
+  .ln .txt{padding-right:14px}
+  .rc{margin:14px 0 4px 10px}
+  .mv{margin-left:0;flex-basis:100%}
+  .lp{padding:18px 16px 20px}
+  .lp-nav nav{gap:10px;font-size:15px}
+  .ptab{padding:18px 14px 16px}
+  .prow{grid-template-columns:1fr;gap:4px}
+  .prow.h{display:none}
+  .prow .m{padding-top:4px}
+  .prow .v{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+  .prow .v::before{content:attr(data-l);font:400 13px/1.9 var(--mono);color:var(--muted)}
+  .prow .live{grid-column:1/-1}
+  .prow.real{margin-inline:-14px;padding-left:26px;padding-right:14px}
+  .mc dl{grid-template-columns:1fr;gap:2px}
+  .res{grid-template-columns:1fr}
+  .mergebox{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: the page is a pull request. Bhagyashree opens "Grow tokens served on the open model inference cloud" against main; her marketing work arrives as a diff Relace can review. No hero + three cards + testimonials, and no copied GitHub marks: only the grammar of a PR (commits, hunks, review comments, checks, merge).
+OWN-WORLD: Relace's own palette (#fffef2 page, #f3f2e7 panes, #191918 chrome, #fcaa2d accent, #0000ee links), Newsreader for her sentences, JetBrains Mono for labels only.
+SIGNATURE: the hunk applies on scroll; CI checks spin then resolve. Reduced motion shows applied diffs and passed checks.
+-->
+<a class="sr" href="#files">Skip to files changed</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="repo" href="https://relace.ai" rel="noopener">
+      <span class="ava"><img src="assets/logo.svg" width="18" height="18" alt="Relace logo"></span>
+      <span class="mono">relace / <b>public-story</b></span>
+    </a>
+    <p class="by">Pull request by <b>Bhagyashree Nandoskar</b>, growth and product marketer, San Francisco</p>
+  </div>
+</header>
+
+<div class="wrap prhead">
+  <div class="pr-row">
+    <p class="pr-title"><span class="num">#1</span>Grow tokens served on the open model inference cloud</p>
+    <div class="merge-wrap">
+      <div class="merge" id="merge">
+        <a class="merge-btn" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Relace%3A%20your%20growth%20pull%20request">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 7.2v9.6M6 9c0 3 3 3 9.8 3"/></svg>
+          Merge<span class="sr"> (reply to Bhagyashree by email)</span>
+        </a>
+        <details class="merge-more">
+          <summary aria-label="Other ways to reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="menu">
+            <a href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Relace%3A%20your%20growth%20pull%20request">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+              <span>Reply by email<small>bhagyashreebhagat21.bb@gmail.com</small></span>
+            </a>
+            <a href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1 2.5 2.7V17"/></svg>
+              <span>Message on LinkedIn<small>linkedin.com/in/bhagyashree-nandoskar</small></span>
+            </a>
+          </div>
+        </details>
+      </div>
+      <p class="merge-note">Merge = reply to me</p>
+    </div>
+  </div>
+  <p class="pr-meta"><span class="pill p-open">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M6 8.4v7.2M18 15.6V10a3 3 0 0 0-3-3h-4"/></svg>Open</span>
+    <span><b>Bhagyashree Nandoskar</b> wants to merge 6 commits<span class="branch"> into <code>main</code> from <code>growth/public-story</code></span></span></p>
+</div>
+
+<nav class="tabs" aria-label="Pull request sections">
+  <div class="wrap tabs-in">
+    <ul class="tablist">
+      <li><a href="#conversation" aria-current="true">Conversation</a></li>
+      <li class="wide"><a href="#commits">Commits <span class="ct">6</span></a></li>
+      <li><a href="#files">Files<span class="wide"> changed</span> <span class="ct">3</span></a></li>
+      <li><a href="#checks">Checks <span class="ct">4</span></a></li>
+    </ul>
+    <a class="mini-merge" href="#reply">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 7.2v9.6M6 9c0 3 3 3 9.8 3"/></svg>Merge</a>
+  </div>
+</nav>
+
 <main>
-<p class="for">For Preston and Eitan at Relace</p>
-<header class="hero"><p class="kicker">Open model inference. Trillions of tokens a day, #1 on OpenRouter.</p><p class="label">Relace's goal right now</p><h1>Turn OpenRouter traffic into more direct API customers</h1><div class="vfly"><span class="fly-step"><span class="node">Cheap</span></span><span class="fly-step"><i class="ti ti-arrow-right muted" aria-hidden="true"></i><span class="node">OpenRouter</span></span><span class="fly-step"><i class="ti ti-arrow-right muted" aria-hidden="true"></i><span class="node">Keys</span></span><span class="fly-step"><i class="ti ti-arrow-right muted" aria-hidden="true"></i><span class="node">Scale</span><i class="ti ti-refresh accent" aria-hidden="true"></i></span></div></header>
-<section class="sec sec-benchmark"><p class="label">Relace model throughput by release</p><div class="bench"><div class="bench-row"><span>May 2025</span><div class="bench-track"><div class="bench-bar" style="width:9%"></div></div><b>4.3 thousand tokens/sec</b></div><div class="bench-row"><span>Oct 2025</span><div class="bench-track"><div class="bench-bar" style="width:20%"></div></div><b>10 thousand tokens/sec</b></div><div class="bench-row"><span>Jul 2026</span><div class="bench-track"><div class="bench-bar" style="width:100%"></div></div><b>50 thousand tokens/sec</b></div></div><p class="muted small bench-source">Source: relace.ai</p></section>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">OpenRouter call</div><p>Link each model page to direct <span class="nw">sign-up</span></p></div><div class="ff-row"><div class="ff-bar" style="width:85%">Sign up</div><p>Show <span class="nw">per-token</span> prices before the API key step</p></div><div class="ff-row"><div class="ff-bar" style="width:70%">First request</div><p><span class="nw">Copy-paste</span> snippets for DeepSeek, Kimi and GLM</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">Daily volume</div><p>Usage email pointing heavy teams to volume pricing</p></div></div></section>
-<section class="sec sec-case-study"><p class="label">A customer story to tell</p><p class="hook">Lovable</p><ol class="story"><li><span class="num">1</span><b>Context</b><p>Lovable runs Relace models in production</p></li><li><span class="num">2</span><b>Story</b><p>Why a codegen leader picked small, fast specialized models</p></li><li><span class="num">3</span><b>Ship</b><p>Blog post, docs page and onboarding email</p></li></ol></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>10+</b><span>product lines launched at Shoppers Stop</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<section class="hero" id="conversation">
+  <div class="wrap">
+    <h1>You serve trillions of tokens a day. I want your public pages to win the teams paying for them.</h1>
+
+    <div class="hero-grid">
+      <div class="box commits" id="commits">
+        <div class="box-head">The buyer's path, as commits <span>6 commits · 3 stuck</span></div>
+        <ol>
+          <li class="c intro">
+            <span class="node" aria-hidden="true"></span><code class="hash">3e9a1c0</code>
+            <div class="msg"><b>OpenRouter listing</b><span>13 models. Your tagline cites this ranking. <a href="https://openrouter.ai/provider/relace" rel="noopener">openrouter.ai</a></span></div>
+            <span class="pill p-works">works</span>
+          </li>
+          <li class="c is-stuck intro">
+            <span class="node" aria-hidden="true"></span><code class="hash">7b42d18</code>
+            <div class="msg"><b><a href="#f-home">Homepage</a></b><span>Homepage names no customers.</span></div>
+            <span class="pill p-stuck">stuck</span>
+          </li>
+          <li class="c is-stuck intro">
+            <span class="node" aria-hidden="true"></span><code class="hash">c05fe93</code>
+            <div class="msg"><b><a href="#f-profiles">Docs and profiles</a></b><span>YC, docs and blog still describe coding models.</span></div>
+            <span class="pill p-stuck">stuck</span>
+          </li>
+          <li class="c is-stuck intro">
+            <span class="node" aria-hidden="true"></span><code class="hash">91ad6b4</code>
+            <div class="msg"><b><a href="#f-pricing">Sign-up</a></b><span>Pricing lists no per-model prices.</span></div>
+            <span class="pill p-stuck">stuck</span>
+          </li>
+          <li class="c intro">
+            <span class="node" aria-hidden="true"></span><code class="hash">e6f2077</code>
+            <div class="msg"><b>First API call</b><span>Three steps, OpenAI-compatible. <a href="https://docs.relace.ai/docs/open-models/quickstart" rel="noopener">docs</a></span></div>
+            <span class="pill p-works">works</span>
+          </li>
+          <li class="c intro">
+            <span class="node" aria-hidden="true"></span><code class="hash">4d8c3a1</code>
+            <div class="msg"><b>Founder email</b><span>Big token bills email Eitan and Preston. <a href="https://relace.ai" rel="noopener">relace.ai</a></span></div>
+            <span class="pill p-works">works</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="target-col">
+        <aside class="box target" aria-label="Target branch">
+          <div class="box-head"><span style="color:var(--ink)">into <b>main</b></span><span>target branch</span></div>
+          <div class="target-body">
+            <p class="big"><b>30 trillion</b> tokens served in the last 30 days <a href="https://relace.ai" rel="noopener">(relace.ai)</a></p>
+            <svg class="graph" viewBox="0 0 460 112" role="img" aria-label="Six commits on a branch heading into main. Three of them are stuck.">
+              <path d="M10 92H450" stroke="#000" stroke-width="3" fill="none"/>
+              <circle cx="34" cy="92" r="6" fill="#000"/><circle cx="72" cy="92" r="6" fill="#000"/>
+              <path class="br" d="M72 92C104 92 100 22 132 22H360" stroke="#000" stroke-width="3" fill="none"/>
+              <path class="br pend" d="M360 22C396 22 392 92 424 92" stroke="#000" stroke-width="3" fill="none"/>
+              <g stroke="#000" stroke-width="2.5">
+                <circle cx="150" cy="22" r="10" fill="#fcaa2d"/>
+                <circle cx="192" cy="22" r="10" fill="#fffef2"/><path d="M186 22h12"/>
+                <circle cx="234" cy="22" r="10" fill="#fffef2"/><path d="M228 22h12"/>
+                <circle cx="276" cy="22" r="10" fill="#fffef2"/><path d="M270 22h12"/>
+                <circle cx="318" cy="22" r="10" fill="#fcaa2d"/>
+                <circle cx="360" cy="22" r="10" fill="#fcaa2d"/>
+              </g>
+              <circle cx="424" cy="92" r="13" fill="#fcaa2d" stroke="#000" stroke-width="3"/>
+              <path d="M418 92l4.5 4.5 8-9" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="target-note">Your traffic already moved to the new business. Your public story is still on the old branch.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="files">
+
+<!-- FILE 1: homepage -->
+<section class="file" id="f-home">
+  <div class="wrap">
+    <h2 class="fade">Your homepage proves the scale, then names no one who runs on it.</h2>
+    <p class="why fade">Big token buyers want to see a team like theirs. a16z named two.</p>
+
+    <div class="pane fade">
+      <div class="pane-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+        <code>relace.ai/index</code><span class="pill p-stuck">stuck</span>
+        <p class="mv"><code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg>moves</code>Founder emails from teams with big token bills</p>
+      </div>
+      <div class="cols colrow">
+        <p class="colhead"><b>−</b>What your buyers see today</p>
+        <p class="colhead"><b>+</b>What I would ship</p>
+      </div>
+      <div class="cols" data-hunk>
+        <div class="ln del">
+          <span class="no">1</span><span class="sign">−</span>
+          <div class="txt">
+            <del class="q">Open model inference. Trillions of tokens a day, #1 on OpenRouter.</del>
+            <ul class="today">
+              <li>“30 trillion tokens served in the last 30 days”</li>
+              <li>“usually the cheapest option” on OpenRouter</li>
+            </ul>
+            <span class="foot">homepage, quoted · no customer names · <a href="https://relace.ai" rel="noopener">relace.ai</a></span>
+          </div>
+        </div>
+        <div class="ln add" data-concept>
+          <span class="no">1</span><span class="sign">+</span>
+          <div class="txt">
+            <div class="mock">
+              <span class="pill p-concept">Concept</span>
+              <div class="addr"><span>relace.ai</span></div>
+              <div class="lp">
+                <div class="lp-nav">
+                  <span class="lp-brand"><img src="assets/logo.svg" width="22" height="22" alt="">Relace</span>
+                  <nav aria-label="Concept navigation"><span>Docs</span><span>Pricing</span><span>Sign up</span></nav>
+                </div>
+                <h3 class="type">Open model inference from the team whose models Figma and Lovable run in production.</h3>
+                <p>DeepSeek, Kimi and GLM on Relace's own GPU fleet. 30 trillion tokens served in the last 30 days, and usually the cheapest option on OpenRouter.</p>
+                <div class="lp-proof"><small>Relace models in production at</small><b>Figma</b><b>Lovable</b></div>
+                <div class="lp-cta"><span class="k">Get an API key</span><span class="e">Spending a lot on tokens? Email Eitan and Preston</span></div>
+              </div>
+            </div>
+            <span class="foot">Figma and Lovable: a16z Series A note · <a href="https://a16z.com/announcement/investing-in-relace/" rel="noopener">a16z.com</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILE 2: pricing -->
+<section class="file" id="f-pricing">
+  <div class="wrap">
+    <h2 class="fade">Pricing asks a new buyer to trust a number they cannot see yet.</h2>
+    <p class="why fade">Buyers comparing you with Fireworks or Together AI want prices first.</p>
+
+    <div class="pane fade">
+      <div class="pane-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+        <code>relace.ai/pricing</code><span class="pill p-stuck">stuck</span>
+        <p class="mv"><code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg>moves</code>Sign-up to first API call</p>
+      </div>
+      <div class="cols colrow">
+        <p class="colhead"><b>−</b>What your buyers see today</p>
+        <p class="colhead"><b>+</b>What I would ship</p>
+      </div>
+      <div class="cols" data-hunk>
+        <div class="ln del">
+          <span class="no">1</span><span class="sign">−</span>
+          <div class="txt">
+            <del class="q">Billed per token, no minimum. Prices change, and the price the API returns at request time is the one you pay.</del><span class="foot">pricing page, summarized · <a href="https://relace.ai/pricing" rel="noopener">relace.ai/pricing</a></span>
+            <div class="rc">
+              <div class="rc-head"><span class="who" aria-hidden="true">BN</span>Review comment on line 1</div>
+              <p class="rc-body">A third-party review lists two weaknesses: a small open-model catalog and prices that change often. A visible table answers the second.</p>
+              <p class="rc-foot"><a href="https://www.subconscious.dev/providers/relace" rel="noopener">subconscious.dev</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="ln add" data-concept>
+          <span class="no">1</span><span class="sign">+</span>
+          <div class="txt">
+          <div class="mock">
+            <span class="pill p-concept">Concept</span>
+            <div class="ptab">
+              <h3 class="type">Open model pricing</h3>
+              <p class="sub">Per million tokens. Pay as you go, no minimum.</p>
+              <div class="prow h"><span>Model</span><span>Input</span><span>Output</span><span>Cached</span></div>
+              <div class="prow real"><span class="m">DeepSeek V4 Flash 0731</span><span class="v" data-l="Input">$0.07</span><span class="v" data-l="Output">$0.14</span><span class="v" data-l="Cached">$0.014</span></div>
+              <div class="prow"><span class="m">DeepSeek V4 Pro</span><span class="live"><i></i>live price from the API</span></div>
+              <div class="prow"><span class="m">Kimi K3</span><span class="live"><i></i>live price from the API</span></div>
+              <div class="prow"><span class="m">GLM 5.3</span><span class="live"><i></i>live price from the API</span></div>
+              <div class="steps"><span><b>1</b> sign up</span><span><b>2</b> create a key</span><span><b>3</b> first request</span></div>
+              <p class="cite">Real row: docs.relace.ai quickstart. Other rows fill from the API on load.</p>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILE 3: outside profiles -->
+<section class="file" id="f-profiles">
+  <div class="wrap">
+    <h2 class="fade">YC, your docs and your blog still sell the coding models.</h2>
+    <p class="why fade">Teams that find you outside OpenRouter meet the old product.</p>
+
+    <div class="pane fade">
+      <div class="pane-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+        <code>profiles/yc · docs · blog</code><span class="pill p-stuck">stuck</span>
+        <p class="mv"><code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg>moves</code>Sign-ups from outside OpenRouter</p>
+      </div>
+      <div class="cols colrow">
+        <p class="colhead"><b>−</b>What your buyers see today</p>
+        <p class="colhead"><b>+</b>What I would ship</p>
+      </div>
+      <div class="cols" data-hunk>
+        <div class="ln del">
+          <span class="no">1</span><span class="sign">−</span>
+          <p class="txt"><del class="q">Models and infra for coding agents</del><span class="foot">YC one-liner · <a href="https://www.ycombinator.com/companies/relace" rel="noopener">ycombinator.com</a></span></p>
+        </div>
+        <div class="ln add" data-concept>
+          <span class="no">1</span><span class="sign">+</span>
+          <p class="txt"><span class="pill p-concept">Concept</span><br><span class="q type">Open model inference on Relace's own GPUs: DeepSeek, Kimi and GLM, usually the cheapest on OpenRouter.</span></p>
+        </div>
+        <div class="ln del">
+          <span class="no">2</span><span class="sign">−</span>
+          <p class="txt"><del class="q">Docs home: Compact, Fast Agentic Search, Instant Apply.</del><span class="foot">open models quickstart is a separate page · <a href="https://docs.relace.ai" rel="noopener">docs.relace.ai</a></span></p>
+        </div>
+        <div class="ln add" data-concept>
+          <span class="no">2</span><span class="sign">+</span>
+          <p class="txt"><span class="pill p-concept">Concept</span><br><span class="q type">Start here: the open models quickstart. Coding models below it.</span></p>
+        </div>
+        <div class="ln del">
+          <span class="no">3</span><span class="sign">−</span>
+          <p class="txt"><del class="q">Newest post: Relace Compact, July 13, 2026, under /old/blog.</del><span class="foot">no post on the inference cloud · <a href="https://relace.ai/blog" rel="noopener">relace.ai/blog</a></span></p>
+        </div>
+        <div class="ln add" data-concept>
+          <span class="no">3</span><span class="sign">+</span>
+          <p class="txt"><span class="pill p-concept">Concept</span><br><span class="q type">New post: why Relace now runs an open model inference cloud.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROOF -->
+<section class="proof" id="checks">
+  <div class="wrap">
+    <h2 class="fade">I have done this before.</h2>
+    <div class="merged">
+      <article class="box mc fade">
+        <div class="mc-head"><span class="pill p-merged">merged</span><h3>Closed the gap between sign-up and use</h3><code>a41c9e2</code></div>
+        <div class="mc-body">
+          <dl>
+            <dt>what I did</dt><dd>I traced where each persona dropped off after sign-up, then reworked onboarding and lifecycle messages for each.</dd>          </dl>
+          <div class="res">
+            <p>+40% product adoption at Urbanholds</p>
+            <svg viewBox="0 0 210 70" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" role="img" aria-label="Sign-up, onboarding and use, with the broken link repaired">
+              <path d="M40 30H105" stroke-width="3"/>
+              <path d="M105 30h65" stroke="#fcaa2d" stroke-width="5"/>
+              <circle cx="40" cy="30" r="9" fill="#fcaa2d"/><circle cx="105" cy="30" r="9" fill="#fffef2"/><circle cx="170" cy="30" r="9" fill="#fcaa2d"/>
+              <g font-family="JetBrains Mono, monospace" font-size="12" fill="#555" stroke="none" text-anchor="middle">
+                <text x="40" y="62">sign-up</text><text x="105" y="62">onboard</text><text x="170" y="62">use</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </article>
+      <article class="box mc fade">
+        <div class="mc-head"><span class="pill p-merged">merged</span><h3>Removed the steps between interest and payment</h3><code>5f0b7d3</code></div>
+        <div class="mc-body">
+          <dl>
+            <dt>what I did</dt><dd>Parents kept asking for recipes with nothing to buy. I ranked the requests, then shipped the first book: one price, a checkout that works in Instagram's browser, every sale traced to its post.</dd>
+          </dl>
+          <div class="res">
+            <p>12,650 parent recipe requests planned into a 20-book line</p>
+            <svg viewBox="0 0 210 70" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" role="img" aria-label="Four steps: ask, plan, pay, trace">
+              <path d="M28 30H182" stroke-width="3"/>
+              <circle cx="28" cy="30" r="8" fill="#fcaa2d"/><circle cx="79" cy="30" r="8" fill="#fcaa2d"/><circle cx="131" cy="30" r="8" fill="#fcaa2d"/><circle cx="182" cy="30" r="8" fill="#fcaa2d"/>
+              <g font-family="JetBrains Mono, monospace" font-size="12" fill="#555" stroke="none" text-anchor="middle">
+                <text x="28" y="62">ask</text><text x="79" y="62">plan</text><text x="131" y="62">pay</text><text x="182" y="62">trace</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ci-plan">
+      <div class="box ci fade" data-state="done">
+        <div class="ci-head">
+          <span class="okc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fcaa2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div><span class="t"><span class="done">All checks have passed</span><span class="run">Running checks</span></span><span class="s">4 checks from my past work</span></div>
+        </div>
+        <div class="chk" data-state="pass">
+          <span class="ico" aria-hidden="true">
+            <svg class="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="m7 12.3 3.3 3.3L17 9" fill="none" stroke="#fcaa2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#d9d7c6" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <svg class="q" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#555" stroke-width="1.75" stroke-dasharray="3 3"/></svg>
+          </span>
+          <div><code>reach / one reel</code><p>1.41M views and 36,722 shares on one reel</p></div>
+        </div>
+        <div class="chk" data-state="pass">
+          <span class="ico" aria-hidden="true">
+            <svg class="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="m7 12.3 3.3 3.3L17 9" fill="none" stroke="#fcaa2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#d9d7c6" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <svg class="q" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#555" stroke-width="1.75" stroke-dasharray="3 3"/></svg>
+          </span>
+          <div><code>adoption / my-curated-haven</code><p>70,000+ downloads of My Curated Haven</p></div>
+        </div>
+        <div class="chk" data-state="pass">
+          <span class="ico" aria-hidden="true">
+            <svg class="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="m7 12.3 3.3 3.3L17 9" fill="none" stroke="#fcaa2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#d9d7c6" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <svg class="q" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#555" stroke-width="1.75" stroke-dasharray="3 3"/></svg>
+          </span>
+          <div><code>launch / shoppers-stop</code><p>10+ product lines launched at Shoppers Stop</p></div>
+        </div>
+        <div class="chk" data-state="pass">
+          <span class="ico" aria-hidden="true">
+            <svg class="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><path d="m7 12.3 3.3 3.3L17 9" fill="none" stroke="#fcaa2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#d9d7c6" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <svg class="q" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#555" stroke-width="1.75" stroke-dasharray="3 3"/></svg>
+          </span>
+          <div><code>ship / recipe-book</code><p>final recipe list to live sale in under 24 hours</p></div>
+        </div>
+      </div>
+
+      <div class="box plan fade">
+        <div class="box-head">My first 30 days, as 4 commits <span class="cadence">one a week</span></div>
+        <ol>
+          <li><span class="node" aria-hidden="true"></span><code>week 1</code><p>Audit the funnel: a baseline for <b>6 steps</b>.</p></li>
+          <li><span class="node" aria-hidden="true"></span><code>week 2</code><p>Rewrite <b>3 pages</b>: YC, docs home, blog.</p></li>
+          <li><span class="node" aria-hidden="true"></span><code>week 3</code><p>Ship <b>2 named customers</b> and model prices.</p></li>
+          <li><span class="node" aria-hidden="true"></span><code>week 4</code><p>Launch post, plus <b>1 report</b> on sign-ups.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="mergebox fade" id="reply">
+      <span class="okc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fcaa2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h2>Merging means replying.</h2>
+        <p>Email me or message me on LinkedIn, and I'll start the funnel audit in week one.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-a" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Relace%3A%20your%20growth%20pull%20request">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Reply by email</a>
+        <a class="btn btn-l" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1 2.5 2.7V17"/></svg>Message on LinkedIn</a>
+        <a class="btn btn-l" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>Resume (PDF)</a>
+      </div>
+    </div>
+
+    <p class="sources">Sources, read 4 December 2026: <a href="https://relace.ai" rel="noopener">relace.ai</a> · <a href="https://relace.ai/pricing" rel="noopener">relace.ai/pricing</a> · <a href="https://a16z.com/announcement/investing-in-relace/" rel="noopener">a16z.com</a> · <a href="https://docs.relace.ai/docs/open-models/quickstart" rel="noopener">docs quickstart</a> · <a href="https://docs.relace.ai" rel="noopener">docs.relace.ai</a> · <a href="https://www.subconscious.dev/providers/relace" rel="noopener">subconscious.dev</a> · <a href="https://www.ycombinator.com/companies/relace" rel="noopener">ycombinator.com</a> · <a href="https://relace.ai/blog" rel="noopener">relace.ai/blog</a> · <a href="https://openrouter.ai/provider/relace" rel="noopener">openrouter.ai</a></p>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">Anything marked Concept is a draft I made for this page, not a Relace asset.</div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Merge menu: close on outside click or Escape
+  var more = document.querySelector('.merge-more');
+  document.addEventListener('click', function(e){ if (more.open && !more.contains(e.target)) more.open = false; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') more.open = false; });
+
+  if ('IntersectionObserver' in window){
+    // Sticky tab bar shows a compact Merge once the main button scrolls away
+    var tabs = document.querySelector('.tabs');
+    new IntersectionObserver(function(en){ tabs.classList.toggle('stuck', !en[0].isIntersecting); }).observe(document.getElementById('merge'));
+    // Current tab follows the section in view
+    var links = [].slice.call(document.querySelectorAll('.tablist a'));
+    var map = { conversation:'#conversation', 'f-home':'#files', 'f-pricing':'#files', 'f-profiles':'#files', checks:'#checks' };
+    var spy = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var h = map[e.target.id];
+        links.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href') === h ? 'true' : 'false'); });
+      });
+    }, { rootMargin:'-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function(id){ spy.observe(document.getElementById(id)); });
+  }
+
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Quiet fades
+  var fades = gsap.utils.toArray('.fade');
+  gsap.set(fades, { opacity:0, y:16 });
+  ScrollTrigger.batch(fades, { start:'top 92%', once:true, onEnter:function(b){ gsap.to(b, { opacity:1, y:0, duration:.7, stagger:.08, ease:'power2.out' }); } });
+
+  // Hero: commits land one by one, the branch draws toward main
+  gsap.from('.intro', { opacity:0, x:-10, duration:.45, stagger:.07, ease:'power2.out', delay:.15 });
+  document.querySelectorAll('.graph .br').forEach(function(p, i){
+    var L = p.getTotalLength();
+    gsap.fromTo(p, { strokeDasharray:L, strokeDashoffset:L }, { strokeDashoffset:0, duration:.9, delay:.3 + i*.8, ease:'power2.inOut',
+      onComplete:function(){ p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; } });
+  });
+
+  // Signature: the hunk applies. Scroll scrubs it forward; it never un-applies.
+  document.querySelectorAll('[data-hunk]').forEach(function(h){
+    var dels = h.querySelectorAll('.ln.del'), adds = h.querySelectorAll('.ln.add');
+    var strikes = h.querySelectorAll('.del .q');
+    gsap.set(strikes, { '--s':'0%' });
+    gsap.set(dels, { '--fold':1, backgroundColor:'#ffffff', color:'#000000' });
+    var tl = gsap.timeline({ paused:true });
+    tl.to(strikes, { '--s':'100%', duration:1, stagger:.3, ease:'none' })
+      .to(dels, { '--fold':0, backgroundColor:'#f3f2e7', color:'#555555', duration:.6, stagger:.15, ease:'power2.inOut' });
+    adds.forEach(function(a, i){
+      var split = SplitText.create(a.querySelector('.type'), { type:'words,chars' });
+      tl.fromTo(a, { '--bar':0 }, { '--bar':1, duration:.35, ease:'none' }, i ? '>-0.15' : '>')
+        .fromTo(split.chars, { opacity:0 }, { opacity:1, duration:.01, stagger:.6 / split.chars.length, ease:'none' }, '<0.05');
+    });
+    var max = 0;
+    function apply(s){ if (s.progress > max){ max = s.progress; gsap.to(tl, { progress:max, duration:.3, ease:'power1.out', overwrite:true }); } }
+    ScrollTrigger.create({ trigger:h, start:'top 85%', end:'bottom 55%', onUpdate:apply, onRefresh:apply });
+  });
+
+  // CI: checks queue, spin, then resolve one by one
+  var ci = document.querySelector('.ci'), checks = ci.querySelectorAll('.chk');
+  ci.dataset.state = 'running';
+  checks.forEach(function(c){ c.dataset.state = 'queued'; });
+  ScrollTrigger.create({ trigger:ci, start:'top 75%', once:true, onEnter:function(){
+    checks.forEach(function(c, i){
+      setTimeout(function(){ c.dataset.state = 'run'; }, 250 + i*420);
+      setTimeout(function(){ c.dataset.state = 'pass'; if (i === checks.length - 1) ci.dataset.state = 'done'; }, 1000 + i*420);
+    });
+  }});
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>

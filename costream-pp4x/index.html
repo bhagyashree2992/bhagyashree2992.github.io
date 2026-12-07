@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Costream · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stage:#0a0a0a; --lane:#171717; --clip:#262626; --wave:#cccccc; --ink:#fafafa; --ph:#ffffff;
+  --serif:'Newsreader',Georgia,serif;
+  --mono:'Red Hat Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --hatch:repeating-linear-gradient(135deg,rgba(10,10,10,.13) 0 1px,transparent 1px 6px);
+  --lab:140px; --lh:60px; --bar:56px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ph);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── transport bar ─────────────────────────────── */
+.transport{position:sticky;top:0;z-index:50;height:var(--bar);background:#0a0a0a;border-bottom:1px solid var(--clip)}
+.tb{height:100%;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:6px}
+.brand span{font:400 25px/1 var(--serif);letter-spacing:.005em}
+.for{font-size:13px;color:var(--wave)}
+.tc{margin-left:auto;font:500 14px/1 var(--mono);color:var(--wave);font-variant-numeric:tabular-nums;padding:8px 12px;border:1px solid var(--clip);border-radius:6px;background:var(--lane)}
+.tc b{color:var(--ink);font-weight:500}
+.rec{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--stage);font:600 14px/1 var(--mono);text-decoration:none;transition:background-color .2s,color .2s}
+.rec i{position:relative;width:14px;height:14px;border-radius:50%;background:var(--stage)}
+.rec i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--stage);opacity:0;animation:rec 2.2s ease-out infinite}
+.rec:hover{background:var(--stage);color:var(--ink)}
+.rec:hover i{background:var(--ink)}
+.rec:hover i::after{border-color:var(--ink)}
+@keyframes rec{0%{opacity:.7;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+
+/* ── hero ──────────────────────────────────────── */
+.hero{padding:22px 0 22px;background:var(--stage)}
+.htop{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,1.3rem + 2.6vw,3rem);line-height:1.04;letter-spacing:-.01em}
+.hero h1 em{font-style:italic}
+.lede{margin-top:12px;max-width:72ch;font-size:15px;color:var(--wave)}
+
+/* editor */
+.editor{border:1px solid var(--clip);border-radius:12px;background:var(--stage);overflow:hidden}
+.ed-head{display:flex;justify-content:space-between;gap:16px;padding:8px 14px;border-bottom:1px solid var(--clip);font-size:13px;color:var(--wave);background:var(--lane)}
+.ed-body{position:relative;padding-bottom:6px}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr)}
+.row + .row{margin-top:2px}
+.lab{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 14px;background:var(--stage);border-right:1px solid var(--clip)}
+.lab b{font:500 13px/1.2 var(--mono)}
+.lab span{font-size:13px;line-height:1.2;color:var(--wave);white-space:nowrap}
+.trk{position:relative;height:var(--lh);background:var(--lane)}
+.row.proof{margin-top:8px}
+.row.proof .trk{height:calc(var(--lh) + 12px)}
+.row.proof .lab b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--ink);vertical-align:1px}
+
+/* ruler */
+.row.ruler .trk{height:52px;background:var(--stage)}
+.ticks{position:absolute;left:0;right:0;bottom:0;height:12px;display:flex;border-right:1px solid var(--wave)}
+.ticks i{flex:1 1 0;align-self:flex-end;height:6px;border-left:1px solid var(--wave)}
+.ticks i.mj{height:12px}
+.rl{position:absolute;bottom:14px;left:calc(var(--m) * 100% / 30);padding-left:5px;font-size:13px;line-height:1;color:var(--wave);font-variant-numeric:tabular-nums}
+.rl.end{transform:translateX(-100%);padding:0 5px 0 0}
+.flag{position:absolute;top:4px;left:calc(var(--m) * 100% / 30);display:flex;align-items:center;gap:7px;height:20px;padding:0 8px 0 7px;border-radius:0 4px 4px 0;background:var(--clip);color:var(--ink);font:500 13px/1 var(--mono);white-space:nowrap;text-decoration:none;z-index:2;transition:background-color .3s,color .3s}
+.flag b{font-weight:600}
+.flag:hover,.flag.hit{background:var(--ink);color:var(--stage)}
+.mline{position:absolute;top:40px;bottom:6px;left:calc(var(--lab) + var(--m) * (100% - var(--lab)) / 30);border-left:1px dashed rgba(204,204,204,.55);z-index:1;pointer-events:none}
+
+/* clips */
+.clip{position:absolute;top:5px;bottom:5px;left:calc(var(--s) * 100% / 30);width:calc((var(--e) - var(--s)) * 100% / 30);display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:7px;background:var(--clip);border:1px solid #333;text-decoration:none;overflow:hidden;z-index:2}
+a.clip:hover{border-color:var(--wave)}
+.cq{font-size:13px;line-height:16px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wave{display:flex;align-items:center;gap:2px;flex:1;min-height:10px}
+.wave i{flex:1 1 0;min-width:1px;max-width:5px;background:var(--wave);border-radius:1px;transform-origin:50% 50%}
+.armed .ed-body .clip .wave i{transform:scaleY(.16);transition:transform .5s var(--ease)}
+.armed .ed-body .clip .wave i.lit{transform:none}
+
+/* flatline gap with a pencilled-in Concept clip that prints when the playhead arrives */
+.gap{position:absolute;top:5px;bottom:5px;left:calc(var(--s) * 100% / 30);width:calc((var(--e) - var(--s)) * 100% / 30);border:1px dashed var(--wave);border-radius:7px;z-index:2}
+.gap::before{content:"";position:absolute;left:8px;right:8px;bottom:7px;height:1px;background:var(--wave)}
+.cfill{position:absolute;inset:0;display:flex;flex-direction:column;gap:2px;padding:4px 8px 5px;border-radius:7px;color:var(--wave);overflow:hidden}
+.cfill .ct{align-self:flex-start;padding:0 4px;border:1px solid currentColor;border-radius:3px;font:600 13px/15px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.cfill .cq{color:inherit}
+.cfill .wave{min-height:0;opacity:0}
+.cfill .wave i{background:var(--stage)}
+.cfill.on{inset:-1px;background:var(--hatch),var(--ink);color:var(--stage);animation:snap .5s var(--ease)}
+.cfill.on .ct,.cfill.on .cq{background:var(--ink)}
+.cfill.on .cq{align-self:flex-start;padding:0 3px;margin-left:-3px}
+.cfill.on .wave{opacity:1}
+@keyframes snap{0%{transform:translateX(8px)}100%{transform:none}}
+
+/* proof span */
+.span{position:absolute;top:5px;bottom:5px;left:calc(var(--s) * 100% / 30);width:calc((var(--e) - var(--s)) * 100% / 30);display:grid;place-items:center;z-index:2;text-decoration:none}
+.span::before{content:"";position:absolute;left:0;right:0;top:40%;height:1px;background:var(--wave)}
+.span::after{content:"";position:absolute;inset:8px 0 18px;border-left:1px solid var(--wave);border-right:1px solid var(--wave)}
+.span em{position:relative;z-index:1;max-width:86%;margin-bottom:12px;padding:2px 8px;background:var(--lane);font-style:normal;font-size:13px;line-height:16px;text-align:center}
+.span b{position:absolute;bottom:0;font:500 13px/1 var(--mono);color:var(--wave)}
+.span b.in{left:2px}.span b.out{right:2px}
+
+/* playhead */
+.playhead{position:absolute;top:46px;bottom:6px;left:calc(100% - 1px);width:0;z-index:3;pointer-events:none;will-change:transform}
+.live .playhead{left:var(--lab)}
+.playhead::before{content:"";position:absolute;top:0;bottom:0;left:-.75px;width:1.5px;background:var(--ph)}
+.playhead i{position:absolute;top:-6px;left:-7px;width:14px;height:12px;background:var(--ph);clip-path:polygon(0 0,100% 0,50% 100%)}
+
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.legend a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;text-decoration:none;font-size:14px;line-height:1.45;color:var(--wave)}
+.legend b{grid-row:span 2;display:grid;place-items:center;width:32px;height:22px;border-radius:0 4px 4px 0;background:var(--clip);color:var(--ink);font-size:13px;font-weight:600}
+.legend strong{color:var(--ink);font-weight:500}
+.legend a:hover strong{text-decoration:underline;text-underline-offset:3px}
+
+/* ── problem screens ───────────────────────────── */
+.scr{padding:42px 0;border-top:1px solid var(--clip)}
+.sh{display:grid;grid-template-columns:72px minmax(0,1.15fr) minmax(0,1fr);gap:16px 36px;align-items:end;margin-bottom:28px}
+.mk{align-self:start;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--wave);font-variant-numeric:tabular-nums}
+.mk b{display:grid;place-items:center;width:44px;height:30px;border-radius:0 6px 6px 0;background:var(--ink);color:var(--stage);font-size:14px;font-weight:600}
+.sh h2{font-size:clamp(2rem,1.2rem + 2.2vw,2.8rem);line-height:1.05;letter-spacing:-.005em}
+.sh-r p{color:var(--wave);max-width:60ch}
+.move{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;line-height:1.45;color:var(--wave)}
+.sh-r .move{color:var(--wave)}
+.move strong{color:var(--ink);font-weight:500}
+.move .ico{width:20px;height:20px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+figure{margin:0}
+
+.ev{border:1px solid var(--clip);border-radius:12px;background:var(--lane);overflow:hidden}
+.pane-t{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--clip);font-size:13px;color:var(--wave)}
+.pane-t strong{color:var(--ink);font-weight:500}
+.pane-t a{display:inline-flex;align-items:center;gap:6px;color:var(--wave);text-underline-offset:3px}
+.pane-t a:hover{color:var(--ink)}
+.pane-t .ico{width:14px;height:14px}
+.ev-note{padding:11px 16px 12px;font-size:13px;line-height:1.5;color:var(--wave);border-top:1px solid var(--clip)}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 100%}
+.ev-note q{color:var(--ink)}
+
+.cc{border-radius:12px;background:var(--ink);color:var(--stage);overflow:hidden}
+.cc-t{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--hatch),var(--ink);border-bottom:1px solid var(--stage);font-size:13px}
+.cc-t span:last-child{background:var(--ink);padding:0 4px}
+.ctag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:4px;background:var(--stage);color:var(--ink);font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cc-body{padding:20px}
+
+/* s2 concept: landing */
+.bbar{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #d4d4d4;border-bottom:0;border-radius:10px 10px 0 0;background:#f5f5f5;font-size:13px;color:#262626}
+.bbar i{width:9px;height:9px;border-radius:50%;border:1px solid #737373}
+.bbar span{margin-left:10px;padding:2px 10px;border-radius:5px;background:#fff;flex:1}
+.lp{padding:24px 22px 20px;border:1px solid #d4d4d4;border-radius:0 0 10px 10px;background:#fff;text-align:center}
+.lp-wm{font:400 40px/1 var(--serif);margin-bottom:12px}
+.lp-h{font:400 26px/1.15 var(--serif);max-width:20ch;margin:0 auto 10px}
+.lp-s{font-size:13px;line-height:1.5;max-width:42ch;margin:0 auto 16px;color:#262626}
+.lp-form{display:flex;gap:8px;max-width:400px;margin:0 auto 14px}
+.lp-in{flex:1;padding:10px 12px;border:1px solid #a3a3a3;border-radius:7px;font-size:13px;color:#525252;text-align:left}
+.lp-btn{padding:10px 14px;border-radius:7px;background:var(--stage);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.lp-f{font-size:13px;color:#404040}
+
+/* s3 evidence: out of sync */
+.sync{padding:16px;display:flex;flex-direction:column;gap:10px}
+.srow{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:stretch;gap:10px}
+.slab{display:flex;align-items:center;font-size:13px;font-weight:500}
+.sclip{display:flex;flex-direction:column;gap:5px;margin-left:var(--o);width:74%;padding:9px 11px;border-radius:7px;background:var(--clip);border:1px solid #333;text-decoration:none}
+.sclip:hover{border-color:var(--wave)}
+.sclip .cq{-webkit-line-clamp:4}
+.sm{font-size:13px;line-height:1.35;color:var(--wave)}
+.sclip .wave{min-height:14px}
+
+/* s3 concept: fact sheet */
+.sheet-k{font:400 32px/1 var(--serif);display:flex;align-items:center;gap:10px}
+.sheet-k img{width:30px;height:30px;border-radius:6px}
+.sheet-line{margin:14px 0 16px;padding:12px 16px;border:1.5px solid var(--stage);border-radius:8px;font:400 23px/1.2 var(--serif)}
+.sheet-line small{display:block;margin-bottom:6px;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0 0 16px;font-size:13px;line-height:1.45}
+.facts dt,.facts dd{padding:6px 0;border-bottom:1px solid #d4d4d4;margin:0}
+.facts dt{padding-right:18px;color:#404040}
+.sendto{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.sendto ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.sendto li{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:5px;background:var(--stage);color:var(--ink);font-size:13px}
+.sendto li .ico{width:13px;height:13px}
+
+/* s4: search */
+.serp{padding:18px}
+.q{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;border:1px solid #333;background:var(--stage);font-size:14px;margin-bottom:16px}
+.q .ico{width:16px;height:16px;color:var(--wave)}
+.res{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:9px;background:var(--clip);border:1px solid #333}
+.r-url{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--wave)}
+.r-url img{width:18px;height:18px;border-radius:4px}
+.r-title{font:400 25px/1.15 var(--serif)}
+.r-meta{font-size:13px;color:var(--ink)}
+.r-desc{font-size:13px;line-height:1.5;color:var(--wave)}
+.cc .q{background:#fff;border-color:#a3a3a3;color:var(--stage)}
+.cc .q .ico{color:#404040}
+.cc .res{background:#fff;border-color:var(--stage);border-width:1.5px}
+.cc .r-url,.cc .r-desc{color:#404040}
+.cc .res.after{margin-top:10px;background:transparent;border:1px dashed #a3a3a3}
+.cc .res.after .r-title{font-size:19px}
+.rank{align-self:flex-start;margin-bottom:4px;padding:3px 7px;border-radius:4px;background:var(--stage);color:var(--ink);font-size:13px;line-height:1}
+
+/* ── proof screen ──────────────────────────────── */
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.story{border:1px solid var(--clip);border-radius:14px;background:var(--lane);padding:24px;display:flex;flex-direction:column;gap:16px}
+.story h3{font-size:clamp(1.6rem,1.1rem + 1.2vw,2rem);line-height:1.1}
+.story > p{font-size:14px;line-height:1.55;color:var(--wave)}
+
+.fan{display:grid;grid-template-columns:116px 34px minmax(0,1fr);align-items:stretch}
+.fan-src{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px;border-radius:7px;background:var(--clip);border:1px solid #333;color:var(--ink);font-size:13px;line-height:1.3;font-weight:500}
+.fan-src .wave{flex:0 0 26px}
+.fan svg{width:100%;height:100%}
+.fan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fan li{padding:7px 11px;border-radius:7px;background:var(--clip);border:1px solid #333;font-size:13px;line-height:1.4;color:var(--wave)}
+.fan li b{color:var(--ink);font-weight:500}
+
+.ltrack{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.ltrack li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:7px;background:var(--clip);border:1px solid #333;font-size:13px;line-height:1.25}
+.ltrack .wave{flex:0 0 22px}
+.lt-ends{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--wave)}
+
+.plan{margin-top:32px}
+.plan h3{font-size:clamp(1.8rem,1.2rem + 1.6vw,2.4rem);line-height:1.1;margin-bottom:16px}
+/* plan + proof: four week clips on one lane under the 30-day ruler, playhead parked at 00:00 */
+.plan-ed .lane .trk{height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:5px 0;list-style:none}
+.plan-ed .clip{position:relative;top:auto;bottom:auto;left:auto;width:auto;gap:4px;padding:8px 10px}
+.plan-ed .wk{font-size:13px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--wave)}
+.plan-ed .cq{display:block;font-size:14px;line-height:1.4}
+.plan-ed .proof .cq{font-size:13px;color:var(--wave)}
+.plan-ed .pn{font:500 24px/1.1 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+.plan-ed .wave{flex:0 0 12px;min-height:12px;margin-top:auto}
+.plan-ed .playhead{left:var(--lab)}
+
+/* ── close ─────────────────────────────────────── */
+.close{padding:42px 0 40px;border-top:1px solid var(--clip)}
+.close h2{font-size:clamp(2.3rem,1.2rem + 3vw,3.6rem);line-height:1.02;max-width:26ch}
+.close .lead{margin:14px 0 24px;color:var(--wave);max-width:60ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid #525252;color:var(--ink);font:500 15px/1 var(--mono);text-decoration:none;transition:border-color .2s,background-color .2s,color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.rec{min-height:50px;padding:0 22px 0 16px;border-color:var(--ink);background:var(--ink);color:var(--stage);font-weight:600}
+.btn.rec:hover{background:var(--stage);color:var(--ink)}
+.srcs{margin-top:32px;padding-top:18px;border-top:1px solid var(--clip);font-size:13px;line-height:1.5;color:var(--wave)}
+.srcs ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}
+.srcs a{color:var(--ink);text-decoration-color:#525252;text-underline-offset:3px}
+.srcs a:hover{text-decoration-color:var(--ink)}
+.fine{margin-top:16px;font-size:13px;color:var(--wave)}
+
+@media (max-width:1180px){
+  .flag span{display:none}
+}
+@media (max-width:1000px){
+  .htop{grid-template-columns:1fr}
+  .sh{grid-template-columns:72px minmax(0,1fr)}
+  .sh-r{grid-column:2}
+  .pair,.stories{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  :root{--lab:0px;--lh:70px;--bar:54px}
+  body{font-size:15px}
+  .wrap{width:calc(100% - 32px)}
+  .tb{gap:12px}
+  .for,.tc{display:none}
+  .tb .rec{margin-left:auto}
+  .hero{padding:18px 0 16px}
+  .htop{gap:16px;margin-bottom:16px}
+  .lede{font-size:14px;margin-top:10px}
+  .legend{gap:8px}
+  .legend a > span{display:none}
+  .legend b{grid-row:auto}
+  .ed-head span + span{display:none}
+  .row{grid-template-columns:1fr}
+  .row.ruler .lab{display:none}
+  .lab{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:10px;padding:8px 8px 4px;border-right:0;background:none}
+  .rl.mn{display:none}
+  .cq{line-height:15px}
+  .clip{padding:5px 6px}
+  .clip .wave{min-height:8px}
+  .row.proof .cq{-webkit-line-clamp:3}
+  .pc1{--s:0!important;--e:14.75!important}
+  .pc2{--s:15.25!important;--e:29.75!important}
+  .span{display:none}
+  .cfill{padding:4px 6px 5px}
+  .cfill .wave{display:none}
+  .gap::before{display:none}
+  .mline{display:none}
+  .scr{padding:42px 0}
+  .sh{grid-template-columns:1fr;gap:14px;margin-bottom:22px}
+  .sh-r{grid-column:auto}
+  .mk{flex-direction:row;align-items:center}
+  .ev-note,.pane-t{padding-inline:14px}
+  .cc-body{padding:16px}
+  .lp{padding:22px 16px 18px}
+  .lp-form{flex-direction:column}
+  .srow{grid-template-columns:1fr;gap:6px}
+  .sclip{width:88%;margin-left:calc(var(--o) / 2)}
+  .story{padding:20px}
+  .fan{grid-template-columns:92px 22px minmax(0,1fr)}
+  .ltrack{flex-wrap:wrap}
+  .ltrack li{flex:1 1 calc(33.333% - 4px)}
+  .plan-ed .row.ruler,.plan-ed .playhead{display:none}
+  .plan-ed .lane .trk{grid-template-columns:1fr;padding:5px}
+  .plan-ed .proof .trk{grid-template-columns:1fr 1fr}
+  .srcs ul{grid-template-columns:1fr}
+  .close{padding:42px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Costream's public signal as a multitrack edit: five sources that never agree, long silences. The page is an audio editor (lanes, ruler, playhead), not hero + cards + logo row.
+OWN-WORLD: brand monochrome only (#0a0a0a stage, #171717 lanes, #262626 clips, #cccccc waves, #fafafa text, #ffffff playhead). Concept clips are pencilled into each flatline, then print inverted and hatched (that code is reserved for Concept). Newsreader headlines, Red Hat Mono everything else.
+SIGNATURE: once the editor is in view the playhead runs 00:00 to 30:00; waveforms rise behind it; it stalls on each flatline while the pencilled Concept clip prints with a short magnetic nudge. No pin, so it adds no scroll length. Reduced motion: playhead parked at 30:00, all clips printed.
+-->
+<a class="sr" href="#s2">Skip to the first problem</a>
+
+<header class="transport" id="bar">
+  <div class="wrap tb">
+    <a class="brand" href="#top"><img src="assets/logo.webp" width="28" height="28" alt="Costream logo"><span>Costream</span></a>
+    <span class="for">For Aditya and Ayush, from Bhagyashree Nandoskar</span>
+    <span class="tc" aria-hidden="true"><b id="tc">30:00</b> / 30:00</span>
+    <a class="rec" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Costream%3A%20one%20story%20and%20one%20next%20step"><i aria-hidden="true"></i>Reply</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <h1 id="h1">People who look up Costream hear five different stories, then silence. <em>I'd edit them into one.</em></h1>
+        <p class="lede">I'm Bhagyashree Nandoskar, a San Francisco growth and product marketer who looked Costream up the way a buyer would.</p>
+      </div>
+      <ol class="legend">
+        <li><a href="#s2"><b>M1</b><strong>No next step</strong><span>costream.ai shows a name, a city and an email.</span></a></li>
+        <li><a href="#s3"><b>M2</b><strong>Five descriptions</strong><span>YC, Nexus and two directories don't agree.</span></a></li>
+        <li><a href="#s4"><b>M3</b><strong>A crowded name</strong><span>A water-systems app called CoStream ranks for it.</span></a></li>
+      </ol>
+    </div>
+
+    <div class="editor" id="editor" role="group" aria-label="Costream's public descriptions laid out as tracks on a timeline">
+      <div class="ed-head"><span>Costream, as a buyer hears it · 4 Dec 2026</span><span>5 sources + proof</span></div>
+      <div class="ed-body" id="edBody">
+        <div class="row ruler">
+          <div class="lab" aria-hidden="true"></div>
+          <div class="trk">
+            <span class="ticks" aria-hidden="true"><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i></span>
+            <a class="flag" href="#s2" style="--m:12"><b>M1</b><span>No next step</span></a>
+            <a class="flag" href="#s3" style="--m:19.5"><b>M2</b><span>Five descriptions</span></a>
+            <a class="flag" href="#s4" style="--m:25"><b>M3</b><span>A crowded name</span></a>
+            <span class="rl" style="--m:0" aria-hidden="true">00:00</span>
+            <span class="rl mn" style="--m:5" aria-hidden="true">05:00</span>
+            <span class="rl" style="--m:10" aria-hidden="true">10:00</span>
+            <span class="rl mn" style="--m:15" aria-hidden="true">15:00</span>
+            <span class="rl" style="--m:20" aria-hidden="true">20:00</span>
+            <span class="rl mn" style="--m:25" aria-hidden="true">25:00</span>
+            <span class="rl end" style="--m:30" aria-hidden="true">30:00</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="lab"><b>Homepage</b><span>costream.ai</span></div>
+          <div class="trk">
+            <a class="clip" href="https://www.costream.ai/" style="--s:0;--e:9.5"><span class="cq">Name, city, email</span><span class="wave"></span></a>
+            <div class="gap" data-m="1" style="--s:10;--e:18.5">
+              <div class="cfill" data-concept><span class="ct">Concept</span><span class="cq">Join the waitlist</span><span class="wave" data-n="28" data-seed="9"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="lab"><b>YC</b><span>ycombinator.com</span></div>
+          <div class="trk">
+            <a class="clip" href="https://www.ycombinator.com/companies/costream" style="--s:.5;--e:19.5"><span class="cq">“Indexing human dialogue through digital products”</span><span class="wave"></span></a>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="lab"><b>Nexus</b><span>nexusvp.com</span></div>
+          <div class="trk">
+            <a class="clip" href="https://www.nexusvp.com/companies/costream" style="--s:3;--e:22"><span class="cq">“Multimodal data research lab…”</span><span class="wave"></span></a>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="lab"><b>Directories</b><span>2 listings</span></div>
+          <div class="trk">
+            <a class="clip" href="https://truewick.app/yc/s25" style="--s:0;--e:7.75"><span class="cq">SF · team of 8</span><span class="wave"></span></a>
+            <a class="clip" href="https://launchmeloud.com/companies/costream" style="--s:8;--e:15.75"><span class="cq">LA · team of 2</span><span class="wave"></span></a>
+            <div class="gap" data-m="2" style="--s:16;--e:24">
+              <div class="cfill" data-concept><span class="ct">Concept</span><span class="cq">Same line on all 5</span><span class="wave" data-n="30" data-seed="17"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="lab"><b>Search</b><span>"costream app"</span></div>
+          <div class="trk">
+            <a class="clip" href="https://apps.apple.com/us/app/costream/id6478695372" style="--s:0;--e:17.5"><span class="cq">CoStream · iPad app for municipal water systems</span><span class="wave"></span></a>
+            <div class="gap" data-m="3" style="--s:18;--e:29.75">
+              <div class="cfill" data-concept><span class="ct">Concept</span><span class="cq">One name phrase</span><span class="wave" data-n="36" data-seed="31"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row proof">
+          <div class="lab"><b>Proof</b><span>my numbers</span></div>
+          <div class="trk">
+            <span class="clip pc1" style="--s:.5;--e:11.5"><span class="cq">1.41M views and 36,722 shares on one reel</span><span class="wave"></span></span>
+            <span class="clip pc2" style="--s:12;--e:20"><span class="cq">2.39M accounts reached in 30 days</span><span class="wave"></span></span>
+            <span class="span" style="--s:20.5;--e:29.75"><em>final recipe list to live sale in under 24 hours</em><b class="in" aria-hidden="true">IN</b><b class="out" aria-hidden="true">OUT</b></span>
+          </div>
+        </div>
+
+        <span class="mline" style="--m:12" aria-hidden="true"></span>
+        <span class="mline" style="--m:19.5" aria-hidden="true"></span>
+        <span class="mline" style="--m:25" aria-hidden="true"></span>
+        <span class="playhead" id="ph" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- M1 -->
+<section class="scr" id="s2">
+  <div class="wrap">
+    <header class="sh">
+      <div class="mk"><b>M1</b>12:00</div>
+      <h2>The homepage has a name and an email, but no next step</h2>
+      <div class="sh-r">
+        <p>Big Red AI lists Costream as in stealth. A stealth company can still give visitors one sentence and one thing to do. Today a buyer's only option is a cold email.</p>
+        <p class="move"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V12M8 18V8M12 18V5M16 18v-7M20 18v-4"/></svg><span><strong>Number to move:</strong> weekly replies to founders@costream.ai.</span></p>
+      </div>
+    </header>
+    <div class="pair">
+      <figure class="ev rv">
+        <figcaption class="pane-t"><strong>What buyers see today</strong><a href="https://www.costream.ai/" rel="noopener">costream.ai<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></figcaption>
+        <div class="shot"><img src="assets/site.webp" width="1280" height="800" loading="lazy" alt="The costream.ai homepage: the word Costream, San Francisco, USA, the contact email founders@costream.ai and © Costream 2025"></div>
+        <p class="ev-note">The whole homepage, 4 Dec 2026. The footer reads <q>San Francisco USA</q>, <q>Contact founders@costream.ai</q> and <q>© Costream 2025</q>. No description, waitlist or signup.</p>
+      </figure>
+      <figure class="cc rv" data-concept>
+        <figcaption class="cc-t"><span class="ctag">Concept</span><span>costream.ai with one line and one next step</span></figcaption>
+        <div class="cc-body">
+          <div class="bbar" aria-hidden="true"><i></i><i></i><i></i><span>costream.ai</span></div>
+          <div class="lp">
+            <p class="lp-wm">Costream</p>
+            <p class="lp-h">Indexing human dialogue through digital products.</p>
+            <p class="lp-s">We're building quietly in San Francisco. Leave a work email and we'll write when there's room in the first group.</p>
+            <div class="lp-form" aria-hidden="true"><span class="lp-in">you@company.com</span><span class="lp-btn">Join the waitlist</span></div>
+            <p class="lp-f">Y Combinator S25 · San Francisco · founders@costream.ai</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- M2 -->
+<section class="scr" id="s3">
+  <div class="wrap">
+    <header class="sh">
+      <div class="mk"><b>M2</b>19:30</div>
+      <h2>Every listing tells a different story about Costream</h2>
+      <div class="sh-r">
+        <p>YC says an index of human dialogue. Nexus says a multimodal data research lab. One directory says San Francisco and eight people, another says Los Angeles and two.</p>
+        <p class="move"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V12M8 18V8M12 18V5M16 18v-7M20 18v-4"/></svg><span><strong>Number to move:</strong> listings that carry the same line, out of 5.</span></p>
+      </div>
+    </header>
+    <div class="pair">
+      <figure class="ev rv">
+        <figcaption class="pane-t"><strong>What buyers see today</strong><span>Out of sync</span></figcaption>
+        <div class="sync">
+          <div class="srow" style="--o:0%"><span class="slab">YC</span>
+            <a class="sclip" href="https://www.ycombinator.com/companies/costream" rel="noopener"><span class="cq">“Indexing human dialogue through digital products”</span><span class="sm">San Francisco · team of 8 · ycombinator.com</span><span class="wave" data-n="34" data-seed="21"></span></a></div>
+          <div class="srow" style="--o:14%"><span class="slab">Nexus</span>
+            <a class="sclip" href="https://www.nexusvp.com/companies/costream" rel="noopener"><span class="cq">“Multimodal data research lab powering natural human–AI interaction”</span><span class="sm">nexusvp.com</span><span class="wave" data-n="34" data-seed="44"></span></a></div>
+          <div class="srow" style="--o:26%"><span class="slab">Launchmeloud</span>
+            <a class="sclip" href="https://launchmeloud.com/companies/costream" rel="noopener"><span class="cq">Los Angeles · team of 2</span><span class="sm">launchmeloud.com</span><span class="wave" data-n="34" data-seed="58"></span></a></div>
+        </div>
+      </figure>
+      <figure class="cc rv" data-concept>
+        <figcaption class="cc-t"><span class="ctag">Concept</span><span>One fact sheet, sent to every listing</span></figcaption>
+        <div class="cc-body">
+          <p class="sheet-k"><img src="assets/logo.webp" width="30" height="30" alt="" loading="lazy">Costream</p>
+          <p class="sheet-line"><small>The one line</small>Indexing human dialogue through digital products.</p>
+          <dl class="facts">
+            <dt>Based in</dt><dd>San Francisco, CA</dd>
+            <dt>Founded</dt><dd>2025 · Y Combinator S25</dd>
+            <dt>Founders</dt><dd>Aditya Mahna, CEO · Ayush Mahna, CTO</dd>
+            <dt>Contact</dt><dd>founders@costream.ai</dd>
+          </dl>
+          <div class="sendto"><span>Send to</span>
+            <ul>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg>YC</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg>Nexus</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg>Big Red AI</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg>Launchmeloud</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg>Startupintros</li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- M3 -->
+<section class="scr" id="s4">
+  <div class="wrap">
+    <header class="sh">
+      <div class="mk"><b>M3</b>25:00</div>
+      <h2>Search "Costream app" and a water-systems company answers</h2>
+      <div class="sh-r">
+        <p>An iPad app called CoStream serves municipal water systems. I'd pair Costream with one fixed phrase everywhere it appears, so people and search engines learn the two together.</p>
+        <p class="move"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V12M8 18V8M12 18V5M16 18v-7M20 18v-4"/></svg><span><strong>Number to move:</strong> share of first-page "Costream" results that point to costream.ai.</span></p>
+      </div>
+    </header>
+    <div class="pair">
+      <figure class="ev rv">
+        <figcaption class="pane-t"><strong>What buyers see today</strong><a href="https://apps.apple.com/us/app/costream/id6478695372" rel="noopener">App Store<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></figcaption>
+        <div class="serp">
+          <div class="q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>costream app</div>
+          <div class="res">
+            <span class="r-url">apps.apple.com · App Store</span>
+            <span class="r-title">CoStream</span>
+            <span class="r-meta">iPad app · VZRSCADA, INC. dba CoStream</span>
+            <span class="r-desc">For municipal water systems.</span>
+          </div>
+        </div>
+        <p class="ev-note">Rebuilt as text from the App Store listing. A different company.</p>
+      </figure>
+      <figure class="cc rv" data-concept>
+        <figcaption class="cc-t"><span class="ctag">Concept</span><span>The name phrase, used everywhere</span></figcaption>
+        <div class="cc-body">
+          <div class="q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>costream</div>
+          <div class="res">
+            <span class="rank">1</span>
+            <span class="r-url"><img src="assets/logo.webp" width="18" height="18" alt="" loading="lazy">costream.ai</span>
+            <span class="r-title">Costream: indexing human dialogue</span>
+            <span class="r-desc">Costream indexes the human dialogue that happens inside digital products. Y Combinator S25, San Francisco. Join the waitlist.</span>
+          </div>
+          <div class="res after">
+            <span class="r-url">apps.apple.com</span>
+            <span class="r-title">CoStream, the water-systems app</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Proof -->
+<section class="scr" id="s5">
+  <div class="wrap">
+    <header class="sh">
+      <div class="mk"><b>REC</b>30:00</div>
+      <h2>I have done this before: one product, told to each buyer in its own words</h2>
+      <div class="sh-r">
+        <p>A sales-led company needs one core line, then one sentence per buyer that points back to it. I have built that, and taken a product from idea to launch.</p>
+      </div>
+    </header>
+
+    <div class="stories">
+      <article class="story rv">
+        <h3>Three business buyers for one parenting app</h3>
+        <p>I shaped the positioning and pitch for each buyer of My Curated Haven, then worked the deals with the team.</p>
+        <div class="fan">
+          <div class="fan-src">My Curated Haven<span class="wave" data-n="12" data-seed="5"></span></div>
+          <svg viewBox="0 0 34 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 75C17 75 17 25 34 25M0 75H34M0 75C17 75 17 125 34 125" fill="none" stroke="#cccccc" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+          <ul>
+            <li><b>Employers:</b> a benefit for working parents</li>
+            <li><b>Sponsors:</b> trusted reach to mothers</li>
+            <li><b>Healthcare partners:</b> the helpful answer in a parent's day</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="story rv">
+        <h3>An AI app from idea to the App Store</h3>
+        <p>I wrote the brief, the App Store positioning and keywords, and the launch ads on Instagram, Google and TikTok.</p>
+        <div>
+          <ol class="ltrack">
+            <li>Onboarding<span class="wave" data-n="8" data-seed="62"></span></li>
+            <li>Bloom chat<span class="wave" data-n="8" data-seed="63"></span></li>
+            <li>Milestones<span class="wave" data-n="8" data-seed="64"></span></li>
+            <li>Recipes<span class="wave" data-n="8" data-seed="65"></span></li>
+            <li>Shop<span class="wave" data-n="8" data-seed="66"></span></li>
+          </ol>
+          <p class="lt-ends" aria-hidden="true"><span>idea</span><span>App Store</span></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="plan rv">
+      <h3>My first 30 days</h3>
+      <div class="editor plan-ed" role="group" aria-label="My first 30 days and my numbers, laid out as tracks on a timeline">
+        <div class="ed-body">
+          <div class="row ruler">
+            <div class="lab" aria-hidden="true"></div>
+            <div class="trk">
+              <span class="ticks" aria-hidden="true"><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i><i class="mj"></i><i></i><i></i><i></i><i></i></span>
+              <span class="rl" style="--m:0" aria-hidden="true">00:00</span>
+              <span class="rl mn" style="--m:5" aria-hidden="true">05:00</span>
+              <span class="rl" style="--m:10" aria-hidden="true">10:00</span>
+              <span class="rl mn" style="--m:15" aria-hidden="true">15:00</span>
+              <span class="rl" style="--m:20" aria-hidden="true">20:00</span>
+              <span class="rl mn" style="--m:25" aria-hidden="true">25:00</span>
+              <span class="rl end" style="--m:30" aria-hidden="true">30:00</span>
+            </div>
+          </div>
+          <div class="row lane">
+            <div class="lab"><b>Plan</b><span>4 weeks</span></div>
+            <ol class="trk">
+              <li class="clip"><span class="wk">Week 1</span><span class="cq">Check every listing against one fact sheet</span></li>
+              <li class="clip"><span class="wk">Week 2</span><span class="cq">Write one shared line and send it to every listing</span></li>
+              <li class="clip"><span class="wk">Week 3</span><span class="cq">Put the waitlist line live on costream.ai</span></li>
+              <li class="clip"><span class="wk">Week 4</span><span class="cq">Set the name phrase and start the weekly counts</span></li>
+            </ol>
+          </div>
+          <div class="row lane proof">
+            <div class="lab"><b>Proof</b><span>my numbers</span></div>
+            <ul class="trk">
+              <li class="clip"><b class="pn">70,000+</b><span class="cq">downloads of My Curated Haven</span><span class="wave" data-n="22" data-seed="71"></span></li>
+              <li class="clip"><b class="pn">~$75K</b><span class="cq">brand partnerships in 6 months</span><span class="wave" data-n="22" data-seed="72"></span></li>
+              <li class="clip"><b class="pn">0 → 50K</b><span class="cq">followers grown</span><span class="wave" data-n="22" data-seed="73"></span></li>
+              <li class="clip"><b class="pn">+40%</b><span class="cq">product adoption at Urbanholds</span><span class="wave" data-n="22" data-seed="74"></span></li>
+            </ul>
+          </div>
+          <span class="playhead" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="close" id="reply">
+  <div class="wrap">
+    <h2>One sentence, one next step. If that sounds right, reply.</h2>
+    <p class="lead">Email me or message me on LinkedIn. I'd start with the listing audit in week one.</p>
+    <div class="acts">
+      <a class="btn rec" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Costream%3A%20one%20story%20and%20one%20next%20step"><i aria-hidden="true"></i>Reply by email</a>
+      <a class="btn" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5.9 2.5 2.7V17"/></svg>Message on LinkedIn</a>
+      <a class="btn" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume (PDF)</a>
+    </div>
+    <div class="srcs">
+      <p>Sources, checked 4 December 2026</p>
+      <ul>
+        <li><a href="https://www.costream.ai/" rel="noopener">costream.ai</a>: homepage text, contact email</li>
+        <li><a href="https://www.ycombinator.com/companies/costream" rel="noopener">ycombinator.com</a>: one-liner, S25, San Francisco, team of 8, founders</li>
+        <li><a href="https://www.nexusvp.com/companies/costream" rel="noopener">nexusvp.com</a>: investor description</li>
+        <li><a href="https://truewick.app/yc/s25" rel="noopener">truewick.app</a>: San Francisco, 8 people</li>
+        <li><a href="https://launchmeloud.com/companies/costream" rel="noopener">launchmeloud.com</a>: Los Angeles, team of 2</li>
+        <li><a href="https://bigredai.org/startup/costream" rel="noopener">bigredai.org</a>: status "Stealth"</li>
+        <li><a href="https://startupintros.com/orgs/costream" rel="noopener">startupintros.com</a>: directory listing</li>
+        <li><a href="https://apps.apple.com/us/app/costream/id6478695372" rel="noopener">apps.apple.com</a>: CoStream water-systems app</li>
+      </ul>
+    </div>
+    <p class="fine">Anything marked Concept is a draft I made for this page, not a Costream asset or screen.</p>
+  </div>
+</section>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasG = !!(window.gsap && window.ScrollTrigger);
+
+  var editor = document.getElementById('editor');
+  var body = document.getElementById('edBody');
+  var ph = document.getElementById('ph');
+  var tc = document.getElementById('tc');
+  var lab = body.querySelector('.lab');
+
+  function num(el, prop){ return parseFloat(getComputedStyle(el).getPropertyValue(prop)); }
+  function rng(seed){ seed = seed % 2147483647 || 1; return function(){ seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }; }
+
+  // Waveforms: speech-like bursts, seeded so every load draws the same shapes
+  var bars = [];
+  document.querySelectorAll('.wave').forEach(function(w, wi){
+    var clip = w.closest('.clip');
+    var tracked = clip && body.contains(clip);
+    var s = 0, e = 0;
+    if (tracked){ s = num(clip, '--s'); e = num(clip, '--e'); }
+    var n = +w.dataset.n || Math.max(8, Math.round((e - s) * 5));
+    var r = rng((+w.dataset.seed || wi + 3) * 7919);
+    var frag = document.createDocumentFragment();
+    var phase = r() * 6;
+    for (var i = 0; i < n; i++){
+      var env = .3 + .7 * Math.abs(Math.sin(i * .42 + phase));
+      var h = Math.max(.14, Math.min(1, env * (.5 + .5 * r())));
+      var b = document.createElement('i');
+      b.style.height = Math.round(h * 100) + '%';
+      frag.appendChild(b);
+      if (tracked) bars.push({ el: b, t: s + (i + .5) / n * (e - s), on: null });
+    }
+    w.setAttribute('aria-hidden', 'true');
+    w.appendChild(frag);
+  });
+
+  var stops = [12, 19.5, 25];
+  var fills = [1, 2, 3].map(function(m){ return body.querySelector('.gap[data-m="' + m + '"] .cfill'); });
+  var flags = [].slice.call(body.querySelectorAll('.flag'));
+
+  // Playhead geometry: no sideways scroll, the ruler always fits the editor
+  var LAB = 0, W = 0;
+  function geom(){ LAB = lab.offsetWidth; W = body.offsetWidth - LAB; }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(t){ var m = Math.floor(t + 1e-6), s = Math.round((t - m) * 60); if (s === 60){ m++; s = 0; } return pad(m) + ':' + pad(s); }
+  function render(t){
+    ph.style.transform = 'translateX(' + (t / 30 * W).toFixed(1) + 'px)';
+    for (var i = 0; i < bars.length; i++){
+      var on = bars[i].t <= t;
+      if (on !== bars[i].on){ bars[i].on = on; bars[i].el.classList.toggle('lit', on); }
+    }
+    for (var k = 0; k < stops.length; k++){
+      var hit = t >= stops[k];
+      fills[k].classList.toggle('on', hit);
+      flags[k].classList.toggle('hit', hit);
+    }
+    tc.textContent = fmt(t);
+  }
+
+  body.classList.add('live');
+  geom();
+
+  if (reduce || !hasG){
+    // Final state: playhead parked at the end, every Concept clip printed
+    render(30);
+    window.addEventListener('resize', function(){ geom(); render(30); });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  editor.classList.add('armed');
+
+  var st = { t: 0 };
+  render(0);
+  window.addEventListener('resize', function(){ geom(); render(st.t); });
+
+  // Quiet reveal: lanes arrive one after another
+  var h1 = document.getElementById('h1');
+  gsap.set(h1, { autoAlpha: 0 });
+  gsap.from(body.querySelectorAll('.row'), { autoAlpha: 0, x: -14, duration: .55, ease: 'power2.out', stagger: .08, delay: .2, clearProps: 'transform,opacity,visibility' });
+
+  // Signature: the playhead runs once, stalling on each flatline while its Concept clip prints
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: function(){ render(st.t); } });
+  var prev = 0;
+  stops.forEach(function(m){
+    tl.to(st, { t: m, duration: (m - prev) * .17 });
+    tl.to({}, { duration: 1 });
+    prev = m;
+  });
+  tl.to(st, { t: 30, duration: (30 - prev) * .17 });
+
+  var ready = Promise.race([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise(function(res){ setTimeout(res, 1500); })
+  ]);
+
+  ready.then(function(){
+    var split = SplitText.create(h1, { type: 'words', mask: 'words' });
+    gsap.set(h1, { autoAlpha: 1 });
+    gsap.from(split.words, { yPercent: 110, duration: .9, ease: 'power3.out', stagger: .035 });
+
+    ScrollTrigger.create({
+      trigger: editor,
+      start: 'top 85%',
+      once: true,
+      onEnter: function(){ gsap.delayedCall(.8, function(){ tl.play(); }); }
+    });
+
+    gsap.utils.toArray('.rv').forEach(function(el){
+      gsap.from(el, { autoAlpha: 0, y: 26, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+    });
+    ScrollTrigger.refresh();
+  });
+})();
+</script>
+</body>
+</html>

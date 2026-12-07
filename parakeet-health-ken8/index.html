@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Parakeet Health · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;600;700&family=Roboto+Serif:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --felt:#173530; --felt-2:#1d3f39; --felt-3:#123029; --pad:#edf7f6; --carbon:#c3d7d2; --plum:#4d243d; --sage:#afc8be; --ink:#2e2d2d; --white:#fff;
+  --print:'Barlow Condensed','Arial Narrow',sans-serif; --hand:'Caveat','Comic Sans MS',cursive; --brand:'Hanken Grotesk',system-ui,sans-serif; --serif:'Roboto Serif',Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--felt) var(--noise);color:var(--pad);font:500 19px/1.45 var(--print);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:3px}
+.hand{font-family:var(--hand);font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none}
+
+/* ── slip material ─────────────────────────────── */
+.slip{position:relative;background:var(--pad);color:var(--ink);box-shadow:6px 7px 0 -2px var(--carbon),0 22px 34px -20px rgba(0,0,0,.7)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:-1px;height:7px;background:radial-gradient(circle at 6px 0,var(--felt) 3.1px,transparent 3.6px) 0 0/12px 7px repeat-x;pointer-events:none}
+.pin{position:absolute;z-index:3;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#e3eeea 0 14%,var(--sage) 46%,#7f9a90 100%);box-shadow:0 4px 5px -1px rgba(0,0,0,.5)}
+.band{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:9px;border-bottom:3px double var(--plum);font:700 15px/1 var(--print);letter-spacing:.22em;text-transform:uppercase;color:var(--plum)}
+.fields{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 0 10px}
+.fld{display:flex;align-items:baseline;gap:8px;flex:1 1 auto;border-bottom:1.5px solid var(--plum);padding-bottom:2px;min-width:0}
+.fld small,.lbl{font:600 13px/1 var(--print);letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+.fld .hand{font-size:25px;line-height:1}
+.fld .pt{font:600 19px/1 var(--print);color:var(--ink)}
+.cbrow{display:flex;flex-wrap:wrap;gap:8px 18px;padding:9px 0;border-top:1.5px solid var(--plum);border-bottom:1.5px solid var(--plum)}
+.cb{display:inline-flex;align-items:center;gap:7px;font:600 14px/1 var(--print);letter-spacing:.1em;text-transform:uppercase;color:var(--plum);white-space:nowrap}
+.cb i{position:relative;flex:none;width:16px;height:16px;border:2px solid var(--plum)}
+.cb svg{position:absolute;left:-2px;top:-6px;width:20px;height:20px;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.stamp{display:block;pointer-events:none}
+.stamp svg{width:100%;height:100%;mix-blend-mode:multiply;opacity:.94}
+
+/* ── strip ─────────────────────────────────────── */
+.strip{border-bottom:1.5px dashed rgba(175,200,190,.35)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;min-height:54px;padding-block:9px;font:600 16px/1.2 var(--print);letter-spacing:.08em;text-transform:uppercase}
+.strip .to{display:flex;align-items:center;gap:12px}
+.strip img{width:34px;height:34px;border-radius:7px}
+.strip .from{color:var(--sage)}
+
+/* ── hero board ────────────────────────────────── */
+.hero{padding:34px 0 48px}
+.hero-grid{display:grid;grid-template-columns:220px minmax(0,1fr) 360px;grid-template-areas:"ret main pile" "ret main msgs";grid-template-rows:auto 1fr;gap:20px 36px;align-items:start}
+.h-pic{display:contents}
+.ret{grid-area:ret}.pile{grid-area:pile}.h-main{grid-area:main}.msgs{grid-area:msgs}
+.h-main{display:flex;flex-direction:column;gap:22px}
+.h-main .reply{align-self:flex-end;width:min(360px,100%)}
+
+.h-slip{padding:26px 32px 26px;transform:rotate(-1deg);margin-top:6px}
+.h-slip h1{font:700 clamp(2.3rem,3.75vw,3.1rem)/1.04 var(--hand);color:var(--ink);margin:18px 0 18px;text-wrap:balance}
+.h-slip .sub{font:700 clamp(1.25rem,1.9vw,1.55rem)/1.2 var(--print);color:var(--plum);letter-spacing:.01em;padding-top:14px;border-top:1.5px solid var(--plum)}
+.lede{color:var(--pad);max-width:60ch;font-size:19px;padding:0 4px}
+.lede b{color:var(--white);font-weight:700}
+
+/* returned (left) */
+.ret{display:flex;flex-direction:column;gap:22px;padding-top:12px}
+.rs{padding:16px 14px 12px;transform:rotate(var(--r,0deg))}
+.rs .lbl{display:block;margin-bottom:4px}
+.rs .hand{display:block;font-size:24px;line-height:1.02;padding-right:34px}
+.rs .cb{margin-top:10px}
+.rs .stamp{position:absolute;right:-12px;bottom:-12px;width:54px;height:54px;transform:rotate(-14deg)}
+.ret-stamp{margin-top:6px;padding:12px 12px 11px;border:2.5px solid var(--sage);outline:1.5px solid var(--sage);outline-offset:3px;border-radius:4px;transform:rotate(-2.5deg);font:700 17px/1.15 var(--print);letter-spacing:.06em;text-transform:uppercase;color:var(--sage);text-align:center}
+
+/* pile (right) */
+.pile{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
+.clock{margin:0;display:flex;align-items:center;gap:14px}
+.clock svg{width:112px;height:112px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.clock .hnd{transform-box:view-box;transform-origin:60px 60px}
+.clock figcaption{font:700 30px/1 var(--print);letter-spacing:.04em;color:var(--pad)}
+.clock figcaption small{display:block;margin-top:6px;font:600 15px/1.2 var(--print);letter-spacing:.08em;text-transform:uppercase;color:var(--sage)}
+.ps-list{grid-column:1/-1;list-style:none;margin:0;padding:4px 0 0;display:flex;flex-wrap:wrap;gap:9px 8px}
+.ps{padding:8px 12px 7px;transform:rotate(var(--r));white-space:nowrap}
+.ps::before{display:none}
+.ps .hand{display:block;font-size:21px;line-height:1}
+.ps .sm{display:none}
+
+/* messages (right, under the pile) */
+.msgs{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.msg{padding:12px 16px 10px;transform:rotate(var(--r))}
+.msg .m-head{display:flex;align-items:baseline;gap:8px}
+.msg .m-head .hand{font-size:23px;line-height:1}
+.msg .m-head .t{margin-left:auto;font:600 15px/1 var(--print);color:var(--plum)}
+.msg .m-line{font:600 20px/1.2 var(--print);color:var(--ink);margin:6px 0 8px}
+.msg .cbrow{padding:7px 0 0;border-bottom:0}
+
+/* reply slip */
+.reply{display:block;padding:16px 18px 14px;text-decoration:none;transform:rotate(1.5deg);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.reply:hover{transform:rotate(0deg) translateY(-3px);box-shadow:6px 7px 0 -2px var(--carbon),0 28px 38px -20px rgba(0,0,0,.8)}
+.reply .r-top{display:flex;align-items:baseline;gap:10px}
+.reply .r-top .lbl{font-size:15px}
+.reply .r-top .hand{font-size:32px;line-height:1}
+.reply .cbrow{margin:8px 0 10px}
+.reply .go{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--plum);color:var(--pad);padding:11px 14px;font:700 18px/1 var(--print);letter-spacing:.06em;text-transform:uppercase}
+.reply .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── problem screens ───────────────────────────── */
+section{padding:46px 0}
+.alt{background:var(--felt-3) var(--noise)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin-bottom:44px;max-width:900px}
+.chip{display:grid;place-items:center;min-width:86px;padding:12px 10px 10px;background:var(--pad);color:var(--plum);font:700 22px/1 var(--print);letter-spacing:.03em;transform:rotate(-2deg);box-shadow:4px 5px 0 -1px var(--carbon)}
+.chip small{display:block;margin-top:4px;font:600 12px/1 var(--print);letter-spacing:.16em;text-transform:uppercase}
+h2{font:700 clamp(2rem,3.6vw,3rem)/1.02 var(--print);letter-spacing:.005em;margin-bottom:12px;text-wrap:balance}
+.sec-head p{color:var(--sage);max-width:62ch}
+.sec-head p q{color:var(--pad)}
+.problem{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:start}
+.seen .sec-head{margin-bottom:26px}
+.seen .moves{margin-top:16px}
+.seen h3{font:700 16px/1 var(--print);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:14px}
+.panel{background:var(--white);color:var(--ink);border-radius:6px;overflow:hidden;box-shadow:0 24px 40px -26px rgba(0,0,0,.75)}
+.url{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#e1ecea;border-bottom:1px solid #cddcd8;font:600 16px/1 var(--print);letter-spacing:.03em;color:var(--felt)}
+.url svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cases{width:100%;border-collapse:collapse;font-size:18px}
+.cases th,.cases td{text-align:left;padding:10px 16px;border-bottom:1px solid #e3ecea;vertical-align:top}
+.cases th{font-weight:600}
+.cases td{color:#45514e}
+.cases tr.none th,.cases tr.none td{background:#f7f0f4;color:var(--plum);font-weight:700}
+.src-line{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:16px;color:var(--sage)}
+.src-line a{text-decoration:underline;text-decoration-color:rgba(175,200,190,.5);text-underline-offset:3px}
+.src-line a:hover{color:var(--pad)}
+.src-line svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.crop{position:relative;aspect-ratio:470/116;overflow:hidden;background:#eff7f6;border-bottom:1px solid #e3ecea}
+.crop img{position:absolute;width:272.34%;max-width:none;height:auto;left:-86.17%;top:-234.48%}
+.quote{padding:16px 22px 20px;border-bottom:1px solid #e3ecea}
+.quote .lbl{display:block;margin-bottom:8px}
+.quote q{display:block;font:700 clamp(1.7rem,2.8vw,2.3rem)/1.05 var(--print);color:var(--plum)}
+.panel-note{padding:16px 18px 18px;font-size:18px}
+.panel-note b{color:var(--plum)}
+.panel-note + .panel-note{border-top:1px solid #e3ecea}
+.anon{padding:30px 22px 26px;text-align:center;border-bottom:1px solid #e3ecea}
+.anon .dims{display:flex;justify-content:center;gap:6px;margin-bottom:18px}
+.anon .dims i{width:34px;height:10px;border-radius:2px;background:#d4e2de}
+.anon q{display:block;font:700 clamp(1.7rem,2.8vw,2.3rem)/1.05 var(--print);color:var(--plum)}
+.anon p{margin-top:8px;color:#45514e;font-size:17px}
+
+/* flip slip */
+.flipcol{display:flex;flex-direction:column;gap:18px}
+.flip{position:relative;perspective:2000px;transform:rotate(var(--r,1deg))}
+.card{display:grid;transform-style:preserve-3d;transform-origin:50% 0}
+.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;padding:24px 24px 24px;display:flex;flex-direction:column}
+.face.back{transform:rotateY(0deg)}
+.face.front{transform:rotateY(180deg)}
+.face .stamp{position:absolute;top:-22px;right:-18px;width:112px;height:112px;transform:rotate(-12deg);z-index:4}
+.face .band{padding-right:96px}
+.front .msgbox{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:16px;background:repeating-linear-gradient(to bottom,transparent 0 41px,rgba(77,36,61,.22) 41px 42px)}
+.front .big{font:700 clamp(1.6rem,2.8vw,2.3rem)/1.12 var(--print);color:var(--ink)}
+.front .note{font-size:32px;line-height:1.1;transform:rotate(-1.5deg);transform-origin:left}
+.back-meta{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0 2px;font:600 17px/1.2 var(--print);color:var(--ink)}
+.back-meta .lbl{margin-right:6px}
+.back .cbrow{margin-bottom:18px}
+.moves{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--sage)}
+.moves b{color:var(--pad);font-weight:600}
+.moves svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--sage);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* concept docs (Parakeet's own formats, in their brand type) */
+.doc{position:relative;background:var(--white);color:#1d2b28;border:1px solid #d3e1dd;border-radius:6px;font:400 15px/1.5 var(--brand);overflow:hidden}
+.tag-c{display:inline-flex;align-items:center;font:700 13px/1 var(--print);letter-spacing:.16em;text-transform:uppercase;background:var(--plum);color:var(--pad);padding:6px 9px 5px;border-radius:3px;margin-left:auto}
+.doc-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e1ebe8;font:600 14px/1 var(--brand);color:var(--felt)}
+.doc-top img{width:26px;height:26px;border-radius:5px}
+.doc-top svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.doc-body{padding:20px 20px 18px}
+.doc h4{font:700 26px/1.12 var(--brand);letter-spacing:-.02em;color:var(--felt);margin-bottom:10px}
+.doc h4 em{font:italic 500 1em/1 var(--serif);letter-spacing:-.01em;color:var(--plum)}
+.doc p{color:#40504c}
+.wf{list-style:none;margin:16px 0;padding:0;border-top:1px solid #e1ebe8}
+.wf li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid #e1ebe8}
+.wf b{font-weight:600;color:var(--felt)}
+.pilot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px;padding:14px 16px;background:var(--pad);border-radius:5px}
+.pilot b{font-weight:600;color:var(--felt)}
+.pilot .fill-line{flex:1;min-width:180px;border-bottom:1.5px solid var(--felt);padding:0 4px 2px}
+.pilot .hand{font-size:24px;line-height:1}
+.doc-foot{margin-top:14px;font-size:13px;color:#4d5c58}
+.pr-table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:14px}
+.pr-table th,.pr-table td{padding:9px 6px;border-bottom:1px solid #e1ebe8;text-align:left}
+.pr-table thead th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4d5c58}
+.pr-table td{white-space:nowrap}
+.pr-table tfoot th,.pr-table tfoot td{font-weight:700;color:var(--felt);border-bottom:0;border-top:2px solid var(--felt)}
+.fill{display:inline-block;width:52px;height:1.1em;border-bottom:1.5px solid var(--felt);vertical-align:-3px}
+.fill.w{width:110px}
+.ex{margin-top:16px;padding:14px 16px 12px;border:1px solid #d3e1dd;border-radius:5px;position:relative}
+.ex-head{font-weight:600;color:var(--felt)}
+.ex .hand{display:block;width:max-content;margin:14px 0 2px auto;font-size:26px;line-height:1.1;padding:0 6px;transform:rotate(-3deg);transform-origin:right center}
+.btn-mock{display:inline-flex;margin-top:24px;padding:11px 18px;border-radius:999px;background:var(--felt);color:#fff;font:600 14px/1 var(--brand)}
+.mail-h{margin:0;padding:6px 18px;border-bottom:1px solid #e1ebe8}
+.mail-h div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:6px 0}
+.mail-h div + div{border-top:1px solid #eef3f2}
+.mail-h dt{font-size:13px;color:#4d5c58}
+.mail-h dd{margin:0}
+.mail-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.kpis{list-style:none;margin:2px 0;padding:0;display:grid;gap:8px}
+.kpis li{padding:10px 12px;background:var(--pad);border-radius:5px}
+.kpis b{color:var(--felt)}
+.sig{font-weight:600;color:var(--felt)!important}
+
+/* ── I have done this before ───────────────────── */
+.stories{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.story{padding:28px 28px 24px;transform:rotate(var(--r))}
+.story h3{font:700 30px/1.05 var(--print);color:var(--ink);margin:16px 0 14px}
+.story dl{margin:0;display:grid;gap:10px}
+.story dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline}
+.story dt{font:600 13px/1.2 var(--print);letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+.story dd{margin:0;color:var(--ink);font-size:18px}
+.story .num{font:700 34px/1 var(--print);color:var(--felt)}
+.story .num span{display:block;margin-top:4px;font:600 17px/1.2 var(--print);color:var(--ink)}
+.story .bridge{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--plum);font-weight:600;color:var(--plum);font-size:18px}
+.buyers{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 18px;padding-top:58px}
+.buyers .core{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:8px 16px;background:var(--felt);color:var(--pad);font:700 17px/1 var(--print);letter-spacing:.08em;text-transform:uppercase;border-radius:3px;white-space:nowrap}
+.buyers svg.lines{position:absolute;inset:30px 0 auto 0;width:100%;height:30px;stroke:var(--plum);stroke-width:1.5;fill:none;stroke-dasharray:3 4}
+.buyer{background:var(--white);border:1.5px solid var(--plum);padding:10px 10px 9px;transform:rotate(var(--r))}
+.buyer b{display:block;font:700 14px/1.1 var(--print);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);margin-bottom:5px}
+.buyer .hand{font-size:21px;line-height:1.02}
+.proofs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.proof{padding:22px 18px 18px;transform:rotate(var(--r))}
+.proof b{display:block;font:700 clamp(2.4rem,4vw,3.2rem)/1 var(--print);color:var(--felt);letter-spacing:-.005em}
+.proof span{display:block;margin-top:8px;font-size:18px;line-height:1.25;color:var(--ink);padding-right:30px}
+.proof .stamp{position:absolute;right:-10px;bottom:-14px;width:62px;height:62px;transform:rotate(var(--sr,-10deg))}
+.sec-head p b{color:var(--pad);font-weight:600}
+
+.endgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;margin-top:44px}
+.log{padding:26px 28px 18px;transform:rotate(-.6deg)}
+.log h2{color:var(--ink);font-size:clamp(1.8rem,3vw,2.4rem);margin:14px 0 8px}
+.log ol{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1.5px solid rgba(77,36,61,.35);font-size:19px;color:var(--ink)}
+.log li:last-child{border-bottom:0}
+.log .wk{font:700 15px/1 var(--print);letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+.log li b{font-weight:700;color:var(--felt)}
+.log .cb i{width:18px;height:18px}
+
+.close h2{font-size:clamp(2.2rem,4vw,3.3rem)}
+.close p{color:var(--sage);max-width:42ch;margin-bottom:26px}
+.acts{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 22px;font:700 19px/1 var(--print);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:transform .3s var(--ease),background-color .2s,color .2s}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-pad{background:var(--pad);color:var(--plum);box-shadow:5px 6px 0 -2px var(--carbon)}
+.btn-pad:hover{transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--sage);color:var(--pad)}
+.btn-line:hover{background:var(--sage);color:var(--felt)}
+
+footer{padding:32px 0 44px;border-top:1.5px dashed rgba(175,200,190,.35);font-size:15px;color:var(--sage)}
+footer .note{margin:0 0 14px;max-width:80ch}
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 28px;list-style:none;margin:0;padding:0}
+.src a{color:var(--sage);text-decoration:underline;text-decoration-color:rgba(175,200,190,.4);text-underline-offset:3px}
+.src a:hover{color:var(--pad)}
+
+/* ── responsive ────────────────────────────────── */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:190px minmax(0,1fr) 320px;gap:18px 26px}
+  .rs .hand{font-size:21px}
+}
+@media (min-width:901px){
+  .seen{position:sticky;top:32px}
+}
+@media (max-width:900px){
+  .problem,.stories,.endgrid{grid-template-columns:1fr;gap:36px}
+  .proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .src{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .wrap{width:min(1200px,100% - 32px)}
+  .strip .wrap{min-height:44px;padding-block:6px;font-size:14px}
+  .strip img{width:28px;height:28px}
+  .strip .from{display:none}
+  .hero{padding:12px 0 40px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:none;grid-template-rows:none;gap:14px}
+  .hero-grid>*,.h-pic>*{grid-area:auto}
+  .h-main{display:contents}
+  .h-main .reply{order:8;width:auto}
+  .lede{order:9;margin-top:18px}
+  .h-slip{padding:16px 18px 16px;transform:rotate(-.6deg)}
+  .h-slip .fields,.h-slip .cbrow{display:none}
+  .h-slip h1{font-size:clamp(1.9rem,8.6vw,2.3rem);line-height:1.02;margin:12px 0 12px}
+  .h-slip .sub{font-size:1.1rem;padding-top:10px}
+  .band{font-size:13px}
+  .h-pic{display:grid;grid-template-columns:47% minmax(0,1fr);gap:14px;max-height:214px;align-items:start}
+  .ret{gap:0;padding-top:8px}
+  .rs{padding:10px 10px 9px}
+  .rs:nth-child(n+2){display:none}
+  .rs .lbl{display:none}
+  .rs .hand{font-size:18px;padding-right:12px}
+  .rs .cb{margin-top:8px;font-size:13px}
+  .rs .stamp{width:40px;height:40px;right:-8px;bottom:-10px}
+  .rs .pin{width:14px;height:14px;margin-left:-7px;top:-6px}
+  .ret-stamp{margin-top:12px;padding:7px 6px 6px;font-size:15px;letter-spacing:.03em;outline-offset:2px}
+  .pile{grid-template-columns:1fr;gap:6px;align-content:start}
+  .clock{gap:10px}
+  .clock svg{width:66px;height:66px}
+  .clock figcaption{font-size:22px}
+  .clock figcaption small{font-size:13px;margin-top:3px}
+  .ps-list{gap:5px 6px;padding:2px 0 0}
+  .ps{padding:5px 7px 4px}
+  .ps .hand{font-size:16px}
+  .ps .lg{display:none}
+  .ps .sm{display:inline}
+  .msgs{margin:0;gap:8px}
+  .msg{padding:9px 12px 8px}
+  .msg .m-head,.msg .cbrow{display:none}
+  .msg .m-line{font-size:17px;margin:0}
+  .reply{padding:10px 14px 12px;transform:none}
+  .reply .cbrow{display:none}
+  .reply .r-top .hand{font-size:26px}
+  .reply .go{margin-top:8px;padding:10px 12px;font-size:17px}
+  section{padding:44px 0}
+  .sec-head{gap:16px;margin-bottom:30px}
+  .chip{min-width:66px;font-size:18px;padding:9px 8px 8px}
+  .cases th,.cases td{padding:9px 12px;font-size:16px}
+  .flip,.story{transform:none}
+  .face{padding:20px 16px 18px}
+  .face .stamp{width:84px;height:84px;top:-16px;right:6px}
+  .face .band,.back-meta{padding-right:80px}
+  .wf li{grid-template-columns:1fr;gap:2px}
+  .doc h4{font-size:22px}
+  .doc-body{padding:16px 14px}
+  .pr-table th,.pr-table td{padding:8px 3px;font-size:13px}
+  .fill{width:34px}
+  .fill.w{width:70px}
+  .story{padding:22px 18px 20px}
+  .story dl div{grid-template-columns:1fr;gap:2px}
+  .buyers{grid-template-columns:1fr;padding-top:50px}
+  .buyers svg.lines{display:none}
+  .proofs{gap:20px}
+  .proof{padding:18px 14px 16px}
+  .proof span{font-size:16px;padding-right:18px}
+  .proof .stamp{right:4px;bottom:-12px;width:50px;height:50px}
+  .log{padding:22px 16px 14px}
+  .log li{grid-template-columns:56px minmax(0,1fr);font-size:17px}
+  .log li .cb{display:none}
+}
+@media (max-width:420px){
+  .proofs{grid-template-columns:1fr 1fr;gap:16px}
+  .proof b{font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Parakeet sells against the unreturned call. The page is the pile of "While You Were Out" slips a new-specialty buyer leaves on its site after 5:00 PM; each fix is the same slip with Returned call checked.
+OWN-WORLD: #173530 felt board, #edf7f6 pad, #4d243d plum form rules, #afc8be sage pins and stamp, #2e2d2d ink. Barlow Condensed print, Caveat notes. Concept docs use Hanken Grotesk with Parakeet's Roboto Serif.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="stamp" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="57" fill="#afc8be"/>
+    <circle cx="60" cy="60" r="51" fill="none" stroke="#173530" stroke-width="2"/>
+    <circle cx="60" cy="60" r="29" fill="none" stroke="#173530" stroke-width="1.6"/>
+    <path id="stamp-ring" d="M60 60m-39.5 0a39.5 39.5 0 1 1 79 0a39.5 39.5 0 1 1-79 0" fill="none"/>
+    <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="13.5" fill="#173530"><textPath href="#stamp-ring" textLength="244" lengthAdjust="spacing">RETURNED CALL · RETURNED CALL ·</textPath></text>
+    <path d="M47 61l9 9 18-21" fill="none" stroke="#173530" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path d="M3 11l5 5L18 2"/></symbol>
+</svg>
+
+<div class="strip">
+  <div class="wrap">
+    <span class="to"><img src="assets/logo.webp" alt="Parakeet Health logo" width="180" height="180">For Jung and Eric at Parakeet Health</span>
+    <span class="from">From Bhagyashree Nandoskar · Growth and product marketer · San Francisco</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+
+    <div class="h-main">
+    <div class="h-slip slip">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="band"><span>While you were out</span><span>Parakeet Health</span></div>
+      <div class="fields">
+        <div class="fld"><small>To</small><span class="hand">Jung and Eric</span></div>
+        <div class="fld"><small>From</small><span class="hand">Bhagyashree</span></div>
+        <div class="fld"><small>Time</small><span class="pt">5:00 PM</span></div>
+      </div>
+      <div class="cbrow">
+        <span class="cb"><i></i>Telephoned</span>
+        <span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span>
+        <span class="cb"><i></i>Urgent</span>
+        <span class="cb"><i></i>Returned call</span>
+      </div>
+      <h1 id="h1">I read your site as a behavioral health buyer and left three messages it can't return yet.</h1>
+      <p class="sub">$10M to grow past dermatology. The proof is still dermatology.</p>
+    </div>
+
+    <p class="lede">Your Series A funds the move past dermatology, and a buyer from any of these <b>six specialties</b> hits three dead ends before your demo form.</p>
+
+    <a class="reply slip" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Parakeet%20Health%3A%20returning%20your%20call" aria-label="Call back Bhagyashree: reply by email">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="r-top"><span class="lbl">Call back:</span><span class="hand">Bhagyashree</span></span>
+      <span class="cbrow"><span class="cb"><i></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span></span>
+      <span class="go">Reply by email<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    </div>
+
+    <div class="h-pic">
+      <div class="ret" aria-label="Calls already returned: dermatology">
+        <div class="rs slip" style="--r:-1deg"><span class="pin" aria-hidden="true"></span><span class="lbl">From</span><span class="hand">Schweiger Dermatology Group</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Returned call</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></div>
+        <div class="rs slip" style="--r:1deg"><span class="pin" aria-hidden="true"></span><span class="lbl">From</span><span class="hand">Qualderm Partners</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Returned call</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></div>
+        <div class="rs slip" style="--r:-.5deg"><span class="pin" aria-hidden="true"></span><span class="lbl">From</span><span class="hand">Pacific Coast Dermatology</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Returned call</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></div>
+        <p class="ret-stamp">6 of the nation's 10 largest dermatology groups</p>
+      </div>
+
+      <div class="pile" aria-label="New specialties, waiting after 5:00 PM">
+        <figure class="clock">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" fill="#edf7f6" stroke="#4d243d" stroke-width="4"/>
+            <g stroke="#4d243d" stroke-width="2.4" stroke-linecap="round">
+              <path d="M60 10v9M60 101v9M10 60h9M101 60h9"/>
+              <path d="M85 16.7l-2.5 4.3M103.3 35l-4.3 2.5M103.3 85l-4.3-2.5M85 103.3l-2.5-4.3M35 103.3l2.5-4.3M16.7 85l4.3-2.5M16.7 35l4.3 2.5M35 16.7l2.5 4.3" stroke-width="1.6"/>
+            </g>
+            <line class="hnd hh" x1="60" y1="60" x2="60" y2="32" stroke="#2e2d2d" stroke-width="5" stroke-linecap="round" style="transform:rotate(150deg)"/>
+            <line class="hnd mh" x1="60" y1="66" x2="60" y2="18" stroke="#2e2d2d" stroke-width="3" stroke-linecap="round" style="transform:rotate(0deg)"/>
+            <circle cx="60" cy="60" r="5" fill="#afc8be" stroke="#173530" stroke-width="1.5"/>
+          </svg>
+          <figcaption>5:00 PM<small>New specialties, waiting</small></figcaption>
+        </figure>
+        <ul class="ps-list">
+          <li class="ps slip" style="--r:-3deg"><span class="hand"><span class="lg">Behavioral health</span><span class="sm">Behavioral</span></span></li>
+          <li class="ps slip" style="--r:2.5deg"><span class="hand"><span class="lg">Women's health</span><span class="sm">Women's</span></span></li>
+          <li class="ps slip" style="--r:-2deg"><span class="hand">Eyecare</span></li>
+          <li class="ps slip" style="--r:2deg"><span class="hand"><span class="lg">Physical therapy</span><span class="sm">Phys. therapy</span></span></li>
+          <li class="ps slip" style="--r:-2.5deg"><span class="hand"><span class="lg">Gastroenterology</span><span class="sm">GI</span></span></li>
+          <li class="ps slip" style="--r:3deg"><span class="hand">Radiology</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <ol class="msgs" aria-label="Three messages not yet returned">
+      <li class="msg slip" style="--r:-1.5deg">
+        <div class="m-head"><span class="lbl">From</span><span class="hand">Behavioral health buyer</span><span class="t">5:07 PM</span></div>
+        <p class="m-line">Asked for proof in behavioral health.</p>
+        <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Returned call</span></div>
+      </li>
+      <li class="msg slip" style="--r:1.2deg">
+        <div class="m-head"><span class="lbl">From</span><span class="hand">Eyecare buyer</span><span class="t">5:19 PM</span></div>
+        <p class="m-line">Wants to know the price before booking.</p>
+        <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Returned call</span></div>
+      </li>
+      <li class="msg slip" style="--r:-.6deg">
+        <div class="m-head"><span class="lbl">From</span><span class="hand">GI buyer</span><span class="t">5:42 PM</span></div>
+        <p class="m-line">Has a vendor on the shortlist. Which one are you?</p>
+        <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Returned call</span></div>
+      </li>
+    </ol>
+  </div>
+</header>
+
+<main>
+<!-- ── Screen 2: specialty proof ── -->
+<section id="proof">
+  <div class="wrap">
+    <div class="problem">
+      <div class="seen rise">
+        <div class="sec-head">
+          <span class="chip" aria-hidden="true">5:07<small>PM</small></span>
+          <div>
+            <h2>No proof for a behavioral health buyer</h2>
+            <p>None of your case studies covers behavioral health, women's health, eyecare, physical therapy, GI or radiology.</p>
+          </div>
+        </div>
+        <h3>What your buyers see today</h3>
+        <div class="panel">
+          <div class="url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parakeethealth.com/case-study</div>
+          <table class="cases">
+            <caption class="sr">Case studies on the Parakeet site, by specialty</caption>
+            <tbody>
+              <tr><th scope="row">Schweiger Dermatology Group</th><td>Dermatology</td></tr>
+              <tr><th scope="row">Pacific Coast Dermatology</th><td>Dermatology</td></tr>
+              <tr><th scope="row">Aegis Medical Group</th><td>Primary and value-based care</td></tr>
+              <tr><th scope="row">Genome Medical</th><td>Genetic counseling</td></tr>
+              <tr><th scope="row">"A regional primary care group"</th><td>Unnamed</td></tr>
+              <tr><th scope="row">"A large specialty practice"</th><td>Unnamed</td></tr>
+              <tr class="none"><th scope="row">Behavioral health, eyecare, GI</th><td>No story yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: <a href="https://www.parakeethealth.com/case-study" rel="noopener">parakeethealth.com/case-study</a></p>
+        <p class="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg><span>Number it should move: <b>pipeline from groups outside dermatology</b></span></p>
+      </div>
+
+      <div class="flipcol">
+        <div class="flip" data-flip style="--r:1.2deg">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <div class="face back slip">
+              <span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span>
+              <div class="band"><span>While you were out</span></div>
+              <div class="back-meta"><span><span class="lbl">From</span>Behavioral health buyer</span><span><span class="lbl">Time</span>5:07 PM</span></div>
+              <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Urgent</span><span class="cb"><i><svg class="ret-tick"><use href="#tick"/></svg></i>Returned call</span></div>
+              <div class="doc" data-concept>
+                <div class="doc-top"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy">Parakeet Health · Sales one-pager<span class="tag-c">Concept</span></div>
+                <div class="doc-body">
+                  <h4>Behavioral health intake <em>after 5:00 PM</em></h4>
+                  <p>Patient calls do not stop at 5:00 PM. Parakeet answers, books and follows up by voice, SMS, fax and email, so an evening call becomes a booked intake.</p>
+                  <ul class="wf">
+                    <li><b>After-hours access</b><span>Calls answered after the front desk goes home.</span></li>
+                    <li><b>Scheduling</b><span>Intake booked straight into your EHR.</span></li>
+                    <li><b>No-show recovery</b><span>Missed visits rebooked by phone and SMS.</span></li>
+                  </ul>
+                  <div class="pilot"><b>Behavioral health pilot result</b><span class="fill-line"><span class="hand">first pilot number goes here</span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="face front slip" aria-hidden="true">
+              <div class="band"><span>While you were out</span></div>
+              <div class="fields">
+                <div class="fld"><small>From</small><span class="hand">Behavioral health buyer</span></div>
+                <div class="fld"><small>Time</small><span class="pt">5:07 PM</span></div>
+              </div>
+              <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Urgent</span><span class="cb"><i></i>Returned call</span></div>
+              <div class="msgbox"><span class="lbl">Message</span><p class="big">Asked for proof in behavioral health.</p><p class="hand note">Only found dermatology stories.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Screen 3: pricing ── -->
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="problem">
+      <div class="seen rise">
+        <div class="sec-head">
+          <span class="chip" aria-hidden="true">5:19<small>PM</small></span>
+          <div>
+            <h2>Your edge is a price nobody can see</h2>
+            <p>No page shows what a booked appointment costs, so the price waits for a sales call.</p>
+          </div>
+        </div>
+        <h3>What your buyers see today</h3>
+        <div class="panel">
+          <div class="url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parakeethealth.com</div>
+          <div class="crop"><img src="assets/site.webp" alt="Parakeet Health homepage hero headline" width="1280" height="800" loading="lazy"></div>
+          <div class="quote"><span class="lbl">The line under the hero</span><q>…and gets paid on verified performance.</q></div>
+          <p class="panel-note"><b>/contact:</b> the only next step is "Get in touch" for a custom demo.</p>
+        </div>
+        <p class="src-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Sources: <a href="https://www.parakeethealth.com/" rel="noopener">homepage</a>, <a href="https://www.parakeethealth.com/why-us" rel="noopener">key-difference page</a>, <a href="https://www.parakeethealth.com/contact" rel="noopener">/contact</a></p>
+        <p class="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg><span>Number it should move: <b>form-to-meeting rate</b></span></p>
+      </div>
+
+      <div class="flipcol">
+        <div class="flip" data-flip style="--r:-1deg">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <div class="face back slip">
+              <span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span>
+              <div class="band"><span>While you were out</span></div>
+              <div class="back-meta"><span><span class="lbl">From</span>Eyecare buyer</span><span><span class="lbl">Time</span>5:19 PM</span></div>
+              <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Urgent</span><span class="cb"><i><svg class="ret-tick"><use href="#tick"/></svg></i>Returned call</span></div>
+              <div class="doc" data-concept>
+                <div class="doc-top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parakeethealth.com/pricing<span class="tag-c">Concept</span></div>
+                <div class="doc-body">
+                  <h4>You pay when a patient <em>is booked</em></h4>
+                  <p>No seats. No monthly subscription. Parakeet is paid for booked appointments and resolved interactions.</p>
+                  <div class="ex">
+                    <p class="ex-head">Worked example: one month at a <span class="fill w"></span> group with <span class="fill"></span> locations</p>
+                    <table class="pr-table">
+                      <thead><tr><th scope="col">Item</th><th scope="col">Count</th><th scope="col">Rate</th><th scope="col">Total</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">Appointments booked</th><td><span class="fill"></span></td><td>$<span class="fill"></span></td><td>$<span class="fill"></span></td></tr>
+                        <tr><th scope="row">Resolved interactions</th><td><span class="fill"></span></td><td>$<span class="fill"></span></td><td>$<span class="fill"></span></td></tr>
+                      </tbody>
+                      <tfoot><tr><th scope="row">You pay</th><td colspan="2"></td><td>$<span class="fill"></span></td></tr></tfoot>
+                    </table>
+                    <span class="hand">Parakeet fills in real rates</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="face front slip" aria-hidden="true">
+              <div class="band"><span>While you were out</span></div>
+              <div class="fields">
+                <div class="fld"><small>From</small><span class="hand">Eyecare buyer</span></div>
+                <div class="fld"><small>Time</small><span class="pt">5:19 PM</span></div>
+              </div>
+              <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Urgent</span><span class="cb"><i></i>Returned call</span></div>
+              <div class="msgbox"><span class="lbl">Message</span><p class="big">Wants to know the price before booking.</p><p class="hand note">Won't book a demo to learn it.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Screen 4: comparison ── -->
+<section id="compare">
+  <div class="wrap">
+    <div class="problem">
+      <div class="seen rise">
+        <div class="sec-head">
+          <span class="chip" aria-hidden="true">5:42<small>PM</small></span>
+          <div>
+            <h2>Your comparison hides every rival</h2>
+            <p>Your Qualderm post already names Artera and Assort Health. The comparison page names nobody.</p>
+          </div>
+        </div>
+        <h3>What your buyers see today</h3>
+        <div class="panel">
+          <div class="url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parakeethealth.com/competitive-comparison</div>
+          <div class="anon">
+            <div class="dims" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <q>Competitors are anonymized</q>
+            <p>Six dimensions, scored by vendor type</p>
+          </div>
+          <p class="panel-note"><b>/blog, Qualderm post:</b> names Artera and Assort Health as companies working on AI patient communication.</p>
+        </div>
+        <p class="src-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Sources: <a href="https://www.parakeethealth.com/competitive-comparison" rel="noopener">/competitive-comparison</a>, <a href="https://www.parakeethealth.com/blog/parakeet-health-lands-major-ai-partnership-with-national-dermatology-group-qualderm" rel="noopener">Qualderm post</a></p>
+        <p class="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/></svg><span>Number it should move: <b>competitive win rate</b></span></p>
+      </div>
+
+      <div class="flipcol">
+        <div class="flip" data-flip style="--r:.8deg">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <div class="face back slip">
+              <span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span>
+              <div class="band"><span>While you were out</span></div>
+              <div class="back-meta"><span><span class="lbl">From</span>GI buyer</span><span><span class="lbl">Time</span>5:42 PM</span></div>
+              <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i></i>Urgent</span><span class="cb"><i><svg class="ret-tick"><use href="#tick"/></svg></i>Returned call</span></div>
+              <div class="doc" data-concept>
+                <div class="doc-top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>New message<span class="tag-c">Concept</span></div>
+                <dl class="mail-h">
+                  <div><dt>From</dt><dd>Parakeet Health</dd></div>
+                  <div><dt>To</dt><dd>COO, {Group name}</dd></div>
+                  <div><dt>Subject</dt><dd><b>Shortlisting Artera or Assort Health? Run a 4-week pilot side by side</b></dd></div>
+                </dl>
+                <div class="mail-b">
+                  <p>Hi {First name},</p>
+                  <p>If Artera or Assort Health is on your shortlist, test Parakeet on your own calls before you sign: 4 weeks, side by side, same call types.</p>
+                  <ul class="kpis">
+                    <li><b>2.3x resolution rate</b> versus an established AI voice vendor</li>
+                    <li><b>38% more appointments</b> in a 4-week pilot vs. legacy vendors</li>
+                  </ul>
+                  <p class="sig">{Rep name}, Parakeet Health</p>
+                </div>
+              </div>
+            </div>
+            <div class="face front slip" aria-hidden="true">
+              <div class="band"><span>While you were out</span></div>
+              <div class="fields">
+                <div class="fld"><small>From</small><span class="hand">GI buyer</span></div>
+                <div class="fld"><small>Time</small><span class="pt">5:42 PM</span></div>
+              </div>
+              <div class="cbrow"><span class="cb"><i><svg><use href="#tick"/></svg></i>Telephoned</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Please call</span><span class="cb"><i><svg><use href="#tick"/></svg></i>Urgent</span><span class="cb"><i></i>Returned call</span></div>
+              <div class="msgbox"><span class="lbl">Message</span><p class="big">Has a vendor on the shortlist. Which one are you?</p><p class="hand note">Can't match your table to it.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Screen 5: I have done this before ── -->
+<section id="done" class="alt">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="chip" aria-hidden="true">9:00<small>AM</small></span>
+      <div>
+        <h2>I have done this before</h2>
+        <p><b>Founder of Nibble &amp; Nurture LLC</b>, where I run product marketing and go-to-market. Before that: independent product marketing strategist, digital marketing analyst at Urbanholds, and product development and launch at Shoppers Stop.</p>
+      </div>
+    </div>
+
+    <div class="stories">
+      <article class="story slip rise" style="--r:-.8deg">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="band"><span>One product, three buyers</span></div>
+        <h3>Three pitches for one parenting app</h3>
+        <div class="buyers" aria-label="One product, three buyer pitches">
+          <span class="core">My Curated Haven</span>
+          <svg class="lines" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0V8H50v22M150 8v22M150 8h100v22"/></svg>
+          <div class="buyer" style="--r:-1.5deg"><b>Employers</b><span class="hand">A benefit for working parents</span></div>
+          <div class="buyer" style="--r:1deg"><b>Sponsors</b><span class="hand">Trusted reach to mothers</span></div>
+          <div class="buyer" style="--r:-.5deg"><b>Healthcare partners</b><span class="hand">Their product as the helpful answer</span></div>
+        </div>
+        <p class="bridge">Parakeet needs the same move: one story for a dermatology COO, another for a behavioral health director.</p>
+      </article>
+
+      <ul class="proofs" aria-label="Results">
+      <li class="proof slip rise" style="--r:-1.5deg;--sr:-12deg"><span class="pin" aria-hidden="true"></span><b>~$75K</b><span>brand partnerships in 6 months</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></li>
+      <li class="proof slip rise" style="--r:1deg;--sr:8deg"><span class="pin" aria-hidden="true"></span><b>+30%</b><span>conversion at Urbanholds</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></li>
+      <li class="proof slip rise" style="--r:-.5deg;--sr:-20deg"><span class="pin" aria-hidden="true"></span><b>+40%</b><span>product adoption at Urbanholds</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></li>
+      <li class="proof slip rise" style="--r:1.6deg;--sr:4deg"><span class="pin" aria-hidden="true"></span><b>2.39M</b><span>accounts reached in 30 days</span><span class="stamp" aria-hidden="true"><svg><use href="#stamp"/></svg></span></li>
+      </ul>
+    </div>
+
+    <div class="endgrid">
+      <div class="log slip rise">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="band"><span>Telephone log</span><span>First 30 days</span></div>
+        <h2>My first 30 days</h2>
+        <ol>
+          <li><span class="wk">Week 1</span><span>Interview <b>10</b> ops leaders in behavioral health, eyecare and GI</span><span class="cb"><i></i></span></li>
+          <li><span class="wk">Week 2</span><span>Draft the pricing page with <b>1</b> worked example</span><span class="cb"><i></i></span></li>
+          <li><span class="wk">Week 3</span><span>Ship the named comparison and the <b>4-week</b> pilot email</span><span class="cb"><i></i></span></li>
+          <li><span class="wk">Week 4</span><span>Publish the first specialty proof page with <b>1</b> launch post</span><span class="cb"><i></i></span></li>
+        </ol>
+      </div>
+
+      <div class="close rise" id="reply">
+        <h2>Call back: Bhagyashree</h2>
+        <p>If one of these messages is worth returning, reply to my email or message me on LinkedIn.</p>
+        <div class="acts">
+          <a class="btn btn-pad" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Parakeet%20Health%3A%20returning%20your%20call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.8 1.1-3 2.7-3s2.3 1.1 2.3 2.8V17"/></svg>Message on LinkedIn</a>
+          <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="note">Anything marked Concept is a draft I made for this page, not a Parakeet asset or a real result. Sources read December 2026.</p>
+    <ul class="src">
+      <li><a href="https://www.parakeethealth.com/blog/parakeet-health-raises-10-million-series-a-following-10x-growth-and-rapid-enterprise-adoption" rel="noopener">Series A post: $10M, top dermatology groups, 2.3x</a></li>
+      <li><a href="https://medcitynews.com/2026/10/parakeet-health-secures-10m-for-conversational-agentic-platform/" rel="noopener">MedCity News: the new specialties</a></li>
+      <li><a href="https://www.parakeethealth.com/case-study" rel="noopener">Case studies page</a></li>
+      <li><a href="https://www.parakeethealth.com/blog/parakeet-health-lands-major-ai-partnership-with-national-dermatology-group-qualderm" rel="noopener">Qualderm post: Artera and Assort Health</a></li>
+      <li><a href="https://www.parakeethealth.com/" rel="noopener">Homepage: verified performance, 38% more appointments</a></li>
+      <li><a href="https://www.parakeethealth.com/why-us" rel="noopener">Key-difference page: pay-for-performance</a></li>
+      <li><a href="https://www.parakeethealth.com/contact" rel="noopener">Contact page: "Get in touch"</a></li>
+      <li><a href="https://www.parakeethealth.com/guide/ai-voice-agents-healthcare" rel="noopener">AI voice agents guide: 5:00 PM calls, pricing basis</a></li>
+      <li><a href="https://www.parakeethealth.com/solutions" rel="noopener">Solutions: the five workflows</a></li>
+      <li><a href="https://www.parakeethealth.com/competitive-comparison" rel="noopener">Comparison page: "Competitors are anonymized"</a></li>
+      <li><a href="https://www.parakeethealth.com/about" rel="noopener">About: founders Jung Park and Eric Mao</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return; // final, returned state is the default markup
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* ── Screen 1: the clock sweeps to 5:00, slips drop onto the pile ── */
+  var h1 = document.getElementById('h1');
+  gsap.set(h1, {autoAlpha:0});
+  var hero = gsap.timeline({delay:.2});
+  hero.from('.h-slip', {y:26, autoAlpha:0, duration:.7, ease:'power3.out'}, 0)
+      .from('.rs, .ret-stamp', {y:18, autoAlpha:0, duration:.6, stagger:.1, ease:'power2.out'}, .15)
+      .fromTo('.clock .mh', {rotation:-540}, {rotation:0, duration:1.7, ease:'power2.inOut'}, .1)
+      .fromTo('.clock .hh', {rotation:105}, {rotation:150, duration:1.7, ease:'power2.inOut'}, .1)
+      .from('.ps', {y:-150, autoAlpha:0, duration:.5, stagger:.08, ease:'power2.in'}, .8)
+      .from('.msg', {y:-90, autoAlpha:0, duration:.55, stagger:.16, ease:'back.out(1.5)'}, 1.55)
+      .from('.reply', {y:20, autoAlpha:0, duration:.6, ease:'power3.out'}, 2.1)
+      .from('.lede', {y:16, autoAlpha:0, duration:.6, ease:'power2.out'}, 2.2);
+
+  var written = false;
+  function writeHeadline(){
+    if (written) return; written = true;
+    var split = SplitText.create(h1, {type:'lines'});
+    gsap.set(h1, {autoAlpha:1});
+    gsap.fromTo(split.lines, {clipPath:'inset(-30% 100% -30% -4%)'}, {clipPath:'inset(-30% -4% -30% -4%)', duration:.85, stagger:.2, ease:'power2.inOut', delay:.35,
+      onComplete:function(){ split.lines.forEach(function(l){ l.style.clipPath = 'none'; }); }});
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ writeHeadline(); ScrollTrigger.refresh(); });
+  setTimeout(writeHeadline, 1800);
+
+  /* ── Screens 2 to 4: each slip flips on its pin, the stamp thumps ── */
+  document.querySelectorAll('[data-flip]').forEach(function(flip){
+    var card = flip.querySelector('.card');
+    var stamp = flip.querySelector('.back .stamp');
+    var tick = flip.querySelector('.ret-tick');
+    gsap.set(card, {rotationY:-180});
+    gsap.set(stamp, {scale:2.2, autoAlpha:0, rotation:-40});
+    if (tick) gsap.set(tick, {autoAlpha:0, scale:.4, transformOrigin:'30% 80%'});
+    gsap.timeline({scrollTrigger:{trigger:flip, start:'top 72%', once:true}})
+      .to(flip, {y:-12, duration:.35, ease:'power2.out'})
+      .to(card, {rotationY:0, duration:1.05, ease:'power3.inOut'}, .1)
+      .to(flip, {y:0, duration:.45, ease:'power2.in'}, .75)
+      .to(tick, {autoAlpha:1, scale:1, duration:.25, ease:'back.out(2)'}, 1.1)
+      .to(stamp, {scale:1, autoAlpha:1, rotation:-12, duration:.28, ease:'power4.in'}, 1.3)
+      .fromTo(card, {scale:1}, {scale:.985, duration:.07, yoyo:true, repeat:1, ease:'power1.inOut'}, 1.58);
+  });
+
+  /* ── everything else: quiet fade-ups ── */
+  gsap.utils.toArray('.rise').forEach(function(el){
+    gsap.from(el, {y:24, autoAlpha:0, duration:.8, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+})();
+</script>
+</body>
+</html>

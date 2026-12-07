@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trebellar · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Crimson+Pro:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f9f7f5; --sheet:#f5f2f0; --ink:#420b42; --teal:#00a5a1; --teal-ink:#00706d;
+  --rule:#dddcdd; --rule-2:#eae7e7; --pip:#c6c5c6; --cap:#aaa8aa;
+  --mute:#6b5a6b; --on-dark:#eadfea; --on-dark-2:#cdb8cd;
+  --serif:'Crimson Pro',Georgia,serif; --sans:'Archivo',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --tab-w:46px; --tab-h:112px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--rule-2);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* ── binder sheets ──────────────────────────── */
+.binder{width:min(1100px,100% - 140px);margin:0 auto;padding:28px 0 64px}
+.sheet{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:4px 10px 10px 4px;padding:34px 52px 30px 84px;margin-top:24px;box-shadow:0 1px 0 var(--rule),0 26px 44px -34px rgba(66,11,66,.42)}
+.hole{position:absolute;left:30px;width:18px;height:18px;border-radius:50%;background:var(--rule-2);box-shadow:inset 0 2px 3px rgba(66,11,66,.32),0 1px 0 rgba(255,255,255,.6)}
+.hole:nth-of-type(1){top:96px}.hole:nth-of-type(2){top:calc(50% - 9px)}.hole:nth-of-type(3){bottom:96px}
+
+/* divider tabs */
+.stack{position:absolute;top:0;left:0;width:100%;height:0}
+.divtab{position:absolute;left:100%;top:calc(44px + var(--i) * (var(--tab-h) + 8px));width:var(--tab-w);height:var(--tab-h);overflow:hidden;text-decoration:none;z-index:2}
+.divtab span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;writing-mode:vertical-rl;background:var(--teal);color:var(--ink);border-radius:0 9px 9px 0;font:650 14px/1 var(--sans);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 1px 0 0 rgba(66,11,66,.25)}
+.stack .divtab span{background:var(--sheet);border:1px solid var(--rule);border-left:0;transition:background-color .25s}
+.stack .divtab:first-child span{background:var(--teal);border-color:var(--teal)}
+.stack .divtab:hover span{background:#fff}
+.stack .divtab:first-child:hover span{background:var(--teal)}
+
+/* ── cover ──────────────────────────────────── */
+.cover{background:var(--ink);color:var(--paper);border-color:var(--ink);margin-top:0;display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);grid-template-areas:"label label" "copy map" "copy broker";gap:26px 46px;padding-top:34px;padding-bottom:34px}
+.cover .hole{box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.label{grid-area:label;display:flex;align-items:center;gap:14px;justify-self:start;background:var(--paper);color:var(--ink);padding:9px 18px 9px 10px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--rule)}
+.label img{width:38px;height:38px}
+.label b{display:block;font:600 22px/1 var(--serif)}
+.label span{font:500 14px/1.2 var(--sans);font-stretch:80%;letter-spacing:.03em;color:var(--mute)}
+.copy{grid-area:copy;display:flex;flex-direction:column;gap:24px}
+.cover h1{font:600 clamp(2.3rem,4.2vw,3.45rem)/1.04 var(--serif);letter-spacing:-.012em;text-wrap:balance}
+.cover h1 em{font-style:italic;color:var(--teal)}
+.lede-dark{color:var(--on-dark);font-size:17px;max-width:40ch}
+.issues{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid rgba(249,247,245,.2)}
+.issues a{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid rgba(249,247,245,.2);text-decoration:none;font:500 22px/1.2 var(--serif);transition:color .2s}
+.issues a:hover{color:var(--teal)}
+.issues small{font:600 14px/1 var(--sans);font-stretch:75%;letter-spacing:.1em;color:var(--teal)}
+.issues svg{width:18px;height:18px;color:var(--on-dark-2)}
+
+.map{grid-area:map;position:relative;background:var(--sheet);border-radius:3px;padding:10px;transform:rotate(.5deg);box-shadow:0 18px 30px -18px rgba(0,0,0,.55)}
+.map svg{width:100%;height:auto}
+.mapm{display:none}
+.mapbox{position:relative}
+.pinlabel{position:absolute;transform:translate(14px,-140%);font:600 13px/1 var(--sans);font-stretch:85%;color:var(--ink);background:var(--sheet);padding:4px 6px;border-radius:3px;white-space:nowrap;box-shadow:0 0 0 1px var(--rule)}
+.pinlabel.dest{background:var(--ink);color:var(--paper);box-shadow:none;font-size:14px;padding:6px 8px;transform:translate(22px,-175%)}
+.pinlabel.left{transform:translate(calc(-100% - 14px),-140%)}
+.legend{display:none}
+.quote{position:absolute;left:2%;bottom:3%;width:43%;margin:0;background:#fff;color:var(--ink);padding:22px 16px 14px;border-radius:2px;transform:rotate(-1.6deg);box-shadow:0 10px 20px -12px rgba(66,11,66,.55)}
+.quote::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--teal);box-shadow:inset 0 -2px 0 rgba(66,11,66,.3)}
+.quote p{font:italic 500 16px/1.3 var(--serif)}
+.quote footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font:600 14px/1 var(--sans)}
+.note{background:var(--teal);color:var(--ink);font:600 13px/1 var(--sans);font-stretch:80%;padding:5px 7px;border-radius:3px;transform:rotate(1.5deg)}
+.quote .src-a{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+
+.broker{grid-area:broker;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:6px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;margin:0}
+.spec dt,.spec dd{padding:7px 0;border-bottom:1px solid var(--rule);margin:0}
+.spec dt{font:600 13px/1.5 var(--sans);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:9px}
+.spec dd{font-size:15px}
+.spec dt:last-of-type,.spec dd:last-of-type{border-bottom:0}
+.broker .spec dd b{font:600 19px/1.2 var(--serif)}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:6px;font:600 16px/1 var(--sans);text-decoration:none;transition:transform .3s var(--ease),background-color .2s,color .2s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:var(--ink)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-line-dark{border:1.5px solid rgba(249,247,245,.55);color:var(--paper)}
+.btn-line-dark:hover{background:var(--paper);color:var(--ink)}
+.btn-sm{min-height:40px;font-size:15px}
+
+/* ── tab sheets ─────────────────────────────── */
+.head{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:start;margin-bottom:24px}
+.head h2{font:600 clamp(2rem,3.5vw,2.7rem)/1.06 var(--serif);letter-spacing:-.01em;text-wrap:balance;margin-bottom:10px}
+.head h2 .no{font:600 .5em/1 var(--sans);font-stretch:75%;letter-spacing:.06em;color:var(--teal-ink);vertical-align:.55em;margin-right:12px}
+.head p{max-width:56ch;color:var(--mute);font-size:17px}
+.mini{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:6px}
+.mini figcaption{font:600 13px/1 var(--sans);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:7px 2px 2px}
+figure{margin:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"onsite mock" "score mock";gap:22px 36px;align-items:start}
+.pair > .onsite{grid-area:onsite}.pair > .mock{grid-area:mock}.pair > .score{grid-area:score}
+.onsite h3,.score-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 14px/1.2 var(--sans);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.onsite h3 a,.score-h span{font-weight:500;letter-spacing:.02em;text-transform:none;font-stretch:85%;color:var(--teal-ink)}
+.onsite .spec dd{font-size:16px}
+.slot{border:1.5px dashed var(--cap);border-radius:3px;padding:7px;background:var(--sheet);margin:14px 0 6px}
+.slot .crop{aspect-ratio:1280/410;overflow:hidden;background:#fff}
+.slot img{width:100%;height:auto}
+.slot figcaption{font-size:13px;color:var(--mute);padding:7px 2px 0}
+.boxes{display:inline-flex;gap:4px;vertical-align:-3px;margin-left:8px}
+.boxes i{width:13px;height:17px;border:1.5px solid var(--pip);border-radius:2px}
+
+/* concept mock-ups */
+.mock{position:relative;background:#fff;border:1px solid var(--rule);border-radius:6px;box-shadow:0 20px 34px -26px rgba(66,11,66,.5);color:var(--ink);overflow:hidden}
+.stamp{position:absolute;top:12px;right:12px;z-index:2;background:var(--ink);color:var(--paper);font:650 13px/1 var(--sans);font-stretch:75%;letter-spacing:.16em;text-transform:uppercase;padding:6px 8px;border-radius:3px}
+.ph{background:var(--sheet);border-bottom:1.5px dashed var(--teal);padding:0 3px;color:var(--mute)}
+.bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--sheet);border-bottom:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.bar i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.bar .url{margin-left:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:3px 10px}
+.bar .stamp{position:static;margin-left:auto;flex:none}
+.mini-btn{display:inline-block;background:var(--ink);color:var(--paper);font:600 14px/1 var(--sans);padding:11px 15px;border-radius:5px}
+
+.doc{padding:22px 24px 20px}
+.doc-top{display:flex;align-items:center;gap:9px;font:600 13px/1 var(--sans);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.doc-top img{width:22px;height:22px}
+.doc h4{font:600 28px/1.08 var(--serif);max-width:15ch;margin-bottom:10px}
+.who{font-size:14px;margin-bottom:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-bottom:16px}
+.cols3 div{padding:10px 12px 0 0;font-size:14px;line-height:1.4}
+.cols3 div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.cols3 b{display:block;font:650 13px/1 var(--sans);font-stretch:75%;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:6px}
+.doc blockquote{margin:0 0 16px;font:italic 500 21px/1.25 var(--serif)}
+
+.demo-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;padding:22px 20px 20px}
+.demo-in h4{font:600 26px/1.05 var(--serif);margin:16px 0 14px}
+.logos{font:600 13px/1 var(--sans);font-stretch:80%;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.wordmarks{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 17px/1 var(--sans);letter-spacing:-.01em;color:#5b4a5b;margin-bottom:16px}
+.qslot{border:1.5px dashed var(--teal);border-radius:5px;padding:12px;font:italic 500 17px/1.3 var(--serif)}
+.qslot small{display:block;margin-top:8px;font:500 13px/1.3 var(--sans);font-style:normal}
+.form{background:var(--sheet);border-radius:5px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.form label{display:block;font-size:13px;color:var(--mute)}
+.form label i{display:block;height:28px;margin-top:3px;background:#fff;border:1px solid var(--rule);border-radius:4px}
+.form .mini-btn{text-align:center;margin-top:4px}
+.form small{font-size:13px;color:var(--mute);line-height:1.35}
+
+.land{padding:0 0 20px}
+.land-in{padding:26px 22px 0}
+.land h4{font:600 33px/1.03 var(--serif);max-width:13ch;margin-bottom:12px}
+.land p{font-size:15px;max-width:42ch;color:#4d3a4d;margin-bottom:16px}
+.line18{margin:20px 22px 0;padding-top:12px;border-top:1px solid var(--rule)}
+.line18 svg{width:100%;height:auto}
+.events{display:none}
+
+/* scorecard */
+.score-h b{font-weight:650}
+.score-h a{text-underline-offset:2px}
+.why{list-style:none;margin:0;padding:0}
+.why li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.4}
+.why a{margin-left:6px;color:var(--teal-ink);font-size:13px;text-underline-offset:2px;white-space:nowrap}
+.pips{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:130px}
+.pips i{height:9px;border-radius:2px;background:var(--pip)}
+.pips[data-s="1"] i:nth-child(-n+1),.pips[data-s="2"] i:nth-child(-n+2),.pips[data-s="3"] i:nth-child(-n+3),.pips[data-s="4"] i:nth-child(-n+4),.pips[data-s="5"] i:nth-child(-n+5){background:var(--teal)}
+.watch{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:16px}
+.watch svg{width:22px;height:22px;color:var(--teal-ink);flex:none}
+.watch b{font-weight:650}
+
+/* ── track record ───────────────────────────── */
+.grid{border-top:2px solid var(--ink)}
+.gr{display:grid;grid-template-columns:2.4rem minmax(0,1.7fr) repeat(5,minmax(0,.7fr)) 3.6rem minmax(0,1.5fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.gr.th{font:650 13px/1.2 var(--sans);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gr .rk{font:700 22px/1 var(--sans);font-stretch:75%;color:var(--teal-ink)}
+.gr .mv{font:600 19px/1.15 var(--serif)}
+.gr .tot{font:700 18px/1 var(--sans)}
+.gr .tot small{font-weight:500;font-size:13px;color:var(--mute)}
+.gr .by{font-size:14px;line-height:1.35}
+.gr .by a{color:var(--teal-ink);text-underline-offset:2px}
+.gr .c .pips{max-width:none}
+.gr.first{background:linear-gradient(90deg,rgba(0,165,161,.1),rgba(0,165,161,0) 70%)}
+.sub{font:600 clamp(1.7rem,3vw,2.3rem)/1.08 var(--serif);margin:30px 0 14px;letter-spacing:-.01em}
+.tenants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.listing{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px 20px 8px}
+.listing h3{font:600 22px/1.15 var(--serif);margin-bottom:4px}
+.listing .spec dd{font-size:15px}
+.listing .res{font:700 17px/1.3 var(--sans);color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.strip div{padding:14px 16px 14px 0;font-size:14px;line-height:1.35}
+.strip div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.strip b{display:block;font:700 30px/1 var(--sans);font-stretch:80%;margin-bottom:6px}
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.plan li{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px 0}
+.plan li+li{padding-left:16px;border-left:1px solid var(--rule)}
+.plan small{font:650 14px/1 var(--sans);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.plan span{font-size:16px;line-height:1.4}
+
+/* back cover */
+.back{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.back .hole{box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+.back h2{font:600 clamp(2.1rem,4vw,3.2rem)/1.05 var(--serif);margin-bottom:12px;text-wrap:balance}
+.back > p{color:var(--on-dark);font:500 clamp(2rem,2.6vw,2.2rem)/1.2 var(--serif);max-width:32ch;text-wrap:balance}
+.back .row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 30px}
+.sources{border-top:1px solid rgba(249,247,245,.22);padding-top:16px;font-size:13px;color:var(--on-dark);display:grid;gap:8px}
+.sources ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.sources a{color:var(--on-dark);text-underline-offset:3px;text-decoration-color:rgba(234,223,234,.4)}
+.sources a:hover{color:var(--teal)}
+
+/* plain heading sizes at full laptop width; the scaling sizes take over below */
+.cover h1{font-size:55px}
+.head h2{font-size:43px}
+.back h2{font-size:51px}
+.sub{font-size:37px}
+@media (max-width:1314px){ .cover h1{font-size:clamp(2.3rem,4.2vw,3.45rem)} }
+@media (max-width:1279px){ .back h2{font-size:clamp(2.1rem,4vw,3.2rem)} }
+@media (max-width:1234px){ .head h2{font-size:clamp(2rem,3.5vw,2.7rem)} }
+@media (max-width:1226px){ .sub{font-size:clamp(1.7rem,3vw,2.3rem)} }
+
+@media (max-width:1000px){
+  .binder{width:min(1100px,100% - 110px)}
+  .sheet{padding:36px 32px 32px 64px}
+  .hole{left:20px}
+  .gr{grid-template-columns:2rem minmax(0,1.6fr) repeat(5,minmax(0,.6fr)) 3.4rem}
+  .gr .by{grid-column:2/-1}
+  .gr.th .by{display:none}
+}
+@media (max-width:860px){
+  .cover{grid-template-columns:1fr;grid-template-areas:"label" "h1" "lede" "issues" "broker" "map";gap:18px}
+  .copy{display:contents}
+  .cover h1{grid-area:h1}.lede-dark{grid-area:lede}.issues{grid-area:issues;margin:0}
+  .pair{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"onsite" "mock" "score"}
+  .tenants{grid-template-columns:1fr}
+  .strip,.plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip div:nth-child(3),.plan li:nth-child(3){padding-left:0;border-left:0}
+  .strip div:nth-child(n+3),.plan li:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:760px){
+  .binder{width:calc(100% - 20px);padding-top:10px}
+  .sheet{padding:28px 18px 24px 40px;margin-top:56px}
+  .cover{margin-top:0}
+  .hole{left:13px;width:14px;height:14px}
+  .stack{display:none}
+  .divtab{left:auto;right:14px;top:-36px;width:auto;height:36px}
+  .divtab span{writing-mode:horizontal-tb;padding:0 14px;border-radius:9px 9px 0 0;box-shadow:inset 0 1px 0 rgba(66,11,66,.2)}
+  .head{grid-template-columns:1fr;gap:16px}
+  .mini{display:none}
+  .issues a{font-size:20px;grid-template-columns:1.9rem minmax(0,1fr)}
+  .issues svg,.lg{display:none}
+  .broker{grid-template-columns:1fr}
+  .broker .acts{order:-1}
+  .cover{grid-template-areas:"label" "h1" "lede" "map" "issues" "broker" "quote";gap:10px}
+  .label{gap:8px;padding:6px 8px 6px 6px}
+  .label img{width:30px;height:30px}
+  .map{display:contents}
+  .mapbox{grid-area:map;background:var(--sheet);border-radius:3px;padding:8px;box-shadow:0 18px 30px -18px rgba(0,0,0,.55)}
+  .mapd,.pinlabel{display:none}
+  .mapm{display:block}
+  .quote{grid-area:quote;position:relative;left:auto;bottom:auto;width:auto;margin:0;padding:12px 12px 10px;transform:rotate(-1deg);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:10px}
+  .quote .qlong{display:none}
+  .quote footer{grid-column:1/-1;margin-top:6px}
+  .quote .src-a{grid-row:1;grid-column:2;margin-top:0}
+  .demo-in{grid-template-columns:1fr}
+  .form{display:grid;grid-template-columns:1fr 1fr}
+  .form .mini-btn,.form small{grid-column:1/-1}
+  .cols3{grid-template-columns:1fr}
+  .cols3 div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule);margin-top:10px}
+  .bar .url{max-width:58%}
+  .line18 svg{display:none}
+  .events{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0;padding:0;font-size:14px}
+  .events li{display:flex;align-items:center;gap:7px}
+  .events li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 1.2px var(--ink)}
+  .events li:first-child{flex-basis:100%;font:600 13px/1.2 var(--sans);font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .events li:first-child::before{display:none}
+  .slot .crop{aspect-ratio:620/200}
+  .slot .crop img{width:206.5%;max-width:none;margin:-14.5% 0 0 -4.8%}
+  .gr.th{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:8px 0;letter-spacing:.04em}
+  .gr.th span:nth-child(-n+2),.gr.th span:nth-child(n+8){display:none}
+  .gr{grid-template-columns:2rem minmax(0,1fr) auto;gap:8px 10px;padding:12px 0}
+  .gr .cs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .gr .tot{grid-row:1;grid-column:3}
+  .gr .by{grid-column:1/-1}
+  .plan{grid-template-columns:1fr}
+  .plan li{padding-left:0!important;border-left:0!important;border-top:1px solid var(--rule)}
+  .plan li:first-child{border-top:0}
+  .plan li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;gap:10px;padding-right:0}
+  .back .row .btn{flex:1 1 100%}
+}
+@media (min-width:761px){ .gr .cs{display:contents} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: a broker's tour book for Trebellar's next go-to-market moves. Each divider is one move, scored on Explorer's own criteria renamed for marketing. A grid at the back ranks them.
+OWN-WORLD: binder sheets in Trebellar paper and aubergine, teal divider tabs, ring holes, a dashed photo slot holding only the real homepage capture, a street-grid map with numbered pins, five-segment scorecards, listing spec blocks. Crimson Pro + Archivo with tabular figures.
+MOTION: the tab pull. Each sheet turns on its rings, its divider tab slides out of the right edge, pips fill one by one, the map pin drops. Reduced motion shows every tab open and every score filled.
+-->
+<a class="sr" href="#proof">Skip to the first move</a>
+
+<main class="binder">
+
+<!-- ── 01 Cover ─────────────────────────────────── -->
+<header class="sheet cover" id="cover">
+  <i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i>
+  <nav class="stack" aria-label="Divider tabs">
+    <a class="divtab" href="#cover" style="--i:0"><span>01 Cover</span></a>
+    <a class="divtab" href="#proof" style="--i:1"><span>02 Proof</span></a>
+    <a class="divtab" href="#demo" style="--i:2"><span>03 Demo page</span></a>
+    <a class="divtab" href="#position" style="--i:3"><span>04 Positioning</span></a>
+    <a class="divtab" href="#record" style="--i:4"><span>05 Record</span></a>
+  </nav>
+
+  <div class="label">
+    <img src="assets/logo.webp" alt="Trebellar logo" width="500" height="500">
+    <div><b>Trebellar</b><span>A go-to-market tour book for Diego and Adam</span></div>
+  </div>
+
+  <div class="copy">
+    <h1>I toured five go-to-market sites for Trebellar. <em>Proof</em> is the one I'd lease first.</h1>
+    <p class="lede-dark">Your $18M Series A grows the go-to-market team, and every page ends at Request a demo.<span class="lg"> Here is what buyers pass on the way.</span></p>
+    <ul class="issues">
+      <li><a href="#proof"><small>02</small>Your logos never speak.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#demo"><small>03</small>Your demo page hides the proof.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="#position"><small>04</small><span>Your homepage talks to six buyers<span class="lg"> at once</span>.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </div>
+
+  <figure class="map">
+    <div class="mapbox">
+    <svg class="mapm" viewBox="0 0 300 180" role="img" aria-label="Map: five go-to-market moves, each with a route to one destination pin, Request a demo.">
+      <defs>
+        <pattern id="blocks-p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eae7e7" stroke-width="1"/></pattern>
+        <mask id="routes-p" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="180">
+          <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M36 52H150V100"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M176 40V60H150V100"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M276 92V100H150"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M266 166V128H190V100H150"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M48 164V120H150V100"/>
+          </g>
+        </mask>
+      </defs>
+      <rect width="300" height="180" fill="#f5f2f0"/>
+      <rect width="300" height="180" fill="url(#blocks-p)"/>
+      <path d="M48 0V180M150 0V180M266 0V180M0 52H300M0 100H300" stroke="#dddcdd" stroke-width="5" fill="none"/>
+      <path d="M0 176L300 60" stroke="#eae7e7" stroke-width="9"/>
+      <g mask="url(#routes-p)" fill="none" stroke="#420b42" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round">
+        <path d="M36 52H150V100"/>
+        <path d="M176 40V60H150V100"/>
+        <path d="M276 92V100H150"/>
+        <path d="M266 166V128H190V100H150"/>
+        <path d="M48 164V120H150V100"/>
+      </g>
+      <g font-family="Archivo, sans-serif" font-weight="700" font-size="13.5" text-anchor="middle">
+        <g transform="translate(36 52)"><g class="pin"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">1</text></g></g>
+        <g transform="translate(176 40)"><g class="pin"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">2</text></g></g>
+        <g transform="translate(276 92)"><g class="pin"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">3</text></g></g>
+        <g transform="translate(266 166)"><g class="pin"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">4</text></g></g>
+        <g transform="translate(48 164)"><g class="pin"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">5</text></g></g>
+        <g transform="translate(150 100)"><g class="pin dest"><g transform="scale(.8)"><path d="M0 0C-6-13-18-20-18-34a18 18 0 1 1 36 0C18-20 6-13 0 0Z" fill="#420b42"/><circle cy="-34" r="7" fill="#f9f7f5"/></g></g></g>
+      </g>
+      <g font-family="Archivo, sans-serif" font-weight="600" font-size="13.4" style="font-stretch:85%" fill="#420b42">
+        <g class="pl"><rect x="52" y="18.5" width="85" height="21" rx="3" fill="#f5f2f0" stroke="#dddcdd"/><text x="58" y="33.5">Named story</text></g>
+        <g class="pl"><rect x="190" y="6.5" width="108" height="21" rx="3" fill="#f5f2f0" stroke="#dddcdd"/><text x="196" y="21.5">Demo-page proof</text></g>
+        <g class="pl"><rect x="189" y="58.5" width="73" height="21" rx="3" fill="#f5f2f0" stroke="#dddcdd"/><text x="195" y="73.5">First buyer</text></g>
+        <g class="pl"><rect x="168" y="132.5" width="84" height="21" rx="3" fill="#f5f2f0" stroke="#dddcdd"/><text x="174" y="147.5">Review push</text></g>
+        <g class="pl"><rect x="62" y="130.5" width="99" height="21" rx="3" fill="#f5f2f0" stroke="#dddcdd"/><text x="68" y="145.5">Explorer launch</text></g>
+        <g class="pl"><rect x="19" y="61" width="110" height="24" rx="3" fill="#420b42"/><text x="27" y="77.5" font-size="14.2" fill="#f9f7f5">Request a demo</text></g>
+      </g>
+    </svg>
+    <svg class="mapd" viewBox="0 0 560 460" role="img" aria-label="Map: five go-to-market moves, numbered 1 to 5, each with a route to one destination pin, Request a demo.">
+      <defs>
+        <pattern id="blocks" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#eae7e7" stroke-width="1"/></pattern>
+        <mask id="routes-m" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="460">
+          <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M84 84V196H252"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M336 56H252V196"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M476 140H420V196H252"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M504 308V336H336V252H252V196"/>
+            <path class="rm" pathLength="1" stroke-dasharray="1" d="M392 420V392H280V196H252"/>
+          </g>
+        </mask>
+      </defs>
+      <rect width="560" height="460" fill="#f5f2f0"/>
+      <rect width="560" height="460" fill="url(#blocks)"/>
+      <rect x="448" y="364" width="84" height="70" rx="3" fill="#eae7e7"/>
+      <rect x="140" y="28" width="56" height="56" rx="3" fill="#eae7e7"/>
+      <path d="M84 0V460M252 0V460M420 0V460M0 56H560M0 196H560M0 336H560" stroke="#dddcdd" stroke-width="7" fill="none"/>
+      <path d="M0 448L560 110" stroke="#eae7e7" stroke-width="12"/>
+      <g mask="url(#routes-m)" fill="none" stroke="#420b42" stroke-width="2.2" stroke-dasharray="6 5" stroke-linejoin="round">
+        <path d="M84 84V196H252"/>
+        <path d="M336 56H252V196"/>
+        <path d="M476 140H420V196H252"/>
+        <path d="M504 308V336H336V252H252V196"/>
+        <path d="M392 420V392H280V196H252"/>
+      </g>
+      <g font-family="Archivo, sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+        <g transform="translate(84 84)"><g class="pin"><g class="pz"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">1</text></g></g></g>
+        <g transform="translate(336 56)"><g class="pin"><g class="pz"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">2</text></g></g></g>
+        <g transform="translate(476 140)"><g class="pin"><g class="pz"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">3</text></g></g></g>
+        <g transform="translate(504 308)"><g class="pin"><g class="pz"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">4</text></g></g></g>
+        <g transform="translate(392 420)"><g class="pin"><g class="pz"><path d="M0 0C-4-9-12-14-12-23a12 12 0 1 1 24 0C12-14 4-9 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.5"/><text y="-18.5" fill="#420b42">5</text></g></g></g>
+        <g transform="translate(252 196)"><g class="pin dest"><g class="pz"><path d="M0 0C-6-13-18-20-18-34a18 18 0 1 1 36 0C18-20 6-13 0 0Z" fill="#420b42"/><circle cy="-34" r="7" fill="#f9f7f5"/></g></g></g>
+      </g>
+    </svg>
+    <span class="pinlabel" style="left:15%;top:18.3%">Named story</span>
+    <span class="pinlabel" style="left:60%;top:12.2%">Demo-page proof</span>
+    <span class="pinlabel left" style="left:85%;top:30.4%">First buyer</span>
+    <span class="pinlabel left" style="left:90%;top:67%">Review push</span>
+    <span class="pinlabel" style="left:70%;top:91.3%">Explorer launch</span>
+    <span class="pinlabel dest" style="left:45%;top:42.6%">Request a demo</span>
+    </div>
+    <blockquote class="quote">
+      <p><span class="qlong">Every 1% better decision made with Trebellar saves </span>“$10 million - or more.”</p>
+      <footer>Andrew P. <span class="note">no company, no title</span></footer>
+      <a class="src-a" href="https://trebellar.com" rel="noopener">trebellar.com</a>
+    </blockquote>
+    <ol class="legend">
+      <li><b>D</b>Request a demo</li>
+      <li><b>1</b>Named story</li><li><b>2</b>Demo-page proof</li><li><b>3</b>First buyer</li><li><b>4</b>Review push</li><li><b>5</b>Explorer launch</li>
+    </ol>
+  </figure>
+
+  <div class="broker">
+    <dl class="spec">
+      <dt>Prepared by</dt><dd><b>Bhagyashree Nandoskar</b></dd>
+      <dt>Practice</dt><dd>Growth and product marketing, San Francisco</dd>
+    </dl>
+    <div class="acts">
+      <a class="btn btn-teal" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Trebellar%3A%2030-day%20proof%20sprint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+      <a class="btn btn-line btn-sm" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ── 02 Proof ─────────────────────────────────── -->
+<section class="sheet" id="proof" aria-labelledby="h-proof">
+  <i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i>
+  <a class="divtab" href="#proof" style="--i:1" aria-hidden="true" tabindex="-1"><span>02 Proof</span></a>
+  <div class="head">
+    <div class="fade">
+      <h2 id="h-proof"><span class="no">02</span>Let a customer tell the story.</h2>
+      <p>Four big logos, four quotes signed with initials. A buyer can't forward “Andrew P.” to a CFO.</p>
+    </div>
+    <figure class="mini fade" aria-hidden="true">
+      <svg viewBox="0 0 140 92"><rect width="140" height="92" fill="#f5f2f0"/><g stroke="#eae7e7"><path d="M0 23H140M0 46H140M0 69H140M23 0V92M46 0V92M69 0V92M92 0V92M115 0V92"/></g><path d="M0 46H140M69 0V92" stroke="#dddcdd" stroke-width="5"/><path d="M40 60V46H100" fill="none" stroke="#420b42" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="104" cy="46" r="6" fill="#420b42"/><g transform="translate(40 62)"><g class="pin"><path d="M0 0C-3-7-9-11-9-17a9 9 0 1 1 18 0C9-11 3-7 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.2"/><text y="-13.5" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="10" fill="#420b42">1</text></g></g></svg>
+      <figcaption>Site 1 of 5</figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <div class="onsite fade">
+      <h3>On site today <a href="https://trebellar.com" rel="noopener">trebellar.com</a></h3>
+      <dl class="spec">
+        <dt>Logos</dt><dd>Meta, Uber, Merck, Cohesity</dd>
+        <dt>Quotes</dt><dd>Andrew P., Jeremy K., Mark G., Laura D.</dd>
+        <dt>Company or title</dt><dd>None, on any quote</dd>
+        <dt>Stories</dt><dd>0 of 7 posts on <a href="https://trebellar.com/blog" rel="noopener">/blog</a><span class="boxes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></dd>
+      </dl>
+    </div>
+
+    <div class="mock doc fade" data-concept>
+      <span class="stamp">Concept</span>
+      <div class="doc-top"><img src="assets/logo.webp" alt="" width="500" height="500" loading="lazy">Customer story</div>
+      <h4>How a CRE team prepared its quarterly review</h4>
+      <p class="who"><span class="ph">[Name]</span>, <span class="ph">[Title]</span>, <span class="ph">[Company]</span></p>
+      <div class="cols3">
+        <div><b>Before</b>Occupancy, lease events and headcount in three tools, tied together by a spreadsheet.</div>
+        <div><b>With Trebellar</b><span class="ph">[What changed, in their words]</span></div>
+        <div><b>Result</b><span class="ph">[One number they sign off on]</span></div>
+      </div>
+      <blockquote>“<span class="ph">[Quote from the interview]</span>”</blockquote>
+      <span class="mini-btn">Request a demo</span>
+    </div>
+
+  <div class="score">
+    <h3 class="score-h fade"><b>Score 22 / 25</b><span><a href="#record">All scores in tab 05</a></span></h3>
+    <ul class="why fade">
+      <li>Four big customers named, none of them quoted by name<a href="https://trebellar.com" rel="noopener">trebellar.com</a></li>
+      <li>$18M Series A for go-to-market<a href="https://trebellar.com/blog/trebellar-series-a/" rel="noopener">Series A post</a></li>
+    </ul>
+    <p class="watch fade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Number to watch: <b>sales-cycle length.</b></span></p>
+  </div>
+  </div>
+</section>
+
+<!-- ── 03 Demo page ─────────────────────────────── -->
+<section class="sheet" id="demo" aria-labelledby="h-demo">
+  <i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i>
+  <a class="divtab" href="#demo" style="--i:2" aria-hidden="true" tabindex="-1"><span>03 Demo page</span></a>
+  <div class="head">
+    <div class="fade">
+      <h2 id="h-demo"><span class="no">03</span>Put the proof beside the form.</h2>
+      <p>The demo page is where a buyer commits, and it shows no logo and no quote.</p>
+    </div>
+    <figure class="mini fade" aria-hidden="true">
+      <svg viewBox="0 0 140 92"><rect width="140" height="92" fill="#f5f2f0"/><g stroke="#eae7e7"><path d="M0 23H140M0 46H140M0 69H140M23 0V92M46 0V92M69 0V92M92 0V92M115 0V92"/></g><path d="M0 23H140M92 0V92" stroke="#dddcdd" stroke-width="5"/><path d="M60 23H92V64" fill="none" stroke="#420b42" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="92" cy="68" r="6" fill="#420b42"/><g transform="translate(56 25)"><g class="pin"><path d="M0 0C-3-7-9-11-9-17a9 9 0 1 1 18 0C9-11 3-7 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.2"/><text y="-13.5" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="10" fill="#420b42">2</text></g></g></svg>
+      <figcaption>Site 2 of 5</figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <div class="onsite fade">
+      <h3>On site today <a href="https://trebellar.com/demo" rel="noopener">trebellar.com/demo</a></h3>
+      <dl class="spec">
+        <dt>Headline</dt><dd>Turn Your Portfolio Into Answers</dd>
+        <dt>Asks for</dt><dd>First name, last name, company name, work email</dd>
+        <dt>Reply</dt><dd>“typically within 20 minutes during business days”</dd>
+        <dt>Logos, quotes</dt><dd>None</dd>
+      </dl>
+    </div>
+
+    <div class="mock fade" data-concept>
+      <div class="bar"><i></i><i></i><i></i><span class="url">trebellar.com/demo</span><span class="stamp">Concept</span></div>
+      <div class="demo-in">
+        <div>
+          <h4>Turn Your Portfolio Into Answers</h4>
+          <p class="logos">CRE teams at</p>
+          <div class="wordmarks"><span>Meta</span><span>Uber</span><span>Merck</span><span>Cohesity</span></div>
+          <div class="qslot">“<span class="ph">[One line from the customer story]</span>”<small><span class="ph">[Name]</span>, <span class="ph">[Title]</span>, <span class="ph">[Company]</span></small></div>
+        </div>
+        <div class="form" aria-hidden="true">
+          <label>First name<i></i></label>
+          <label>Last name<i></i></label>
+          <label>Company name<i></i></label>
+          <label>Work email<i></i></label>
+          <span class="mini-btn">Request a demo</span>
+          <small>Replies typically within 20 minutes during business days.</small>
+        </div>
+      </div>
+    </div>
+
+  <div class="score">
+    <h3 class="score-h fade"><b>Score 20 / 25</b><span><a href="#record">All scores in tab 05</a></span></h3>
+    <ul class="why fade">
+      <li>The four logos are already in use on the homepage<a href="https://trebellar.com" rel="noopener">trebellar.com</a></li>
+      <li>Sales already replies in 20 minutes<a href="https://trebellar.com/demo" rel="noopener">/demo</a></li>
+    </ul>
+    <p class="watch fade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Number to watch: <b>demo form completion.</b></span></p>
+  </div>
+  </div>
+</section>
+
+<!-- ── 04 Positioning ───────────────────────────── -->
+<section class="sheet" id="position" aria-labelledby="h-pos">
+  <i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i>
+  <a class="divtab" href="#position" style="--i:3" aria-hidden="true" tabindex="-1"><span>04 Positioning</span></a>
+  <div class="head">
+    <div class="fade">
+      <h2 id="h-pos"><span class="no">04</span>Talk to one buyer first: the Head of CRE.</h2>
+      <p>The headline could fit any software, and the page speaks to six audiences. Your blog already asks the Head of CRE's sharpest question.</p>
+    </div>
+    <figure class="mini fade" aria-hidden="true">
+      <svg viewBox="0 0 140 92"><rect width="140" height="92" fill="#f5f2f0"/><g stroke="#eae7e7"><path d="M0 23H140M0 46H140M0 69H140M23 0V92M46 0V92M69 0V92M92 0V92M115 0V92"/></g><path d="M0 69H140M46 0V92" stroke="#dddcdd" stroke-width="5"/><path d="M112 30V69H46V46" fill="none" stroke="#420b42" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="46" cy="42" r="6" fill="#420b42"/><g transform="translate(112 30)"><g class="pin"><path d="M0 0C-3-7-9-11-9-17a9 9 0 1 1 18 0C9-11 3-7 0 0Z" fill="#00a5a1" stroke="#420b42" stroke-width="1.2"/><text y="-13.5" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="10" fill="#420b42">3</text></g></g></svg>
+      <figcaption>Site 3 of 5</figcaption>
+    </figure>
+  </div>
+
+  <div class="pair">
+    <div class="onsite fade">
+      <h3>On site today <a href="https://trebellar.com" rel="noopener">trebellar.com</a></h3>
+      <figure class="slot">
+        <div class="crop"><img src="assets/site.webp" alt="Trebellar homepage: headline 'Decisions at the pace of your business.' with a Get a Demo button" width="1280" height="800" loading="lazy"></div>
+        <figcaption>Live homepage headline</figcaption>
+      </figure>
+    </div>
+
+    <div class="mock land fade" data-concept>
+      <div class="bar"><i></i><i></i><i></i><span class="url">trebellar.com/cre</span><span class="stamp">Concept</span></div>
+      <div class="land-in">
+        <h4>Know every lease event in the next 18 months.</h4>
+        <p>For Heads of Corporate Real Estate: leases, space, headcount and utilization in one place, so no notice window slips by.</p>
+        <span class="mini-btn">Request a demo</span>
+      </div>
+      <div class="line18">
+        <svg viewBox="0 0 400 70" aria-hidden="true" font-family="Archivo, sans-serif" font-size="13" fill="#6b5a6b">
+          <path d="M6 40H394" stroke="#420b42" stroke-width="1.5"/>
+          <g stroke="#c6c5c6"><path d="M6 34V46M27.6 36V44M49.1 36V44M70.7 36V44M92.2 36V44M113.8 36V44M135.3 36V44M156.9 36V44M178.4 36V44M200 34V46M221.6 36V44M243.1 36V44M264.7 36V44M286.2 36V44M307.8 36V44M329.3 36V44M350.9 36V44M372.4 36V44M394 34V46"/></g>
+          <rect x="92" y="34" width="64" height="12" rx="2" fill="#00a5a1" opacity=".35"/>
+          <circle cx="156.9" cy="40" r="5" fill="#00a5a1" stroke="#420b42" stroke-width="1.2"/>
+          <circle cx="264.7" cy="40" r="5" fill="#00a5a1" stroke="#420b42" stroke-width="1.2"/>
+          <circle cx="350.9" cy="40" r="5" fill="#00a5a1" stroke="#420b42" stroke-width="1.2"/>
+          <text x="124" y="22" text-anchor="middle" fill="#420b42">Notice window</text>
+          <text x="264.7" y="22" text-anchor="middle">Renewal option</text>
+          <text x="350.9" y="22" text-anchor="middle">Expiry</text>
+          <text x="6" y="64">Today</text><text x="394" y="64" text-anchor="end">Month 18</text>
+        </svg>
+        <ol class="events">
+          <li>Today to month 18</li><li>Notice window</li><li>Renewal option</li><li>Expiry</li>
+        </ol>
+      </div>
+    </div>
+
+  <div class="score">
+    <h3 class="score-h fade"><b>Score 19 / 25</b><span><a href="#record">All scores in tab 05</a></span></h3>
+    <ul class="why fade">
+      <li>Six audiences, Head of CRE listed first, no first buyer named<a href="https://trebellar.com" rel="noopener">trebellar.com</a></li>
+      <li>A missed notice window: “the most expensive mistake”<a href="https://trebellar.com/blog/five-questions-portfolio-review/" rel="noopener">Five questions post</a></li>
+    </ul>
+    <p class="watch fade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Number to watch: <b>demo requests from Head of CRE titles.</b></span></p>
+  </div>
+  </div>
+</section>
+
+<!-- ── 05 Track record ──────────────────────────── -->
+<section class="sheet" id="record" aria-labelledby="h-rank">
+  <i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i>
+  <a class="divtab" href="#record" style="--i:4" aria-hidden="true" tabindex="-1"><span>05 Record</span></a>
+  <div class="head" style="grid-template-columns:1fr;margin-bottom:18px">
+    <div class="fade"><h2 id="h-rank"><span class="no">05</span>Five sites, ranked.</h2><p>My scores, 1 to 5 each. 5 is best; for effort and cost, 5 is cheapest.</p></div>
+  </div>
+
+  <div class="grid" role="table" aria-label="Five go-to-market moves, scored out of 25">
+    <div class="gr th" role="row"><span role="columnheader">#</span><span role="columnheader">Move</span><span role="columnheader">Reach</span><span role="columnheader">Effort</span><span role="columnheader">Cost</span><span role="columnheader">Fit</span><span role="columnheader">Timing</span><span role="columnheader">Total</span><span class="by" role="columnheader">Based on</span></div>
+    <div class="gr first fade" role="row">
+      <span class="rk" role="cell">1</span><span class="mv" role="cell">Named customer story</span>
+      <span class="cs"><span class="c" data-l="Reach" role="cell"><span class="pips" data-s="5" role="img" aria-label="Reach 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Effort" role="cell"><span class="pips" data-s="3" role="img" aria-label="Effort 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Cost" role="cell"><span class="pips" data-s="4" role="img" aria-label="Cost 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Fit" role="cell"><span class="pips" data-s="5" role="img" aria-label="Fit 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Timing" role="cell"><span class="pips" data-s="5" role="img" aria-label="Timing 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      <span class="tot" role="cell">22<small>/25</small></span><span class="by" role="cell"><a href="#proof">Tab 02</a></span>
+    </div>
+    <div class="gr fade" role="row">
+      <span class="rk" role="cell">2</span><span class="mv" role="cell">Proof on the demo page</span>
+      <span class="cs"><span class="c" data-l="Reach" role="cell"><span class="pips" data-s="3" role="img" aria-label="Reach 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Effort" role="cell"><span class="pips" data-s="4" role="img" aria-label="Effort 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Cost" role="cell"><span class="pips" data-s="5" role="img" aria-label="Cost 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Fit" role="cell"><span class="pips" data-s="4" role="img" aria-label="Fit 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Timing" role="cell"><span class="pips" data-s="4" role="img" aria-label="Timing 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      <span class="tot" role="cell">20<small>/25</small></span><span class="by" role="cell"><a href="#demo">Tab 03</a></span>
+    </div>
+    <div class="gr fade" role="row">
+      <span class="rk" role="cell">3</span><span class="mv" role="cell">Head of CRE page</span>
+      <span class="cs"><span class="c" data-l="Reach" role="cell"><span class="pips" data-s="4" role="img" aria-label="Reach 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Effort" role="cell"><span class="pips" data-s="3" role="img" aria-label="Effort 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Cost" role="cell"><span class="pips" data-s="4" role="img" aria-label="Cost 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Fit" role="cell"><span class="pips" data-s="4" role="img" aria-label="Fit 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Timing" role="cell"><span class="pips" data-s="4" role="img" aria-label="Timing 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      <span class="tot" role="cell">19<small>/25</small></span><span class="by" role="cell"><a href="#position">Tab 04</a></span>
+    </div>
+    <div class="gr fade" role="row">
+      <span class="rk" role="cell">4</span><span class="mv" role="cell">Review push</span>
+      <span class="cs"><span class="c" data-l="Reach" role="cell"><span class="pips" data-s="3" role="img" aria-label="Reach 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Effort" role="cell"><span class="pips" data-s="4" role="img" aria-label="Effort 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Cost" role="cell"><span class="pips" data-s="5" role="img" aria-label="Cost 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Fit" role="cell"><span class="pips" data-s="2" role="img" aria-label="Fit 2 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Timing" role="cell"><span class="pips" data-s="3" role="img" aria-label="Timing 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      <span class="tot" role="cell">17<small>/25</small></span><span class="by" role="cell">“0 ratings” on <a href="https://slashdot.org/software/comparison/Accruent-Space-Intelligence-vs-Trebellar/" rel="noopener">Slashdot</a></span>
+    </div>
+    <div class="gr fade" role="row">
+      <span class="rk" role="cell">5</span><span class="mv" role="cell">Explorer launch</span>
+      <span class="cs"><span class="c" data-l="Reach" role="cell"><span class="pips" data-s="3" role="img" aria-label="Reach 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Effort" role="cell"><span class="pips" data-s="3" role="img" aria-label="Effort 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Cost" role="cell"><span class="pips" data-s="4" role="img" aria-label="Cost 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Fit" role="cell"><span class="pips" data-s="3" role="img" aria-label="Fit 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="c" data-l="Timing" role="cell"><span class="pips" data-s="3" role="img" aria-label="Timing 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      <span class="tot" role="cell">16<small>/25</small></span><span class="by" role="cell">No customer example in the <a href="https://trebellar.com/blog/introducing-explorer/" rel="noopener">launch post</a></span>
+    </div>
+  </div>
+
+  <h2 class="sub fade">I have done this before.</h2>
+  <div class="tenants">
+    <article class="listing fade">
+      <h3>One product, three business buyers</h3>
+      <dl class="spec">
+        <dt>What I did</dt><dd>Wrote one pitch each for employers, sponsors and healthcare partners of My Curated Haven, and worked the deals.</dd>
+        <dt>Result</dt><dd class="res">~$75K brand partnerships in 6 months</dd>
+      </dl>
+    </article>
+    <article class="listing fade">
+      <h3>A B2B funnel that leaked after signup</h3>
+      <dl class="spec">
+        <dt>What I did</dt><dd>Found where Urbanholds users stalled after signup; rewrote onboarding and lifecycle messages per persona.</dd>
+        <dt>Adoption</dt><dd class="res">+40% product adoption at Urbanholds</dd>
+        <dt>Conversion</dt><dd class="res">+30% conversion at Urbanholds</dd>
+      </dl>
+    </article>
+  </div>
+
+  <div class="strip fade">
+    <div><b>70,000+</b>downloads of My Curated Haven</div>
+    <div><b>~$250K</b>in Amazon affiliate commissions from product picks inside the AI chat</div>
+    <div><b>10+</b>product lines launched at Shoppers Stop</div>
+    <div><b>2.39M</b>accounts reached in 30 days</div>
+  </div>
+
+  <h2 class="sub fade">My first 30 days.</h2>
+  <ol class="plan">
+    <li class="fade"><small>Week 1</small><span>Interview 5 customers about their last quarterly review.</span></li>
+    <li class="fade"><small>Week 2</small><span>Ship 1 customer story with a name, title and company.</span></li>
+    <li class="fade"><small>Week 3</small><span>Put the 4 logos and that named quote on the demo page.</span></li>
+    <li class="fade"><small>Week 4</small><span>Launch the Head of CRE page and ask 10 customers for a review.</span></li>
+  </ol>
+</section>
+
+<!-- ── Back cover ───────────────────────────────── -->
+<footer class="sheet back" id="reply">
+  <i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i><i class="hole" aria-hidden="true"></i>
+  <h2 class="fade">Reply to start the 30-day sprint.</h2>
+  <p class="fade">I would open with tab 02: five customer interviews in week one.</p>
+  <div class="row fade">
+    <a class="btn btn-teal" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Trebellar%3A%2030-day%20proof%20sprint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+      Reply by email
+    </a>
+    <a class="btn btn-line-dark" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+      Message on LinkedIn
+    </a>
+    <a class="btn btn-line-dark" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+      Resume (PDF)
+    </a>
+  </div>
+  <div class="sources">
+    <span>Concept marks my drafts. Scores are my reading of these pages:</span>
+    <ul>
+      <li><a href="https://trebellar.com" rel="noopener">trebellar.com</a></li>
+      <li><a href="https://trebellar.com/blog" rel="noopener">trebellar.com/blog</a></li>
+      <li><a href="https://trebellar.com/demo" rel="noopener">trebellar.com/demo</a></li>
+      <li><a href="https://trebellar.com/company" rel="noopener">trebellar.com/company</a></li>
+      <li><a href="https://trebellar.com/blog/trebellar-series-a/" rel="noopener">Series A post</a></li>
+      <li><a href="https://trebellar.com/blog/introducing-explorer/" rel="noopener">Introducing Explorer</a></li>
+      <li><a href="https://trebellar.com/blog/five-questions-portfolio-review/" rel="noopener">Five questions for a portfolio review</a></li>
+      <li><a href="https://trebellar.com/blog/ontology-not-another-dashboard/" rel="noopener">Ontology, not another dashboard</a></li>
+      <li><a href="https://slashdot.org/software/comparison/Accruent-Space-Intelligence-vs-Trebellar/" rel="noopener">Slashdot comparison</a></li>
+    </ul>
+  </div>
+</footer>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  var narrow = window.matchMedia('(max-width: 760px)').matches;
+  var EMPTY = '#c6c5c6', TEAL = '#00a5a1';
+
+  function filledPips(root){
+    var out = [];
+    root.querySelectorAll('.pips').forEach(function(p){
+      var s = +p.getAttribute('data-s');
+      Array.prototype.slice.call(p.children, 0, s).forEach(function(i){ out.push(i); });
+    });
+    return out;
+  }
+
+  // Cover: headline lines rise, pins drop, routes draw to Request a demo, the quote gets pinned.
+  var cover = document.getElementById('cover');
+  var h1 = cover.querySelector('h1');
+  // Phones get the compact map with its labels drawn in; laptops keep the full map.
+  var map = cover.querySelector(narrow ? '.mapm' : '.mapd');
+  gsap.set(h1, {autoAlpha:0});
+  gsap.timeline({delay:.15})
+    .from(cover.querySelectorAll('.label, .lede-dark, .issues li, .broker'), {y:14, autoAlpha:0, duration:.7, stagger:.07, ease:'power2.out'}, .2)
+    .from(cover.querySelectorAll('.stack .divtab span'), {xPercent:-100, duration:.45, stagger:.07, ease:'power3.out'}, .3)
+    .from(map.querySelectorAll('.pin:not(.dest)'), {y:-34, autoAlpha:0, duration:.7, stagger:.12, ease:'bounce.out'}, .45)
+    .from(map.querySelectorAll('.rm'), {strokeDashoffset:1, duration:.9, stagger:.1, ease:'power2.inOut'}, .8)
+    .from(map.querySelector('.pin.dest'), {y:-44, autoAlpha:0, duration:.8, ease:'bounce.out'}, 1.35)
+    .from(narrow ? map.querySelectorAll('.pl') : cover.querySelectorAll('.pinlabel'), {autoAlpha:0, y:6, duration:.4, stagger:.05}, 1.4)
+    .from(cover.querySelector('.quote'), {y:-24, rotate:5, autoAlpha:0, duration:.8, ease:'back.out(1.6)'}, 1.6);
+
+  var shown = false;
+  function showH1(){
+    if (shown) return; shown = true;
+    gsap.set(h1, {autoAlpha:1});
+    SplitText.create(h1, {type:'lines', mask:'lines', autoSplit:true, onSplit:function(self){
+      return gsap.from(self.lines, {yPercent:105, duration:.9, stagger:.09, ease:'power3.out'});
+    }});
+  }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(showH1); setTimeout(showH1, 1200); }
+  else showH1();
+
+  // The tab pull: the sheet turns on its rings, its divider tab slides out, pips fill one by one, the pin drops.
+  // A sheet already peeking in on load stays flat and plays its pull right away, so it never sits half-turned and empty.
+  gsap.utils.toArray('.sheet:not(.cover)').forEach(function(sheet){
+    var peek = sheet.getBoundingClientRect().top < window.innerHeight;
+    var tl = gsap.timeline({scrollTrigger:{trigger:sheet, start:peek ? 'top bottom' : 'top 82%', once:true}});
+    if (!peek) tl.from(sheet, {rotateY:narrow ? 0 : 7, x:narrow ? 0 : 18, transformPerspective:2200, transformOrigin:'0% 50%', autoAlpha:.25, duration:.85, ease:'power3.out', clearProps:'transform'});
+    var tab = sheet.querySelector('.divtab span');
+    if (tab) tl.from(tab, narrow ? {yPercent:100, duration:.45, ease:'power3.out'} : {xPercent:-100, duration:.5, ease:'power3.out'}, .2);
+    var fades = sheet.querySelectorAll('.fade');
+    if (fades.length) tl.from(fades, {y:16, autoAlpha:0, duration:.65, stagger:.05, ease:'power2.out'}, .3);
+    var pins = sheet.querySelectorAll('.mini .pin');
+    if (pins.length) tl.from(pins, {y:-26, autoAlpha:0, duration:.7, ease:'bounce.out'}, .55);
+    var pips = filledPips(sheet);
+    if (pips.length) {
+      gsap.set(pips, {backgroundColor:EMPTY});
+      tl.to(pips, {backgroundColor:TEAL, duration:.14, stagger:.045, ease:'none', clearProps:'backgroundColor'}, .75);
+    }
+  });
+})();
+</script>
+</body>
+</html>

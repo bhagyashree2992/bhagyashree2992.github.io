@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blue · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;400;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#000002; --deep:#000521; --blue:#0b2edb; --lav:#d4b0f5; --sky:#c0dffc; --mist:#eff3f6;
+  --glass:rgba(239,243,246,.72); --edge:rgba(255,255,255,.9); --ink:#000521; --ink-2:#28325a; --blue-ink:#0a1f9a;
+  --tx:#eff3f6; --dim:#aab6e6; --dim-2:#8f9dd8;
+  --pane:rgba(192,223,252,.06); --line:rgba(192,223,252,.16);
+  --head:'Albert Sans',system-ui,sans-serif; --text:'Onest',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--tx);font:17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:8px}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* wallpaper: blue night */
+.wall{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(200deg,rgba(212,176,245,.07) 0%,rgba(212,176,245,0) 28%),
+  linear-gradient(180deg,#000002 0%,#000521 72%,#041466 100%)}
+
+/* shared materials */
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;color:var(--ink);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.sq{position:relative;display:inline-block;flex:none;width:var(--s,28px);height:var(--s,28px);border-radius:29%;overflow:hidden;background:var(--blue)}
+.sq img{position:absolute;left:50%;top:50%;width:142%;height:142%;max-width:none;transform:translate(-50%,-50%)}
+.bn{display:inline-grid;place-items:center;flex:none;width:var(--s,28px);height:var(--s,28px);border-radius:50%;background:var(--blue);color:#fff;font:700 12px/1 var(--head);letter-spacing:.04em}
+.tag{display:inline-flex;align-items:center;flex:none;height:22px;padding:0 9px;border-radius:999px;font:600 12px/1 var(--text);letter-spacing:.01em;white-space:nowrap}
+.t-urgent{background:var(--lav);color:var(--ink)}
+.t-fyi{background:var(--sky);color:var(--ink)}
+.t-concept{background:var(--ink);color:var(--sky);border:1px solid rgba(192,223,252,.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--text);text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),background-color .2s,border-color .2s}
+.btn svg{width:19px;height:19px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#1f40ea;transform:translateY(-1px)}
+.btn-line{color:var(--tx);border:1.5px solid rgba(192,223,252,.38)}
+.btn-line:hover{border-color:var(--sky)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,2,.74);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(192,223,252,.1)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.who{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--dim)}
+.who b{color:var(--tx);font-weight:600}
+.from{margin-left:auto;font-size:14px;color:var(--dim)}
+.pill{min-height:40px;padding:0 18px;font-size:15px}
+.short{display:none}
+
+/* layout: copy left, phone pinned right */
+.triage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px}
+.phone-col{position:relative}
+.phone-stick{position:sticky;top:76px;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:26px}
+.phone-cap{font-size:13px;color:var(--dim-2);text-align:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"t t" "l l" "u f" "c f";gap:0 24px;padding:48px 0 16px;align-content:start}
+.hero h1{grid-area:t;font:700 clamp(2.15rem,4.3vw,3.55rem)/1.04 var(--head);letter-spacing:-.028em;margin:0 0 18px;text-wrap:balance}
+.lede{grid-area:l;margin:0 0 28px;max-width:54ch;color:var(--dim);font-size:1.05rem}
+.urgent{grid-area:u;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;align-self:start}
+.u-row{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:18px;background:var(--pane);border:1px solid var(--line)}
+.u-ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--lav);color:var(--ink)}
+.u-ic svg{width:17px;height:17px}
+.u-row b{font-weight:600;font-size:16px;line-height:1.25}
+.u-row time{margin-left:auto;padding-left:8px;font-size:13px;color:var(--dim-2);white-space:nowrap}
+.cta{grid-area:c;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-self:start}
+.fyi-wrap{grid-area:f;position:relative;padding-bottom:16px;align-self:start}
+.ghost{position:absolute;left:5%;right:5%;bottom:8px;height:40px;border-radius:0 0 22px 22px;background:rgba(239,243,246,.32);border:1px solid rgba(255,255,255,.4);border-top:0}
+.ghost.g2{left:10%;right:10%;bottom:0;background:rgba(239,243,246,.15)}
+.fyi{position:relative;padding:14px 16px 16px}
+.meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.meta b{color:var(--ink);font-weight:600}
+.meta .push{margin-left:auto}
+.fyi h3{font:700 17px/1.3 var(--head);margin:10px 0 10px}
+.fyi ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.fyi li{font-size:14px;line-height:1.35;color:var(--ink-2);padding-top:9px;border-top:1px solid rgba(0,5,33,.1)}
+.fyi li b{display:block;font:700 22px/1.1 var(--head);color:var(--ink);margin-bottom:2px}
+.mini{display:none}
+
+/* phone */
+.phone{position:relative;width:340px;height:760px;margin:0;border-radius:56px;padding:9px;background:linear-gradient(155deg,#2a3fd9 0%,#0a1460 22%,#000521 55%,#140d44 82%,#6a56a6 100%);box-shadow:0 50px 90px -40px rgba(0,0,0,.95),inset 0 0 0 1px rgba(192,223,252,.42);transform-origin:50% 0}
+.phone::before,.phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:0 3px 3px 0;background:#1d2a8a}
+.phone::before{top:150px;height:64px}
+.phone::after{top:230px;height:40px}
+.screen{position:relative;height:100%;border-radius:47px;overflow:hidden;padding:50px 13px 14px;background:
+  linear-gradient(180deg,#000002 0%,#000521 50%,#140d44 74%,#0a26b8 100%)}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;justify-content:center;width:236px;height:36px;padding:0 26px 0 14px;border-radius:20px;background:#000002;box-shadow:inset 0 0 0 1px rgba(192,223,252,.1);overflow:hidden;clip-path:inset(2px 66px round 16px)}
+.island{transition:clip-path .45s var(--ease)}
+.island.open{clip-path:inset(0 0 round 20px)}
+.isl-t{opacity:0;transition:opacity .25s}
+.island.open .isl-t{opacity:1;transition-delay:.2s}
+.island::after{content:"";position:absolute;right:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#4a68ff,#0b1a8a 70%);transform:translateX(-66px);transition:transform .45s var(--ease)}
+.island.open::after{transform:none}
+.isl-t{font:600 12.5px/1 var(--text);color:var(--sky);white-space:nowrap}
+.lock{text-align:center;color:var(--mist);margin-bottom:12px}
+.clock{font:200 64px/1 var(--head);letter-spacing:-.03em;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.batch{font:500 13.5px/1.35 var(--text);color:#dfe6ff;max-width:250px;margin:0 auto}
+.stack-h{display:flex;align-items:center;gap:8px;margin:0 4px 7px;font:600 13px/1 var(--text);color:var(--mist)}
+.count{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:999px;background:var(--lav);color:var(--ink);font:600 12px/1 var(--text)}
+.alert{padding:9px 12px;margin-bottom:7px}
+.a-meta{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1;color:var(--ink-2)}
+.a-meta b{font-weight:600;color:var(--ink)}
+.a-meta time{margin-left:auto}
+.a-meta .tag{height:18px;font-size:12px;padding:0 8px}
+.b-fyi,.t2{display:none}
+.alert.is-fyi .b-urgent{display:none}
+.alert.is-fyi .b-fyi{display:inline-flex}
+.alert.ok .t1{display:none}
+.alert.ok .t2{display:inline}
+.a-title{font:700 15.5px/1.25 var(--head);margin:5px 0 0;color:var(--ink)}
+.reply{display:flex;align-items:center;gap:7px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(0,5,33,.14);font-size:12.5px;line-height:1.3;color:var(--ink);overflow:hidden}
+.reply>svg{flex:none;width:14px;height:14px;color:var(--ink-2)}
+.reply .rt{flex:1;min-width:0;font-weight:500}
+.approve{position:relative;flex:none;display:inline-grid;place-items:center;height:24px;padding:0 11px;border-radius:999px;overflow:hidden;border:1.5px solid var(--blue);font:600 12px/1 var(--text);color:var(--blue-ink)}
+/* The fill carries its own white copy of the label, so the word reads on both sides of the fill edge */
+.approve .fill{position:absolute;inset:0;display:grid;place-items:center;background:var(--blue);color:#fff}
+.phone .glass{background:rgba(239,243,246,.93);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+/* A swiped card slides out; the cards below move up by its height (transform only) */
+.armed .feed{transform:translateY(calc(var(--lift,0px) * -1));transition:transform .45s var(--ease) .3s}
+.armed .alert{transition:transform .5s var(--ease),opacity .4s}
+.armed .alert.gone{transform:translateX(115%);opacity:0}
+.armed .approve .fill{clip-path:inset(0 100% 0 0);transition:clip-path .7s ease .45s}
+.armed .alert.ok .approve .fill{clip-path:inset(0)}
+.ghosted{position:relative;padding-bottom:12px}
+.armed .ghosted{transition:transform .45s var(--ease)}
+.ghosted .ghost{height:30px;bottom:6px}
+.ghosted .ghost.g2{bottom:0}
+.group{position:relative;z-index:1;margin:0;padding:2px 12px;list-style:none}
+.step{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:13.5px;line-height:1.2;color:var(--ink);border-top:1px solid rgba(0,5,33,.1)}
+.step:first-child{border-top:0}
+.sn{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:7px;background:rgba(0,5,33,.09);font:700 12px/1 var(--head);transition:background-color .4s}
+.sn svg{display:none;width:13px;height:13px}
+.step.alerted .sn{background:var(--lav)}
+.step.done .sn{background:var(--blue);color:#fff}
+.step.done .sn b{display:none}
+.step.done .sn svg{display:block}
+.step time{margin-left:auto;font-size:12px;color:var(--ink-2)}
+.step .sw{display:none}
+.step.switched .sn{background:var(--blue);color:#fff}
+.step.switched .sw{display:inline-flex;height:20px;margin-left:auto;background:var(--blue);color:#fff}
+.step.switched time{display:none}
+
+/* problem sections */
+.issue{padding:80px 0 0}
+.i-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:22px}
+.i-num{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--lav);color:var(--ink);font:700 22px/1 var(--head);transition:background-color .6s}
+.issue.ok .i-num{background:var(--sky)}
+h2{font:700 clamp(1.6rem,2.7vw,2.25rem)/1.12 var(--head);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.i-head p{color:var(--dim);max-width:60ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.pair h3{font:600 15px/1.25 var(--head);color:var(--sky);margin:0 0 12px}
+.ev{margin:0 0 10px;padding:12px 15px;border-radius:18px;background:var(--pane);border:1px solid var(--line)}
+.ev p{margin:0 0 5px;font:500 15.5px/1.42 var(--text);color:var(--tx)}
+.ev cite,.ev figcaption{display:block;font-style:normal;font-size:13px;line-height:1.4;color:var(--dim-2)}
+.ev a,.src a{color:var(--sky);text-underline-offset:3px;text-decoration-color:rgba(192,223,252,.4)}
+.ev a:hover,.src a:hover{text-decoration-color:var(--sky)}
+.shot{padding:8px 8px 11px}
+.shot-crop{position:relative;height:170px;overflow:hidden;border-radius:12px;margin-bottom:9px;background:#000}
+.shot-crop img{position:absolute;width:200%;max-width:none;height:auto;left:-18px;top:-150px}
+.shot figcaption{padding:0 7px}
+.dead{display:flex;gap:10px;align-items:flex-start}
+.dead svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--lav)}
+.cl{margin:2px 0 8px;padding:0;list-style:none;display:grid;gap:4px}
+.cl li{display:flex;gap:9px;align-items:baseline;font-size:15px;line-height:1.35}
+.cl li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--lav);transform:translateY(-1px)}
+.move{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--pane);border:1px solid var(--line);font-size:15.5px;color:var(--dim)}
+.move b{color:var(--tx);font-weight:600}
+.mi{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);color:var(--ink)}
+.mi svg{width:16px;height:16px}
+
+/* concept: landing hero */
+.landing{border-radius:18px;overflow:hidden;border:1px solid rgba(192,223,252,.26);background:#000002}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#070c2c;border-bottom:1px solid rgba(192,223,252,.12)}
+.url{flex:1;display:flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:8px;background:rgba(192,223,252,.08);font-size:12.5px;color:var(--dim)}
+.url svg{width:12px;height:12px}
+.l-body{padding:20px 20px 18px;background:linear-gradient(180deg,#000002 0%,#000521 55%,#0a26b8 130%)}
+.l-logo{display:flex;align-items:center;gap:8px;font:600 15px/1 var(--head);color:var(--mist);margin-bottom:16px}
+.l-h{font:700 28px/1.06 var(--head);letter-spacing:-.022em;margin:0 0 10px;color:#fff;text-wrap:balance}
+.l-s{font-size:14px;line-height:1.45;color:#c9d3f5;margin:0 0 16px}
+.l-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.l-b{display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:999px;font:600 13.5px/1 var(--text)}
+.l-b1{background:var(--blue);color:#fff}
+.l-b2{border:1.5px solid rgba(192,223,252,.45);color:var(--mist)}
+.l-n{font-size:12.5px;line-height:1.4;color:var(--dim)}
+.ycline{display:flex;align-items:center;gap:11px;margin-top:10px;padding:11px 13px}
+.ycline div{min-width:0;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.ycline div b{display:block;font:700 15px/1.25 var(--head);color:var(--ink)}
+.ycline .tag{margin-left:auto}
+
+/* concept: instagram carousel */
+.ig{border-radius:20px;overflow:hidden;background:#fff;color:#0d1024;border:1px solid rgba(255,255,255,.7)}
+.ig-top{display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:14px}
+.ig-top b{font-weight:600}
+.ig-top .tag{margin-left:auto}
+.ig-track{display:grid;grid-template-columns:80% 80%;gap:6px;overflow:hidden}
+.slide{position:relative;aspect-ratio:1/1;padding:20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.s1{background:linear-gradient(160deg,#0b2edb 0%,#04126e 55%,#000521 100%);color:#fff}
+.s-k{font:600 13px/1.2 var(--text);color:var(--sky)}
+.s-q{font:700 25px/1.12 var(--head);letter-spacing:-.02em;margin:auto 0 10px}
+.s-sub{font-size:14px;color:#d8e1ff}
+.s-sw{display:flex;align-items:center;gap:6px;margin-top:14px;font:600 12.5px/1 var(--text);color:var(--sky)}
+.s-sw svg{width:14px;height:14px}
+.s2{background:var(--lav);color:var(--ink)}
+.ph{align-self:flex-start;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1.5px dashed var(--ink);font:600 12px/1 var(--text)}
+.s2 .s-q{font-size:19px;font-weight:600}
+.s2 span:last-child{font-size:13px;color:var(--ink-2)}
+.ig-acts{display:flex;align-items:center;gap:14px;padding:10px 12px 4px}
+.ig-acts svg{width:23px;height:23px}
+.dots{display:flex;gap:4px;margin:0 auto;transform:translateX(-30px)}
+.dots i{width:6px;height:6px;border-radius:50%;background:#c5cbe0}
+.dots i:first-child{background:var(--blue)}
+.ig-cap{padding:4px 12px 13px;font-size:14px;line-height:1.42}
+.kw{display:inline-block;padding:0 6px;border-radius:6px;background:var(--blue);color:#fff;font-weight:600}
+
+/* evidence: price block, redrawn */
+.price .pb{position:relative;padding:16px;margin-bottom:9px;border-radius:14px;background:#000002;border:1px solid rgba(192,223,252,.14)}
+.pb-k{display:block;font-size:13px;color:var(--dim)}
+.pb b{display:block;font:700 34px/1.1 var(--head);letter-spacing:-.02em;margin:4px 0 2px}
+.pb-s{display:block;font-size:14px;color:#c9d3f5;margin-bottom:12px}
+.pb-btn{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--mist);color:var(--ink);font:600 13.5px/1 var(--text)}
+.pb-empty{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:14px;border:1.5px dashed rgba(212,176,245,.6);border-radius:12px;font-size:14px;color:var(--lav);text-align:center;padding:8px}
+
+/* concept: switch checker */
+.checker{border-radius:26px;padding:13px;border:1px solid rgba(192,223,252,.22);background:
+  linear-gradient(170deg,#140d44 0%,#000002 30%,#000521 65%,#0a26b8 125%)}
+.ck-top{display:flex;align-items:center;gap:9px;margin:3px 4px 12px;font:700 17px/1 var(--head);color:var(--mist)}
+.ck-top .tag{margin-left:auto}
+.ck-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ck{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;font-size:14px;font-weight:500;line-height:1.25}
+.ck .tag{margin-left:auto}
+.ci{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:7px}
+.ci svg{width:13px;height:13px}
+.ck.ok .ci{background:var(--blue);color:#fff}
+.ck.warn .ci{background:var(--lav);color:var(--ink)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pick div{padding:10px 11px;border-radius:16px;font-size:13px;line-height:1.38;color:var(--ink-2)}
+.pick b{display:block;color:var(--ink);font:700 14px/1.25 var(--head);margin-bottom:3px}
+.ck-btn{display:flex;align-items:center;justify-content:center;height:42px;margin-top:9px;border-radius:999px;background:var(--blue);color:#fff;font:600 14.5px/1 var(--text)}
+
+/* section 4: done before */
+.done-sec{padding:88px 0 32px}
+.d-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:24px}
+.d-head .i-num{background:var(--sky)}
+.d-head .i-num svg{width:24px;height:24px}
+.d-head p{color:var(--dim);max-width:62ch}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.story{padding:22px 22px 20px;border-radius:22px;background:var(--pane);border:1px solid var(--line);display:flex;flex-direction:column}
+.story h3{font:700 21px/1.2 var(--head);letter-spacing:-.01em;margin:0 0 10px}
+.st-p{font-size:15.5px;line-height:1.5;color:var(--dim);margin-bottom:6px}
+.st-p b{color:var(--tx);font-weight:600}
+.st-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;font-size:15px;color:var(--dim)}
+.st-num b{font:700 34px/1 var(--head);letter-spacing:-.02em;color:var(--tx)}
+.bridge{display:flex;gap:10px;align-items:flex-start;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--tx)}
+.bridge svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--sky)}
+.story .vis{margin:12px 0 14px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.tl::before{content:"";position:absolute;left:8%;right:8%;top:8px;height:2px;background:linear-gradient(90deg,var(--sky),var(--blue))}
+.tl li{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;line-height:1.2;color:var(--dim);text-align:center}
+.tl li::before{content:"";box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:2px solid var(--sky);background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000521' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tl li:last-child::before{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tl li:last-child{color:var(--tx);font-weight:600}
+.fun{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.fun li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px}
+.fun li b{font:700 16px/1 var(--head);color:var(--tx);text-align:right}
+.fun li span{position:relative;display:block;padding:5px 9px;border-radius:8px;line-height:1.2;background:rgba(192,223,252,.05)}
+.fun li span::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:8px;background:rgba(11,46,219,.6)}
+.fun li span i{position:relative;font-style:normal;color:var(--tx)}
+.fun li:last-child span::before{background:var(--blue)}
+.strip{list-style:none;margin:20px 0 0;padding:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.strip li{padding:12px 14px;font-size:14px;line-height:1.35;color:var(--ink-2);border-radius:16px;background:rgba(255,255,255,.35)}
+.strip li b{display:block;font:700 27px/1.05 var(--head);letter-spacing:-.015em;color:var(--ink);margin-bottom:3px}
+.endgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.plan h3{font:700 21px/1.2 var(--head);margin:4px 0 12px}
+.plan ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.plan li{padding:10px 13px}
+.plan li p{font-size:15px;line-height:1.38;color:var(--ink);margin-top:5px}
+.close{padding:20px 22px 22px}
+.close h2{margin:12px 0 8px;color:var(--ink)}
+.close p{color:var(--ink-2);margin-bottom:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.close .btn{min-height:46px;padding:0 18px;font-size:15px}
+.btn-ghost{color:var(--blue-ink);border:1.5px solid var(--blue)}
+.btn-ghost:hover{background:rgba(11,46,219,.08)}
+footer{padding:24px 0 56px}
+.note{font-size:14px;color:var(--dim);margin-bottom:14px;max-width:80ch}
+.src{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;font-size:13px;line-height:1.45;color:var(--dim-2)}
+
+/* mini lock card, narrow screens only */
+.mini{border-radius:26px;padding:12px;border:1px solid rgba(192,223,252,.22);background:
+  linear-gradient(170deg,#140d44 0%,#000002 30%,#000521 65%,#0a26b8 135%)}
+.mini-top{display:flex;align-items:center;gap:10px;margin:0 2px 10px;font:500 13.5px/1.3 var(--text);color:#dfe6ff}
+.mini li em{display:block;font:600 13px/1.2 var(--text);font-style:normal;color:var(--ink-2)}
+.mini ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini li{display:flex;align-items:center;gap:7px;min-height:50px;padding:6px 8px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);color:var(--ink);font-size:13px;line-height:1.15;font-weight:500}
+.mini li b{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;background:rgba(0,5,33,.09);font:700 12px/1 var(--head)}
+.mini li.u b{background:var(--lav)}
+.mini li.u{box-shadow:inset 0 0 0 2px var(--lav)}
+
+/* tablet and phone */
+@media (max-width:1079px){
+  .triage{grid-template-columns:1fr;gap:0}
+  .phone-col{display:none}
+  .hero{grid-template-columns:1fr;grid-template-areas:"t" "m" "u" "c" "l" "f";padding-top:28px}
+  .mini{display:block;grid-area:m;margin:0 0 16px;max-width:560px}
+  .lede{margin:34px 0 18px}
+  .fyi-wrap{max-width:460px}
+  .urgent,.cta{max-width:560px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .full,.from{display:none}
+  .short{display:inline}
+  .top .wrap{min-height:56px}
+  .pill{margin-left:auto;min-height:38px;padding:0 15px}
+  .hero{padding:20px 0 12px}
+  .hero h1{font-size:2.05rem;margin-bottom:16px}
+  .u-row{padding:9px 12px 9px 9px}
+  .u-row b{font-size:15.5px}
+  .u-row time{display:none}
+  .cta .btn-line{display:none}
+  .cta .btn{width:100%}
+  .issue{padding-top:64px}
+  .i-head{gap:14px}
+  .i-num{width:44px;height:44px;border-radius:14px;font-size:19px}
+  .pair{grid-template-columns:1fr;gap:18px}
+  .move{border-radius:18px}
+  .done-sec{padding-top:72px}
+  .stories,.endgrid{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .src{grid-template-columns:1fr}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+  .fun{gap:10px}
+  .fun li{grid-template-columns:3.4rem minmax(0,1fr)}
+  .fun li span{display:flex;flex-direction:column-reverse;gap:5px;padding:0;border-radius:4px;background:linear-gradient(rgba(192,223,252,.08),rgba(192,223,252,.08)) left bottom/100% 8px no-repeat}
+  .fun li span::before{position:static;height:8px;border-radius:4px}
+  .fun li span i{line-height:1.25}
+  .tl::before{display:none}
+  .pick{grid-template-columns:1fr}
+  .close .btn{flex:1 1 100%}
+  .mini ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini li{min-height:40px;padding:5px 8px}
+  .mini li em{line-height:1.1}
+}
+@media (min-width:1080px) and (max-height:880px){ .phone{transform:scale(.9)} }
+@media (min-width:1080px) and (max-height:800px){ .phone{transform:scale(.82)} .phone-stick{padding-top:18px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Blue sells triage, so this page triages Blue's path to a sale: six steps on a lock screen, three urgent alerts, a drafted reply for each, waiting for Approve.
+OWN-WORLD: blue night wallpaper (#000002 to #000521, #0b2edb glow, #d4b0f5 haze); frosted #eff3f6 glass at 72% with a white edge and 22px corners; Approve #0b2edb, urgent #d4b0f5, FYI #c0dffc; Albert Sans 200/700 and Onest; Dynamic Island pill, grouped stacks with ghost cards, Blue's own squircle icon.
+MOTION: phone pinned (CSS sticky) beside the three problem sections; each section opens the island, folds its urgent alert to FYI, opens the drafted reply, fills Approve and swipes the card away; the badge counts down. Reduced motion shows every alert already approved.
+-->
+<div class="wall" aria-hidden="true"></div>
+<a class="sr" href="#positioning">Skip to the three fixes</a>
+
+<div class="top">
+  <div class="wrap">
+    <span class="who">
+      <span class="sq" style="--s:30px"><img src="assets/logo.webp" alt="" width="180" height="180"></span>
+      <span class="full">For <b>Omar, Farhan and Peter</b> at Blue</span>
+      <span class="short"><b>For Blue's founders</b></span>
+    </span>
+    <span class="from">Bhagyashree Nandoskar · Growth and product marketer · San Francisco</span>
+    <a class="btn btn-blue pill" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Blue%3A%20one%20story%20for%20Batch%202">
+      <span class="full">Reply to Bhagyashree</span><span class="short">Reply</span>
+    </a>
+  </div>
+</div>
+
+<div class="wrap triage">
+  <main class="main-col">
+    <header class="hero">
+      <h1>Batch 2 is shipping. I want every buyer to meet one Blue, not three.</h1>
+      <p class="lede">Blue sorts a day into urgent, FYI and drafted replies. I sorted Blue's path to a sale the same way.</p>
+
+      <div class="mini" role="img" aria-label="Blue's path to a sale in six steps. Steps 2, 3 and 4 are stuck.">
+        <div class="mini-top"><span>Alpha sold out. Batch 2 shipping now through December.</span></div>
+        <ol>
+          <li><b>1</b>Hear of Blue</li>
+          <li class="u"><b>2</b><span>Understand it<em>stuck</em></span></li>
+          <li class="u"><b>3</b><span>Trust it<em>stuck</em></span></li>
+          <li class="u"><b>4</b><span>Check if you qualify<em>stuck</em></span></li>
+          <li><b>5</b>Order or Reserve</li>
+          <li><b>6</b>Switch your eSIM</li>
+        </ol>
+      </div>
+
+      <ul class="urgent">
+        <li class="u-row"><span class="u-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.01"/></svg></span><span class="sr">Urgent: </span><b>Three stories about Blue</b><time>now</time></li>
+        <li class="u-row"><span class="u-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.01"/></svg></span><span class="sr">Urgent: </span><b>No proof beside the $1,299 price</b><time>earlier</time></li>
+        <li class="u-row"><span class="u-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.01"/></svg></span><span class="sr">Urgent: </span><b>Too many checks before Order</b><time>earlier</time></li>
+      </ul>
+
+      <div class="cta">
+        <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Blue%3A%20one%20story%20for%20Batch%202">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Reply by email</a>
+        <a class="btn btn-line" href="#positioning">See the replies</a>
+      </div>
+
+      <div class="fyi-wrap" data-concept>
+        <span class="ghost g2" aria-hidden="true"></span><span class="ghost" aria-hidden="true"></span>
+        <div class="fyi glass">
+          <div class="meta"><span class="bn" style="--s:24px">BN</span><b>Bhagyashree</b><span>now</span><span class="tag t-fyi push">FYI</span><span class="tag t-concept">Concept</span></div>
+          <h3>What a keyword ask did on my own posts</h3>
+          <ul>
+            <li><b>2.39M</b> accounts reached in 30 days</li>
+            <li><b>1.4%</b> of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</li>
+            <li><b>239,529</b> accounts reached and 12,463 comments on one keyword carousel</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1 · Positioning -->
+    <section class="issue" id="positioning">
+      <div class="i-head" data-fade>
+        <span class="i-num" aria-hidden="true">1</span>
+        <div>
+          <h2>Buyers meet three Blues before they meet the phone</h2>
+          <p>Search for Blue and you find a phone, a voice assistant and a keyboard.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="today" data-fade>
+          <h3>What your buyers see today</h3>
+          <figure class="ev shot">
+            <div class="shot-crop"><img src="assets/site.webp" width="1280" height="800" loading="lazy" alt="Blue's homepage, headline: It's not a phone. It's your chief of staff."></div>
+            <figcaption>Homepage headline · <a href="https://heyblue.com" rel="noopener">heyblue.com</a></figcaption>
+          </figure>
+          <blockquote class="ev"><p>Blue as the company rebuilding the phone, the way AI rebuilt coding.</p><cite>YC profile tagline · <a href="https://www.ycombinator.com/companies/blue" rel="noopener">ycombinator.com</a></cite></blockquote>
+          <blockquote class="ev"><p>“The voice assistant your phone has been missing,” with a USB-C plug for iPhone.</p><cite>YC launch post, still live · <a href="https://www.ycombinator.com/launches/OEN-blue-the-voice-assistant-your-phone-has-been-missing" rel="noopener">ycombinator.com</a></cite></blockquote>
+          <div class="ev dead"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16"/></svg><div><p>heyblue.com/download leads to an App Store 404.</p><cite><a href="https://www.ycombinator.com/launches/QLv-introducing-the-blue-smart-dictation-keyboard-for-iphone" rel="noopener">Keyboard launch post</a></cite></div></div>
+        </div>
+        <div class="fix" data-fade>
+          <h3>What I would ship: one sentence, everywhere</h3>
+          <div data-concept>
+            <div class="landing">
+              <div class="bar"><span class="url"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>heyblue.com</span><span class="tag t-concept">Concept</span></div>
+              <div class="l-body">
+                <div class="l-logo"><span class="sq" style="--s:22px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span>blue</div>
+                <p class="l-h">The phone with a chief of staff built in.</p>
+                <p class="l-s">Blue reads every text, email and notification, drafts replies in your voice, and interrupts you only for what's urgent.</p>
+                <div class="l-btns"><span class="l-b l-b1">Order · $1,299, or $0 with trade-in</span><span class="l-b l-b2">Reserve · $100</span></div>
+                <p class="l-n">Contacts, messages, photos and alarms move over at setup. Your number moves by eSIM.</p>
+              </div>
+            </div>
+            <div class="ycline glass">
+              <span class="sq" style="--s:34px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span>
+              <div><b>The phone with a chief of staff built in.</b>The same line on the YC profile</div>
+              <span class="tag t-concept">Concept</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="move" data-fade><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span>Number to move: <b>clicks from hero to Order</b></span></p>
+    </section>
+
+    <!-- 2 · Proof -->
+    <section class="issue" id="proof">
+      <div class="i-head" data-fade>
+        <span class="i-num" aria-hidden="true">2</span>
+        <div>
+          <h2>A $1,299 ask with no buyer standing beside it</h2>
+          <p>The price block has no quotes or user counts. The best proof sits in someone else's article.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="today" data-fade>
+          <h3>What your buyers see today</h3>
+          <figure class="ev price">
+            <div class="pb">
+              <span class="pb-k">Blue Phone</span>
+              <b>$1,299</b>
+              <span class="pb-s">free with iPhone trade-in within 30 days</span>
+              <span class="pb-btn">Order</span>
+              <div class="pb-empty">No quote, review or user count near it</div>
+            </div>
+            <figcaption>Price block, redrawn from <a href="https://heyblue.com" rel="noopener">heyblue.com</a></figcaption>
+          </figure>
+          <blockquote class="ev"><p>“Switched 10 people from iPhone to Blue”</p><cite>Only in <a href="https://fourweekmba.com/ai-blue-phone-googles-999-pixel-plus-an-ai-agent-at-1-299/" rel="noopener">FourWeekMBA's coverage</a>, not on heyblue.com</cite></blockquote>
+        </div>
+        <div class="fix" data-fade>
+          <h3>What I would ship: switcher stories with a keyword ask</h3>
+          <div class="ig" data-concept>
+            <div class="ig-top"><span class="sq" style="--s:30px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span><b>heyblueig</b><span class="tag t-concept">Concept</span></div>
+            <div class="ig-track">
+              <div class="slide s1">
+                <span class="s-k">Switcher stories</span>
+                <p class="s-q">“We switched 10 people from iPhone to Blue.”</p>
+                <p class="s-sub">Here is what they noticed first.</p>
+                <span class="s-sw">Swipe <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+              <div class="slide s2">
+                <span class="ph">Placeholder</span>
+                <p class="s-q">“[A switcher's words about the first morning]”</p>
+                <span>[Name], [city]</span>
+              </div>
+            </div>
+            <div class="ig-acts" aria-hidden="true">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-8.6A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.6 4.8C19 15.6 12 20 12 20Z"/></svg>
+              <svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>
+              <svg class="ic" viewBox="0 0 24 24"><path d="m21 3-9 9M21 3l-6 18-3-9-9-3Z"/></svg>
+              <span class="dots"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <p class="ig-cap"><b>heyblueig</b> Ten iPhone owners switched to Blue. Comment <span class="kw">SWITCH</span> and we'll DM you their stories and what moves over at setup.</p>
+          </div>
+        </div>
+      </div>
+      <p class="move" data-fade><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span>Number to move: <b>comments per account reached</b></span></p>
+    </section>
+
+    <!-- 3 · Conversion -->
+    <section class="issue" id="conversion">
+      <div class="i-head" data-fade>
+        <span class="i-num" aria-hidden="true">3</span>
+        <div>
+          <h2>Five checks and two offers stand before Order</h2>
+          <p>Each one is fair. Stacked up, with the switching answers deep in the FAQ, they read as reasons to wait.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="today" data-fade>
+          <h3>What your buyers see today</h3>
+          <div class="ev">
+            <ul class="cl">
+              <li>An iPhone 11 or newer</li>
+              <li>A Mac with an M chip</li>
+              <li>Living in the United States</li>
+              <li>Switching the main eSIM right away</li>
+              <li>$1,299 + tax charged first, even on trade-in</li>
+            </ul>
+            <cite>Checklist before ordering · <a href="https://heyblue.com" rel="noopener">heyblue.com</a></cite>
+          </div>
+          <div class="ev"><p>FaceTime not supported, Apple Watch partly compatible, CarPlay not fully supported, and no final price yet for the subscription after the unlimited-use period.</p><cite>Answered only deep in the FAQ</cite></div>
+          <div class="ev"><p>Two offers side by side, a $1,299 beta now or a $100 deposit for Q3 2027, with no word on who should pick which.</p><cite><a href="https://heyblue.com" rel="noopener">heyblue.com</a></cite></div>
+        </div>
+        <div class="fix" data-fade>
+          <h3>What I would ship: a “Can I switch?” checker</h3>
+          <div class="checker" data-concept>
+            <div class="ck-top"><span class="sq" style="--s:26px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span>Can I switch?<span class="tag t-concept">Concept</span></div>
+            <ul class="ck-list">
+              <li class="ck ok glass"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>iPhone 11 or newer<span class="tag t-fyi">Ready</span></li>
+              <li class="ck ok glass"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>A Mac with an M chip<span class="tag t-fyi">Ready</span></li>
+              <li class="ck ok glass"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>You live in the US<span class="tag t-fyi">Ready</span></li>
+              <li class="ck warn glass"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.01"/></svg></span>FaceTime<span class="tag t-urgent">Not supported</span></li>
+              <li class="ck warn glass"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.01"/></svg></span>Apple Watch<span class="tag t-urgent">Partly compatible</span></li>
+              <li class="ck warn glass"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.01"/></svg></span>CarPlay<span class="tag t-urgent">Not fully supported</span></li>
+            </ul>
+            <div class="pick">
+              <div class="glass"><b>Pick Order if…</b>you can move your number now. Pixel 10 Pro, shipping through December.</div>
+              <div class="glass"><b>Reserve if…</b>you would rather wait for custom Blue hardware. $100 refundable, est. Q3 2027.</div>
+            </div>
+            <span class="ck-btn">Start checkout</span>
+          </div>
+        </div>
+      </div>
+      <p class="move" data-fade><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span><span>Number to move: <b>checkout starts</b></span></p>
+    </section>
+  </main>
+
+  <aside class="phone-col" aria-label="Blue's path to a sale, drawn as a lock screen">
+    <div class="phone-stick" data-concept>
+      <figure class="phone">
+        <div class="screen">
+          <div class="island" aria-hidden="true"><span class="isl-t"></span></div>
+          <div class="lock">
+            <p class="clock" id="clock">10:00</p>
+            <p class="batch">Alpha sold out. Batch 2 shipping now through December.</p>
+          </div>
+          <div class="stack-h"><span class="sq" style="--s:20px"><img src="assets/logo.webp" alt="" width="180" height="180"></span>Blue's path to a sale<span class="count"><span id="count">3</span> urgent</span></div>
+
+          <div class="feed">
+          <div class="alert glass"><div class="a-in">
+            <div class="a-meta"><b>Understand it</b><time>now</time><span class="tag t-urgent b-urgent">Urgent</span><span class="tag t-fyi b-fyi">FYI</span></div>
+            <p class="a-title">Three stories about Blue</p>
+            <div class="reply"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8 5 12l5 4M5 12h9a5 5 0 0 1 5 5"/></svg><span class="rt">One line, everywhere</span><span class="approve"><span class="lb"><span class="t1">Approve</span><span class="t2">Approved</span></span><span class="fill" aria-hidden="true"><span class="lb"><span class="t1">Approve</span><span class="t2">Approved</span></span></span></span></div>
+          </div></div>
+          <div class="alert glass"><div class="a-in">
+            <div class="a-meta"><b>Trust it</b><time>earlier</time><span class="tag t-urgent b-urgent">Urgent</span><span class="tag t-fyi b-fyi">FYI</span></div>
+            <p class="a-title">No proof beside $1,299</p>
+            <div class="reply"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8 5 12l5 4M5 12h9a5 5 0 0 1 5 5"/></svg><span class="rt">Stories by the price</span><span class="approve"><span class="lb"><span class="t1">Approve</span><span class="t2">Approved</span></span><span class="fill" aria-hidden="true"><span class="lb"><span class="t1">Approve</span><span class="t2">Approved</span></span></span></span></div>
+          </div></div>
+          <div class="alert glass"><div class="a-in">
+            <div class="a-meta"><b>Check if you qualify</b><time>earlier</time><span class="tag t-urgent b-urgent">Urgent</span><span class="tag t-fyi b-fyi">FYI</span></div>
+            <p class="a-title">Too many checks before Order</p>
+            <div class="reply"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8 5 12l5 4M5 12h9a5 5 0 0 1 5 5"/></svg><span class="rt">A switch checker</span><span class="approve"><span class="lb"><span class="t1">Approve</span><span class="t2">Approved</span></span><span class="fill" aria-hidden="true"><span class="lb"><span class="t1">Approve</span><span class="t2">Approved</span></span></span></span></div>
+          </div></div>
+
+          <div class="ghosted">
+            <span class="ghost g2" aria-hidden="true"></span><span class="ghost" aria-hidden="true"></span>
+            <ol class="group glass">
+              <li class="step"><span class="sn"><b>1</b></span>Hear of Blue<time>done</time></li>
+              <li class="step alerted"><span class="sn"><b>2</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Understand it<time>stuck</time></li>
+              <li class="step alerted"><span class="sn"><b>3</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Trust it<time>stuck</time></li>
+              <li class="step alerted"><span class="sn"><b>4</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Check if you qualify<time>stuck</time></li>
+              <li class="step order"><span class="sn"><b>5</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Order or Reserve<time>waiting</time></li>
+              <li class="step last"><span class="sn"><b>6</b></span>Switch your eSIM<time>waiting</time><span class="tag sw">Switched</span></li>
+            </ol>
+          </div>
+          </div>
+        </div>
+      </figure>
+      <p class="phone-cap">Concept · drawn for this page, not a Blue OS screen</p>
+    </div>
+  </aside>
+</div>
+
+<!-- 4 · Done before -->
+<section class="done-sec" id="before">
+  <div class="wrap">
+    <div class="d-head" data-fade>
+      <span class="i-num" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h2>I have done this before</h2>
+        <p>Two launches where I had to explain something new and earn trust from a distance.</p>
+      </div>
+    </div>
+
+    <div class="stories">
+      <article class="story" data-fade>
+        <h3>Launching an AI app from zero</h3>
+        <p class="st-p"><b>Problem.</b> My Curated Haven, a new AI parenting app, had no audience and no story.</p>
+        <p class="st-p"><b>What I did.</b> I wrote the positioning, App Store keywords and a brief per feature with one success metric, then launched with Instagram, Google and TikTok ads and user-made videos.</p>
+        <div class="vis">
+          <ol class="tl" aria-label="Launch timeline, every step shipped">
+            <li>Idea</li><li>Onboarding</li><li>AI chat</li><li>Milestones</li><li>Recipes</li><li>Shop</li>
+          </ol>
+        </div>
+        <p class="bridge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Blue is a new phone for people who already own one. I would give it one story before Batch 2 lands.</p>
+      </article>
+
+      <article class="story" data-fade>
+        <h3>A keyword funnel that builds trust from home</h3>
+        <p class="st-p"><b>Problem.</b> My posts got views, not followers.</p>
+        <p class="st-p"><b>What I did.</b> Every post asked for a keyword comment. A DM sent a guide, and people not yet following were asked to follow first.</p>
+        <div class="vis">
+          <ol class="fun" aria-label="Guide funnel over 30 days">
+            <li><b>9,453</b><span style="--w:100%"><i>parents asked for a guide in 30 days</i></span></li>
+            <li><b>4,847</b><span style="--w:51%"><i>said yes</i></span></li>
+            <li><b>3,296</b><span style="--w:35%"><i>received it</i></span></li>
+            <li><b>1,187</b><span style="--w:13%"><i>became new followers</i></span></li>
+          </ol>
+        </div>
+        <p class="bridge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Buyers outside SF cannot try Blue at an event. A keyword post brings switcher stories to them, counted step by step.</p>
+      </article>
+    </div>
+
+    <ul class="strip glass" data-fade>
+      <li><b>70,000+</b> downloads of My Curated Haven</li>
+      <li><b>0 → 50K</b> followers grown</li>
+      <li><b>46 of 50</b> sampled new followers still following after 21 days</li>
+      <li><b>+30%</b> conversion at Urbanholds</li>
+    </ul>
+
+    <div class="endgrid">
+      <div class="plan" data-fade>
+        <h3>My first 30 days</h3>
+        <ol>
+          <li class="glass"><div class="meta"><span class="sq" style="--s:20px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span><b>Week 1</b><span class="tag t-fyi push">Hero to Order clicks</span></div><p>One sentence on every Blue page, and the dead link fixed.</p></li>
+          <li class="glass"><div class="meta"><span class="sq" style="--s:20px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span><b>Week 2</b><span class="tag t-fyi push">Comments per account reached</span></div><p>Switcher stories next to the price.</p></li>
+          <li class="glass"><div class="meta"><span class="sq" style="--s:20px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span><b>Week 3</b><span class="tag t-fyi push">Checkout starts</span></div><p>The checker, with switching answers on the order page.</p></li>
+          <li class="glass"><div class="meta"><span class="sq" style="--s:20px"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"></span><b>Week 4</b><span class="tag t-fyi push">Order clicks from keyword DMs</span></div><p>Keyword posts for buyers outside SF, measured step by step.</p></li>
+        </ol>
+      </div>
+
+      <div class="close glass" id="reply" data-fade>
+        <div class="meta"><span class="bn" style="--s:28px">BN</span><b>Bhagyashree Nandoskar</b><span class="push">now</span></div>
+        <h2>Approve the first reply?</h2>
+        <p>If this triage reads right, reply by email or on LinkedIn. I would start with the one sentence in week 1.</p>
+        <div class="acts">
+          <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Blue%3A%20one%20story%20for%20Batch%202"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Reply by email</a>
+          <a class="btn btn-blue" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3s2.5 1 2.5 3V17"/></svg>Message on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="note">Anything marked Concept is a draft I made for this page, not a Blue asset or screen. Blue facts checked 6 December 2026.</p>
+    <ul class="src">
+      <li><a href="https://heyblue.com" rel="noopener">heyblue.com</a>: headline, Batch 2 line, price, offers, checklist, FAQ</li>
+      <li><a href="https://www.ycombinator.com/companies/blue" rel="noopener">YC company profile</a>: tagline</li>
+      <li><a href="https://www.ycombinator.com/launches/OEN-blue-the-voice-assistant-your-phone-has-been-missing" rel="noopener">YC launch: voice assistant</a>: USB-C plug on iPhone</li>
+      <li><a href="https://www.ycombinator.com/launches/QLv-introducing-the-blue-smart-dictation-keyboard-for-iphone" rel="noopener">YC launch: dictation keyboard</a>: the /download link</li>
+      <li><a href="https://fourweekmba.com/ai-blue-phone-googles-999-pixel-plus-an-ai-agent-at-1-299/" rel="noopener">FourWeekMBA</a>: the 10 switchers</li>
+      <li><a href="https://www.androidauthority.com/blue-os-google-pixel-10-pro-3733835/" rel="noopener">Android Authority</a>: Pixel 10 Pro, shipping Nov to Dec 2026</li>
+      <li><a href="https://luma.com/b3pz35ob" rel="noopener">Blue Launch! on Luma</a>: in-person SF trials</li>
+      <li><a href="https://heyblue.com/about" rel="noopener">heyblue.com/about</a>: founders</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, c){ return (c || document).querySelector(s); }
+  function $$(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+
+  // Live San Francisco time on the lock screen
+  var clk = $('#clock');
+  var fmt = new Intl.DateTimeFormat('en-US', {hour:'numeric', minute:'2-digit', hourCycle:'h23', timeZone:'America/Los_Angeles'});
+  function tick(){ clk.textContent = fmt.format(new Date()); }
+  tick(); setInterval(tick, 15000);
+
+  var phone = $('.phone'), alerts = $$('.alert'), flagged = $$('.step.alerted'), last = $('.step.last'), order = $('.step.order');
+  var issues = $$('.issue'), countEl = $('#count');
+  function setCount(n){ countEl.textContent = n; }
+  function markStep(st, done){
+    st.classList.toggle('done', done);
+    $('time', st).textContent = done ? 'fixed' : 'stuck';
+  }
+  function markOrder(done){
+    order.classList.toggle('done', done);
+    $('time', order).textContent = done ? 'ordered' : 'waiting';
+  }
+
+  if (reduce) {
+    // Final state: every alert already approved
+    alerts.forEach(function(a){ a.classList.add('is-fyi', 'ok'); });
+    flagged.forEach(function(s){ markStep(s, true); });
+    issues.forEach(function(s){ s.classList.add('ok'); });
+    markOrder(true);
+    last.classList.add('switched');
+    setCount(0);
+    return;
+  }
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+
+  // Headline: one line-by-line reveal
+  var h1 = $('.hero h1');
+  if (window.SplitText) {
+    gsap.set(h1, {autoAlpha:0});
+    var started = false;
+    var go = function(){
+      if (started) return; started = true;
+      var split = new SplitText(h1, {type:'lines', mask:'lines'});
+      gsap.set(h1, {autoAlpha:1});
+      gsap.from(split.lines, {yPercent:105, duration:1.1, ease:'expo.out', stagger:.09, onComplete:function(){ split.revert(); }});
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+    setTimeout(go, 1500);
+  }
+  gsap.from('.urgent .u-row, .hero .cta, .hero .fyi-wrap', {autoAlpha:0, y:14, duration:.8, ease:'power2.out', stagger:.1, delay:.45});
+
+  // Everything else fades in quietly
+  $$('[data-fade]').forEach(function(el){
+    gsap.from(el, {autoAlpha:0, y:18, duration:.9, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+  });
+
+  var phoneOn = window.matchMedia('(min-width:1080px)').matches && phone.offsetParent !== null;
+  if (!phoneOn) {
+    // Narrow screens: each section's badge turns from urgent to handled as it is read
+    issues.forEach(function(sec){
+      ScrollTrigger.create({trigger:sec, start:'top 45%', once:true, onEnter:function(){ sec.classList.add('ok'); }});
+    });
+    return;
+  }
+
+  // Signature: the pinned phone triages Blue's path to a sale.
+  // The stack is settled on load (3 urgent). Each section reached folds its alert
+  // to FYI, opens the drafted reply and fills Approve; the badge drops by one.
+  // Moving on to the next section swipes the approved card away and the cards
+  // below slide up (CSS collapses the swiped card's height, no timers).
+  var island = $('.island'), islT = $('.isl-t');
+  var names = ['Positioning · approved', 'Proof · approved', 'Conversion · eSIM switched'];
+  phone.classList.add('armed');
+  var stage = null;
+  function setStage(s){
+    if (s === stage) return;
+    stage = s;
+    alerts.forEach(function(a, j){
+      a.classList.toggle('gone', j < s);
+      a.classList.toggle('is-fyi', j <= s);
+      a.classList.toggle('open', j <= s);
+      a.classList.toggle('ok', j <= s);
+    });
+    flagged.forEach(function(st, j){ markStep(st, j <= s); });
+    issues.forEach(function(sec, j){ sec.classList.toggle('ok', j <= s); });
+    markOrder(s >= 2);
+    last.classList.toggle('switched', s >= 2);
+    setCount(s < 0 ? 3 : 2 - s);
+    if (s < 0) { island.classList.remove('open'); }
+    else { islT.textContent = names[s]; island.classList.add('open'); }
+  }
+  var feed = $('.feed');
+  function update(){
+    var line = window.innerHeight * .62, s = -1, lift = 0;
+    issues.forEach(function(sec, i){ if (sec.getBoundingClientRect().top < line) s = i; });
+    setStage(s);
+    alerts.forEach(function(a, j){ if (j < s) lift += a.offsetHeight + parseFloat(getComputedStyle(a).marginBottom); });
+    feed.style.setProperty('--lift', lift + 'px');
+  }
+  var ticking = false;
+  function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(function(){ ticking = false; update(); }); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
+</body>
+</html>

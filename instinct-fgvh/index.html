@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Instinct · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;700&family=Gothic+A1:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#050506; --cell:#000000; --grid:#6b6b68; --mute:#cdcdca; --strip:#f1f2eb; --ink:#f3f3f2; --white:#ffffff;
+  --up:#e5383b; --dn:#2f6fed; --live:#3ecf8e;
+  --head:'Gothic A1',system-ui,sans-serif; --mono:'Chivo Mono','Gothic A1',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--board);color:var(--ink);font:400 17px/1.6 var(--head);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--strip);outline-offset:3px}
+.up-t{color:var(--up)}
+.cellchip{background:var(--cell);padding:1px 6px;font-weight:700;white-space:nowrap}
+.cellchip.u{color:var(--up)} .cellchip.d{color:var(--dn)}
+
+/* ── status bar: sticky, so the key sits top right on every screen ── */
+.bar{position:sticky;top:0;z-index:40;background:var(--cell);border-bottom:1px solid var(--grid);font:500 12.5px/1 var(--mono);letter-spacing:.02em}
+.bar-in{display:flex;align-items:center;gap:18px;min-height:52px;width:min(1180px,100% - 40px);margin-inline:auto}
+.who{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.who img{width:26px;height:26px;border:1px solid var(--grid)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:500}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--live);animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+.for{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.key{display:flex;border:1px solid var(--grid)}
+.key span{padding:7px 9px;white-space:nowrap;font-family:var(--head);font-weight:700;font-size:13px}
+.key span+span{border-left:1px solid var(--grid)}
+.key .k-up{color:var(--up)} .key .k-dn{color:var(--dn)}
+.key em{font:500 12px var(--mono);font-style:normal;color:var(--mute);margin-left:5px}
+.bar a.li,.bar a.reply{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;text-decoration:none;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.bar a.li{border:1px solid var(--grid);color:var(--ink)}
+.bar a.li:hover{border-color:var(--ink)}
+.bar a.reply{background:var(--up);color:var(--board)}
+.bar a.reply:hover{background:#ff4a4d}
+.bar svg{width:16px;height:16px}
+
+/* ── board primitives ───────────────────────────────────── */
+.board{background:var(--board);border:1px solid var(--grid)}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--strip);color:var(--board);padding:8px 14px;font:700 12.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.strip .s-id{display:flex;align-items:center;gap:9px}
+.strip img{width:20px;height:20px}
+.strip .s-mid{font-weight:500}
+.cols,.r{display:grid;grid-template-columns:3.4rem 9.6rem 4.4rem minmax(0,1fr) 12.6rem}
+.cols{border-bottom:1px solid var(--grid)}
+.cols span{padding:9px 14px;font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-right:1px solid var(--cell)}
+.cols span:last-child,.r .c:last-child{border-right:0}
+.r+.r{border-top:1px solid var(--grid)}
+.c{padding:13px 14px;border-right:2px solid var(--cell);min-width:0;font:500 15px/1.35 var(--mono)}
+.c.no{color:var(--mute);font-size:13px}
+.c.no a{text-decoration:none;border-bottom:1px solid var(--grid)}
+.c.no a:hover{color:var(--ink)}
+.c.step{font-weight:700;letter-spacing:.05em;color:var(--ink)}
+.c.chg{background:var(--cell);font:700 17px/1.2 var(--mono);text-align:center}
+.c.st{background:var(--cell);outline:1px solid transparent;outline-offset:-1px}
+.c.src{font:400 12px/1.5 var(--mono);color:var(--mute)}
+.c.src a{text-decoration:underline;text-decoration-color:var(--grid);text-underline-offset:3px}
+.c.src a:hover{color:var(--ink)}
+.r.dn .chg,.r.dn .st .t{color:var(--dn)}
+.r.up .chg,.r.up .st .t{color:var(--up)}
+.r.flat .st .t{color:var(--ink);letter-spacing:.08em}
+.r.flat .chg{color:var(--mute)}
+.r.nt .st .t,.r.nt .chg{color:var(--mute)}
+.t .ts{display:none}
+.caret{display:inline-block;width:.6em;height:1em;margin-left:6px;vertical-align:-2px;background:var(--ink);animation:blink 1.1s steps(2,jump-none) infinite}
+.c.st.fl-dn{animation:fldn .7s linear}
+.c.st.fl-up{animation:flup .7s linear}
+@keyframes fldn{0%,55%{outline-color:var(--dn)}100%{outline-color:transparent}}
+@keyframes flup{0%,55%{outline-color:var(--up)}100%{outline-color:transparent}}
+
+/* ── hero ───────────────────────────────────────────────── */
+.hero{padding:40px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"h aside" "k aside" "b b";gap:18px 56px;align-items:start}
+.hero h1{grid-area:h;margin:0;font:800 clamp(1.7rem,4.1vw,3.15rem)/1.1 var(--head);letter-spacing:-.025em;text-wrap:balance}
+.key-line{grid-area:k;max-width:60ch;color:var(--mute);font-size:16.5px}
+.key-line .cellchip{font-family:var(--head)}
+.hero-aside{grid-area:aside;display:flex;flex-direction:column;gap:18px;padding-top:6px}
+.intro{color:var(--mute);font-size:16px}
+.intro b{color:var(--ink);font-weight:700}
+.hero-board{grid-area:b;margin-top:14px}
+
+/* ── problem sections ───────────────────────────────────── */
+.sec{padding:52px 0 8px}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:20px}
+h2{margin:0;font:800 clamp(1.65rem,3.3vw,2.6rem)/1.1 var(--head);letter-spacing:-.02em;text-wrap:balance}
+.sh p{color:var(--mute);font-size:16.5px;max-width:58ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px;margin-top:20px;align-items:start}
+.today{border:1px solid var(--grid);background:var(--board)}
+.today h3,.panel-h{margin:0;padding:10px 14px;background:var(--strip);color:var(--board);font:700 12.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.shot{position:relative;overflow:hidden;aspect-ratio:920/160;border-bottom:1px solid var(--grid);background:#f1f1ec}
+.shot img{position:absolute;width:139.13%;max-width:none;height:auto;left:-19.565%;top:-146.875%}
+.kv{display:grid;grid-template-columns:9.5rem minmax(0,1fr)}
+.kv+.kv{border-top:1px solid var(--grid)}
+.kv>*{padding:11px 14px;min-width:0;overflow-wrap:anywhere}
+.kv .k{font:500 12.5px/1.45 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;border-right:2px solid var(--cell)}
+.kv .v{margin:0;font:500 14.5px/1.45 var(--mono);color:var(--ink);background:var(--cell)}
+.kv .v.none{color:var(--dn)}
+.today .srcline{padding:10px 14px;border-top:1px solid var(--grid);font:400 12px/1.5 var(--mono);color:var(--mute)}
+.today .srcline a{text-decoration:underline;text-decoration-color:var(--grid);text-underline-offset:3px}
+.move{display:flex;flex-wrap:wrap;align-items:center;margin-top:16px;border:1px solid var(--grid);font:500 14px/1.3 var(--mono);width:max-content;max-width:100%}
+.move span{padding:11px 14px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:12.5px}
+.move b{padding:11px 16px;background:var(--cell);color:var(--up);font-weight:700;border-left:1px solid var(--grid)}
+.tag{display:inline-flex;align-items:center;padding:5px 8px;font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--board);color:var(--strip)}
+
+/* concept: landing hero with trader toggle */
+.lp{position:relative;background:var(--strip);color:var(--board);border:1px solid var(--grid)}
+.lp>input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.lp-body{padding:18px 22px 22px}
+.lp-nav{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--head)}
+.lp-nav img{width:24px;height:24px}
+.lp-nav .tag{margin-left:12px}
+.lp-links{margin-left:auto;display:flex;align-items:center;gap:14px;font:400 13px/1 var(--head)}
+.lp-links b{background:var(--board);color:var(--strip);padding:9px 12px;font-weight:700}
+.lp-q{display:flex;align-items:center;gap:12px;margin:26px 0 18px;font:700 14px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.seg{display:flex;border:1px solid var(--board)}
+.seg label{padding:9px 14px;cursor:pointer;font:700 14px/1 var(--mono);text-transform:none;letter-spacing:0}
+.seg label+label{border-left:1px solid var(--board)}
+.seg label:hover{background:#e3e4dc}
+#tr-s:checked~.lp-body label[for=tr-s],#tr-c:checked~.lp-body label[for=tr-c],#tr-b:checked~.lp-body label[for=tr-b]{background:var(--board);color:var(--strip)}
+#tr-s:focus-visible~.lp-body label[for=tr-s],#tr-c:focus-visible~.lp-body label[for=tr-c],#tr-b:focus-visible~.lp-body label[for=tr-b]{outline:2px solid var(--board);outline-offset:2px}
+.tv{display:none;min-height:178px}
+#tr-s:checked~.lp-body .tv-s,#tr-c:checked~.lp-body .tv-c,#tr-b:checked~.lp-body .tv-b{display:block}
+.lp-h{font:800 clamp(1.45rem,2.6vw,2rem)/1.12 var(--head);letter-spacing:-.02em;max-width:22ch;min-height:2.24em}
+.lp-sub{margin-top:12px;font-size:15.5px;line-height:1.45;color:#3a3a38;max-width:44ch}
+.lp-tk{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.lp-tk li{font:500 12.5px/1 var(--mono);padding:6px 8px;border:1px solid var(--grid)}
+.lp-cta{display:flex;margin-top:18px;border:1px solid var(--board);max-width:420px}
+.lp-cta span{padding:12px 14px;font:400 14px/1 var(--mono);color:#555552;flex:1}
+.lp-cta b{padding:12px 16px;background:var(--board);color:var(--strip);font:700 14px/1 var(--head)}
+
+/* concept: X post */
+.xp{background:var(--cell);border:1px solid var(--grid);padding:18px 18px 14px}
+.xp-top{display:flex;align-items:center;gap:12px}
+.xp-top img{width:44px;height:44px;border-radius:50%;border:1px solid var(--grid)}
+.xp-top b{display:block;font:700 16px/1.2 var(--head)}
+.xp-top span{font:400 14px/1.2 var(--head);color:var(--mute)}
+.xp-top .tag{margin-left:auto;background:var(--strip);color:var(--board)}
+.xp-txt{margin:14px 0 12px;font-size:16px;line-height:1.45}
+.log{border:1px solid var(--grid)}
+.log-r{display:grid;grid-template-columns:5.6rem 6.4rem minmax(0,1fr) 5.6rem}
+.log-r+.log-r{border-top:1px solid var(--grid)}
+.log-r>span{padding:9px 10px;font:500 13px/1.35 var(--mono);min-width:0}
+.log-r>span+span{border-left:1px solid #1d1d1c}
+.log-h>span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;background:var(--board)}
+.log-r .tm{color:var(--mute)}
+.log-r .mk{font-weight:700}
+.log-r .oc{color:var(--mute);font-size:12px}
+.log-r .oc i{display:block;height:1px;margin:8px 0 5px;border-top:1px dashed var(--grid)}
+.xp-ask{margin-top:12px;font-size:15px;line-height:1.45}
+.xp-ask b{font-family:var(--mono);background:var(--strip);color:var(--board);padding:1px 5px}
+
+/* concept: phone confirmation */
+.ph-wrap{display:flex;justify-content:center}
+.ph{width:316px;max-width:100%;padding:10px;border-radius:40px;background:var(--cell);border:1px solid var(--grid)}
+.ph-scr{border-radius:31px;background:var(--white);color:var(--board);padding:22px 18px 20px;overflow:hidden}
+.ph-top{display:flex;align-items:center;justify-content:space-between}
+.ph-top img{width:26px;height:26px}
+.ph-h{margin-top:18px;font:800 23px/1.15 var(--head);letter-spacing:-.02em}
+.ph-s{margin-top:6px;font-size:14px;color:#4b4b49}
+.ph-step{margin-top:16px;padding-top:14px;border-top:1px solid #dcdcd8}
+.ph-step>b{display:flex;gap:8px;font:700 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.ph-step>b i{font-style:normal;color:var(--grid)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font:500 12.5px/1 var(--mono);padding:7px 9px;border:1px solid #b9b9b5}
+.chips .on{background:var(--board);color:var(--strip);border-color:var(--board)}
+.ask{margin-top:10px;padding:11px 12px;background:#f3f3f2;font-size:14px;line-height:1.4}
+.ask u{text-decoration-color:var(--grid);text-underline-offset:3px}
+.ph-btn{display:block;margin-top:8px;padding:11px;text-align:center;background:var(--board);color:var(--strip);font:700 14px/1 var(--head)}
+.ref{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:10px 12px;border:1px solid var(--board);font:500 13px/1 var(--mono)}
+.ref svg{width:17px;height:17px}
+.ph-note{margin-top:7px;font-size:13px;color:#4b4b49}
+
+/* ── stories and proof ──────────────────────────────────── */
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
+.story{border:1px solid var(--grid);display:flex;flex-direction:column}
+.story h3{margin:0;padding:14px 16px;font:800 1.3rem/1.2 var(--head);letter-spacing:-.01em;border-bottom:1px solid var(--grid)}
+.story .kv{grid-template-columns:8.2rem minmax(0,1fr)}
+.story .kv .v{font:400 15px/1.5 var(--head)}
+.story .kv .v.num{font:700 15px/1.45 var(--mono);color:var(--up)}
+.viz{padding:16px;border-top:1px solid var(--grid);flex:1}
+.ladder{display:grid;gap:6px}
+.lr{position:relative;display:flex;align-items:center;min-height:36px;background:var(--cell)}
+.lr .lb{position:absolute;inset:0 auto 0 0;width:var(--w);background:#1c1c1b;border-right:2px solid var(--grid)}
+.lr:last-child .lb{border-right-color:var(--up)}
+.lr .lt{position:relative;padding:8px 12px;font:500 13.5px/1.3 var(--mono);color:var(--ink)}
+.lr .lt b{font-weight:700}
+.lr .lt i{font-style:normal;color:var(--up)}
+.carousel{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.carousel svg{width:150px;height:auto}
+.carousel p{font:500 14px/1.5 var(--mono);color:var(--ink)}
+.carousel p b{color:var(--up)}
+.bridge{display:grid;grid-template-columns:8.2rem minmax(0,1fr);border-top:1px solid var(--grid);background:var(--strip);color:var(--board)}
+.bridge>*{padding:12px 16px}
+.bridge span{font:700 12.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.bridge p{font-size:15px;line-height:1.5}
+
+.lower{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;margin-top:28px;align-items:start}
+.pr,.pl{display:grid}
+.pr{grid-template-columns:5.4rem 7.6rem minmax(0,1fr)}
+.pl{grid-template-columns:3.2rem minmax(0,1fr) 2.6rem 10.4rem}
+.pr>span,.pl>span{padding:11px 12px;border-right:2px solid var(--cell);min-width:0;font:500 14px/1.4 var(--mono)}
+.pr>span:last-child,.pl>span:last-child{border-right:0}
+.prow+.prow{border-top:1px solid var(--grid)}
+.pr .hi{font:700 12.5px/1.3 var(--head);color:var(--up);background:var(--cell)}
+.pr .n{font:700 17px/1.2 var(--mono);color:var(--up);background:var(--cell)}
+.pr .l,.pl .w{color:var(--mute)}
+.pl .wk{font-weight:700;color:var(--ink)}
+.pl .p{color:var(--ink);font-size:14px}
+.pl .a{background:var(--cell);color:var(--up);text-align:center;font-weight:700}
+.pl .w{font-size:12.5px}
+.prow .c-st{outline:1px solid transparent;outline-offset:-1px}
+.prow.fl .c-st{animation:flup .7s linear}
+
+/* close */
+.close{padding:56px 0 0}
+.close .sh{margin-bottom:22px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--grid)}
+.acts a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:0 20px;text-decoration:none;font:700 15px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--cell);color:var(--ink);transition:background-color .2s}
+.acts a+a{border-left:1px solid var(--grid)}
+.acts a svg{width:20px;height:20px;flex:none}
+.acts a:hover{background:#151515}
+.acts a.red{background:var(--up);color:var(--board)}
+.acts a.red:hover{background:#ff4a4d}
+footer{padding:34px 0 48px}
+.me{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--grid);color:var(--mute);font-size:15px}
+.me b{color:var(--ink)}
+.srcs{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:7px;font:400 12px/1.55 var(--mono);color:var(--mute)}
+.srcs a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--grid);text-underline-offset:3px;overflow-wrap:anywhere}
+.srcs li.note{margin-top:6px}
+
+/* ── responsive ─────────────────────────────────────────── */
+@media (max-width:1060px){
+  .for{display:none}
+  .cols,.r{grid-template-columns:3rem 8.6rem 3.6rem minmax(0,1fr) 9.6rem}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"h" "k" "b" "aside"}
+  .sh,.pair,.stories,.lower{grid-template-columns:minmax(0,1fr)}
+  .pair>*{min-width:0}
+  .sh{align-items:start}
+}
+@media (max-width:720px){
+  html{scroll-padding-top:56px}
+  body{font-size:16px}
+  .wrap,.bar-in{width:calc(100% - 28px)}
+  .bar-in{gap:8px;min-height:50px}
+  .who b,.key em,.bar a.li,.live span{display:none}
+  .key span{padding:6px 7px;font-size:12.5px}
+  .bar a.reply{padding:0 12px}
+  .hero{padding:16px 0 0}
+  .hero-grid{gap:12px}
+  .hero h1{font-size:26px;line-height:1.14}
+  .key-line{font-size:14.5px;line-height:1.5}
+  .hero-board{margin-top:4px}
+  .strip{padding:6px 10px;font-size:12px}
+  .strip .s-mid,.strip .s-end{display:none}
+  .cols{display:none}
+  .r{grid-template-columns:6.3rem 1.7rem minmax(0,1fr)}
+  .r .no,.r .src{display:none}
+  .c{padding:6px 8px;font-size:13px;line-height:1.3}
+  .c.step{font-size:12.5px;letter-spacing:.02em}
+  .c.chg{font-size:14px}
+  .hero-grid{grid-template-areas:"h" "b" "k" "aside"}
+  .hero-aside{margin-top:2px}
+  .t .tl{display:none}
+  .t .ts{display:inline}
+  .sec{padding:56px 0 24px}
+  .kv{grid-template-columns:8rem minmax(0,1fr)}
+  .kv>*{padding:10px 12px}
+  .story .kv,.bridge{grid-template-columns:6.8rem minmax(0,1fr)}
+  .bridge>*{padding:10px 12px}
+  .lp-body{padding:16px}
+  .lp-q{flex-wrap:wrap;gap:10px}
+  .lp-links{display:none}
+  .lp-nav .tag{margin-left:auto}
+  .log-r{grid-template-columns:4.6rem minmax(0,1fr) 5.8rem}
+  .log-r .mk{display:none}
+  .log-r>span{padding:9px 10px;font-size:12.5px}
+  .log-h>span{font-size:13px}
+  .move{width:auto;flex-direction:column;align-items:stretch}
+  .move b{border-left:0;border-top:1px solid var(--grid)}
+  .log-r .oc{font-size:13px;color:var(--ink)}
+  .carousel{grid-template-columns:96px minmax(0,1fr);gap:14px}
+  .carousel svg{width:96px}
+  .pr{grid-template-columns:2.4rem minmax(0,1fr);grid-template-areas:"hi n" "hi l"}
+  .pr .hi{grid-area:hi;text-align:center}
+  .pr .ko{display:none}
+  .pr .n{grid-area:n;background:none;padding-bottom:2px;border-right:0}
+  .pr .l{grid-area:l;padding-top:0}
+  .pl{grid-template-columns:2.6rem minmax(0,1fr) 2rem;grid-template-areas:"wk p a" "wk w a"}
+  .pl .wk{grid-area:wk} .pl .p{grid-area:p;border-right:0} .pl .a{grid-area:a} .pl .w{grid-area:w;border-right:0;padding-top:0}
+  .pr>span,.pl>span{padding:9px 10px;font-size:13px}
+  .acts{grid-template-columns:1fr}
+  .acts a+a{border-left:0;border-top:1px solid var(--grid)}
+  .close{padding-top:64px}
+}
+@media (max-width:360px){
+  .key span:first-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Instinct's waitlist as a stock waiting for its open, every funnel step a row on a Korean quote board. Problems tick blue ▼, fixes tick red ▲. Refuses the centered hero, three feature cards and testimonial.
+OWN-WORLD: board #050506, LED cells #000, gridlines #6b6b68, header strips #f1f2eb, up red #e5383b, down blue #2f6fed, brand green only on the LIVE dot. Gothic A1 headlines and key, Chivo Mono in every cell. Key top right on every screen.
+MOTION: quote-change flash. Rows flash blue ▼ on entry, then on scrub turn red ▲ while the status text rolls letter by letter. Quiet fades, slow ticker. Reduced motion and no-JS show the final red state.
+-->
+<a class="sr" href="#positioning">Skip to the first fix</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="who" href="#top"><img src="assets/logo.svg" width="26" height="26" alt="Instinct logo"><b>Instinct</b><span class="live"><i aria-hidden="true"></i><span>LIVE</span></span></a>
+    <span class="for">For Joon Won and Eunju · from Bhagyashree Nandoskar</span>
+    <div class="bar-r">
+      <div class="key" role="note" aria-label="Key: red up arrow means rising, blue down arrow means falling">
+        <span class="k-up">상승 ▲<em>rising</em></span>
+        <span class="k-dn">하락 ▼<em>falling</em></span>
+      </div>
+      <a class="li" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.4 17 13.3V17"/></svg>LinkedIn</a>
+      <a class="reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Instinct%20waitlist%20growth">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></svg>Reply</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <h1 id="h1">Instinct launched October 14. I can grow the waitlist, starting with telling each trader it's for them.</h1>
+    <p class="key-line">On a Seoul quote board, <span class="cellchip u">상승 ▲ red</span> is rising and <span class="cellchip d">하락 ▼ blue</span> is falling, the reverse of US apps. Blue rows are where your waitlist leaks.</p>
+
+    <aside class="hero-aside">
+      <p class="intro">I'm <b>Bhagyashree Nandoskar</b>, a growth and product marketer in San Francisco. Further down, each blue row turns red with the fix I would ship.</p>
+    </aside>
+
+    <div class="board hero-board" role="table" aria-label="Instinct's waitlist funnel, read as a quote board">
+      <div class="strip" role="presentation">
+        <span class="s-id"><img src="assets/logo.svg" width="20" height="20" alt="">Instinct · instinct.xyz</span>
+        <span class="s-mid">YC Winter 2026 · early access</span>
+        <span class="s-end">대기 · Pending open</span>
+      </div>
+      <div class="cols" role="row"><span role="columnheader">No.</span><span role="columnheader">종목 Step</span><span role="columnheader">등락</span><span role="columnheader">상태 Status</span><span role="columnheader">출처 Source</span></div>
+      <div class="r nt" role="row">
+        <span class="c no" role="cell">01</span>
+        <span class="c step" role="cell">VISIT</span>
+        <span class="c chg" role="cell"><span aria-hidden="true">-</span><span class="sr">unchanged</span></span>
+        <span class="c st" role="cell"><span class="t">X is the only social link</span></span>
+        <span class="c src" role="cell"><a href="https://instinct.xyz" rel="noopener">instinct.xyz</a></span>
+      </div>
+      <div class="r dn" role="row">
+        <span class="c no" role="cell"><a href="#positioning">02</a></span>
+        <span class="c step" role="cell">UNDERSTAND</span>
+        <span class="c chg" role="cell"><span aria-hidden="true">▼</span><span class="sr">falling</span></span>
+        <span class="c st" role="cell"><span class="t"><span class="tl">Meme coins next to Samsung: who is this for?</span><span class="ts">Meme coin or stock trader?</span></span></span>
+        <span class="c src" role="cell"><a href="https://instinct.xyz" rel="noopener">instinct.xyz</a> · <a href="https://www.ycombinator.com/companies/instinct-xyz" rel="noopener">YC</a></span>
+      </div>
+      <div class="r dn" role="row">
+        <span class="c no" role="cell"><a href="#proof">03</a></span>
+        <span class="c step" role="cell">TRUST</span>
+        <span class="c chg" role="cell"><span aria-hidden="true">▼</span><span class="sr">falling</span></span>
+        <span class="c st" role="cell"><span class="t">No results shown</span></span>
+        <span class="c src" role="cell"><a href="https://aiwiki.ai/wiki/instinct_trading/raw" rel="noopener">aiwiki.ai</a></span>
+      </div>
+      <div class="r dn" role="row">
+        <span class="c no" role="cell"><a href="#trial">04</a></span>
+        <span class="c step" role="cell">TRY</span>
+        <span class="c chg" role="cell"><span aria-hidden="true">▼</span><span class="sr">falling</span></span>
+        <span class="c st" role="cell"><span class="t"><span class="tl">Nothing to try, Docs say coming soon</span><span class="ts">Nothing to try yet</span></span></span>
+        <span class="c src" role="cell"><a href="https://instinct.xyz/docs" rel="noopener">instinct.xyz/docs</a></span>
+      </div>
+      <div class="r flat" role="row">
+        <span class="c no" role="cell">05</span>
+        <span class="c step" role="cell">WAITLIST</span>
+        <span class="c chg" role="cell"><span aria-hidden="true">-</span><span class="sr">unchanged</span></span>
+        <span class="c st" role="cell"><span class="t">PENDING OPEN</span><span class="caret" aria-hidden="true"></span></span>
+        <span class="c src" role="cell"><a href="https://aiwiki.ai/wiki/instinct_trading/raw" rel="noopener">aiwiki.ai</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 POSITIONING -->
+<section class="sec" id="positioning">
+  <div class="wrap">
+    <div class="sh fade">
+      <h2>Ask which trader is visiting, then answer in your own words</h2>
+      <p>WIF and POPCAT sit next to NVDA and Samsung, the homepage talks like a meme coin app, and the YC page promises institutional-grade tools. Every trader has to guess.</p>
+    </div>
+
+    <div class="board" role="table" aria-label="Understand step, fix">
+      <div class="r up q" role="row" data-from="Meme coins next to Samsung: who is this for?" data-to="One hero per trader: Stocks, Crypto, Both">
+        <span class="c no" role="cell">02</span>
+        <span class="c step" role="cell">UNDERSTAND</span>
+        <span class="c chg" role="cell"><span class="arw" aria-hidden="true">▲</span></span>
+        <span class="c st" role="cell"><span class="t">One hero per trader: Stocks, Crypto, Both</span></span>
+        <span class="c src" role="cell"><a href="https://instinct.xyz" rel="noopener">instinct.xyz</a> · <a href="https://www.ycombinator.com/companies/instinct-xyz" rel="noopener">YC</a></span>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+      <div class="today fade">
+        <h3>What your buyers see today</h3>
+        <div class="shot"><img src="assets/site.webp" width="1280" height="800" loading="lazy" alt="The instinct.xyz homepage headline: Trade with superhuman instinct. No trader is named."></div>
+        <div class="kv"><span class="k">Markets listed</span><span class="v">WIF, POPCAT, CHILLGUY next to NVDA, Samsung, GOLD</span></div>
+        <div class="kv"><span class="k">Homepage</span><span class="v">"Spot mooners before everyone else."</span></div>
+        <div class="kv"><span class="k">YC page</span><span class="v">"institutional-grade" tools</span></div>
+        <p class="srcline">Sources: <a href="https://instinct.xyz" rel="noopener">instinct.xyz</a> · <a href="https://www.ycombinator.com/companies/instinct-xyz" rel="noopener">ycombinator.com/companies/instinct-xyz</a></p>
+      </div>
+      <p class="move fade"><span>Number to move</span><b>▲ visit-to-waitlist rate</b></p>
+      </div>
+
+      <div class="lp fade" data-concept>
+        <input type="radio" name="trader" id="tr-s" value="s" checked>
+        <input type="radio" name="trader" id="tr-c" value="c">
+        <input type="radio" name="trader" id="tr-b" value="b">
+        <div class="lp-body">
+          <div class="lp-nav"><img src="assets/logo.svg" width="24" height="24" alt="">Instinct<span class="tag">Concept</span><span class="lp-links"><span>Docs</span><b>Get early access</b></span></div>
+          <div class="lp-q"><span id="trade-l">I trade:</span><div class="seg" role="group" aria-labelledby="trade-l"><label for="tr-s">Stocks</label><label for="tr-c">Crypto</label><label for="tr-b">Both</label></div></div>
+          <div class="tv tv-s">
+            <p class="lp-h">Whales are long Samsung while the crowd pays to short it.</p>
+            <p class="lp-sub">Ping me when news, socials and charts all line up. SK hynix: HBM deal headline.</p>
+            <ul class="lp-tk"><li>Samsung 삼성전자</li><li>SK hynix SK하이닉스</li><li>NVDA</li><li>INTC</li><li>GOLD</li></ul>
+          </div>
+          <div class="tv tv-c">
+            <p class="lp-h">Spot mooners before everyone else.</p>
+            <p class="lp-sub">Follow whale positions in real time. The market never sleeps, so Instinct stays awake.</p>
+            <ul class="lp-tk"><li>BTC</li><li>ETH</li><li>WIF</li><li>POPCAT</li><li>CHILLGUY</li></ul>
+          </div>
+          <div class="tv tv-b">
+            <p class="lp-h">Trade your view: Intel takes on TSMC.</p>
+            <p class="lp-sub">Call the move before it happens, and build a following by being right.</p>
+            <ul class="lp-tk"><li>INTC</li><li>Samsung 삼성전자</li><li>BTC</li><li>OIL</li><li>WIF</li></ul>
+          </div>
+          <div class="lp-cta"><span>you@email.com</span><b>Join the waitlist</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROOF -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <div class="sh fade">
+      <h2>Post every call with its time, and fill in the outcomes live</h2>
+      <p>For a product that finds trades, proof is the pitch. I would never invent a win. I would log every call and let the outcomes fill in where traders can watch.</p>
+    </div>
+
+    <div class="board" role="table" aria-label="Trust step, fix">
+      <div class="r up q" role="row" data-from="No results shown" data-to="Weekly call log on X, outcomes filled live">
+        <span class="c no" role="cell">03</span>
+        <span class="c step" role="cell">TRUST</span>
+        <span class="c chg" role="cell"><span class="arw" aria-hidden="true">▲</span></span>
+        <span class="c st" role="cell"><span class="t">Weekly call log on X, outcomes filled live</span></span>
+        <span class="c src" role="cell"><a href="https://aiwiki.ai/wiki/instinct_trading/raw" rel="noopener">aiwiki.ai</a> · <a href="https://instinct.xyz" rel="noopener">instinct.xyz</a></span>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+      <div class="today fade">
+        <h3>What your buyers see today</h3>
+        <div class="kv"><span class="k">Testimonials</span><span class="v none">▼ None on the homepage</span></div>
+        <div class="kv"><span class="k">User counts</span><span class="v none">▼ None</span></div>
+        <div class="kv"><span class="k">Trade results</span><span class="v none">▼ None</span></div>
+        <div class="kv"><span class="k">aiwiki note</span><span class="v">As of October 27, 2026, no live trading performance figures had been published.</span></div>
+        <p class="srcline">Sources: <a href="https://instinct.xyz" rel="noopener">instinct.xyz</a> · <a href="https://aiwiki.ai/wiki/instinct_trading/raw" rel="noopener">aiwiki.ai/wiki/instinct_trading</a></p>
+      </div>
+      <p class="move fade"><span>Number to move</span><b>▲ waitlist signups from X</b></p>
+      </div>
+
+      <div class="xp fade" data-concept>
+        <div class="xp-top"><img src="assets/logo.svg" width="44" height="44" alt=""><div><b>Instinct</b><span>@instinct_xyz</span></div><span class="tag">Concept</span></div>
+        <p class="xp-txt">Agent call log, week 1. Every alert our agents sent, with the time it fired. Outcomes get filled in live, misses included.</p>
+        <div class="log" role="table" aria-label="Concept call log">
+          <div class="log-r log-h" role="row"><span role="columnheader">Time</span><span class="mk" role="columnheader">Market</span><span role="columnheader">Why it pinged</span><span role="columnheader">Outcome</span></div>
+          <div class="log-r" role="row"><span class="tm" role="cell">09:12 KST</span><span class="mk" role="cell">SK hynix</span><span role="cell">SK hynix: HBM deal headline. News, socials and chart line up</span><span class="oc" role="cell"><i></i>filled live</span></div>
+          <div class="log-r" role="row"><span class="tm" role="cell">08:40 ET</span><span class="mk" role="cell">Oil</span><span role="cell">Oil: OPEC cut report</span><span class="oc" role="cell"><i></i>filled live</span></div>
+          <div class="log-r" role="row"><span class="tm" role="cell">10:05 KST</span><span class="mk" role="cell">Samsung</span><span role="cell">Whales long Samsung while the crowd pays to short</span><span class="oc" role="cell"><i></i>filled live</span></div>
+        </div>
+        <p class="xp-ask">Reply <b>LOG</b> and we'll send next week's calls plus your waitlist spot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TRIAL -->
+<section class="sec" id="trial">
+  <div class="wrap">
+    <div class="sh fade">
+      <h2>Give every signup one thing to try and a reason to share</h2>
+      <p>A visitor can only leave an email, and the Docs page says "coming soon". The confirmation screen is the one page every signup sees, so it should do three jobs.</p>
+    </div>
+
+    <div class="board" role="table" aria-label="Try step, fix">
+      <div class="r up q" role="row" data-from="Nothing to try, Docs say coming soon" data-to="Try one ask, share a link to move up">
+        <span class="c no" role="cell">04</span>
+        <span class="c step" role="cell">TRY</span>
+        <span class="c chg" role="cell"><span class="arw" aria-hidden="true">▲</span></span>
+        <span class="c st" role="cell"><span class="t">Try one ask, share a link to move up</span></span>
+        <span class="c src" role="cell"><a href="https://instinct.xyz/docs" rel="noopener">instinct.xyz/docs</a></span>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+      <div class="today fade">
+        <h3>What your buyers see today</h3>
+        <div class="kv"><span class="k">Docs</span><span class="v none">▼ Documentation "coming soon"</span></div>
+        <div class="kv"><span class="k">Action</span><span class="v">Enter an email to claim a spot</span></div>
+        <div class="kv"><span class="k">To try</span><span class="v none">▼ Nothing yet</span></div>
+        <div class="kv"><span class="k">Price</span><span class="v none">▼ Not published</span></div>
+        <p class="srcline">Sources: <a href="https://instinct.xyz/docs" rel="noopener">instinct.xyz/docs</a> · <a href="https://aiwiki.ai/wiki/instinct_trading/raw" rel="noopener">aiwiki.ai/wiki/instinct_trading</a></p>
+      </div>
+      <p class="move fade"><span>Number to move</span><b>▲ referrals per signup</b></p>
+      </div>
+
+      <div class="ph-wrap fade">
+        <div class="ph" data-concept>
+          <div class="ph-scr">
+            <div class="ph-top"><img src="assets/logo.svg" width="26" height="26" alt=""><span class="tag">Concept</span></div>
+            <p class="ph-h">You're on the list.</p>
+            <div class="ph-step"><b><i>1</i>Pick your markets</b>
+              <div class="chips"><span class="on">US stocks</span><span class="on">Korean stocks</span><span>Crypto</span><span>Gold, oil</span><span>Meme coins</span></div>
+            </div>
+            <div class="ph-step"><b><i>2</i>Try one ask</b>
+              <div class="ask">Ping me when <u>SK hynix</u> news, socials and charts line up</div>
+              <span class="ph-btn">Save my first ping</span>
+            </div>
+            <div class="ph-step"><b><i>3</i>Move up the queue</b>
+              <div class="ref">instinct.xyz/?ref=you<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></div>
+              <p class="ph-note">Every friend who joins moves you up.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 STORIES -->
+<section class="sec" id="done">
+  <div class="wrap">
+    <div class="sh fade">
+      <h2>I have done this before</h2>
+      <p>Before an open, views have to become a list. I did that on Instagram for Nibble &amp; Nurture LLC, the company I founded and run product marketing for.</p>
+    </div>
+
+    <div class="stories">
+      <article class="story fade">
+        <h3>A keyword ask on every post</h3>
+        <div class="kv"><span class="k">Problem</span><span class="v">Posts got views, not leads.</span></div>
+        <div class="kv"><span class="k">What I did</span><span class="v">Every post asked for a keyword comment. A DM sent a guide and asked non-followers to follow first. I counted each step.</span></div>
+        <div class="kv"><span class="k">Result</span><span class="v num">1.4% of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</span></div>
+        <div class="viz">
+          <div class="ladder" role="list" aria-label="Guide funnel">
+            <div class="lr" role="listitem" style="--w:100%"><span class="lb"></span><span class="lt"><b>9,453</b> parents asked for a guide in 30 days</span></div>
+            <div class="lr" role="listitem" style="--w:51.3%"><span class="lb"></span><span class="lt"><b>4,847</b> said yes</span></div>
+            <div class="lr" role="listitem" style="--w:34.9%"><span class="lb"></span><span class="lt"><b>3,296</b> received it</span></div>
+            <div class="lr" role="listitem" style="--w:12.6%"><span class="lb"></span><span class="lt"><b>1,187</b> became new followers <i aria-hidden="true">▲</i></span></div>
+          </div>
+        </div>
+        <div class="bridge"><span>For Instinct</span><p>End each X post with a keyword reply that sends the call log and a waitlist link.</p></div>
+      </article>
+
+      <article class="story fade">
+        <h3>An audience before the launch</h3>
+        <div class="kv"><span class="k">Problem</span><span class="v">A launch needs people already listening.</span></div>
+        <div class="kv"><span class="k">What I did</span><span class="v">A content system built for saves and shares, with keyword asks on the posts that teach.</span></div>
+        <div class="kv"><span class="k">Result</span><span class="v num">0 → 50K followers grown</span></div>
+        <div class="viz">
+          <div class="carousel">
+            <svg viewBox="0 0 150 150" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="34" y="8" width="102" height="102" stroke="#6b6b68"/>
+              <rect x="24" y="18" width="102" height="102" stroke="#6b6b68" fill="#050506"/>
+              <rect x="14" y="28" width="102" height="102" stroke="#f3f3f2" fill="#000"/>
+              <path d="M30 52h52M30 66h70M30 80h40" stroke="#cdcdca"/>
+              <path d="M30 102h30v12l-8-6H30z" stroke="#e5383b"/>
+              <circle cx="57" cy="142" r="2.5" fill="#f3f3f2" stroke="none"/><circle cx="65" cy="142" r="2.5" fill="#6b6b68" stroke="none"/><circle cx="73" cy="142" r="2.5" fill="#6b6b68" stroke="none"/>
+            </svg>
+            <p><b>239,529</b> accounts reached and <b>12,463</b> comments on one keyword carousel</p>
+          </div>
+        </div>
+        <div class="bridge"><span>For Instinct</span><p>Grow Korean and English audiences on X now, so the open has somewhere to land.</p></div>
+      </article>
+    </div>
+
+    <div class="lower">
+      <div class="board fade" role="table" aria-label="Record highs">
+        <h3 class="panel-h">신고가 · Record highs</h3>
+        <div class="pr prow" role="row"><span class="hi c-st" role="cell"><span class="ko">신고가 </span>▲</span><span class="n" role="cell">2.39M</span><span class="l" role="cell">accounts reached in 30 days</span></div>
+        <div class="pr prow" role="row"><span class="hi c-st" role="cell"><span class="ko">신고가 </span>▲</span><span class="n" role="cell">~$75K</span><span class="l" role="cell">brand partnerships in 6 months</span></div>
+        <div class="pr prow" role="row"><span class="hi c-st" role="cell"><span class="ko">신고가 </span>▲</span><span class="n" role="cell">+40%</span><span class="l" role="cell">product adoption at Urbanholds</span></div>
+        <div class="pr prow" role="row"><span class="hi c-st" role="cell"><span class="ko">신고가 </span>▲</span><span class="n" role="cell">1.41M</span><span class="l" role="cell">views and 36,722 shares on one reel</span></div>
+      </div>
+
+      <div class="board fade" role="table" aria-label="My first 30 days">
+        <h3 class="panel-h">My first 30 days</h3>
+        <div class="pl prow" role="row"><span class="wk" role="cell">W1</span><span class="p" role="cell">Split the hero into 3 trader versions; tag every signup's source</span><span class="a c-st" role="cell"><span aria-hidden="true">▲</span></span><span class="w" role="cell">visit-to-waitlist rate</span></div>
+        <div class="pl prow" role="row"><span class="wk" role="cell">W2</span><span class="p" role="cell">Post call log no. 1 on X, then 1 every week</span><span class="a c-st" role="cell"><span aria-hidden="true">▲</span></span><span class="w" role="cell">signups from X</span></div>
+        <div class="pl prow" role="row"><span class="wk" role="cell">W3</span><span class="p" role="cell">Ship try-one-ask and the queue: 1 share link per signup</span><span class="a c-st" role="cell"><span aria-hidden="true">▲</span></span><span class="w" role="cell">referrals per signup</span></div>
+        <div class="pl prow" role="row"><span class="wk" role="cell">W4</span><span class="p" role="cell">Keyword-reply posts in 2 languages, Korean and English; cut what stays flat</span><span class="a c-st" role="cell"><span aria-hidden="true">▲</span></span><span class="w" role="cell">signups per post</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="reply">
+  <div class="wrap">
+    <div class="sh fade">
+      <h2>Reply before the open</h2>
+      <p>If the board reads right, reply to my email or message me on LinkedIn. I would start with W1.</p>
+    </div>
+    <div class="acts">
+      <a class="red" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Instinct%20waitlist%20growth">Reply by email
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+      <a href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">Message on LinkedIn
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.4 17 13.3V17"/></svg></a>
+      <a href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">Resume (PDF)
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 3v5h5M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="me"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer, San Francisco. Founder, Nibble &amp; Nurture LLC. Independent product marketing strategist. Before: Urbanholds, Shoppers Stop.</span></p>
+    <ul class="srcs">
+      <li>Instinct sources, read 6 December 2026:</li>
+      <li><a href="https://instinct.xyz" rel="noopener">instinct.xyz</a>: headline, markets listed, quoted lines, waitlist calls to action, X as the only social link</li>
+      <li><a href="https://instinct.xyz/docs" rel="noopener">instinct.xyz/docs</a>: documentation "coming soon"</li>
+      <li><a href="https://www.ycombinator.com/companies/instinct-xyz" rel="noopener">ycombinator.com/companies/instinct-xyz</a>: founders, Winter 2026, "institutional-grade"</li>
+      <li><a href="https://aiwiki.ai/wiki/instinct_trading/raw" rel="noopener">aiwiki.ai/wiki/instinct_trading/raw</a>: October 14, 2026 launch in early access; Korean stocks; no price or performance figures published</li>
+      <li class="note">Anything marked Concept is my draft, not an Instinct asset. Its time stamps are placeholders.</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  var GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  // Roll text letter by letter from a to b: settled letters, a short glyph tail, then the old text.
+  function mix(a, b, q){
+    if (q >= 1) return b;
+    var L = Math.max(a.length, b.length), k = Math.floor(q * L), out = '';
+    for (var i = 0; i < L; i++){
+      if (i < k) out += b.charAt(i);
+      else if (i < k + 3 && q > 0){ var ch = b.charAt(i) || a.charAt(i); out += (ch === ' ' || !ch) ? ch : GL[(i * 7 + k * 13) % GL.length]; }
+      else out += a.charAt(i);
+    }
+    return out;
+  }
+  function flash(cell, dir){
+    cell.classList.remove('fl-up', 'fl-dn'); void cell.offsetWidth; cell.classList.add('fl-' + dir);
+  }
+  function roll(el, from, to, dur, delay){
+    var o = {q: 0};
+    el.textContent = from;
+    return gsap.to(o, {q: 1, duration: dur, delay: delay || 0, ease: 'none', onUpdate: function(){ el.textContent = mix(from, to, o.q); }});
+  }
+
+  // Headline: one quiet word reveal
+  var split = new SplitText('#h1', {type: 'words'});
+  gsap.from(split.words, {opacity: 0, y: '0.3em', duration: .7, ease: 'power3.out', stagger: .03});
+
+  // Hero board: each status cell ticks in, blue for the leaks
+  document.querySelectorAll('.hero-board .r').forEach(function(r, i){
+    var st = r.querySelector('.st'), t = st.querySelector('.t'), d = .45 + i * .2;
+    var parts = t.children.length ? [].slice.call(t.children) : [t];
+    gsap.delayedCall(d, function(){ if (r.classList.contains('dn')) flash(st, 'dn'); });
+    parts.forEach(function(p){ var txt = p.textContent; p.textContent = ''; roll(p, '', txt, .55, d); });
+  });
+
+  // Signature: quote-change rows. Blue ▼ once the row is fully on screen, then red ▲ as the text rolls in under half a second.
+  document.querySelectorAll('.r.q').forEach(function(r){
+    var st = r.querySelector('.st'), t = st.querySelector('.t'), arw = r.querySelector('.arw');
+    var from = r.dataset.from, to = r.dataset.to, done = false;
+    function go(){
+      if (done) return;
+      done = true;
+      flash(st, 'dn');
+      gsap.delayedCall(.45, function(){
+        r.classList.remove('dn'); r.classList.add('up'); arw.textContent = '▲';
+        flash(st, 'up');
+        roll(t, from, to, .4);
+      });
+    }
+    r.classList.remove('up'); r.classList.add('dn'); arw.textContent = '▼'; t.textContent = from;
+    ScrollTrigger.create({trigger: r, start: 'bottom 88%', onEnter: go, onEnterBack: go, onLeave: go});
+  });
+
+  // Record highs and plan rows: red cells flash in order
+  document.querySelectorAll('.lower .board').forEach(function(b){
+    ScrollTrigger.create({trigger: b, start: 'top 80%', once: true, onEnter: function(){
+      b.querySelectorAll('.prow').forEach(function(row, i){
+        gsap.delayedCall(.25 + i * .18, function(){ row.classList.remove('fl'); void row.offsetWidth; row.classList.add('fl'); });
+      });
+    }});
+  });
+
+  // Concept toggle: the new headline rolls in
+  document.querySelectorAll('.lp > input').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var h = document.querySelector('.lp .tv-' + inp.value + ' .lp-h');
+      if (!h) return;
+      if (!h.dataset.txt) h.dataset.txt = h.textContent;
+      if (h._tw) h._tw.kill();
+      h._tw = roll(h, '', h.dataset.txt, .5);
+    });
+  });
+
+  // Quiet fades
+  gsap.utils.toArray('.fade').forEach(function(el){
+    gsap.from(el, {opacity: 0, y: 18, duration: .8, ease: 'power2.out', scrollTrigger: {trigger: el, start: 'top 88%', once: true}});
+  });
+})();
+</script>
+</body>
+</html>

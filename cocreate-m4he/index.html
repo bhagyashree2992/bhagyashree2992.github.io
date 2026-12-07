@@ -5,89 +5,828 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>cocreate · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<script>
+/* The motion start state is set only when motion is allowed, and a timer always clears it. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.className += ' mo';
+  setTimeout(function(){ document.documentElement.classList.remove('mo'); }, 3000);
+}
+</script>
 <style>
-:root{--bg:#0b0b0c;--ink:#f4f4f5;--accent:#ff6a3d;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --board:#101010; --panel:#1b1a18; --rule:#2d2c29; --ink:#fffdf4; --dim:#d2ccba; --mute:#aaa494;
+  --blue:#2b9dd8; --sky:#6faedb; --tape:#ece3c8; --page:#0a0a09;
+  --print:'Barlow Condensed','Arial Narrow',sans-serif; --hand:'Permanent Marker','Marker Felt',cursive;
+  --serif:Georgia,'Times New Roman',Times,serif; --mono:SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+.mk{font-family:var(--hand);font-weight:400}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ── top line ─────────────────────────────────── */
+.topline{font:600 15px/1.3 var(--print);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.topline .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding-block:12px}
+.topline b{color:var(--ink);font-weight:600}
+
+/* ── the slate: clapsticks + board ────────────── */
+.slate{position:relative}
+.sticks{position:relative;height:58px}
+.stick{position:absolute;left:0;right:0;height:28px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.stick svg{width:100%;height:100%}
+.stick-top{top:0;z-index:2;will-change:transform}
+.stick-bot{bottom:0}
+.hinge{position:absolute;left:12px;top:18px;z-index:3;width:18px;height:18px;border-radius:50%;background:var(--board);box-shadow:0 0 0 4px var(--ink),0 0 0 5px var(--rule)}
+.board{position:relative;border:2px solid var(--rule);border-radius:3px 3px 12px 12px;overflow:hidden;box-shadow:0 40px 80px -46px #000}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grid{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;background:var(--rule)}
+.f{position:relative;background:var(--board);padding:12px 20px 14px;min-width:0}
+.lab{display:block;font:600 13px/1 var(--print);letter-spacing:.17em;text-transform:uppercase;color:var(--mute);margin-bottom:9px}
+.val{display:block;font:600 clamp(1.25rem,2vw,1.6rem)/1.15 var(--print);letter-spacing:.02em}
+.prod .val{display:flex;align-items:center;gap:10px;font-size:clamp(1.4rem,2.3vw,1.8rem);text-transform:lowercase}
+.prod img{width:30px;height:30px;border-radius:6px;box-shadow:0 0 0 1px var(--rule)}
+.tc-v{display:block;font:600 clamp(1.4rem,2.3vw,1.85rem)/1 var(--print);letter-spacing:.04em}
+.synced .tc-v{color:var(--sky)}
+
+.wave{width:100%;height:38px;overflow:visible}
+.wave.mini{height:22px;margin-top:8px}
+.circ{position:absolute;pointer-events:none;overflow:visible}
+.circ path{fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.print{position:relative;display:inline-block}
+.print .circ{inset:-13px -18px;width:calc(100% + 36px);height:calc(100% + 26px)}
+
+/* ── screen 1: the full slate ─────────────────── */
+.hero{padding:6px 0 0}
+.prod{grid-column:span 3}.roll{grid-column:span 3}.date{grid-column:span 4}.tcf{grid-column:span 2}
+.scene-f{grid-column:span 2;display:flex;flex-direction:column}
+.scene-num{font:400 clamp(4.4rem,8.4vw,7rem)/.95 var(--hand)}
+.scene-of{font:600 15px/1.2 var(--print);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:auto}
+.note-f{grid-column:span 10;padding:16px 28px 18px}
+h1{font:400 clamp(1.95rem,3.7vw,3rem)/1.16 var(--hand);margin:0 0 10px;letter-spacing:.005em;text-wrap:balance}
+.lede{color:var(--dim);font-size:1.06rem;max-width:70ch}
+.funnel-f{grid-column:1/-1;padding:12px 20px 6px}
+.scenes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sc{position:relative;background:var(--panel);border-radius:4px;padding:10px 14px 12px}
+.sc .n{display:block;font:400 1.45rem/1 var(--hand)}
+.sc b{display:block;font:600 1.2rem/1.1 var(--print);letter-spacing:.03em;text-transform:uppercase;margin:5px 0 3px}
+.sc .st{display:block;font-size:15px;line-height:1.35;color:var(--dim)}
+.sc.stall{box-shadow:inset 0 0 0 2px var(--ink)}
+.sc .ng-big{position:absolute;right:12px;top:6px;font:400 2.1rem/1 var(--hand);color:var(--ink);transform:rotate(-8deg)}
+.notes-f{grid-column:span 8;padding:14px 22px 16px}
+.ngl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ngl li{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:12px;align-items:baseline;line-height:1.4}
+.ngl .tk{display:flex;align-items:baseline;gap:8px;font:600 15px/1 var(--print);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.ngl .tk .mk{font-size:1.15rem;letter-spacing:0;color:var(--ink);display:inline-block;transform:rotate(-6deg)}
+.take-f{grid-column:span 4;display:flex;flex-direction:column;padding:14px 22px 18px}
+.take-f .acts{margin-top:auto}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font:700 17px/1 var(--print);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:transform .3s var(--ease),border-color .2s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-reply{background:var(--ink);color:var(--board)}
+.btn-reply:hover{transform:translateY(-2px)}
+.btn-line{border:2px solid #4a4843;color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+
+/* ── scene slates ─────────────────────────────── */
+.scene-sec{padding-top:18px}
+.h-f{grid-column:span 6;padding:18px 24px 20px}
+h2{font:700 clamp(1.75rem,2.9vw,2.45rem)/1.02 var(--print);letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance}
+.sc-f,.tk-f,.tc-f{grid-column:span 2}
+.sc-f .val{font:400 clamp(2rem,3.2vw,2.6rem)/1 var(--hand)}
+.takes-v{display:flex;align-items:center;gap:14px;height:44px}
+.ghost-t{width:76px;height:40px;overflow:visible}
+.ghost-t text{font:400 30px var(--hand);fill:var(--ink);opacity:.2}
+.tk2{font:400 2.3rem/1 var(--hand);padding:0 6px}
+.col{grid-column:span 6;padding:20px 24px 24px}
+.col3{grid-column:span 4;padding:20px 22px 24px}
+h3{display:flex;align-items:center;justify-content:space-between;gap:14px;font:600 1.3rem/1.15 var(--print);letter-spacing:.05em;text-transform:uppercase;margin:0 0 16px}
+h3 .ng{font:400 1.7rem/1 var(--hand);letter-spacing:0;transform:rotate(-6deg);flex:none}
+.moves{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:14px 24px 16px}
+.moves .lab{margin:0}
+.mv{font:600 1.35rem/1.2 var(--print);letter-spacing:.02em}
+
+/* evidence */
+.quote+.ev{margin-top:10px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev li{background:var(--panel);border-radius:4px;padding:11px 14px 10px;line-height:1.45}
+q{font-style:italic}
+.src-mk{display:inline-block;font:400 15px/1.3 var(--hand);color:var(--dim);text-decoration:underline;text-decoration-color:#55524a;text-underline-offset:4px;overflow-wrap:anywhere}
+.src-mk:hover{color:var(--ink)}
+.quotes{display:grid;gap:10px}
+.quote{background:var(--panel);border-radius:4px;padding:13px 16px 11px;display:flex;flex-direction:column;gap:5px}
+.quote q{font-size:1.12rem;line-height:1.35}
+.quote .who{font-size:15px;color:var(--dim);line-height:1.4}
+.proofless{list-style:none;margin:10px 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.proofless li{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:4px;padding:8px 12px;font-size:15.5px;line-height:1.3}
+.proofless svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.offsite{font-size:15.5px;color:var(--dim);line-height:1.5}
+.offsite q{color:var(--ink)}
+
+/* ── Concept mock-ups ─────────────────────────── */
+.stack{position:relative;padding-top:9px}
+.tape{position:absolute;top:-4px;left:22px;z-index:5;background:var(--tape);color:#101010;font:700 14px/1 var(--print);letter-spacing:.2em;text-transform:uppercase;padding:7px 20px 6px;transform:rotate(-2.5deg);
+  clip-path:polygon(2% 0,98% 0,100% 20%,97.5% 42%,100% 64%,97.5% 84%,99% 100%,1% 100%,3% 80%,0 58%,2.5% 36%,0 16%)}
+
+/* landing hero in cocreate's own style */
+.web{border:1px solid #3b3a36;border-radius:10px;overflow:hidden;background:var(--board);box-shadow:0 30px 60px -32px #000}
+.web-bar{display:flex;align-items:center;gap:7px;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.web-bar i{width:10px;height:10px;border-radius:50%;background:#3d3b37}
+.url{margin-left:10px;flex:1;background:var(--board);border-radius:6px;padding:6px 10px;font:13px/1 var(--mono);color:var(--dim)}
+.web-nav{display:flex;align-items:center;gap:16px;padding:14px 22px 4px;font-size:14px;color:var(--dim)}
+.web-nav .brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:16px;color:var(--ink)}
+.web-nav .brand img{width:22px;height:22px;border-radius:5px}
+.web-nav .pill{border:1px solid #4a4843;border-radius:999px;padding:6px 12px;color:var(--ink)}
+.web-hero{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:18px;align-items:center;padding:16px 22px 4px}
+.web-hero h4{font:400 clamp(1.6rem,2.5vw,2.05rem)/1.12 var(--serif);letter-spacing:-.01em;margin:0 0 10px}
+.web-hero p{font-size:15.5px;line-height:1.5;color:var(--dim)}
+.web-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 22px 0}
+.w-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--board);border-radius:999px;padding:11px 18px;font:15px/1 var(--serif)}
+.w-btn svg{width:16px;height:16px}
+.w-meta{font:13px/1.3 var(--mono);color:var(--dim)}
+.wl-box{margin:16px 22px 22px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);padding:14px}
+.wl-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.wl-check svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--sky)}
+.wl-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}
+.wl-form span{border:1px solid #3d3b37;border-radius:6px;padding:8px 10px;font-size:14px;color:var(--mute);background:var(--board)}
+.wl-form b{border-radius:6px;padding:8px 12px;font:600 14px/1.3 var(--serif);background:var(--ink);color:var(--board)}
+
+/* LinkedIn ad */
+.li{background:#fff;color:#1d1d1d;border-radius:10px;overflow:hidden;font:14.5px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 30px 60px -32px #000}
+.li-head{display:flex;gap:10px;align-items:center;padding:14px 16px 10px}
+.li-head img{width:42px;height:42px;border-radius:4px}
+.li-head b{display:block;font-size:15px}
+.li-head small{display:block;font-size:13px;color:#5c5c5c}
+.li-text{padding:0 16px 12px}
+.li-img svg{width:100%;height:auto}
+.li-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 12px;background:#eef2f6}
+.li-foot b{display:block;font-size:14px;line-height:1.3}
+.li-foot small{font-size:13px;color:#5c5c5c}
+.li-btn{flex:none;border:1.5px solid #0a66c2;color:#0a66c2;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+
+/* one-pager */
+.op{background:var(--ink);color:#101010;border-radius:3px;padding:22px 22px 20px;box-shadow:0 30px 60px -32px #000;font-size:15.5px;line-height:1.5}
+.op-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid #101010;margin-bottom:14px}
+.op-top img{width:26px;height:26px;border-radius:5px}
+.op-top b{font:400 17px/1 var(--serif)}
+.op-top span{margin-left:auto;font:600 13px/1.2 var(--print);letter-spacing:.12em;text-transform:uppercase;color:#4d483c;text-align:right}
+.op h4{font:400 1.4rem/1.2 var(--serif);margin:0 0 8px}
+.op dl{margin:12px 0 0;display:grid;gap:8px}
+.op dt{font:600 13px/1.3 var(--print);letter-spacing:.12em;text-transform:uppercase;color:#4d483c}
+.op dd{margin:0}
+
+/* email */
+.mail{background:#fff;color:#1b1a18;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -32px #000}
+.mail-bar{display:flex;gap:7px;padding:10px 12px;background:#f1eee6}
+.mail-bar i{width:10px;height:10px;border-radius:50%;background:#d6d1c4}
+.mail-meta{padding:12px 20px;border-bottom:1px solid #e6e1d4;font:14px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#4d483c}
+.mail-meta b{color:#1b1a18}
+.mail-meta .subj{display:block;font-size:17px;font-weight:700;color:#1b1a18;margin-top:2px}
+.mail-body{padding:14px 20px 20px;font-size:15.5px;line-height:1.5}
+.mail-body p+p,.mail-body ol{margin-top:8px}
+.mail-body ol{padding-left:20px;margin-bottom:0}
+.card-blank{margin-top:12px;border:1.5px dashed #bdb5a0;border-radius:8px;background:#f8f5ec;padding:10px 14px;font-size:15px;display:grid;gap:4px}
+.card-blank div{display:flex;justify-content:space-between;gap:12px}
+.card-blank u{text-decoration:none;border-bottom:1.5px solid #8c8572;min-width:64px;text-align:right;color:#4d483c}
+.m-btn{display:inline-block;margin-top:12px;background:#101010;color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15px}
+
+/* ── screen 5: proof slate ────────────────────── */
+.p-h{grid-column:span 6}.role-f{grid-column:span 4}.p-tc{grid-column:span 2}
+.story dl{margin:0;display:grid;gap:10px}
+.story dt{font:600 13px/1 var(--print);letter-spacing:.17em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.story dd{margin:0;line-height:1.5}
+.res-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;margin-top:14px;padding-top:14px;border-top:2px solid var(--rule)}
+.result{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.result b{font:700 clamp(2.2rem,3.6vw,2.9rem)/1 var(--print);color:var(--sky)}
+.result span{line-height:1.4}
+.viz svg{width:100%;height:auto}
+.bridge{margin-top:12px;font-style:italic;color:var(--dim)}
+.pts{grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2px}
+.pt{background:var(--board);padding:22px 22px 20px}
+.pt .print{margin:0 0 12px 6px}
+.pt .print .circ{inset:-11px -17px;width:calc(100% + 34px);height:calc(100% + 22px)}
+.pt .big{display:block;font:700 clamp(2rem,3.2vw,2.6rem)/1 var(--print);letter-spacing:.01em}
+.pt p{font-size:16px;line-height:1.45;color:var(--dim)}
+.plan-f{grid-column:1/-1;display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:16px;align-items:start;padding:18px 24px 20px}
+.plan-f h3{margin:4px 0 0}
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.plan li{background:var(--panel);border-radius:4px;padding:12px 14px 13px;line-height:1.42;font-size:16px}
+.plan b{color:var(--sky)}
+.plan .lab{margin:2px 0 6px}
+.close-f{grid-column:span 4;padding:20px 24px}
+.close-f p{margin-top:6px;color:var(--dim)}
+.close-acts{grid-column:span 8;display:flex;align-items:center;padding:20px 24px}
+
+footer{padding:26px 0 36px;color:var(--dim);font-size:14px;line-height:1.55}
+footer .wrap{display:grid;gap:12px}
+footer b{color:var(--ink);font-weight:400}
+.srcs{list-style:none;margin:0;padding:0;columns:4;column-gap:24px}
+.srcs li{break-inside:avoid;margin-bottom:4px}
+.srcs a{color:var(--dim);text-decoration:underline;text-decoration-color:#4a4843;text-underline-offset:3px}
+.srcs a:hover{color:var(--ink)}
+
+/* motion pre-state (the head script adds .mo only when motion is allowed) */
+.mo .hero h1,.mo .hero [data-type]{visibility:hidden}
+
+/* the number to move closes the space under the evidence column */
+@media (min-width:981px){
+  .g-split{grid-template-rows:auto auto 1fr}
+  .g-split .col-r{grid-row:span 2}
+  .g-split .moves{grid-column:span 6;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:6px;padding-top:16px;padding-bottom:20px}
+}
+
+@media (max-width:980px){
+  .h-f,.p-h{grid-column:1/-1}
+  .sc-f,.tk-f,.tc-f{grid-column:span 4}
+  .role-f{grid-column:span 8}
+  .p-tc{grid-column:span 4}
+  .col,.col3{grid-column:1/-1}
+  .pts{grid-template-columns:1fr 1fr}
+  .plan-f{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr 1fr}
+  .close-f,.close-acts{grid-column:1/-1}
+  .close-acts{padding-top:0}
+  .srcs{columns:2}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:min(1200px,100% - 28px)}
+  .topline .wrap{padding-block:8px}
+  .tl-role{display:none}
+  .sticks{height:44px}
+  .stick{height:21px}
+  .hinge{left:10px;top:12px;width:16px;height:16px}
+  .f{padding:11px 14px 13px}
+  .hero .f{padding:8px 12px 9px}
+  .hero .lab{margin-bottom:5px}
+  .prod,.roll{grid-column:span 6}
+  .date{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
+  .tcf{grid-column:span 6}
+  .date .lab,.scene-f .lab{margin:0}
+  .scene-f{grid-column:span 6;flex-direction:row;align-items:baseline;gap:12px}
+  .scene-num{font-size:2.6rem}
+  .scene-of{margin:0}
+  .hero .note-f{grid-column:1/-1;padding:10px 14px 12px}
+  .hero h1{margin:0 0 6px}
+  .hero .lede{line-height:1.42}
+  .hero .funnel-f{padding:10px 10px 6px}
+  .funnel-f .lab,.notes-f .lab,.take-f .lab{display:none}
+  .scenes{gap:6px}
+  .sc{padding:8px 8px 10px}
+  .sc b{font-size:1rem}
+  .sc .st{display:none}
+  .sc.stall .st{display:block;font-size:14px;line-height:1.25;color:var(--ink);margin-top:2px}
+  .sc .ng-big{right:6px;top:5px;font-size:1.5rem}
+  .hero .wave{height:24px}
+  .notes-f,.take-f{grid-column:1/-1}
+  .hero .notes-f{padding-top:12px}
+  .ngl li{grid-template-columns:1fr;gap:2px}
+  .hero .take-f{margin-top:-2px;padding-top:2px;padding-bottom:14px}
+  .take-f .acts{margin-top:0}
+  .sc-f,.tk-f{grid-column:span 6}
+  .tc-f,.role-f,.p-tc{grid-column:1/-1}
+  .proofless{grid-template-columns:1fr}
+  .web-hero{grid-template-columns:1fr}
+  .web-hero svg,.web-nav .links{display:none}
+  .wl-form{grid-template-columns:1fr 1fr}
+  .wl-form b{grid-column:1/-1;text-align:center}
+  .res-row{grid-template-columns:1fr}
+  .viz{display:none}
+  .pts,.plan{grid-template-columns:1fr}
+  .srcs{columns:1}
+  .h-f,.col,.col3,.moves,.plan-f,.close-f,.close-acts,.pt{padding-left:16px;padding-right:16px}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: every section is a slate an assistant editor reads in one glance. SCENE is the funnel stage, TAKE counts attempts, NG marks where buyers stall, the circled take is her fix.
+OWN-WORLD: matte dry-erase board #101010, panels #1b1a18, ruled fields #2d2c29, writing #fffdf4, clapsticks striped with one #2b9dd8 stripe, #6faedb for print-take circles and the sync waveform. Barlow Condensed prints, Permanent Marker writes, Georgia reads.
+MOTION: one clap per slate. The stick shuts, the waveform spikes once, the timecode freezes (sync), the NG take wipes to a ghost, the circle draws around the print take. Reduced motion: sticks closed, circles drawn.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="stA" width="68" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><rect width="68" height="28" fill="#101010"/><rect width="34" height="28" fill="#fffdf4"/></pattern>
+    <pattern id="stB" width="68" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(40)"><rect width="68" height="28" fill="#101010"/><rect width="34" height="28" fill="#fffdf4"/></pattern>
+  </defs>
+  <symbol id="wb" viewBox="0 0 1000 40" preserveAspectRatio="none">
+    <g fill="none" stroke="#6faedb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path vector-effect="non-scaling-stroke" d="M0 20 L18 19 L30 21.5 L44 18.5 L58 21 L70 19.5 L86 22 L100 18 L114 21 L128 19 L140 22.5 L156 17.5 L170 21 L184 19 L198 21.5 L212 18 L226 20.5 L240 19 L256 22 L270 18.5 L284 21 L298 19.5 L312 22 L326 17.5 L340 20.5 L354 19 L368 21.5 L382 18 L396 21 L410 19.5 L424 22 L438 18.5 L452 21 L466 19 L480 22 L494 18 L508 20.5 L522 19 L536 21.5 L550 18.5 L564 21 L578 19.5 L592 21 L605 20"/>
+      <path vector-effect="non-scaling-stroke" d="M645 20 L658 19 L672 21.5 L686 18.5 L700 21 L714 19 L728 22 L742 18 L756 21 L770 19.5 L784 22 L798 18.5 L812 21 L826 19 L840 21.5 L854 18 L868 20.5 L882 19 L896 22 L910 18.5 L924 21 L938 19.5 L952 21.5 L966 18 L980 21 L1000 20"/>
+    </g>
+  </symbol>
+  <symbol id="ws" viewBox="0 0 1000 40" preserveAspectRatio="none">
+    <path vector-effect="non-scaling-stroke" fill="none" stroke="#6faedb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M605 20 L613 15 L619 6 L625 1 L631 39 L637 29 L641 22 L645 20"/>
+  </symbol>
+</svg>
+
+<a class="sr" href="#scene-1">Skip to Scene 1</a>
+
+<div class="topline">
+  <div class="wrap">
+    <span>For <b>Tamish and Archish</b> at cocreate</span>
+    <span>From <b>Bhagyashree Nandoskar</b><span class="tl-role"> · growth and product marketer · San Francisco</span></span>
+  </div>
+</div>
+
+<!-- ═════════ SCREEN 1 ═════════ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="slate" id="slate-hero">
+      <div class="sticks" aria-hidden="true">
+        <div class="stick stick-top"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stA)"/><rect x="272" width="34" height="28" fill="#2b9dd8" transform="skewX(-40)"/></svg></div>
+        <div class="stick stick-bot"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stB)"/></svg></div>
+        <span class="hinge"></span>
+      </div>
+      <div class="board">
+        <div class="grid">
+          <div class="f prod"><span class="lab">Prod</span><span class="val"><img src="assets/logo.webp" alt="" width="30" height="30"><span data-type>cocreate</span></span></div>
+          <div class="f roll"><span class="lab">Roll</span><span class="val" data-type>YC Summer 2025</span></div>
+          <div class="f date"><span class="lab">Date</span><span class="val" data-type>v0.0.149 (Oct 22, 2026)</span></div>
+          <div class="f tcf"><span class="lab">TC · SF</span><span class="tc-v tnum" data-tc aria-hidden="true">00:00:00:00</span></div>
+
+          <div class="f scene-f"><span class="lab">Scene</span><span class="scene-num" aria-hidden="true">3</span><span class="sr">Scene 3</span><span class="scene-of">of 4</span></div>
+          <div class="f note-f">
+            <h1>Your waitlist needs a way in. I'd open it with the free tool you already ship.</h1>
+            <p class="lede">The software is ready. The funnel needs more takes: what stalls Scene 3 is positioning, proof and packaging, not the product.</p>
+          </div>
+
+          <div class="f funnel-f">
+            <span class="lab">Funnel</span>
+            <ol class="scenes">
+              <li class="sc"><span class="n mk" aria-hidden="true">1</span><b>Homepage</b><span class="st">Book a demo, or join the waitlist</span></li>
+              <li class="sc"><span class="n mk" aria-hidden="true">2</span><b>Offload / Runtime</b><span class="st">Free and $7.99, tucked in the nav</span></li>
+              <li class="sc stall"><span class="n mk" aria-hidden="true">3</span><b>Waitlist and demo</b><span class="st">Where buyers stall</span><span class="ng-big mk ng-hit">NG</span></li>
+              <li class="sc"><span class="n mk" aria-hidden="true">4</span><b>Limited rollout</b><span class="st">Waits on Scene 3</span></li>
+            </ol>
+            <svg class="wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><use href="#wb" width="1000" height="40"/><use class="spike" href="#ws" width="1000" height="40"/></svg>
+          </div>
+
+          <div class="f notes-f">
+            <span class="lab">Notes</span>
+            <ul class="ngl">
+              <li><span class="tk">Take 1 <span class="mk ng-hit">NG</span></span><span>The homepage leads with an app that is "not available to download right now."</span></li>
+              <li><span class="tk">Take 2 <span class="mk ng-hit">NG</span></span><span>Three pages describe three different buyers.</span></li>
+              <li><span class="tk">Take 3 <span class="mk ng-hit">NG</span></span><span>No proof on cocreate.so/cocreate.</span></li>
+            </ul>
+          </div>
+          <div class="f take-f">
+            <span class="lab">Take</span>
+            <div class="acts">
+              <span class="print">
+                <a class="btn btn-reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=cocreate%3A%20the%20waitlist%20and%20Offload">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+                  Reply by email</a>
+                <svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg>
+              </span>
+              <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.7V17"/></svg>
+                LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main>
-<p class="for">For Tamish and Archish at cocreate</p>
-<header class="hero"><p class="kicker">Load dailies in a fraction of the time</p><p class="label">cocreate's goal right now</p><h1>More post teams booking demos</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Clip views</div><div class="vf-stage" style="width:83%">Demo booked</div><div class="vf-stage" style="width:67%">Pilot</div><div class="vf-stage" style="width:50%">Rollout</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. Demo clip</span><p class="hook">Raw cards to <span class="nw">edit-ready,</span> timed on screen</p><span class="accent small">Reply DAILIES</span></article><article class="card"><span class="muted">2. LinkedIn post</span><p class="hook">Slates read, audio synced, multicams grouped</p><span class="accent small">Comment SYNC</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">Avid or Premiere bins in minutes</p><span class="accent small">Reply PILOT</span></article></div></section>
-<section class="sec sec-positioning"><p class="label">Where cocreate wins</p><table class="pos"><thead><tr><th></th><th scope="col">cocreate</th><th scope="col">vs Hedge, <span class="nw">Sync-N-Link</span></th></tr></thead><tbody><tr><th scope="row">Checksum backup</th><td class="win">Runs during backup</td><td>Hedge: transfer, verification</td></tr><tr><th scope="row">Audio sync</th><td class="win">Timecode and waveform</td><td><span class="nw">Sync-N-Link:</span> audio sync</td></tr><tr><th scope="row">NLE export</th><td class="win">Premiere, Avid, Resolve, Final Cut</td><td>Hedge skips sync, organization</td></tr></tbody></table></section>
-<section class="sec sec-buyer-map"><p class="label">Who buys, and what each hears</p><div class="cards"><article class="card"><b>Assistant editor</b><p class="muted small">Hours syncing and sorting dailies</p><p class="hook">Slates, sync, stringouts while cards copy</p></article><article class="card"><b>Post supervisor</b><p class="muted small">Prep eats 40% of time, budget</p><p class="hook">One pipeline replacing three or four tools</p></article><article class="card"><b>YouTube lead</b><p class="muted small">Huge footage volumes</p><p class="hook">Search by scene, take, camera, person</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>10+</b><span>product lines launched at Shoppers Stop</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!-- ═════════ SCREEN 2: Scenes 1–2 ═════════ -->
+<section class="scene-sec" id="scene-1">
+  <div class="wrap">
+    <div class="slate">
+      <div class="sticks" aria-hidden="true">
+        <div class="stick stick-top"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stA)"/><rect x="272" width="34" height="28" fill="#2b9dd8" transform="skewX(-40)"/></svg></div>
+        <div class="stick stick-bot"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stB)"/></svg></div>
+        <span class="hinge"></span>
+      </div>
+      <div class="board">
+        <div class="grid g-split">
+          <div class="f h-f"><h2>Scenes 1–2: Let free Offload lead people to the waitlist</h2></div>
+          <div class="f sc-f"><span class="lab">Scene</span><span class="val" data-type>1–2</span></div>
+          <div class="f tk-f"><span class="lab">Take</span>
+            <span class="takes-v" aria-hidden="true"><svg class="ghost-t" viewBox="0 0 76 40"><text class="wipe" x="0" y="32">1 NG</text></svg><span class="print"><span class="tk2">2</span><svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg></span></span>
+            <span class="sr">Take 1 no good, take 2 circled</span></div>
+          <div class="f tc-f"><span class="lab">TC · SF</span><span class="tc-v tnum" data-tc aria-hidden="true">00:00:00:00</span><svg class="wave mini" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><use href="#wb" width="1000" height="40"/><use class="spike" href="#ws" width="1000" height="40"/></svg></div>
+
+          <div class="f col">
+            <h3>Take 1 · What your buyers see today <span class="ng mk ng-hit">NG</span></h3>
+            <div class="quote"><q>Load dailies in a fraction of the time.</q><p class="who">The homepage pitch today. Every page offers the same two buttons: "Book a demo" and "Join waitlist."</p><a class="src-mk" href="https://cocreate.so" rel="noopener">cocreate.so</a></div>
+            <ul class="ev">
+              <li>The app is <q>not available to download right now</q>, and the form asks only for a name and a website. <a class="src-mk" href="https://cocreate.so/waitlist" rel="noopener">cocreate.so/waitlist</a></li>
+              <li>Offload is free and ready today, but it sits in the nav and footer. <a class="src-mk" href="https://cocreate.so/offload" rel="noopener">cocreate.so/offload</a></li>
+              <li>Runtime, $7.99 with a 7-day free trial, is tucked away there too. <a class="src-mk" href="https://cocreate.so/runtime" rel="noopener">cocreate.so/runtime</a></li>
+            </ul>
+          </div>
+
+          <div class="f col col-r">
+            <h3>Take 2 · What I'd ship</h3>
+            <div class="stack" data-concept>
+              <span class="tape">Concept</span>
+              <div class="web">
+                <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">cocreate.so</span></div>
+                <div class="web-nav"><span class="brand"><img src="assets/logo.webp" alt="" width="22" height="22" loading="lazy">cocreate</span><span class="links">Offload</span><span class="links">Runtime</span><span class="links">Journal</span><span class="pill">Book a demo</span></div>
+                <div class="web-hero">
+                  <div>
+                    <h4>Start with a safe card dump. It's free.</h4>
+                    <p>Offload copies each camera card to every drive at once and checks each file with xxHash64, MD5 or SHA. Clear the card only when every copy is verified.</p>
+                  </div>
+                  <svg viewBox="0 0 128 120" fill="none" stroke="#fffdf4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 46h24l8 8v30H8z"/><path d="M14 54h4M20 54h4M26 54h4" stroke="#6faedb"/>
+                    <path d="M40 66c18 0 20-46 40-46M40 66h40M40 66c18 0 20 40 40 40" stroke="#aaa494"/>
+                    <rect x="80" y="10" width="40" height="20" rx="4"/><rect x="80" y="56" width="40" height="20" rx="4"/><rect x="80" y="96" width="40" height="20" rx="4"/>
+                    <path d="m92 20 4 4 8-8M92 66l4 4 8-8M92 106l4 4 8-8" stroke="#6faedb"/>
+                  </svg>
+                </div>
+                <div class="web-cta"><span class="w-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Offload</span><span class="w-meta">Free · Version 0.1.5</span></div>
+                <div class="wl-box">
+                  <div class="wl-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg><span>Also save my place for Cocreate: slates read, audio synced, multicams grouped, bins ready for Avid or Premiere Pro.</span></div>
+                  <div class="wl-form" aria-hidden="true"><span>Name</span><span>Website</span><b>Download and join</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f moves"><span class="lab">Number to move</span><span class="mv" data-type>Waitlist signups that come from Offload downloads</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SCREEN 3: Scene 3 ═════════ -->
+<section class="scene-sec" id="scene-3">
+  <div class="wrap">
+    <div class="slate">
+      <div class="sticks" aria-hidden="true">
+        <div class="stick stick-top"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stA)"/><rect x="272" width="34" height="28" fill="#2b9dd8" transform="skewX(-40)"/></svg></div>
+        <div class="stick stick-bot"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stB)"/></svg></div>
+        <span class="hinge"></span>
+      </div>
+      <div class="board">
+        <div class="grid">
+          <div class="f h-f"><h2>Scene 3: Three pages pitch three buyers. I'd pick the AE.</h2></div>
+          <div class="f sc-f"><span class="lab">Scene</span><span class="val" data-type>3</span></div>
+          <div class="f tk-f"><span class="lab">Take</span>
+            <span class="takes-v" aria-hidden="true"><svg class="ghost-t" viewBox="0 0 76 40"><text class="wipe" x="0" y="32">1 NG</text></svg><span class="print"><span class="tk2">2</span><svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg></span></span>
+            <span class="sr">Take 1 no good, take 2 circled</span></div>
+          <div class="f tc-f"><span class="lab">TC · SF</span><span class="tc-v tnum" data-tc aria-hidden="true">00:00:00:00</span><svg class="wave mini" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><use href="#wb" width="1000" height="40"/><use class="spike" href="#ws" width="1000" height="40"/></svg></div>
+
+          <div class="f col3">
+            <h3>Take 1 · What your buyers see today <span class="ng mk ng-hit">NG</span></h3>
+            <div class="quotes">
+              <div class="quote"><q>post-production software for assistant editors</q><p class="who">Homepage: a tool for the film AE.</p><a class="src-mk" href="https://cocreate.so" rel="noopener">cocreate.so</a></div>
+              <div class="quote"><q>major YouTubers, independent filmmakers, and large post-production houses</q><p class="who">YC launch post: three markets at once.</p><a class="src-mk" href="https://www.ycombinator.com/launches/OCp-cocreate-ai-native-video-editing-tool" rel="noopener">ycombinator.com/launches</a></div>
+              <div class="quote"><q>Video production software</q><p class="who">YC profile: any video team.</p><a class="src-mk" href="https://www.ycombinator.com/companies/cocreate" rel="noopener">ycombinator.com/companies/cocreate</a></div>
+            </div>
+          </div>
+
+          <div class="f col3">
+            <h3>Take 2 · A LinkedIn ad for the AE</h3>
+            <div class="stack" data-concept>
+              <span class="tape">Concept</span>
+              <div class="li">
+                <div class="li-head"><img src="assets/logo.webp" alt="" width="42" height="42" loading="lazy"><div><b>cocreate</b><small>Promoted</small></div></div>
+                <p class="li-text">When the DIT can't turn around synced dailies, it lands on you. Cocreate reads the slates, syncs by timecode or waveform, groups multicams and hands you Avid bins or a Premiere project.</p>
+                <div class="li-img">
+                  <svg viewBox="0 0 382 200" aria-hidden="true">
+                    <rect width="382" height="200" fill="#101010"/>
+                    <rect width="382" height="22" fill="url(#stB)"/>
+                    <text x="24" y="86" fill="#fffdf4" font-family="Georgia,serif" font-size="25">Dailies logged, synced</text>
+                    <text x="24" y="118" fill="#fffdf4" font-family="Georgia,serif" font-size="25">and binned in minutes.</text>
+                    <path d="M24 160h150l6-4 5-14 6 30 5-14 5 2h157" fill="none" stroke="#6faedb" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="li-foot"><div><b>Built for assistant editors</b><small>cocreate.so</small></div><span class="li-btn">Book a demo</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f col3">
+            <h3>Take 2 · The demo-call one-pager</h3>
+            <div class="stack" data-concept>
+              <span class="tape">Concept</span>
+              <div class="op">
+                <div class="op-top"><img src="assets/logo.webp" alt="" width="26" height="26" loading="lazy"><b>cocreate</b><span>For film and TV<br>assistant editors</span></div>
+                <h4>Your dailies, ready before the editor is.</h4>
+                <p>Offload, sync, group, transcribe, bin. Cocreate runs that pass in minutes and flags any clip it could not sync, with the reason.</p>
+                <dl>
+                  <div><dt>Hands over</dt><dd>Avid bins or a Premiere project. Also DaVinci Resolve and Final Cut Pro.</dd></div>
+                  <div><dt>Leaves alone</dt><dd>Your media, right where it is.</dd></div>
+                  <div><dt>Runs on</dt><dd>macOS 14 Sonoma or later, Apple silicon.</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="f moves"><span class="lab">Number to move</span><span class="mv" data-type>Demo calls booked per week</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SCREEN 4: Scene 4 ═════════ -->
+<section class="scene-sec" id="scene-4">
+  <div class="wrap">
+    <div class="slate">
+      <div class="sticks" aria-hidden="true">
+        <div class="stick stick-top"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stA)"/><rect x="272" width="34" height="28" fill="#2b9dd8" transform="skewX(-40)"/></svg></div>
+        <div class="stick stick-bot"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stB)"/></svg></div>
+        <span class="hinge"></span>
+      </div>
+      <div class="board">
+        <div class="grid g-split">
+          <div class="f h-f"><h2>Scene 4: Let the rollout teams write your proof</h2></div>
+          <div class="f sc-f"><span class="lab">Scene</span><span class="val" data-type>4</span></div>
+          <div class="f tk-f"><span class="lab">Take</span>
+            <span class="takes-v" aria-hidden="true"><svg class="ghost-t" viewBox="0 0 76 40"><text class="wipe" x="0" y="32">1 NG</text></svg><span class="print"><span class="tk2">2</span><svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg></span></span>
+            <span class="sr">Take 1 no good, take 2 circled</span></div>
+          <div class="f tc-f"><span class="lab">TC · SF</span><span class="tc-v tnum" data-tc aria-hidden="true">00:00:00:00</span><svg class="wave mini" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><use href="#wb" width="1000" height="40"/><use class="spike" href="#ws" width="1000" height="40"/></svg></div>
+
+          <div class="f col">
+            <h3>Take 1 · What your buyers see today <span class="ng mk ng-hit">NG</span></h3>
+            <div class="quote"><q>Dailies logged, synced and binned in minutes</q><p class="who">The product page headline, with nothing under it a post supervisor could check.</p><a class="src-mk" href="https://cocreate.so/cocreate" rel="noopener">cocreate.so/cocreate</a></div>
+            <ul class="proofless">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/></svg>No testimonials</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/></svg>No customer logos</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/></svg>No named productions</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/></svg>No hours saved</li>
+            </ul>
+            <p class="offsite">Your best numbers live off-site: <q>40% of a project's time and budget</q> <a class="src-mk" href="https://www.ycombinator.com/launches/OCp-cocreate-ai-native-video-editing-tool" rel="noopener">YC launch</a> and <q>raw cards to edit-ready project in under twenty minutes</q> <a class="src-mk" href="https://huge-magazine.pages.dev/feature/cocreate" rel="noopener">Huge Magazine</a>. The <q>limited rollout</q> already asks for feedback. <a class="src-mk" href="https://cocreate.so/getting-started" rel="noopener">cocreate.so/getting-started</a></p>
+          </div>
+
+          <div class="f col col-r">
+            <h3>Take 2 · What I'd ship</h3>
+            <div class="stack" data-concept>
+              <span class="tape">Concept</span>
+              <div class="mail">
+                <div class="mail-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="mail-meta"><b>cocreate</b> &lt;founders@cocreate.so&gt; to rollout teams<span class="subj">Clock your first dailies with Runtime</span></div>
+                <div class="mail-body">
+                  <p>You're one of the first teams on Cocreate. One ask before your next load:</p>
+                  <ol>
+                    <li>Open Runtime. It logs your hours in Premiere Pro, DaVinci Resolve or Media Composer on its own.</li>
+                    <li>Load one shoot day the usual way and the next with Cocreate, then reply with both timesheets.</li>
+                  </ol>
+                  <p>We'll write up the difference. Your name goes on it only if you say yes.</p>
+                  <div class="card-blank">
+                    <div><span>Day A, the usual way</span><u>___ h</u></div>
+                    <div><span>Day B, with Cocreate</span><u>___ h</u></div>
+                    <div><span>In your words</span><u>" ___ "</u></div>
+                  </div>
+                  <span class="m-btn">Open Runtime</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f moves"><span class="lab">Number to move</span><span class="mv" data-type>Rollout teams that give a quote within 30 days</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SCREEN 5: proof, plan, reply ═════════ -->
+<section class="scene-sec" id="proof">
+  <div class="wrap">
+    <div class="slate">
+      <div class="sticks" aria-hidden="true">
+        <div class="stick stick-top"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stA)"/><rect x="272" width="34" height="28" fill="#2b9dd8" transform="skewX(-40)"/></svg></div>
+        <div class="stick stick-bot"><svg viewBox="0 0 1400 28" preserveAspectRatio="xMinYMid slice"><rect width="1400" height="28" fill="url(#stB)"/></svg></div>
+        <span class="hinge"></span>
+      </div>
+      <div class="board">
+        <div class="grid">
+          <div class="f h-f p-h"><h2>I have done this before</h2></div>
+          <div class="f role-f"><span class="lab">Now</span><span class="val" data-type>Founder, Nibble &amp; Nurture LLC</span></div>
+          <div class="f tc-f p-tc"><span class="lab">TC · SF</span><span class="tc-v tnum" data-tc aria-hidden="true">00:00:00:00</span><svg class="wave mini" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><use href="#wb" width="1000" height="40"/><use class="spike" href="#ws" width="1000" height="40"/></svg></div>
+
+          <div class="f col">
+            <h3>One product, three buyers</h3>
+            <div class="story">
+              <dl>
+                <div><dt>Problem</dt><dd>My Curated Haven had three kinds of business buyer. One pitch fit none.</dd></div>
+                <div><dt>What I did</dt><dd>A story per buyer: a benefit for employers, reach for sponsors, a helpful moment for healthcare partners.</dd></div>
+              </dl>
+              <div class="res-row">
+                <p class="result"><b>~$75K</b> <span>brand partnerships in 6 months</span></p>
+                <div class="viz">
+                  <svg viewBox="0 0 170 110" fill="none" stroke="#fffdf4" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <path d="M85 44V28M85 66l-42 18M85 66l42 18" stroke="#aaa494"/>
+                    <rect x="55" y="42" width="60" height="26" rx="4" fill="#1b1a18" stroke="#6faedb"/>
+                    <text x="85" y="60" text-anchor="middle" fill="#fffdf4" stroke="none" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="13" font-weight="600" letter-spacing="1">1 APP</text>
+                    <rect x="40" y="2" width="90" height="26" rx="4"/><text x="85" y="20" text-anchor="middle" fill="#fffdf4" stroke="none" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="13" font-weight="600" letter-spacing="1">EMPLOYERS</text>
+                    <rect x="1" y="82" width="80" height="26" rx="4"/><text x="41" y="100" text-anchor="middle" fill="#fffdf4" stroke="none" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="13" font-weight="600" letter-spacing="1">SPONSORS</text>
+                    <rect x="89" y="82" width="80" height="26" rx="4"/><text x="129" y="100" text-anchor="middle" fill="#fffdf4" stroke="none" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="13" font-weight="600" letter-spacing="1">HEALTHCARE</text>
+                  </svg>
+                </div>
+              </div>
+              <p class="bridge">For cocreate: one story for the film AE first, then post houses and YouTube teams.</p>
+            </div>
+          </div>
+          <div class="f col">
+            <h3>I measure each step</h3>
+            <div class="story">
+              <dl>
+                <div><dt>Problem</dt><dd>My posts got views, but I could not see who would act.</dd></div>
+                <div><dt>What I did</dt><dd>A keyword ask on every post, a DM and a guide per commenter, a count at every step.</dd></div>
+              </dl>
+              <div class="res-row">
+                <p class="result"><b>1.4%</b> <span>of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</span></p>
+                <div class="viz">
+                  <svg viewBox="0 0 170 100" aria-hidden="true">
+                    <text x="0" y="14" fill="#d2ccba" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="13" font-weight="600" letter-spacing="1">KEYWORD ASK</text>
+                    <rect x="0" y="22" width="168" height="20" rx="3" fill="#6faedb"/>
+                    <text x="0" y="70" fill="#d2ccba" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="13" font-weight="600" letter-spacing="1">NO ASK</text>
+                    <rect x="0" y="78" width="6" height="20" rx="2" fill="#fffdf4"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="bridge">For cocreate: Offload download to waitlist to demo to rollout, counted weekly.</p>
+            </div>
+          </div>
+
+          <div class="pts">
+            <div class="pt">
+              <span class="print"><span class="big">9,453</span><svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg></span>
+              <p>parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers</p></div>
+            <div class="pt">
+              <span class="print"><span class="big">1.41M</span><svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg></span>
+              <p>views and 36,722 shares on one reel</p></div>
+            <div class="pt">
+              <span class="print"><span class="big">+30%</span><svg class="circ" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M30 22 C70 4 168 6 190 36 C206 62 168 94 98 95 C38 96 6 78 9 52 C12 30 52 12 128 9"/></svg></span>
+              <p>conversion at Urbanholds</p></div>
+          </div>
+
+          <div class="f plan-f">
+            <h3>My first 30 days</h3>
+            <ol class="plan">
+              <li><span class="lab">Week 1</span>Interview <b>10 assistant editors</b>.</li>
+              <li><span class="lab">Week 2</span>One positioning line on all <b>3 pages</b>.</li>
+              <li><span class="lab">Week 3</span>Offload becomes the way in: <b>1 waitlist step</b> per download.</li>
+              <li><span class="lab">Week 4</span>A Runtime proof loop with <b>5 rollout teams</b>.</li>
+            </ol>
+          </div>
+
+          <div class="f close-f">
+            <h2>If this reads right, reply</h2>
+            <p>Tell me which scene to reshoot first.</p>
+          </div>
+          <div class="f close-acts">
+            <div class="acts">
+              <a class="btn btn-reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=cocreate%3A%20the%20waitlist%20and%20Offload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+                Reply by email</a>
+              <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.7V17"/></svg>
+                Message on LinkedIn</a>
+              <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
+                Resume (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Bhagyashree Nandoskar</b>, San Francisco. Founder of Nibble &amp; Nurture LLC (product marketing and go-to-market); before that, independent product marketing strategist, digital marketing analyst at Urbanholds, and product development and launch at Shoppers Stop. Anything taped Concept is a draft I made for this page, not a cocreate asset.</p>
+    <ul class="srcs" aria-label="Sources">
+      <li><a href="https://cocreate.so" rel="noopener">cocreate.so</a>: homepage pitch, buttons</li>
+      <li><a href="https://cocreate.so/waitlist" rel="noopener">cocreate.so/waitlist</a>: not available</li>
+      <li><a href="https://cocreate.so/offload" rel="noopener">cocreate.so/offload</a>: free, 0.1.5</li>
+      <li><a href="https://cocreate.so/runtime" rel="noopener">cocreate.so/runtime</a>: $7.99, hours</li>
+      <li><a href="https://cocreate.so/cocreate" rel="noopener">cocreate.so/cocreate</a>: headline, macOS 14</li>
+      <li><a href="https://cocreate.so/getting-started" rel="noopener">cocreate.so/getting-started</a>: rollout</li>
+      <li><a href="https://cocreate.so/blog/sync-audio-without-timecode" rel="noopener">Journal: sync without timecode</a></li>
+      <li><a href="https://cocreate.so/blog/how-i-use-cocreate-on-set" rel="noopener">Journal: on set with the DIT</a></li>
+      <li><a href="https://www.cocreate.so/releases" rel="noopener">cocreate.so/releases</a>: v0.0.149</li>
+      <li><a href="https://www.ycombinator.com/launches/OCp-cocreate-ai-native-video-editing-tool" rel="noopener">YC launch post</a>: buyers, 40%</li>
+      <li><a href="https://www.ycombinator.com/companies/cocreate" rel="noopener">YC company page</a>: profile, Summer 2025</li>
+      <li><a href="https://huge-magazine.pages.dev/feature/cocreate" rel="noopener">Huge Magazine</a>: twenty minutes</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Time-of-day timecode in San Francisco, 24 fps frames
+  var tcs = [].slice.call(document.querySelectorAll('[data-tc]'));
+  var fmt = new Intl.DateTimeFormat('en-US', {hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23', timeZone:'America/Los_Angeles'});
+  function tod(){
+    var d = new Date(), p = {};
+    fmt.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    var ff = String(Math.floor(d.getMilliseconds() * 24 / 1000)).padStart(2, '0');
+    return p.hour + ':' + p.minute + ':' + p.second + ':' + ff;
+  }
+  tcs.forEach(function(el){ el.textContent = tod(); el.dataset.run = '1'; });
+
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText) { root.classList.remove('mo'); return; }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  (function loop(){
+    tcs.forEach(function(el){ if (el.dataset.run) el.textContent = tod(); });
+    requestAnimationFrame(loop);
+  })();
+
+  // One clap per slate: the stick shuts, the waveform spikes, the timecode freezes,
+  // the NG take wipes to a ghost and the circle draws around the print take.
+  function openAngle(el){
+    var w = el.getBoundingClientRect().width || 600;
+    return -Math.min(12, Math.atan(52 / w) * 180 / Math.PI);
+  }
+  function has(list){ return list && list.length; }
+
+  // Only the hero slate starts open. The others stay closed until they enter,
+  // so no open stick crosses the hero's reply buttons on the first screen.
+  var heroSlate = document.getElementById('slate-hero');
+  var claps = [].slice.call(document.querySelectorAll('.slate')).map(function(s){
+    var isHero = s === heroSlate,
+        top = s.querySelector('.stick-top'),
+        spike = s.querySelectorAll('.spike'),
+        tc = s.querySelector('[data-tc]'),
+        ng = s.querySelectorAll('.ng-hit'),
+        wipes = s.querySelectorAll('.wipe'),
+        circ = s.querySelectorAll('.circ path');
+
+    var open = openAngle(top);
+    gsap.set(top, {rotation: isHero ? open : 0, transformOrigin: '21px 100%'});
+    if (has(spike)) gsap.set(spike, {scaleY: .1, svgOrigin: '625 20'});
+    if (has(ng)) gsap.set(ng, {autoAlpha: 0, scale: 1.5});
+    if (has(wipes)) gsap.set(wipes, {opacity: 1});
+    if (has(circ)) gsap.set(circ, {strokeDashoffset: 1});
+
+    var tl = gsap.timeline({paused: true});
+    if (!isHero) tl.to(top, {rotation: open, duration: .18, ease: 'power2.out'}, 0);
+    tl.to(top, {rotation: 0, duration: .3, ease: 'power4.in'}, .2);
+    tl.add(function(){ if (tc) delete tc.dataset.run; s.classList.add('synced'); });
+    if (has(spike)) {
+      tl.to(spike, {scaleY: 1.7, duration: .07, ease: 'power1.out'}, '<');
+      tl.to(spike, {scaleY: 1, duration: .8, ease: 'elastic.out(1,.32)'}, '>');
+    }
+    if (has(ng)) tl.to(ng, {autoAlpha: 1, scale: 1, duration: .22, ease: 'back.out(3)', stagger: .1}, .55);
+    if (has(wipes)) tl.to(wipes, {opacity: .2, x: 5, duration: .6, ease: 'power2.out'}, .7);
+    if (has(circ)) tl.to(circ, {strokeDashoffset: 0, duration: .7, ease: 'power2.inOut', stagger: .14}, .85);
+    return tl;
+  });
+
+  function start(){
+    var hero = document.getElementById('slate-hero');
+    var split = new SplitText(hero.querySelector('h1'), {type: 'words,chars'});
+    gsap.set(split.chars, {autoAlpha: 0});
+    var heroVals = [];
+    hero.querySelectorAll('[data-type]').forEach(function(el){
+      heroVals = heroVals.concat(new SplitText(el, {type: 'words,chars'}).chars);
+    });
+    gsap.set(heroVals, {autoAlpha: 0});
+    root.classList.remove('mo');
+
+    // The headline is written in, the fields type in, then the first clap
+    gsap.timeline({delay: .15})
+      .to(heroVals, {autoAlpha: 1, duration: .01, stagger: .035}, 0)
+      .to(split.chars, {autoAlpha: 1, duration: .01, stagger: .011}, .1)
+      .call(function(){ claps[0].play(); }, null, '-=.35');
+
+    // Field values type in as they scroll into view
+    document.querySelectorAll('main [data-type]').forEach(function(el){
+      var chars = new SplitText(el, {type: 'words,chars'}).chars;
+      gsap.set(chars, {autoAlpha: 0});
+      ScrollTrigger.create({trigger: el, start: 'top 92%', once: true, onEnter: function(){
+        gsap.to(chars, {autoAlpha: 1, duration: .01, stagger: .022});
+      }});
+    });
+
+    // Each section slate claps once as it enters
+    document.querySelectorAll('main .slate').forEach(function(s, i){
+      ScrollTrigger.create({trigger: s, start: 'top 72%', once: true, onEnter: function(){ claps[i + 1].play(); }});
+    });
+  }
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
 </body>
 </html>

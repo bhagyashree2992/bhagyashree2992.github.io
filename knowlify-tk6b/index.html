@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Knowlify · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400;1,500;1,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --feed:#000000; --surface:#0a0a0a; --cream:#fffdf6; --cream-2:#cfccc1; --white:#ffffff;
+  --g1:#d3d6db; --g2:#e3e8e8; --dim:#9a9ea5; --dim-in:#c9ccd1; --line:#222222; --grey-ink:#0a0a0a; --grey-2:#454b4c;
+  --ui:'Work Sans',system-ui,-apple-system,sans-serif; --hook:'Crimson Pro',Georgia,serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  /* type scale: 13 / 16 / 20 / 28 / 40 / 56 */
+  --t-s:13px; --t-b:16px; --t-l:20px; --t-xl:28px; --t-2xl:40px;
+  --w:260px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--feed);color:var(--cream);font:400 var(--t-b)/1.55 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:8px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
+
+/* rolling digits: the real value stays in the DOM on one line; only a masked strip rolls over each digit */
+.roll .d,.roll .c{display:inline-block;height:1.15em;line-height:1.15em;vertical-align:top;white-space:pre}
+.roll .d{position:relative;overflow:hidden}
+.roll span{font-size:inherit;margin:0}
+.roll.go .d{color:transparent}
+.roll.go .d::after{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";position:absolute;left:0;top:0;width:100%;white-space:pre;text-align:center;line-height:1.15em;color:var(--white);animation:roll var(--dur,1.3s) var(--ease) var(--delay,0s) both}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(var(--n) * -1.15em))}}
+@media (prefers-reduced-motion:reduce){.roll.go .d{color:inherit}.roll.go .d::after{display:none}}
+
+/* ── top bar: the reel header ─────────────────── */
+.bar{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid #151515}
+/* solid band under the progress bar so nothing scrolls into it */
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:#000;pointer-events:none}
+.bar .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;height:60px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who>div{min-width:0}
+.who img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.5px #2a2a2a}
+.who b{display:block;font-size:var(--t-b);font-weight:600;line-height:1.2;color:var(--white)}
+.who span{display:block;font-size:var(--t-s);line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* progress sits on the header's bottom border, clear of the subtitle */
+.feedprog{position:absolute;left:0;right:0;bottom:-1px;display:flex;gap:5px}
+.feedprog i{flex:1;height:3px;border-radius:3px;background:#2c2c2c;overflow:hidden}
+.feedprog b{display:block;height:100%;background:var(--cream);transform-origin:left;transform:scaleX(0)}
+.follow{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:var(--cream);color:#000;font:600 var(--t-b)/1 var(--ui);text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease)}
+.follow:hover{transform:translateY(-1px)}
+.follow .ic{width:18px;height:18px}
+
+/* ── screens ───────────────────────────────────── */
+.screen{position:relative;padding:36px 0 28px}
+
+/* phone frame + reel surface */
+.frame{width:var(--w);flex:none;margin:0;padding:7px;border-radius:calc(var(--w) * .1);background:#000;box-shadow:0 0 0 1.5px #2a2a2a}
+.reel{--cta-b:calc(3.6cqw + 22px);--cta-h:max(36px,11cqw);position:relative;aspect-ratio:9/16;border-radius:calc(var(--w) * .075);overflow:hidden;background:var(--surface);container-type:inline-size;color:var(--cream)}
+.reel .scene{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.reel::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),transparent 34%,transparent 58%,rgba(0,0,0,.7))}
+.prog{position:absolute;z-index:5;top:3.2cqw;left:3.5cqw;right:3.5cqw;display:flex;gap:1.2cqw}
+.prog i{flex:1;height:.9cqw;min-height:2px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.prog b{display:block;height:100%;background:var(--white);transform-origin:left;transform:scaleX(0)}
+.prog i.on b{transform:scaleX(1)}
+.prog i.stuck b{transform:scaleX(.32)}
+.prog i.cur b{transform:scaleX(.6)}
+.rh{position:absolute;z-index:5;top:7.5cqw;left:3.5cqw;right:3.5cqw;display:flex;align-items:center;gap:2.6cqw}
+.rh img{width:9.5cqw;height:9.5cqw;min-width:24px;min-height:24px;border-radius:50%;box-shadow:0 0 0 1px #333}
+.rh b{display:block;font-size:var(--t-b);font-weight:600;line-height:1.15;color:var(--white)}
+.rh small{display:block;font-size:var(--t-s);line-height:1.2;color:var(--dim-in)}
+.cp{margin-left:auto;font:600 var(--t-s)/1 var(--ui);padding:5px 9px;border-radius:999px;background:var(--cream);color:#000}
+.hook{position:absolute;z-index:4;left:5cqw;right:5cqw;top:22cqw;margin:0;font:italic 500 9cqw/1.04 var(--hook);color:var(--cream);text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.subs{position:absolute;z-index:4;left:5cqw;right:5cqw;bottom:calc(var(--cta-b) + var(--cta-h) + 3cqw);margin:0;display:grid;gap:4px;justify-items:center;text-align:center}
+.subs span{font:700 var(--t-b)/1.25 var(--ui);background:rgba(0,0,0,.82);color:var(--white);padding:3px 8px;border-radius:6px}
+.rcta{position:absolute;z-index:5;left:3.5cqw;right:3.5cqw;bottom:var(--cta-b);height:var(--cta-h);border-radius:2.4cqw;background:var(--cream);color:#000;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;font:600 var(--t-b)/1 var(--ui)}
+.rcta .ic{width:16px;height:16px}
+.rft{position:absolute;z-index:5;left:3.5cqw;bottom:3.6cqw;max-width:calc(100% - 7cqw);padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.78);font-size:var(--t-s);line-height:1.3;color:var(--white);white-space:nowrap}
+
+/* hero reel: the homepage, redrawn as a reel */
+.void{position:absolute;z-index:4;left:5cqw;right:5cqw;top:44cqw;height:52cqw;border:1px dashed #4a4a4a;border-radius:4cqw;display:grid;place-items:center;align-content:center;gap:2.4cqw;color:var(--dim-in);text-align:center}
+.void .ic{width:11cqw;height:11cqw;stroke-width:1.4}
+.void p{margin:0;font:italic 400 var(--t-l)/1.1 var(--hook)}
+.trust{position:absolute;z-index:4;left:5cqw;right:5cqw;top:101cqw;display:grid;grid-template-columns:38cqw minmax(0,1fr);gap:5cqw;align-items:start}
+.fphoto{margin:0}
+.fphoto svg{width:100%;height:auto;border-radius:3cqw;background:#151515;box-shadow:inset 0 0 0 1px #2a2a2a}
+.fphoto figcaption{margin-top:4px;font-size:var(--t-s);line-height:1.2;color:var(--dim-in)}
+.yc{display:flex;align-items:center;gap:6px;font:600 var(--t-s)/1.25 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--cream)}
+.yc i{flex:none;display:grid;place-items:center;width:18px;height:18px;background:#f26625;color:#fff;font:600 var(--t-s)/1 var(--ui);font-style:normal}
+.guar{display:flex;align-items:flex-start;gap:6px;margin-top:8px;font:600 var(--t-s)/1.3 var(--ui)}
+.guar .ic{width:18px;height:18px}
+
+/* ── hero ──────────────────────────────────────── */
+.hero{padding:28px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto 200px;grid-template-rows:auto auto;column-gap:48px;align-items:center}
+.i-top{grid-column:1;grid-row:1;align-self:end}
+.i-bot{grid-column:1;grid-row:2;align-self:start}
+.hero-reel{grid-column:2;grid-row:1/3;--w:clamp(300px,calc((100svh - 190px) * .5625),400px)}
+.side-rail{grid-column:3;grid-row:1/3;align-self:end;padding-bottom:84px}
+h1{font:600 clamp(2.4rem,4vw,3.5rem)/1.04 var(--ui);letter-spacing:-.028em;margin:0 0 24px;color:var(--white);text-wrap:balance}
+h1 em{display:block;margin-top:.14em;font:italic 500 1.1em/1 var(--hook);letter-spacing:-.01em;color:var(--cream)}
+.caps{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--line)}
+.caps li{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--t-l);font-weight:500;line-height:1.35}
+.caps .n{color:var(--dim);font-weight:600;font-variant-numeric:tabular-nums}
+.byline{margin:0 0 20px;max-width:46ch;color:var(--cream-2)}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #3b3a36;color:var(--cream);text-decoration:none;font:600 var(--t-b)/1 var(--ui);transition:box-shadow .2s}
+.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}
+.ghost .ic{width:18px;height:18px}
+.rcap{margin:12px auto 0;max-width:var(--w);font-size:var(--t-s);line-height:1.4;color:var(--dim);text-align:center}
+.rail{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:22px}
+.rail li{display:grid;gap:4px}
+.rail .ic{width:30px;height:30px;color:var(--white);margin-bottom:2px}
+.rail .num{font:600 var(--t-xl)/1.15 var(--ui);color:var(--white)}
+.rail li>span{font-size:var(--t-s);line-height:1.4;color:var(--cream-2)}
+.rail-note{margin:0;font-size:var(--t-s);line-height:1.4;color:var(--dim)}
+
+/* ── fix screens ───────────────────────────────── */
+.shead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:22px}
+h2{font:600 clamp(1.75rem,2.8vw,2.5rem)/1.08 var(--ui);letter-spacing:-.022em;margin:0;color:var(--white);text-wrap:balance}
+h2 em{font:italic 500 1.1em/1 var(--hook);letter-spacing:-.005em;color:var(--cream)}
+.shead p{margin:0;max-width:46ch;color:var(--cream-2)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:start}
+.cset{display:flex;gap:22px;align-items:flex-start}
+.scol{width:270px;flex:none}
+.moves{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 22px;border-radius:999px;box-shadow:inset 0 0 0 1px #2c2c2c;width:fit-content;max-width:100%;line-height:1.3}
+.moves .ic{width:22px;height:22px}
+.moves span{color:var(--dim)}
+.moves b{font-weight:600;color:var(--white)}
+
+/* the grey "today" card */
+.today{background:var(--g2);color:var(--grey-ink);border-radius:22px;padding:20px 22px}
+.today h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 var(--t-b)/1.2 var(--ui)}
+.today h3 .ic{width:20px;height:20px}
+.today .src{display:block;margin:6px 0 0;font-size:var(--t-s);line-height:1.4;color:var(--grey-2)}
+.today a{text-underline-offset:3px}
+/* crop of the 1280x800 capture: x 50-750, y 262-706, so the full headline and the meeting button show */
+.shot{position:relative;aspect-ratio:700/444;border-radius:12px;overflow:hidden;background:#2a2420}
+.shot img{position:absolute;left:-7.14%;top:-59%;width:182.86%;max-width:none;height:auto}
+.shot-live{display:none;padding:18px 16px;border-radius:12px;background:#2a2420;color:var(--cream)}
+.shot-live p{margin:12px 0 14px;font:400 30px/1.05 Georgia,serif;color:var(--white)}
+.shot-live p em{font:italic 500 1.05em/1 var(--hook);color:var(--cream-2)}
+.shot-live b{display:inline-block;padding:11px 18px;border-radius:999px;background:var(--white);color:#000;font:600 var(--t-s)/1 var(--ui);letter-spacing:.06em;text-transform:uppercase}
+.shot-live small{display:block;margin-top:10px;font-size:var(--t-s);line-height:1.35;color:var(--dim-in)}
+.types{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.types li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:10px;background:var(--g1);font-size:var(--t-s);font-weight:600;line-height:1.2;text-align:center}
+.types i{width:20px;height:34px;border-radius:4px;border:1.5px dashed #6a7071}
+.today .aside{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--g1);font-size:var(--t-s);line-height:1.45}
+.today .aside a{color:var(--grey-2)}
+.slips{display:grid;gap:10px}
+.slip{background:var(--g1);border-radius:14px;padding:12px 16px;line-height:1.4}
+.slip:nth-child(2){margin-left:16px}
+.slip:nth-child(3){margin-left:32px}
+.slip a{display:block;margin-bottom:2px;font-size:var(--t-s);color:var(--grey-2)}
+.li-body{padding:0 4px}
+.li-body img{width:60px;height:60px;border-radius:12px;box-shadow:0 0 0 3px var(--g2)}
+.li-body h4{margin:8px 0 2px;font:600 var(--t-l)/1.2 var(--ui)}
+.li-body .tl{margin:0 0 2px;line-height:1.4}
+.li-body .meta{margin:0;font-size:var(--t-s);color:var(--grey-2)}
+.li-body blockquote{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--g1);line-height:1.45}
+.li-body blockquote small{display:block;margin-bottom:2px;font-size:var(--t-s);color:var(--grey-2)}
+
+/* concept side cards */
+.side{position:relative;background:var(--surface);border-radius:22px;padding:16px;box-shadow:inset 0 0 0 1px #262626}
+.side .top{display:flex;align-items:center;gap:6px;margin-bottom:12px;font-size:var(--t-s);color:var(--dim-in)}
+.side .top i{width:8px;height:8px;border-radius:50%;background:#333}
+.side .top i+span{margin-left:6px}
+.pill-c{margin-left:auto;padding:5px 9px;border-radius:999px;background:var(--cream);color:#000;font:600 var(--t-s)/1 var(--ui)}
+.side h4{margin:0 0 12px;font:italic 500 var(--t-xl)/1.05 var(--hook);color:var(--cream)}
+.wall{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wall figure{margin:0}
+.wall .tile{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#171717}
+.wall .tile svg{position:absolute;inset:0;width:100%;height:100%}
+.wall .tile .pl{position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff}
+.wall figcaption{margin-top:6px;font-size:var(--t-s);line-height:1.2;color:var(--dim-in)}
+.mini-cta{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 14px;border-radius:10px;background:var(--cream);color:#000;font:600 var(--t-b)/1 var(--ui)}
+.mini-cta .ic{width:16px;height:16px}
+.pages{display:grid;gap:8px;margin-bottom:12px}
+.pages div{padding:10px 12px;border-radius:12px;background:#141414;box-shadow:inset 0 0 0 1px #262626}
+.pages small{display:block;font-size:var(--t-s);color:var(--dim-in)}
+.pages p{margin:2px 0 0;line-height:1.35}
+.lih .ban{position:relative;height:64px;border-radius:12px 12px 0 0;overflow:hidden;background:#171717}
+.lih .ban svg{width:100%;height:100%}
+.lih img{position:relative;width:54px;height:54px;margin:-26px 0 0 10px;border-radius:12px;box-shadow:0 0 0 3px var(--surface)}
+.lih h5{margin:8px 0 2px;font:600 var(--t-l)/1.2 var(--ui);color:var(--white)}
+.lih p{margin:0 0 4px;line-height:1.4}
+.lih small{display:block;margin-bottom:12px;font-size:var(--t-s);color:var(--dim-in)}
+
+/* ── screen 5 ─────────────────────────────────── */
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.story{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px #1e1e1e}
+.story h3{margin:0;font:600 var(--t-l)/1.2 var(--ui);color:var(--white)}
+.story .did{margin:0;color:var(--cream-2)}
+.story .did b{font-weight:600;color:var(--white)}
+.bridge{display:flex;gap:10px;margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);line-height:1.45;color:var(--cream)}
+.bridge .ic{width:20px;height:20px;margin-top:2px}
+.thread{list-style:none;margin:0;padding:12px 16px;border-radius:18px;background:#121212;display:grid;gap:8px}
+.thread li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.thread li.re{margin-left:34px;grid-template-columns:24px minmax(0,1fr)}
+.av{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cream);color:#000;font:600 var(--t-s)/1 var(--ui)}
+.re .av{width:26px;height:26px}
+.thread li.re{grid-template-columns:26px minmax(0,1fr)}
+.thread .h{display:block;font-size:var(--t-s);line-height:1.3;color:var(--dim)}
+.thread p{margin:0 0 4px;line-height:1.35}
+.thread .num{font-weight:600;color:var(--white)}
+.meter{height:4px;border-radius:4px;background:#282828;overflow:hidden}
+.meter b{display:block;height:100%;width:var(--p);background:var(--cream);transform-origin:left}
+.hub{display:grid;padding:16px;border-radius:18px;background:#121212}
+.hub-core{justify-self:center;padding:8px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--cream);font:italic 500 var(--t-l)/1.1 var(--hook)}
+.hub svg{width:100%;height:26px}
+.hub svg path{fill:none;stroke:#3d3d3d;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hub-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hub-row div{padding:10px 12px;border-radius:12px;background:#1b1b1b;font-size:var(--t-s);line-height:1.35;color:var(--cream-2)}
+.hub-row b{display:block;margin-bottom:2px;font-size:var(--t-b);color:var(--white)}
+.proof{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof li{padding:16px 20px 18px;border-left:1px solid var(--line);min-width:0}
+.proof li:first-child{border-left:0;padding-left:0}
+.proof .ic{color:var(--white);margin-bottom:6px}
+.proof .num{display:block;font:600 var(--t-2xl)/1.15 var(--ui);letter-spacing:-.02em;color:var(--white)}
+.proof li>span{display:block;margin-top:4px;font-size:var(--t-s);line-height:1.4;color:var(--cream-2)}
+.roles{margin:12px 0 0;font-size:var(--t-s);color:var(--dim)}
+.plan h3{margin:26px 0 12px;font:600 var(--t-l)/1.2 var(--ui);color:var(--white)}
+.weeks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.weeks .seg{display:block;height:4px;margin-bottom:10px;border-radius:4px;background:#2c2c2c;overflow:hidden}
+.weeks .seg b{display:block;height:100%;background:var(--cream);transform-origin:left}
+.weeks .wk{display:block;font-size:var(--t-s);font-weight:600;color:var(--dim)}
+.weeks p{margin:2px 0 0;line-height:1.45;color:var(--cream-2)}
+.close{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:30px;padding:22px 26px;border-radius:26px;background:var(--surface);box-shadow:inset 0 0 0 1px #1e1e1e}
+.close p{margin:6px 0 0;color:var(--cream-2)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ctabtn{display:flex;align-items:center;justify-content:space-between;gap:18px;height:54px;padding:0 18px 0 20px;border-radius:14px;background:var(--cream);color:#000;font:600 var(--t-b)/1 var(--ui);text-decoration:none;transition:transform .25s var(--ease)}
+.ctabtn:hover{transform:translateY(-2px)}
+.ctabtn span{display:inline-flex;align-items:center;gap:10px}
+.ctabtn.alt{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px #3b3a36}
+.ctabtn.alt:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}
+.resume{display:inline-flex;align-items:center;gap:8px;padding:0 8px;color:var(--cream-2);text-underline-offset:3px}
+.resume .ic{width:18px;height:18px}
+footer{padding:4px 0 44px;font-size:var(--t-s);line-height:1.5;color:var(--dim)}
+footer p{margin:0 0 6px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+footer a{color:var(--dim);text-underline-offset:3px;text-decoration-color:#4a4a4a}
+footer a:hover{color:var(--cream)}
+
+/* ── responsive ───────────────────────────────── */
+@media (max-width:1180px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) auto}
+  .side-rail{grid-column:1/-1;grid-row:3;padding:28px 0 0}
+  .rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pair{grid-template-columns:1fr}
+  .cset{justify-content:center}
+  .close{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .shead,.stories{grid-template-columns:1fr}
+  .shead{gap:10px}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof li:nth-child(3){border-left:0;padding-left:0}
+  .proof li:nth-child(n+3){border-top:1px solid var(--line)}
+  .weeks{grid-template-columns:1fr 1fr;row-gap:18px}
+}
+@media (max-width:760px){
+  :root{--w:280px}
+  .wrap{width:min(1200px,100% - 32px)}
+  .bar .wrap{grid-template-columns:minmax(0,1fr) auto;height:56px;gap:12px}
+  .who span{display:none}
+  .feedprog{gap:3px}
+  .feedprog i{height:2px}
+  .follow{height:36px;padding:0 14px}
+  .hero{padding:18px 0 32px}
+  .hero .wrap{grid-template-columns:1fr}
+  .i-top,.i-bot,.hero-reel,.side-rail{grid-column:1;grid-row:auto}
+  .hero-reel{--w:min(300px,calc(100vw - 64px));justify-self:center;margin:4px 0 24px}
+  h1{font-size:30px;margin-bottom:14px}
+  .caps{margin-bottom:0}
+  .caps li{font-size:var(--t-b);padding:8px 0;grid-template-columns:2rem minmax(0,1fr)}
+  .side-rail{padding-top:24px}
+  .rail{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .rail li{grid-template-columns:26px 84px minmax(0,1fr);align-items:center;column-gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .rail .ic{width:24px;height:24px;margin:0}
+  .rail .num{font-size:var(--t-l)}
+  .screen{padding:36px 0 24px}
+  .pair{gap:20px}
+  /* mock-ups stack inside the gutter: reel first, then its companion card */
+  .cset{flex-direction:column;align-items:center;gap:16px}
+  .scol{width:100%}
+  .shot{display:none}
+  .shot-live{display:block}
+  .moves{border-radius:22px;padding:10px 18px}
+  .today{padding:18px}
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .types li{padding:10px 8px}
+  .types i{display:none}
+  .slip:nth-child(2){margin-left:8px}
+  .slip:nth-child(3){margin-left:16px}
+  .story{padding:18px}
+  .hub-row{grid-template-columns:1fr}
+  .hub svg{display:none}
+  .hub-core{margin-bottom:10px}
+  .proof .num{font-size:var(--t-xl)}
+  .proof li{padding:14px 12px 16px 14px}
+  .proof li:nth-child(odd){padding-left:0}
+  .weeks{grid-template-columns:1fr;row-gap:12px}
+  .weeks li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px}
+  .weeks .seg{grid-column:1/-1;margin-bottom:6px}
+  .weeks p{margin:0}
+  .close{padding:20px}
+  .ctas{flex-direction:column;align-items:stretch}
+  .resume{padding:6px 0}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Knowlify sells ads its buyers scroll past every day, but its site shows none. The page is a Reels feed: one reel per screen, each answering "show me".
+OWN-WORLD: black feed, #0a0a0a reel surfaces, cream caption and CTA bars, grey "today" screenshot cards; 9:16 frames, segmented progress bars, a side rail, Sponsored tags, Concept pills. Work Sans for UI and counters, Crimson Pro italic for hooks.
+MOTION: the swipe. Reels snap up with a slight overshoot, the progress segment fills, rail counters roll to her real figures, later captions type in. Reduced motion shows the final state.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3d33"/><stop offset="1" stop-color="#1c1815"/></linearGradient>
+    <linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3656"/><stop offset="1" stop-color="#11152a"/></linearGradient>
+    <radialGradient id="g-studio" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#34343a"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+    <linearGradient id="g-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6" stop-opacity=".22"/><stop offset="1" stop-color="#fffdf6" stop-opacity="0"/></linearGradient>
+
+    <!-- Talking head: a face mid-sentence -->
+    <g id="s-th">
+      <rect width="90" height="160" fill="url(#g-room)"/>
+      <rect x="58" y="14" width="28" height="50" rx="2" fill="#efe2cf" opacity=".2"/>
+      <path d="M72 14v50M58 39h28" stroke="#4a3d33" stroke-width="1.2"/>
+      <rect x="2" y="50" width="26" height="2" fill="#6b5646"/>
+      <rect x="4" y="38" width="4" height="12" fill="#8a5a44"/><rect x="9" y="40" width="3" height="10" fill="#c9a46a"/><rect x="13" y="37" width="4" height="13" fill="#6b7f8e"/><rect x="18" y="41" width="5" height="9" fill="#d9cbb3"/>
+      <ellipse cx="80" cy="96" rx="9" ry="12" fill="#4f6b4a" opacity=".8"/><ellipse cx="74" cy="104" rx="6" ry="8" fill="#5f7d57" opacity=".8"/>
+      <path d="M8 160c2-30 16-44 37-44s35 14 37 44Z" fill="#d9cbb3"/>
+      <path d="M36 116c3 7 15 7 18 0" fill="none" stroke="#b9a98f" stroke-width="1.6"/>
+      <path d="M38 98h14v17c-3 5-11 5-14 0Z" fill="#b57f60"/>
+      <path d="M29 82c-3 18-2 30 5 38l4-5c-4-9-5-20-4-32Z" fill="#2b1d16"/>
+      <path d="M61 82c3 18 2 30-5 38l-4-5c4-9 5-20 4-32Z" fill="#2b1d16"/>
+      <ellipse cx="30.5" cy="84" rx="2.4" ry="3.6" fill="#b57f60"/><ellipse cx="59.5" cy="84" rx="2.4" ry="3.6" fill="#b57f60"/>
+      <ellipse cx="45" cy="82" rx="14.5" ry="18" fill="#c99073"/>
+      <path d="M30 82c-2-17 6-26 15-26s18 8 15 26c-1-7-4-12-8-14-5 4-14 5-20 2-1 4-2 8-2 12Z" fill="#2b1d16"/>
+      <path d="M36.5 76.5q3-1.6 6 0M47.5 76.5q3-1.6 6 0" fill="none" stroke="#2b1d16" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cx="39.8" cy="81" rx="2.4" ry="1.7" fill="#fff"/><ellipse cx="50.2" cy="81" rx="2.4" ry="1.7" fill="#fff"/>
+      <circle cx="40" cy="81" r="1.3" fill="#2b1d16"/><circle cx="50.4" cy="81" r="1.3" fill="#2b1d16"/>
+      <path d="M45 82v5.5l-1.8 1" fill="none" stroke="#a5694f" stroke-width=".9" stroke-linecap="round"/>
+      <ellipse cx="37" cy="88" rx="3" ry="1.8" fill="#e08b7a" opacity=".35"/><ellipse cx="53" cy="88" rx="3" ry="1.8" fill="#e08b7a" opacity=".35"/>
+      <path d="M40.5 91.5q4.5-1.2 9 0q-.6 5.4-4.5 5.6q-3.9-.2-4.5-5.6Z" fill="#5a2a22"/>
+      <path d="M41.3 92q3.7-.8 7.4 0" fill="none" stroke="#fff" stroke-width="1"/>
+      <path d="M66 160c-1-12 2-22 6-28 3-4 7-3 7 1l-3 9 2 18Z" fill="#c99073"/>
+    </g>
+
+    <!-- Character: an original animated mascot -->
+    <g id="s-ch">
+      <rect width="90" height="160" fill="url(#g-night)"/>
+      <g fill="#fffdf6"><circle cx="12" cy="56" r=".8"/><circle cx="78" cy="50" r="1"/><circle cx="20" cy="88" r=".6"/><circle cx="82" cy="84" r=".7"/><circle cx="8" cy="120" r=".7"/><path d="M70 64l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1Z"/></g>
+      <g transform="translate(0 -8)">
+      <ellipse cx="45" cy="128" rx="26" ry="4" fill="#0b0e1c" opacity=".7"/>
+      <path d="M45 66V58" stroke="#fffdf6" stroke-width="1.6"/><circle cx="45" cy="56" r="3" fill="#f26625"/>
+      <ellipse cx="36" cy="126" rx="7" ry="3.4" fill="#d9a63c"/><ellipse cx="54" cy="126" rx="7" ry="3.4" fill="#d9a63c"/>
+      <path d="M24 112c-3-26 7-46 21-46s24 20 21 46c-1 10-41 10-42 0Z" fill="#f2c14e"/>
+      <ellipse cx="45" cy="110" rx="12" ry="9" fill="#f7d77f"/>
+      <ellipse cx="38" cy="88" rx="6" ry="7" fill="#fff"/><ellipse cx="52" cy="88" rx="6" ry="7" fill="#fff"/>
+      <circle cx="39" cy="89.5" r="3.4" fill="#1a1a2a"/><circle cx="53" cy="89.5" r="3.4" fill="#1a1a2a"/>
+      <circle cx="40.3" cy="88" r="1.2" fill="#fff"/><circle cx="54.3" cy="88" r="1.2" fill="#fff"/>
+      <ellipse cx="32" cy="98" rx="3.4" ry="2" fill="#f08a7a"/><ellipse cx="58" cy="98" rx="3.4" ry="2" fill="#f08a7a"/>
+      <path d="M40 99q5 6 10 0Z" fill="#7a2c22"/>
+      <path d="M24 104c-6 2-9 6-8 10" fill="none" stroke="#f2c14e" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M64 98c5-4 8-10 9-16" fill="none" stroke="#f2c14e" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M73 66l10 4v7c0 6-4 10-10 13-6-3-10-7-10-13v-7Z" fill="#fffdf6" stroke="#f26625" stroke-width="1.6"/>
+      <path d="M68.5 77.5l3.2 3.2 6-6.2" fill="none" stroke="#f26625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- Commercial: a lit product shot -->
+    <g id="s-cm">
+      <rect width="90" height="160" fill="url(#g-studio)"/>
+      <path d="M36 0h18l30 124H6Z" fill="url(#g-cone)"/>
+      <g transform="translate(0 -5)">
+      <ellipse cx="45" cy="126" rx="30" ry="5" fill="#070707"/>
+      <path d="M21 108h48v16c0 3-48 3-48 0Z" fill="#1f1f22"/>
+      <ellipse cx="45" cy="108" rx="24" ry="4.5" fill="#3a3a40"/>
+      <ellipse cx="45" cy="108" rx="16" ry="2.6" fill="#000" opacity=".35"/>
+      <rect x="30" y="46" width="30" height="62" rx="4.5" fill="#141416" stroke="#4a4a50" stroke-width=".8"/>
+      <rect x="32" y="49.5" width="26" height="55" rx="2.6" fill="#050505"/>
+      <g>
+        <rect x="33.2" y="51" width="7.4" height="12.4" rx=".8" fill="#c99073"/><rect x="41.3" y="51" width="7.4" height="12.4" rx=".8" fill="#f26625"/><rect x="49.4" y="51" width="7.4" height="12.4" rx=".8" fill="#6b7f8e"/>
+        <rect x="33.2" y="64.4" width="7.4" height="12.4" rx=".8" fill="#f2c14e"/><rect x="41.3" y="64.4" width="7.4" height="12.4" rx=".8" fill="#e3e8e8"/><rect x="49.4" y="64.4" width="7.4" height="12.4" rx=".8" fill="#4f6b4a"/>
+        <rect x="33.2" y="77.8" width="7.4" height="12.4" rx=".8" fill="#2c3656"/><rect x="41.3" y="77.8" width="7.4" height="12.4" rx=".8" fill="#d9cbb3"/><rect x="49.4" y="77.8" width="7.4" height="12.4" rx=".8" fill="#8a5a44"/>
+        <rect x="33.2" y="91.2" width="7.4" height="12.4" rx=".8" fill="#b57f60"/><rect x="41.3" y="91.2" width="7.4" height="12.4" rx=".8" fill="#fffdf6"/><rect x="49.4" y="91.2" width="7.4" height="12.4" rx=".8" fill="#f26625"/>
+      </g>
+      <g fill="#fff" opacity=".9"><path d="M36 55.5v3.4l2.8-1.7Z"/><path d="M44 81.8v3.4l2.8-1.7Z"/><path d="M52.1 68.4v3.4l2.8-1.7Z"/><path d="M36 95.2v3.4l2.8-1.7Z"/></g>
+      <path d="M31 48l8 0-9 30Z" fill="#fff" opacity=".07"/>
+      <path d="M72 58v8M68 62h8M18 72v6M15 75h6" stroke="#fffdf6" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+      </g>
+    </g>
+  </defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-8.6A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.6 4.8C19 15.6 12 20 12 20Z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M21 3.5 10.2 14.3M21 3.5 14.3 20.5l-4.1-6.2L4 10.2 21 3.5Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 6.8 8.2 6.4 8.2-6.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m3.5 16.5 6-6 4 4 7-7M15 7.5h5.5V13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.6v6.8l5.6-3.4Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.2c0 4.4-2.9 7.8-7 9.6-4.1-1.8-7-5.2-7-9.6V6l7-2.8Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.4c-.6-.9-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4.6 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.5M12 6.4v11.2"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.4c0-1.7 1.1-2.9 2.6-2.9s2.4 1.1 2.4 2.8V17"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-tri" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<a class="sr" href="#proof">Skip to the fixes</a>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="who">
+      <img src="assets/logo.webp" alt="Knowlify logo" width="96" height="96">
+      <div><b>Reels for Knowlify</b><span>From Bhagyashree Nandoskar · growth and product marketer · San Francisco</span></div>
+    </div>
+    <div class="feedprog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <a class="follow" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Knowlify%3A%20your%20ads%2C%20shown%20before%20the%20call">
+      <svg class="ic"><use href="#i-mail"/></svg>Reply on email
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- 1 · the stuck reel -->
+<section class="screen hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="i-top">
+      <h1 id="h-hero">You make 100 ads a month. <em>Your buyers can't see one before the call.</em></h1>
+      <ol class="caps">
+        <li><span class="n">01</span><span>No example ads anywhere on the site.</span></li>
+        <li><span class="n">02</span><span>The guarantee changes from page to page.</span></li>
+        <li><span class="n">03</span><span>LinkedIn still sells the explainer tool.</span></li>
+      </ol>
+    </div>
+
+    <div class="hero-reel">
+      <figure class="frame" data-concept>
+        <div class="reel">
+          <div class="prog" aria-hidden="true"><i class="stuck"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <div class="rh">
+            <img src="assets/logo.webp" alt="" width="96" height="96">
+            <div><b>knowlify</b><small>Sponsored</small></div>
+            <span class="cp">Concept</span>
+          </div>
+          <p class="hook">100 Meta video ads a month. Done for you.</p>
+          <div class="void">
+            <svg class="ic"><use href="#i-play"/></svg>
+            <p>Nothing to watch yet</p>
+          </div>
+          <div class="trust">
+            <figure class="fphoto">
+              <svg viewBox="0 0 80 54" role="img" aria-label="Knowlify founders: Ritam, Jonathan, Arjun and Ritvik">
+                <defs><linearGradient id="fp-tint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4634"/><stop offset="1" stop-color="#2a2019"/></linearGradient></defs>
+                <rect width="80" height="54" fill="url(#fp-tint)"/>
+                <g fill="#fffdf6" fill-opacity=".14" stroke="#fffdf6" stroke-opacity=".55" stroke-width=".8">
+                  <circle cx="13" cy="27" r="9"/><circle cx="31" cy="27" r="9"/><circle cx="49" cy="27" r="9"/><circle cx="67" cy="27" r="9"/>
+                </g>
+                <g fill="#fffdf6" font-family="Crimson Pro, Georgia, serif" font-style="italic" font-size="13" text-anchor="middle">
+                  <text x="13" y="31.5">R</text><text x="31" y="31.5">J</text><text x="49" y="31.5">A</text><text x="67" y="31.5">R</text>
+                </g>
+              </svg>
+              <figcaption>The founders</figcaption>
+            </figure>
+            <div>
+              <div class="yc"><i>Y</i>Backed by Y Combinator</div>
+              <div class="guar"><svg class="ic"><use href="#i-shield"/></svg>30-day money-back guarantee</div>
+            </div>
+          </div>
+          <div class="rcta">Learn more<svg class="ic"><use href="#i-chev"/></svg></div>
+          <div class="rft">No payment, no commitment</div>
+        </div>
+      </figure>
+      <p class="rcap">Your homepage as a reel. Nothing in it plays.</p>
+    </div>
+
+    <div class="i-bot">
+      <p class="byline">Ritam, Jonathan, Arjun and Ritvik: I'm Bhagyashree, a growth and product marketer. I made this page as a feed, where your buyers meet ads.</p>
+      <a class="ghost" href="#proof"><svg class="ic"><use href="#i-down"/></svg>Swipe to the fixes</a>
+    </div>
+
+    <div class="side-rail">
+      <ul class="rail" aria-label="My results">
+        <li><svg class="ic"><use href="#i-heart"/></svg><b class="num roll">0 → 50K</b><span>followers grown</span></li>
+        <li><svg class="ic"><use href="#i-comment"/></svg><b class="num roll">1.4%</b><span>of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</span></li>
+        <li><svg class="ic"><use href="#i-share"/></svg><b class="num roll">+30%</b><span>conversion at Urbanholds</span></li>
+      </ul>
+      <p class="rail-note">This rail shows my numbers, not yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · proof -->
+<section class="screen fix" id="proof" aria-labelledby="h-proof">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-proof">Buyers judge an ads agency by its ads. <em>Show three before the call.</em></h2>
+      <p>Your ad creative page names four ad types and plays none.</p>
+    </div>
+    <div class="pair">
+      <div class="lcol">
+        <div class="today">
+          <h3><svg class="ic"><use href="#i-scan"/></svg>What your buyers see today</h3>
+          <div class="shot"><img src="assets/site.webp" alt="Knowlify homepage: the headline, a Backed by Y Combinator badge, a meeting button and a 30-day money-back guarantee line" width="1280" height="800" loading="lazy"></div>
+          <div class="shot-live">
+            <span class="yc"><i>Y</i>Backed by Y Combinator</span>
+            <p>100 Meta video ads a month. <em>Done for you.</em></p>
+            <b>Book a meeting</b>
+            <small>No payment, no commitment · 30-day money-back guarantee</small>
+          </div>
+          <span class="src">Homepage · <a href="https://www.knowlify.com/" rel="noopener">knowlify.com</a></span>
+          <ul class="types" aria-label="Ad types described, none shown">
+            <li><i></i>Talking head</li>
+            <li><i></i>UGC</li>
+            <li><i></i>Pixar-style</li>
+            <li><i></i>Commercial</li>
+          </ul>
+          <span class="src">Described, not shown · <a href="https://knowlify.com/ad-creative" rel="noopener">knowlify.com/ad-creative</a></span>        </div>
+        <p class="moves"><svg class="ic"><use href="#i-up"/></svg><span>Moves</span><b>visit-to-call rate</b></p>
+      </div>
+      <div class="cset">
+        <figure class="frame" data-concept aria-label="Concept: a Talking Head ad">
+          <div class="reel">
+            <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-th"/></svg>
+            <div class="prog" aria-hidden="true"><i class="cur"><b></b></i><i><b></b></i><i><b></b></i></div>
+            <div class="rh">
+              <img src="assets/logo.webp" alt="" width="96" height="96" loading="lazy">
+              <div><b>knowlify</b><small>Sponsored</small></div>
+              <span class="cp">Concept</span>
+            </div>
+            <p class="hook" style="font-size:8cqw">3 of the 100 ads you'd get this month</p>
+            <p class="subs"><span>We couldn't make enough creative, fast enough.</span></p>
+            <div class="rcta">Get 3 free ad angles<svg class="ic"><use href="#i-chev"/></svg></div>
+            <div class="rft">No payment, no commitment</div>
+          </div>
+        </figure>
+        <div class="scol">
+          <div class="side" data-concept>
+            <div class="top"><i></i><i></i><i></i><span>knowlify.com</span><b class="pill-c">Concept</b></div>
+            <h4>Watch before you call.</h4>
+            <ul class="wall" aria-label="Sample ad wall, one of each style">
+              <li><figure><div class="tile"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-th"/><rect x="14" y="128" width="62" height="7" rx="2" fill="#000" opacity=".8"/><rect x="18" y="130.5" width="54" height="2" rx="1" fill="#fff"/></svg><svg class="pl"><use href="#i-tri"/></svg></div><figcaption>Talking head</figcaption></figure></li>
+              <li><figure><div class="tile"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-ch"/></svg><svg class="pl"><use href="#i-tri"/></svg></div><figcaption>Character</figcaption></figure></li>
+              <li><figure><div class="tile"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-cm"/></svg><svg class="pl"><use href="#i-tri"/></svg></div><figcaption>Commercial</figcaption></figure></li>
+            </ul>
+            <div class="mini-cta">Get 3 free ad angles<svg class="ic"><use href="#i-chev"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · guarantee -->
+<section class="screen fix" id="promise" aria-labelledby="h-promise">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-promise">Three promises on three pages. <em>Keep one.</em></h2>
+      <p>A buyer comparing pages can't tell which promise applies.</p>
+    </div>
+    <div class="pair">
+      <div class="lcol">
+        <div class="today">
+          <h3><svg class="ic"><use href="#i-scan"/></svg>What your buyers see today</h3>
+          <div class="slips">
+            <div class="slip"><a href="https://www.knowlify.com/" rel="noopener">knowlify.com</a>Not happy with the ads in the first 30 days: a 100% refund.</div>
+            <div class="slip"><a href="https://www.knowlify.com/done-for-you" rel="noopener">knowlify.com/done-for-you</a>Make more than the fee in 90 days, or pay nothing.</div>
+            <div class="slip"><a href="https://knowlify.com/ai-advertising-agency" rel="noopener">knowlify.com/ai-advertising-agency</a>Hit a target 15% better than your current cost per result in 30 days, or don't pay. Plus a 90-day earn-back.</div>
+          </div>
+          <p class="aside">Timelines differ too: "Finished video ads by day 5" on <a href="https://www.knowlify.com/done-for-you" rel="noopener">/done-for-you</a>, "24h to your first ad concepts" on <a href="https://knowlify.com/100-ads" rel="noopener">/100-ads</a>.</p>
+        </div>
+        <p class="moves"><svg class="ic"><use href="#i-up"/></svg><span>Moves</span><b>call-to-signed-client rate</b></p>
+      </div>
+      <div class="cset">
+        <figure class="frame" data-concept aria-label="Concept: a Character ad">
+          <div class="reel">
+            <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-ch"/></svg>
+            <div class="prog" aria-hidden="true"><i class="on"><b></b></i><i class="cur"><b></b></i><i><b></b></i></div>
+            <div class="rh">
+              <img src="assets/logo.webp" alt="" width="96" height="96" loading="lazy">
+              <div><b>knowlify</b><small>Sponsored</small></div>
+              <span class="cp">Concept</span>
+            </div>
+            <p class="hook">One promise. On every page.</p>
+            <p class="subs"><span>Not happy with your first 30 days of ads?</span><span>Tell us. We refund 100%.</span></p>
+            <div class="rcta">Get 3 free ad angles<svg class="ic"><use href="#i-chev"/></svg></div>
+            <div class="rft">No payment, no commitment</div>
+          </div>
+        </figure>
+        <div class="scol">
+          <div class="side" data-concept>
+            <div class="top"><i></i><i></i><i></i><span>Every page</span><b class="pill-c">Concept</b></div>
+            <h4>Same words, every page.</h4>
+            <div class="pages">
+              <div><small>knowlify.com</small><p>Not happy with your first 30 days of ads? 100% back.</p></div>
+              <div><small>/done-for-you</small><p>Not happy with your first 30 days of ads? 100% back.</p></div>
+              <div><small>/ai-advertising-agency</small><p>Not happy with your first 30 days of ads? 100% back.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · linkedin -->
+<section class="screen fix" id="linkedin" aria-labelledby="h-linkedin">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-linkedin">Buyers check LinkedIn. <em>It still sells the explainer tool.</em></h2>
+      <p>Your site sells an ads agency. LinkedIn sells the tool you retired.</p>
+    </div>
+    <div class="pair">
+      <div class="lcol">
+        <div class="today">
+          <h3><svg class="ic"><use href="#i-scan"/></svg>What your buyers see today</h3>
+          <div class="li-body">
+            <img src="assets/logo.webp" alt="Knowlify logo" width="96" height="96" loading="lazy">
+            <h4>Knowlify</h4>
+            <p class="tl">"Create animated explainer videos in minutes with Knowlify"</p>
+            <p class="meta">9,896 followers</p>
+            <blockquote><small>About</small>"The AI animation studio replacing expensive video production for companies worldwide."</blockquote>
+            <p class="aside">Recent posts: training videos and learning conferences.</p>
+          </div>
+          <span class="src">Redrawn from <a href="https://www.linkedin.com/company/knowlify" rel="noopener">linkedin.com/company/knowlify</a></span>
+        </div>
+        <p class="moves"><svg class="ic"><use href="#i-up"/></svg><span>Moves</span><b>LinkedIn clicks to a sales call</b></p>
+      </div>
+      <div class="cset">
+        <figure class="frame" data-concept aria-label="Concept: a Commercial ad">
+          <div class="reel">
+            <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s-cm"/></svg>
+            <div class="prog" aria-hidden="true"><i class="on"><b></b></i><i class="on"><b></b></i><i class="cur"><b></b></i></div>
+            <div class="rh">
+              <img src="assets/logo.webp" alt="" width="96" height="96" loading="lazy">
+              <div><b>knowlify</b><small>Sponsored</small></div>
+              <span class="cp">Concept</span>
+            </div>
+            <p class="hook">You know you need more ads.</p>
+            <p class="subs"><span>Making them is the problem.</span><span>100 a month. Done for you.</span></p>
+            <div class="rcta">Get 3 free ad angles<svg class="ic"><use href="#i-chev"/></svg></div>
+            <div class="rft">No payment, no commitment</div>
+          </div>
+        </figure>
+        <div class="scol">
+          <div class="side lih" data-concept>
+            <div class="top"><span>LinkedIn header</span><b class="pill-c">Concept</b></div>
+            <div class="ban" aria-hidden="true">
+              <svg viewBox="0 0 240 64" preserveAspectRatio="xMidYMid slice">
+                <rect width="240" height="64" fill="#171717"/>
+                <svg x="96" y="4" width="32" height="56" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><use href="#s-th"/></svg>
+                <svg x="134" y="4" width="32" height="56" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><use href="#s-ch"/></svg>
+                <svg x="172" y="4" width="32" height="56" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><use href="#s-cm"/></svg>
+                <svg x="210" y="4" width="32" height="56" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice"><use href="#s-th"/></svg>
+              </svg>
+            </div>
+            <img src="assets/logo.webp" alt="" width="96" height="96" loading="lazy">
+            <h5>Knowlify</h5>
+            <p>100 Meta video ads a month. Done for you.</p>
+            <small>AI-native Meta ads agency · Y Combinator S25</small>
+            <div class="mini-cta">Visit website<svg class="ic"><use href="#i-chev"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · her own proof -->
+<section class="screen done" id="done" aria-labelledby="h-done">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="h-done">I have done this before. <em>In this exact format.</em></h2>
+      <p>Two launches of mine that match where you're stuck.</p>
+    </div>
+
+    <div class="stories">
+      <article class="story">
+        <h3>A keyword ask that turns viewers into leads</h3>
+        <ol class="thread" aria-label="My comment-for-a-guide funnel">
+          <li><span class="av" aria-hidden="true">BN</span><div><span class="h">Bhagyashree · pinned</span><p><b class="num">9,453</b> parents asked for a guide in 30 days</p><div class="meter"><b style="--p:100%"></b></div></div></li>
+          <li class="re"><span class="av" aria-hidden="true">BN</span><div><p><b class="num">4,847</b> said yes</p><div class="meter"><b style="--p:51.3%"></b></div></div></li>
+          <li class="re"><span class="av" aria-hidden="true">BN</span><div><p><b class="num">3,296</b> received it</p><div class="meter"><b style="--p:34.9%"></b></div></div></li>
+          <li class="re"><span class="av" aria-hidden="true">BN</span><div><p><b class="num">1,187</b> became new followers</p><div class="meter"><b style="--p:12.6%"></b></div></div></li>
+        </ol>
+        <p class="did">A comment keyword on every post, a DM with the guide, each step measured. <b>46 of 50 sampled new followers still following after 21 days.</b></p>
+        <p class="bridge"><svg class="ic"><use href="#i-chev"/></svg>For Knowlify: a keyword on each reel opens a DM with three sample ads, then the call.</p>
+      </article>
+
+      <article class="story">
+        <h3>One product, three buyers, three stories</h3>
+        <div class="hub">
+          <span class="hub-core">My Curated Haven</span>
+          <svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 50 26M150 0v26M150 0l100 26"/></svg>
+          <div class="hub-row">
+            <div><b>Employers</b>A benefit for working parents</div>
+            <div><b>Brands</b>Trusted reach to mothers</div>
+            <div><b>Healthcare partners</b>The helpful answer in a parent's day</div>
+          </div>
+        </div>
+        <p class="did">A separate pitch for each buyer, deals worked with the team. <b>~$75K brand partnerships in 6 months.</b></p>
+        <p class="bridge"><svg class="ic"><use href="#i-chev"/></svg>Your agency page sells to B2B, B2C and D2C at once. I'd give your top two buyers their own reel and page.</p>
+      </article>
+    </div>
+
+    <ul class="proof" aria-label="More of my results">
+      <li><svg class="ic"><use href="#i-play"/></svg><b class="num roll">1.41M</b><span>views and 36,722 shares on one reel</span></li>
+      <li><svg class="ic"><use href="#i-comment"/></svg><b class="num roll">239,529</b><span>accounts reached and 12,463 comments on one keyword carousel</span></li>
+      <li><svg class="ic"><use href="#i-eye"/></svg><b class="num roll">2.39M</b><span>accounts reached in 30 days</span></li>
+      <li><svg class="ic"><use href="#i-coin"/></svg><b class="num roll">~$75K</b><span>brand partnerships in 6 months</span></li>
+    </ul>
+    <p class="roles">Founder of Nibble &amp; Nurture LLC. Before that: +40% product adoption at Urbanholds and 10+ product lines launched at Shoppers Stop.</p>
+
+    <div class="plan">
+      <h3>My first 30 days</h3>
+      <ol class="weeks">
+        <li><span class="seg"><b></b></span><span class="wk">Week 1</span><p>One guarantee and one timeline on every page.</p></li>
+        <li><span class="seg"><b></b></span><span class="wk">Week 2</span><p>Sample ad wall live on the homepage.</p></li>
+        <li><span class="seg"><b></b></span><span class="wk">Week 3</span><p>Keyword-ask reels that feed a DM, then the call.</p></li>
+        <li><span class="seg"><b></b></span><span class="wk">Week 4</span><p>Measure each step and cut the weakest.</p></li>
+      </ol>
+    </div>
+
+    <div class="close" id="reply">
+      <div>
+        <h2>If this feed reads right, <em>reply.</em></h2>
+        <p>Email or LinkedIn, whichever is faster.</p>
+      </div>
+      <div class="ctas">
+        <a class="ctabtn" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Knowlify%3A%20your%20ads%2C%20shown%20before%20the%20call"><span><svg class="ic"><use href="#i-mail"/></svg>Reply on email</span><svg class="ic"><use href="#i-chev"/></svg></a>
+        <a class="ctabtn alt" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><span><svg class="ic"><use href="#i-li"/></svg>Message on LinkedIn</span><svg class="ic"><use href="#i-chev"/></svg></a>
+        <a class="resume" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ic"><use href="#i-file"/></svg>Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept marks drafts I made for this page, not Knowlify ads. Sources, checked 5 December 2026:</p>
+    <ul>
+      <li><a href="https://www.knowlify.com/" rel="noopener">Homepage</a></li>
+      <li><a href="https://knowlify.com/ad-creative" rel="noopener">Ad creative</a></li>
+      <li><a href="https://www.knowlify.com/done-for-you" rel="noopener">Done for you</a></li>
+      <li><a href="https://knowlify.com/ai-advertising-agency" rel="noopener">AI advertising agency</a></li>
+      <li><a href="https://knowlify.com/100-ads" rel="noopener">100 ads</a></li>
+      <li><a href="https://www.knowlify.com/about" rel="noopener">About</a></li>
+      <li><a href="https://www.linkedin.com/company/knowlify" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.ycombinator.com/companies/knowlify" rel="noopener">Y Combinator</a></li>
+      <li><a href="https://knowlify.com/meta-ads-agency" rel="noopener">Meta ads agency</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var screens = [].slice.call(document.querySelectorAll('.screen'));
+  var feedSegs = [].slice.call(document.querySelectorAll('.feedprog b'));
+
+  // Header progress: one segment per screen, filled by scroll position (a state, not an animation)
+  function feed(){
+    var vh = window.innerHeight;
+    var atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+    screens.forEach(function(s, i){
+      var r = s.getBoundingClientRect();
+      var p = atEnd ? 1 : (vh * 0.6 - r.top) / r.height;
+      p = Math.max(0, Math.min(1, p));
+      if (feedSegs[i]) feedSegs[i].style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    });
+  }
+  window.addEventListener('scroll', feed, {passive:true});
+  window.addEventListener('resize', feed);
+  feed();
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var canSplit = !!window.SplitText;
+  if (canSplit) gsap.registerPlugin(SplitText);
+
+  // Counters: each character becomes a one-line cell; the real digit stays in place and a masked strip rolls over it
+  function prepRoll(el){
+    var txt = el.textContent, k = 0;
+    el.textContent = '';
+    txt.split('').forEach(function(ch){
+      var s = document.createElement('span');
+      s.textContent = ch;
+      if (/[0-9]/.test(ch)){
+        s.className = 'd';
+        s.style.setProperty('--n', 10 + (+ch));
+        s.style.setProperty('--dur', (1.1 + k * .1).toFixed(2) + 's');
+        k++;
+      } else { s.className = 'c'; }
+      el.appendChild(s);
+    });
+    el.dataset.ms = Math.round((1.1 + k * .1) * 1000);
+  }
+  var rolls = [].slice.call(document.querySelectorAll('.roll'));
+  rolls.forEach(prepRoll);
+  function roll(els){
+    [].forEach.call(els, function(el, j){
+      var delay = j * .15;
+      el.style.setProperty('--delay', delay + 's');
+      el.classList.add('go');
+      setTimeout(function(){ el.classList.remove('go'); }, +el.dataset.ms + delay * 1000 + 80);
+    });
+  }
+  // Later captions type in, one line after another
+  function typeLines(lines, tl, at){
+    if (!canSplit) return;
+    [].forEach.call(lines, function(line, i){
+      var sp = new SplitText(line, {type:'words,chars'});
+      tl.from(sp.chars, {autoAlpha:0, duration:.01, stagger:.016}, i === 0 ? at : '>+0.1');
+    });
+  }
+  function onEnter(trigger, fn, start){
+    ScrollTrigger.create({trigger:trigger, start:start || 'top 72%', end:'max', once:true, onEnter:fn});
+  }
+
+  // 1 · hero: all text is there on first paint; the reel settles with an overshoot and its progress stalls at segment one
+  var hero = document.querySelector('.hero');
+  gsap.from(hero.querySelector('.frame'), {y:50, duration:.9, ease:'back.out(1.6)'});
+  gsap.fromTo(hero.querySelector('.prog .stuck b'), {scaleX:0}, {scaleX:.32, duration:2, ease:'power2.out', delay:.4});
+  roll(hero.querySelectorAll('.rail .roll'));
+
+  // 2 to 4 · each concept reel swipes up with a slight overshoot, its segment fills, captions type
+  document.querySelectorAll('.fix').forEach(function(sec){
+    var tl = gsap.timeline({paused:true});
+    tl.from(sec.querySelector('.today'), {autoAlpha:0, y:18, duration:.7, ease:'power2.out'}, 0)
+      .from(sec.querySelector('.frame'), {autoAlpha:0, y:150, duration:1, ease:'back.out(1.45)'}, .1)
+      .from(sec.querySelector('.scol'), {autoAlpha:0, y:60, duration:.9, ease:'back.out(1.3)'}, .25)
+      .fromTo(sec.querySelector('.prog .cur b'), {scaleX:0}, {scaleX:1, duration:4.5, ease:'none'}, .6)
+      .from(sec.querySelector('.moves'), {autoAlpha:0, y:10, duration:.5}, .8);
+    typeLines(sec.querySelectorAll('.subs span'), tl, .8);
+    onEnter(sec, function(){ tl.play(); });
+  });
+
+  // 5 · her own proof
+  var done = document.querySelector('.done');
+  done.querySelectorAll('.story').forEach(function(st, i){
+    var t = gsap.from(st, {autoAlpha:0, y:30, duration:.8, delay:i * .12, ease:'power2.out', paused:true});
+    var meters = gsap.from(st.querySelectorAll('.meter b'), {scaleX:0, duration:.9, delay:.5, stagger:.18, ease:'power3.out', paused:true});
+    onEnter(st, function(){ t.play(); meters.play(); }, 'top 80%');
+  });
+  onEnter(done.querySelector('.proof'), function(){ roll(done.querySelectorAll('.proof .roll')); }, 'top 85%');
+  var weekFill = gsap.fromTo(done.querySelectorAll('.weeks .seg b'), {scaleX:0}, {scaleX:1, duration:.8, stagger:.4, ease:'power1.inOut', paused:true});
+  onEnter(done.querySelector('.weeks'), function(){ weekFill.play(); }, 'top 85%');
+
+  // The swipe: on large screens, settle onto the nearest reel when a scroll ends close to one
+  if (window.matchMedia('(min-width:1000px) and (min-height:720px)').matches){
+    var barH = document.querySelector('.bar').offsetHeight;
+    ScrollTrigger.create({
+      start:0, end:'max',
+      snap:{
+        snapTo:function(v){
+          var max = ScrollTrigger.maxScroll(window), y = v * max, best = null, bd = Infinity;
+          screens.forEach(function(s){
+            var t = s.getBoundingClientRect().top + window.scrollY - barH, d = Math.abs(t - y);
+            if (d < bd){ bd = d; best = t; }
+          });
+          return (best !== null && bd < window.innerHeight * .2) ? Math.max(0, Math.min(best, max)) / max : v;
+        },
+        duration:{min:.25, max:.6}, delay:.15, ease:'power2.inOut'
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

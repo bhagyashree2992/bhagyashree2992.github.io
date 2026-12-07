@@ -5,89 +5,728 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Antioch · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--ink:#f2f2f0;--accent:#c8f560;--radius:2px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --page:#fcfbfb; --panel:#ffffff; --well:#f5f5f5; --line:#c7d5e4; --ink:#1c1c1c; --ink-2:#4f545b;
+  --bar:#131210; --bar-ink:#f4f1ec; --bar-dim:#c2bbb0;
+  --blue:#3e6a93; --green:#15803d; --add:#edf6f0; --blocked:#e8e8e8; --node:#8fa7bf;
+  --sans:'Schibsted Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+figure{margin:0}
+code,.mono{font-family:var(--mono);font-size:13px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ── header bar ───────────────────────────────── */
+.bar{background:var(--bar);color:var(--bar-ink)}
+.bar-in{display:flex;align-items:center;gap:18px;min-height:56px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:600 21px/1 var(--sans);letter-spacing:-.01em}
+.brand img{width:34px;height:34px;object-fit:contain;filter:invert(1)}
+.crumb{font:500 13px/1 var(--mono);color:var(--bar-dim)}
+.crumb i{font-style:normal;margin:0 6px;color:#9a9388}
+.from{margin-left:auto;font-size:15px;color:var(--bar-dim)}
+.from b{color:var(--bar-ink);font-weight:600}
+
+/* ── PR head (first screen) ───────────────────── */
+.hero{padding:24px 0 28px;border-bottom:1px solid var(--line)}
+.pr-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.pr-title strong{font:600 28px/1.2 var(--sans);letter-spacing:-.01em}
+.state{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--blue);color:var(--blue);font:600 15px/1 var(--sans)}
+.state svg{width:15px;height:15px}
+.pr-meta{flex-basis:100%;font-size:15px;color:var(--ink-2)}
+.pr-meta code{background:var(--well);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--blue)}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:22px 44px;align-items:start}
+h1{font-family:var(--sans);font-weight:600;font-size:48px;line-height:1.1;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+@media (max-width:1230px){h1{font-size:clamp(2.1rem,3.9vw,3rem)}}
+.cmt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.cmt-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmt-head{padding:8px 14px;background:var(--well);border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.cmt-head b{color:var(--ink)}
+.cmt-body{padding:12px 14px;font-size:21px;line-height:1.45}
+.srcs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.srcs a,.url{font:500 13px/1.4 var(--mono);color:var(--blue);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.srcs a:hover,.url:hover{text-decoration-color:var(--blue)}
+
+.av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:600 13px/1 var(--mono);font-style:normal;flex:none}
+.av-l{width:28px;height:28px;background:#e3ebf3;color:var(--ink);border:1px solid var(--line);font-size:13px}
+
+.side{display:flex;flex-direction:column;gap:12px}
+.side-k{font:600 13px/1 var(--sans);color:var(--ink-2);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rev{display:flex;align-items:center;gap:10px;font-size:15px}
+.rev small{margin-left:auto;font-size:13px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;transition:background-color .2s,border-color .2s,transform .3s var(--ease)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{background:var(--blue);color:#fff;margin-top:6px}
+.btn-primary:hover{background:#335a7e;transform:translateY(-1px)}
+.btn-line{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn-line:hover{border-color:var(--blue)}
+
+/* ── checks ───────────────────────────────────── */
+.checks{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.checks-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:21px}
+.checks-head span{color:var(--ink-2);font-size:15px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:20px 232px minmax(0,1fr) auto 58px 52px;gap:14px;align-items:center;min-height:44px;padding:6px 16px;border-bottom:1px solid #e4ebf2}
+.rows .row:last-child{border-bottom:0}
+.st{position:relative;width:20px;height:20px;flex:none}
+.st svg{position:absolute;inset:0;width:20px;height:20px;display:none}
+.st[data-state=fail] .i-fail,.st[data-state=run] .i-run,.st[data-state=pass] .i-pass{display:block}
+.i-run{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cn{font:500 15px/1.3 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.cd{font-size:15px;color:var(--ink-2);line-height:1.4}
+.req{font:500 13px/1 var(--sans);padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--page)}
+.rt{font:400 13px/1 var(--mono);color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.det{font:500 15px/1 var(--sans);color:var(--blue);text-decoration:none;text-align:right}
+.det:hover{text-decoration:underline}
+.blocked{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--blocked);border-top:1px solid var(--line);font-size:15px;color:#3f4247}
+.blocked b{color:var(--ink);font-size:21px}
+.blocked svg{width:20px;height:20px;flex:none}
+.note{padding:10px 16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+
+/* ── review timeline (sections 2-5) ───────────── */
+.pr{background:var(--well);border-bottom:1px solid var(--line)}
+.tl{position:relative;padding-left:56px}
+.tl::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--line)}
+.ti{position:relative}
+.ti::before{content:"";position:absolute;left:-44px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--panel);border:2px solid var(--node)}
+.ti.av-node::before{display:none}
+.ti>.av{position:absolute;left:-57px;top:0;box-shadow:0 0 0 4px var(--well)}
+.sec{padding:36px 0 32px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.sec .checks{margin-bottom:16px;overflow:visible}
+.sec .row{border-bottom:0}
+.sec .cd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.was,.now{display:inline-flex;align-items:center;gap:6px}
+.was svg,.now svg{width:14px;height:14px}
+.now{color:var(--green);font-weight:600}
+.arrow{color:var(--node)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px 40px;align-items:start;margin-bottom:16px}
+h2{font-family:var(--sans);font-weight:600;font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+@media (max-width:1222px){h2{font-size:clamp(2rem,3.6vw,2.75rem)}}
+.sec-head p{color:var(--ink-2);padding-top:4px;font-size:21px;line-height:1.45}
+.commit-row{margin-bottom:18px}
+.commit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:36px;font-size:15px;color:var(--ink-2)}
+.commit b{color:var(--ink);font-weight:600}
+.commit code{color:var(--blue);background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:13px}
+.commit span{color:var(--ink)}
+.ba{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:start}
+.ba>*,.browser{min-width:0;max-width:100%}
+.moves{display:flex;gap:10px;align-items:baseline;margin-top:12px;font-size:21px;line-height:1.3}
+.moves>span:last-child{min-width:0}
+.moves .mono{font-size:13px;font-weight:600;color:var(--green);flex:none}
+
+/* evidence log */
+.log{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.log-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--page)}
+.log ol+.log-head{border-top:1px solid var(--line)}
+.log-head h3{margin:0;font:600 28px/1.15 var(--sans);letter-spacing:-.01em}
+.log ol{list-style:none;margin:0;padding:6px 0;counter-reset:ln}
+.log li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:5px 14px 5px 0;font-size:15px;line-height:1.45}
+.log li::before{counter-increment:ln;content:counter(ln);font:400 13px/1.75 var(--mono);color:#66788b;text-align:right}
+.log .fail{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;background:repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 1px,transparent 1px 7px)}
+.log .fail svg{flex:none;width:16px;height:16px;margin-top:3px}
+.log .fail+.fail{border-top:1px dashed var(--line)}
+
+/* concept tag */
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:5px;background:var(--ink);color:#fff;flex:none}
+
+/* concept: solution page with diff gutter */
+.browser{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -32px rgba(28,28,28,.4)}
+.b-top{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--well)}
+.b-top i{width:9px;height:9px;border-radius:50%;background:#d5dbe2;flex:none}
+.b-url{flex:1;min-width:0;font:400 13px/1 var(--mono);color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px 10px 36px}
+.pg-logo{display:flex;align-items:center;gap:6px;font:600 15px/1 var(--sans)}
+.pg-logo img{width:22px;height:22px;object-fit:contain}
+.pg-btn{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:7px 13px;font:500 13px/1 var(--sans)}
+.d{display:grid;grid-template-columns:22px minmax(0,1fr);border-top:1px solid #edf1f5}
+.d>b{font:500 13px/1 var(--mono);color:#8a96a3;text-align:center;padding-top:12px}
+.d>div{padding:10px 14px 10px 4px}
+.d.add{background:var(--add)}
+.d.add>b{color:var(--green);background:#dcefe3}
+.pg-h{font:600 28px/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 4px}
+.quote{font-size:15px;line-height:1.45;margin:0}
+.quote cite{display:block;margin-top:6px;font:normal 600 13px/1.3 var(--sans)}
+.quote cite span{font-weight:400;color:var(--ink-2)}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.proofs div{background:var(--panel);border:1px solid #cfe3d6;border-radius:7px;padding:7px 9px;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.proofs b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+
+/* concept: case study sheet */
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 24px;box-shadow:0 20px 40px -32px rgba(28,28,28,.4)}
+.sheet-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.sheet-top>span:nth-child(2){margin-left:auto;font:500 13px/1.3 var(--mono);color:#3a3f45}
+.sheet h4{font:600 28px/1.12 var(--sans);letter-spacing:-.02em;margin:0 0 14px}
+.big{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:8px;background:var(--well);margin-bottom:14px;font:600 36px/1 var(--mono);letter-spacing:-.02em}
+.big svg{width:26px;height:26px;color:var(--green);flex:none}
+.big small{margin-left:auto;font:500 13px/1.3 var(--sans);color:#3a3f45;max-width:12ch;text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;line-height:1.45}
+.two b{display:block;font:600 13px/1 var(--mono);color:var(--ink-2);margin-bottom:6px}
+.sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font:400 13px/1.4 var(--mono);color:#3a3f45;overflow-wrap:anywhere}
+
+/* concept: LinkedIn post */
+.post{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -32px rgba(28,28,28,.4)}
+.post-head{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+.post-head .logo-av{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.post-head .logo-av img{width:28px;height:28px;object-fit:contain}
+.post-head b{display:block;font-size:15px;line-height:1.2}
+.post-head div span{font-size:13px;color:var(--ink-2)}
+.post-head .tag{margin-left:auto}
+.post-text{padding:6px 14px 12px;font-size:15px;line-height:1.45}
+.post-text p+p{margin-top:8px}
+.kw{font-family:var(--mono);font-weight:600;background:var(--ink);color:#fff;padding:1px 6px;border-radius:4px}
+.card{margin:0 14px;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--page)}
+.card h5{margin:0 0 10px;font:600 21px/1.2 var(--sans)}
+.card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px}
+.card li{display:flex;gap:8px;align-items:center}
+.card li svg{width:16px;height:16px;flex:none;color:var(--ink)}
+.reply{display:flex;align-items:center;gap:10px;padding:12px 14px 14px}
+.reply .av{width:36px;height:36px;background:#e3ebf3;color:var(--ink);font-size:13px}
+.reply span{flex:1;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 15px/1 var(--mono)}
+
+/* ── review + merge (section 5) ───────────────── */
+.approve{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.approve-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:21px}
+.approve-head svg{width:20px;height:20px;flex:none}
+.approve-head span{color:var(--ink-2)}
+.stories{display:grid;grid-template-columns:1fr 1fr}
+.story{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px 18px;align-content:start}
+.story+.story{border-left:1px solid var(--line)}
+.story h3{grid-column:1/-1;margin:0 0 6px;font:600 28px/1.15 var(--sans);letter-spacing:-.02em}
+.story dl{margin:0;font-size:15px;line-height:1.45}
+.story dt{font:600 13px/1 var(--mono);color:var(--ink-2);margin:10px 0 3px}
+.story dt:first-child{margin-top:0}
+.story dd{margin:0}
+.story .num{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
+.story .num b{font:600 36px/1 var(--mono);letter-spacing:-.02em;color:var(--green)}
+.story .bridge{grid-column:1/-1;font-size:15px;color:var(--ink);margin-top:4px}
+.story .bridge span{font:600 13px/1 var(--mono);color:var(--blue);margin-right:8px}
+
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--page)}
+.strip div{padding:14px 16px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.strip div+div{border-left:1px solid var(--line)}
+.strip b{display:block;font:600 28px/1.1 var(--mono);color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+
+.end{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:20px;align-items:start}
+.end h3{margin:0 0 12px;font:600 28px/1.15 var(--sans);letter-spacing:-.02em}
+.end .ti::before{top:6px}
+.plan{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.plan li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;min-height:48px;padding:8px 16px;font-size:15px;line-height:1.4;border-bottom:1px solid #e4ebf2}
+.plan li:last-child{border-bottom:0}
+.plan li code{font-weight:600;color:var(--blue)}
+
+.merge{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:34px}
+.mbar{position:relative;overflow:hidden;border-radius:8px;background:var(--blocked);min-height:52px;display:flex;align-items:center}
+.mfill{position:absolute;inset:0;background:var(--green);transform-origin:left center}
+.mlabel{position:relative;display:flex;align-items:center;gap:10px;padding:0 16px;font:600 21px/1.3 var(--sans);color:#fff}
+.mlabel svg{width:20px;height:20px;flex:none}
+.mbar.wait .mlabel{color:#3f4247}
+.split{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-radius:999px;overflow:hidden;border:1px solid var(--blue)}
+.split a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 12px;font:600 15px/1.1 var(--sans);text-decoration:none;text-align:center;transition:background-color .2s}
+.split svg{width:18px;height:18px;flex:none}
+.split a:first-child{background:var(--blue);color:#fff}
+.split a:first-child:hover{background:#335a7e}
+.split a+a{color:var(--blue);background:var(--panel);border-left:1px solid var(--blue)}
+.split a+a:hover{background:#eef3f8}
+.merge p{margin-top:12px;font-size:15px;color:var(--ink-2)}
+.minor{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px;font:500 15px/1.4 var(--sans)}
+.minor a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);text-underline-offset:3px}
+
+footer{padding:24px 0 32px;font-size:15px;color:var(--ink-2)}
+.foot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.me{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+.me b{color:var(--ink);display:block;font-size:21px}
+.sources-k{font-weight:600;color:var(--ink);margin-bottom:6px}
+.sources{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;line-height:1.45}
+.sources a{color:var(--blue);text-underline-offset:3px;text-decoration-color:var(--line)}
+.sources a:hover{text-decoration-color:var(--blue)}
+
+@media (max-width:980px){
+  .row{grid-template-columns:20px 200px minmax(0,1fr) auto 52px}
+  .row .det{display:none}
+  .ba,.sec-head,.end{grid-template-columns:minmax(0,1fr)}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .story+.story{border-left:0;border-top:1px solid var(--line)}
+  .merge{margin-top:0}
+}
+@media (max-width:760px){
+  .from{margin-left:0;flex-basis:100%;font-size:15px}
+  .bar-in{gap:6px 14px;padding-block:10px}
+  .hero{padding:18px 0 32px}
+  .pr-title{margin-bottom:18px;padding-bottom:14px}
+  .pr-title strong{font-size:21px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hero-main{display:contents}
+  h1{margin:0;order:1}
+  .side{order:2;gap:10px}
+  .checks{order:3}
+  .cmt{order:4;grid-template-columns:minmax(0,1fr)}
+  .cmt>.av{display:none}
+  .side-k,.rev{display:none}
+  .btn-primary{margin-top:0}
+  .row{grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;padding:10px 14px;align-items:start}
+  .row .st{grid-row:1;grid-column:1}
+  .row .cn{grid-row:1;grid-column:2}
+  .row .req{grid-row:1;grid-column:3;justify-self:end}
+  .row .cd{grid-row:2;grid-column:2/-1}
+  .row .rt{display:none}
+  .checks-head{flex-wrap:nowrap}
+  .checks-head b{min-width:0}
+  .checks-head>span:not(.st){display:none}
+  .approve-head{flex-wrap:wrap;row-gap:2px}
+  .approve-head>span{flex-basis:100%;padding-left:30px}
+  .approve-head .ah-dot,.approve-head .ah-more{display:none}
+  .blocked{flex-wrap:wrap;gap:4px 10px}
+  .tl{padding-left:30px}
+  .tl::before{left:6px}
+  .ti::before{left:-28px}
+  .ti>.av{left:-37px;top:4px;width:32px;height:32px;font-size:13px;box-shadow:0 0 0 3px var(--well)}
+  .sec{padding:44px 0 40px}
+  .proofs{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .card ul{grid-template-columns:minmax(0,1fr)}
+  .sheet{padding:18px 16px}
+  .sheet-top{flex-wrap:nowrap}
+  .sheet-top>span:nth-child(2){display:none}
+  .sheet-top .tag{margin-left:auto}
+  .big{font-size:21px;gap:10px;padding:12px}
+  .big small,.sheet-foot{font-size:15px;color:var(--ink)}
+  .big small{max-width:9ch}
+  .story{padding:16px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip b{font-size:21px}
+  .strip div:nth-child(3){border-left:0}
+  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
+  .split{grid-template-columns:1fr;border-radius:12px}
+  .split a+a{border-left:0;border-top:1px solid var(--blue)}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Alex and Harry at Antioch</p>
-<header class="hero"><p class="kicker"><span class="nw">High-fidelity</span> simulation for Physical AI, at cloud scale</p><p class="label">Antioch's goal right now</p><h1>Ship autonomous systems with confidence, entirely in simulation</h1><div class="ba"><div class="ba-box"><span class="muted small">Now</span><p>One physical experiment at a time</p></div><i class="ti ti-arrow-right accent" aria-hidden="true"></i><div class="ba-box next"><span class="small accent">Next</span><p>Thousands of calibrated simulated evaluations in parallel</p></div></div></header>
-<section class="sec sec-case-study"><p class="label">A customer story to tell</p><p class="hook">Amazon&#39;s Ring</p><ol class="story"><li><span class="num">1</span><b>Calibrate</b><p>Simulation tuned to the customer&#39;s own hardware</p></li><li><span class="num">2</span><b>Hold out</b><p>Some scenarios deliberately kept out of calibration</p></li><li><span class="num">3</span><b>Result</b><p>Sims matched Ring&#39;s physical tests, <span class="nw">held-out</span> cases included</p></li></ol></section>
-<section class="sec sec-sequence"><p class="label">A <span class="nw">three-touch</span> outreach sequence</p><ol class="timeline"><li><span class="accent small"><b>Day 1</b> · LinkedIn</span><p>Ring&#39;s sims matched <span class="nw">held-out</span> physical tests. Want the <span class="nw">sim-to-real</span> report?</p></li><li><span class="accent small"><b>Day 4</b> · Email</span><p>Report: one physical test, then thousands of parallel runs</p></li><li><span class="accent small"><b>Day 9</b> · Email</span><p>Reply PILOT to scope a calibrated twin of your robot</p></li></ol></section>
-<section class="sec sec-thirty-days"><p class="label">My first 30 days</p><div class="weeks"><article class="week"><span class="accent small"><b>Week 1</b></span><p>Ring proof turned into a <span class="nw">one-pager</span></p></article><article class="week"><span class="accent small"><b>Week 2</b></span><p><span class="nw">Sim-to-real</span> report drafted from published results</p></article><article class="week"><span class="accent small"><b>Week 3</b></span><p>Report sent to aerial, ground and industrial teams</p></article><article class="week"><span class="accent small"><b>Week 4</b></span><p>Demo bookings tracked by segment</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>10+</b><span>product lines launched at Shoppers Stop</span></div><div class="stat"><b>~$75K</b><span>brand partnerships in 6 months</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!--
+THESIS: Antioch's go-to-market as a pull request that cannot merge. Each section is one required check: the failing log (a real line with its URL) and the Concept commit she pushes to fix it.
+OWN-WORLD: Antioch's own palette. Page #fcfbfb, white panels on #f5f5f5, #c7d5e4 rules, #131210 header with the real logo, #3e6a93 links, #15803d ticks and merge bar, black crosses on a diagonal hatch for failures. Schibsted Grotesk prose, JetBrains Mono only for labels, URLs and numbers.
+STORY: founders see their funnel blocked by three checks, watch each check re-run and pass with a marketing commit, see two earlier runs of the same fixes, then merge by replying.
+MOTION: each section's check re-runs on scroll (blue ring, run time counts up, commit lands on the rail, cross flips to tick); the merge bar fills green on screen 5. Reduced motion and no-JS show final states.
+-->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="3.2" fill="#000" opacity=".4"/></pattern>
+    <symbol id="i-fail" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#fff"/><circle cx="10" cy="10" r="9" fill="url(#hatch)" stroke="#000" stroke-width="1.5"/><path d="M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><path d="M6.6 6.6l6.8 6.8M13.4 6.6l-6.8 6.8" stroke="#000" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-run" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#c7d5e4" stroke-width="2.4"/><path d="M10 2a8 8 0 0 1 8 8" fill="none" stroke="#3e6a93" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-pass" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.5" fill="#15803d"/><path d="M6 10.3l2.7 2.7 5.4-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="https://antioch.com" rel="noopener"><img src="assets/logo.webp" width="34" height="34" alt="Antioch logo">Antioch</a>
+    <span class="crumb">go-to-market<i>/</i>pull request</span>
+    <span class="from">For Alex and Harry · from <b>Bhagyashree Nandoskar</b>, San Francisco</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="pr-title">
+      <strong>Ship GTM for Series A</strong>
+      <span class="state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-4M13 4.5 10.5 7 13 9.5"/></svg>Open</span>
+      <span class="pr-meta">Bhagyashree Nandoskar wants to merge 3 Concept commits into <code>go-to-market</code></span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-main">
+        <h1>I read Antioch’s funnel like a pull request. Three required checks fail before a robotics team talks to sales.</h1>
+        <div class="cmt">
+          <i class="av" aria-hidden="true">BN</i>
+          <div class="cmt-box">
+            <div class="cmt-head"><b>Bhagyashree</b> opened this pull request</div>
+            <div class="cmt-body">
+              <p>Antioch raised a $32 million Series A and is hiring a Product Marketer, an Account Executive and a Deployment Strategist. Every page sends teams to sales, so every page needs proof.</p>
+              <div class="srcs"><a href="https://www.newswire.com/news/antioch-raises-32m-to-bring-software-speed-to-physical-ai-development" rel="noopener">newswire.com</a><a href="https://antioch.com/careers" rel="noopener">antioch.com/careers</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Reply">
+        <span class="side-k">Reviewers</span>
+        <div class="rev"><i class="av av-l" aria-hidden="true">A</i>Alex<small>review requested</small></div>
+        <div class="rev"><i class="av av-l" aria-hidden="true">H</i>Harry<small>review requested</small></div>
+        <a class="btn btn-primary" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Antioch%20go-to-market">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          Reply by email
+        </a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.4c0-1.9 1.2-2.9 2.5-2.9 1.5 0 2.5 1 2.5 2.7V17"/></svg>
+          Message on LinkedIn
+        </a>
+      </aside>
+
+      <div class="checks">
+        <div class="checks-head">
+          <span class="st" data-state="fail"><svg class="i-fail"><use href="#i-fail"/></svg></span>
+          <b>3 required checks are failing</b><span>· 0 passing</span>
+        </div>
+        <ul class="rows">
+          <li class="row">
+            <span class="st" data-state="fail" role="img" aria-label="Failing"><svg class="i-fail"><use href="#i-fail"/></svg><svg class="i-run"><use href="#i-run"/></svg><svg class="i-pass"><use href="#i-pass"/></svg></span>
+            <span class="cn">solution-page-proof</span>
+            <span class="cd">Four solution pages ask for a call and name no customer or number.</span>
+            <span class="req">Required</span><span class="rt" data-t="46">46s</span><a class="det" href="#proof">Details</a>
+          </li>
+          <li class="row">
+            <span class="st" data-state="fail" role="img" aria-label="Failing"><svg class="i-fail"><use href="#i-fail"/></svg><svg class="i-run"><use href="#i-run"/></svg><svg class="i-pass"><use href="#i-pass"/></svg></span>
+            <span class="cn">case-study-coverage</span>
+            <span class="cd">No case studies. The best result sits on Nebius’s site.</span>
+            <span class="req">Required</span><span class="rt" data-t="40">40s</span><a class="det" href="#cases">Details</a>
+          </li>
+          <li class="row">
+            <span class="st" data-state="fail" role="img" aria-label="Failing"><svg class="i-fail"><use href="#i-fail"/></svg><svg class="i-run"><use href="#i-run"/></svg><svg class="i-pass"><use href="#i-pass"/></svg></span>
+            <span class="cn">self-serve-entry</span>
+            <span class="cd">The only way in is a sales call or the contact form.</span>
+            <span class="req">Required</span><span class="rt" data-t="48">48s</span><a class="det" href="#entry">Details</a>
+          </li>
+        </ul>
+        <p class="note">Also noted: the press reports $44.75 million and $40.5 million in total funding. Your pages give none. W1 fixes it.</p>
+        <div class="blocked">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          <b>Merge blocked</b><span>3 required checks must pass first.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="pr">
+  <div class="wrap tl">
+
+    <!-- ── check 1 ───────────────────────────── -->
+    <section class="sec" id="proof" aria-labelledby="h-proof">
+      <div class="checks ti">
+        <div class="row">
+          <span class="st" data-state="pass" role="img" aria-label="Passing with this commit"><svg class="i-fail"><use href="#i-fail"/></svg><svg class="i-run"><use href="#i-run"/></svg><svg class="i-pass"><use href="#i-pass"/></svg></span>
+          <span class="cn">solution-page-proof</span>
+          <span class="cd"><span class="was"><svg aria-hidden="true"><use href="#i-fail"/></svg>Failing today</span><span class="arrow" aria-hidden="true">→</span><span class="now"><svg aria-hidden="true"><use href="#i-pass"/></svg>Passes with commit 8c1d3e0</span></span>
+          <span class="req">Required</span><span class="rt" data-t="46">46s</span><a class="det" href="https://antioch.com/solutions/ground" rel="noopener">Details</a>
+        </div>
+      </div>
+      <div class="sec-head ti">
+        <h2 id="h-proof">Your solution pages ask for a call, but the proof lives somewhere else.</h2>
+        <p>Ring’s quote sits in your press release, not on your ground autonomy page. I would put it right above “Talk to the team.”</p>
+      </div>
+      <div class="ti av-node commit-row">
+        <i class="av" aria-hidden="true">BN</i>
+        <p class="commit"><b>Bhagyashree</b> pushed a Concept commit <code>8c1d3e0</code><span>Add the Ring quote and a proof strip to the ground page</span></p>
+      </div>
+      <div class="ba">
+        <div class="log">
+          <div class="log-head"><h3>What your buyers see today</h3><a class="url" href="https://antioch.com/solutions/ground" rel="noopener">antioch.com/solutions/ground</a></div>
+          <ol>
+            <li>“Find failures before your customer does”</li>
+            <li>“rare perception events, lighting drift, sensor occlusion, mid-route faults, human near-misses”</li>
+            <li>Call to action: “Talk to the team”</li>
+          </ol>
+          <p class="fail"><svg aria-hidden="true"><use href="#i-fail"/></svg><span>No customer or number, here or on the other three pages. Ring and Launchpad Build AI appear only in your <a class="url" href="https://www.newswire.com/news/antioch-raises-32m-to-bring-software-speed-to-physical-ai-development" rel="noopener">press release</a>.</span></p>
+        </div>
+        <div class="fix">
+          <figure class="browser" data-concept>
+            <div class="b-top"><i></i><i></i><i></i><span class="b-url">antioch.com/solutions/ground</span><span class="tag">Concept</span></div>
+            <div class="pg-nav"><span class="pg-logo"><img src="assets/logo.webp" width="22" height="22" alt="" loading="lazy">Antioch</span><span class="pg-btn">Schedule a demo</span></div>
+            <div class="d"><b> </b><div><p class="pg-h">Find failures before your customer does</p></div></div>
+            <div class="d add"><b>+</b><div><blockquote class="quote">“Antioch’s simulations have closely matched our physical test results, including in scenarios we deliberately held out of calibration.”<cite>Jason Mitura <span>· CPO, Ring</span></cite></blockquote></div></div>
+            <div class="d add"><b>+</b><div class="proofs">
+              <div><b>Ring</b>Sim matched physical tests</div>
+              <div><b>Launchpad Build AI</b>Edge cases impractical to stage</div>
+              <div><b>Weeks to hours</b>Quadruped warehouse robot</div>
+            </div></div>
+            <div class="d"><b> </b><div><span class="pg-btn">Talk to the team</span></div></div>
+          </figure>
+          <p class="moves"><span class="mono">Moves</span><span>the talk-to-team rate on each solution page</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── check 2 ───────────────────────────── -->
+    <section class="sec" id="cases" aria-labelledby="h-cases">
+      <div class="checks ti">
+        <div class="row">
+          <span class="st" data-state="pass" role="img" aria-label="Passing with this commit"><svg class="i-fail"><use href="#i-fail"/></svg><svg class="i-run"><use href="#i-run"/></svg><svg class="i-pass"><use href="#i-pass"/></svg></span>
+          <span class="cn">case-study-coverage</span>
+          <span class="cd"><span class="was"><svg aria-hidden="true"><use href="#i-fail"/></svg>Failing today</span><span class="arrow" aria-hidden="true">→</span><span class="now"><svg aria-hidden="true"><use href="#i-pass"/></svg>Passes with commit 3f7a0b2</span></span>
+          <span class="req">Required</span><span class="rt" data-t="40">40s</span><a class="det" href="https://antioch.com/blog" rel="noopener">Details</a>
+        </div>
+      </div>
+      <div class="sec-head ti">
+        <h2 id="h-cases">Your strongest result is on Nebius’s site, not yours.</h2>
+        <p>I would turn it into one page your Account Executive sends before the first call.</p>
+      </div>
+      <div class="ti av-node commit-row">
+        <i class="av" aria-hidden="true">BN</i>
+        <p class="commit"><b>Bhagyashree</b> pushed a Concept commit <code>3f7a0b2</code><span>Add a one-page case study for first calls</span></p>
+      </div>
+      <div class="ba">
+        <div class="log">
+          <div class="log-head"><h3>What your buyers see today</h3><a class="url" href="https://antioch.com/blog" rel="noopener">antioch.com/blog</a></div>
+          <ol>
+            <li>Five posts since March 2026, two of them funding news</li>
+            <li>Customer case studies: none</li>
+          </ol>
+          <div class="log-head"><h3>Where the proof is</h3><a class="url" href="https://nebius.com/customer-stories/antioch" rel="noopener">nebius.com/customer-stories/antioch</a></div>
+          <ol>
+            <li>A quadruped warehouse robot team needed weeks of physical staging to adjust its control algorithms.</li>
+            <li>With Antioch: weeks to hours.</li>
+          </ol>
+        </div>
+        <div class="fix">
+          <figure class="sheet" data-concept>
+            <div class="sheet-top"><span class="pg-logo"><img src="assets/logo.webp" width="22" height="22" alt="" loading="lazy">Antioch</span><span>Customer story · 1 page</span><span class="tag">Concept</span></div>
+            <h4>Quadruped warehouse robot: weeks to hours</h4>
+            <div class="big">weeks
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              hours<small>time to results</small></div>
+            <div class="two">
+              <div><b>Before</b>Weeks of physical warehouse staging to adjust control algorithms.</div>
+              <div><b>With Antioch</b>Changes tested in simulation. Environments provisioned in under 5 minutes (2 clicks).</div>
+            </div>
+            <div class="sheet-foot"><span>Source: nebius.com/customer-stories/antioch</span><span class="pg-btn">Talk to the team</span></div>
+          </figure>
+          <p class="moves"><span class="mono">Moves</span><span>how many Account Executive calls start with a case study</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── check 3 ───────────────────────────── -->
+    <section class="sec" id="entry" aria-labelledby="h-entry">
+      <div class="checks ti">
+        <div class="row">
+          <span class="st" data-state="pass" role="img" aria-label="Passing with this commit"><svg class="i-fail"><use href="#i-fail"/></svg><svg class="i-run"><use href="#i-run"/></svg><svg class="i-pass"><use href="#i-pass"/></svg></span>
+          <span class="cn">self-serve-entry</span>
+          <span class="cd"><span class="was"><svg aria-hidden="true"><use href="#i-fail"/></svg>Failing today</span><span class="arrow" aria-hidden="true">→</span><span class="now"><svg aria-hidden="true"><use href="#i-pass"/></svg>Passes with commit c19e4d7</span></span>
+          <span class="req">Required</span><span class="rt" data-t="48">48s</span><a class="det" href="https://antioch.com" rel="noopener">Details</a>
+        </div>
+      </div>
+      <div class="sec-head ti">
+        <h2 id="h-entry">Every lead has to talk to sales first. Curious engineers need a smaller step.</h2>
+        <p>A keyword ask gives them one, and gives sales a warm list.</p>
+      </div>
+      <div class="ti av-node commit-row">
+        <i class="av" aria-hidden="true">BN</i>
+        <p class="commit"><b>Bhagyashree</b> pushed a Concept commit <code>c19e4d7</code><span>Add a LinkedIn post with a comment-EDGE checklist</span></p>
+      </div>
+      <div class="ba">
+        <div class="log">
+          <div class="log-head"><h3>What your buyers see today</h3><a class="url" href="https://antioch.com" rel="noopener">antioch.com</a></div>
+          <ol>
+            <li>Homepage: a sales call or the contact form</li>
+            <li><span>Every solution page: “Talk to the team” <a class="url" href="https://antioch.com/solutions/aerial" rel="noopener">/solutions/aerial</a></span></li>
+          </ol>
+          <p class="fail"><svg aria-hidden="true"><use href="#i-fail"/></svg><span>No pricing, trial or signup. Every lead goes through sales.</span></p>
+        </div>
+        <div class="fix">
+          <figure class="post" data-concept>
+            <div class="post-head">
+              <span class="logo-av"><img src="assets/logo.webp" width="28" height="28" alt="" loading="lazy"></span>
+              <div><b>Antioch</b><span>Simulation for Physical AI</span></div>
+              <span class="tag">Concept</span>
+            </div>
+            <div class="post-text">
+              <p>Ground robots rarely fail on the happy path. They fail on lighting drift, sensor occlusion and human near-misses.</p>
+              <p>We turned the edge cases on our ground autonomy page into a one-page checklist. Comment <span class="kw">EDGE</span> and we’ll send it to you.</p>
+            </div>
+            <div class="card">
+              <h5>Ground robot edge-case checklist</h5>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Rare perception events</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Lighting drift</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Sensor occlusion</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Mid-route faults</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Human near-misses</li>
+              </ul>
+            </div>
+            <div class="reply"><i class="av" aria-hidden="true">You</i><span>EDGE</span></div>
+          </figure>
+          <p class="moves"><span class="mono">Moves</span><span>qualified sales conversations</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── review + merge ────────────────────── -->
+    <section class="sec" id="review" aria-labelledby="h-review">
+      <div class="sec-head ti">
+        <h2 id="h-review">I have done this before</h2>
+        <p>Both fixes worked in my own launches.</p>
+      </div>
+
+      <div class="ti av-node">
+        <i class="av" aria-hidden="true">BN</i>
+        <div class="approve">
+          <div class="approve-head"><svg aria-hidden="true"><use href="#i-pass"/></svg><b>Approved</b><span><span class="ah-dot">· </span>2 earlier runs<span class="ah-more"> of these checks</span></span></div>
+          <div class="stories">
+            <article class="story">
+              <h3>One product, a separate pitch for each buyer</h3>
+              <dl>
+                <dt>Problem</dt><dd>My Curated Haven sold to employers, sponsors and healthcare partners. One pitch fit none of them.</dd>
+                <dt>What I did</dt><dd>Wrote one story per buyer and worked the deals with the team.</dd>
+              </dl>
+              <p class="num"><b>~$75K</b>brand partnerships in 6 months</p>
+              <p class="bridge"><span>Antioch</span>Aerial, ground, industrial and perception teams each get their own proof.</p>
+            </article>
+            <article class="story">
+              <h3>A keyword ask that turns viewers into leads</h3>
+              <dl>
+                <dt>Problem</dt><dd>My posts reached people but gave them nothing to ask for.</dd>
+                <dt>What I did</dt><dd>Each post asked for a one-word comment. A DM sent the guide, and I measured every step.</dd>
+              </dl>
+              <p class="num"><b>1.4%</b>of a reel’s reach turned into comments with a keyword ask, vs under 0.05% without one</p>
+              <p class="bridge"><span>Antioch</span>The EDGE post works the same way, and sales follows up on each request.</p>
+            </article>
+          </div>
+          <div class="strip">
+            <div><b>239,529</b>accounts reached and 12,463 comments on one keyword carousel</div>
+            <div><b>under 24 hours</b>final recipe list to live sale</div>
+            <div><b>9,453</b>parents asked for a guide in 30 days</div>
+            <div><b>70,000+</b>downloads of My Curated Haven</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="end">
+        <div class="ti" id="plan">
+          <h3>My first 30 days</h3>
+          <ol class="plan">
+            <li><code>W1</code><span>One funding figure everywhere, and the Ring quote on all four solution pages</span></li>
+            <li><code>W2</code><span>Publish the weeks-to-hours case study</span></li>
+            <li><code>W3</code><span>Launch the EDGE checklist post</span></li>
+            <li><code>W4</code><span>Report the talk-to-team rate for each solution page</span></li>
+          </ol>
+        </div>
+        <div class="merge">
+          <div class="mbar"><span class="mfill" aria-hidden="true"></span>
+            <span class="mlabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6.5c4 0 7 1.5 7.5 3"/></svg><span class="mtext">All checks pass. Ready to merge.</span></span>
+          </div>
+          <div class="split">
+            <a href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Antioch%20go-to-market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+            <a href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.4c0-1.9 1.2-2.9 2.5-2.9 1.5 0 2.5 1 2.5 2.7V17"/></svg>Message on LinkedIn</a>
+          </div>
+          <p>Reply and I will start with W1.</p>
+          <div class="minor"><a href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">Resume (PDF)</a><a href="#sources">Sources</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="me"><i class="av" aria-hidden="true">BN</i><div><b>Bhagyashree Nandoskar</b>Growth and product marketer, San Francisco. Anything marked Concept is a draft I made for this page, not an Antioch asset.</div></div>
+    <div id="sources">
+      <p class="sources-k">Sources for every Antioch fact, checked December 2026</p>
+      <ul class="sources">
+        <li><a href="https://www.newswire.com/news/antioch-raises-32m-to-bring-software-speed-to-physical-ai-development" rel="noopener">Newswire</a></li>
+        <li><a href="https://antioch.com/careers" rel="noopener">antioch.com/careers</a></li>
+        <li><a href="https://antioch.com" rel="noopener">antioch.com</a></li>
+        <li><a href="https://antioch.com/solutions/ground" rel="noopener">antioch.com/solutions/ground</a></li>
+        <li><a href="https://antioch.com/solutions/aerial" rel="noopener">antioch.com/solutions/aerial</a></li>
+        <li><a href="https://antioch.com/blog" rel="noopener">antioch.com/blog</a></li>
+        <li><a href="https://nebius.com/customer-stories/antioch" rel="noopener">Nebius customer story</a></li>
+        <li><a href="https://siliconangle.com/2026/09/08/antioch-raises-32m-to-move-robot-testing-into-simulation/" rel="noopener">SiliconANGLE</a></li>
+        <li><a href="https://thenextweb.com/news/antioch-32m-series-a-greylock-physical-ai-simulation" rel="noopener">The Next Web</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  function fmt(s){ s = Math.round(s); return s >= 60 ? Math.floor(s/60) + 'm ' + String(s%60).padStart(2,'0') + 's' : s + 's'; }
+  function setState(st, state, label){ st.setAttribute('data-state', state); if (label) st.setAttribute('aria-label', label); }
+  function count(tl, el, at, dur){
+    var o = {v:0}, end = +el.getAttribute('data-t');
+    tl.to(o, {v:end, duration:dur, ease:'power1.out', onUpdate:function(){ el.textContent = fmt(o.v); }}, at);
+  }
+
+  // First screen: the three checks re-run and fail. Their text stays visible throughout.
+  var hero = gsap.timeline({delay:.15});
+  document.querySelectorAll('.rows .row').forEach(function(row, i){
+    var st = row.querySelector('.st'), rt = row.querySelector('.rt');
+    setState(st, 'run', 'Running'); rt.textContent = '0s';
+    var at = i * .14;
+    count(hero, rt, at, .8);
+    hero.call(function(){ setState(st, 'fail', 'Failing'); }, null, at + .8);
+    hero.from(st, {scale:.6, duration:.25, ease:'back.out(3)'}, at + .8);
+  });
+
+  // Sections 2-4: the check re-runs, the Concept commit lands on the rail, the cross flips to a tick.
+  document.querySelectorAll('.sec').forEach(function(sec){
+    var row = sec.querySelector('.checks .row'), cr = sec.querySelector('.commit-row');
+    if (!row || !cr) return;
+    var st = row.querySelector('.st'), rt = row.querySelector('.rt');
+    var now = row.querySelectorAll('.now, .arrow');
+    var logLines = sec.querySelectorAll('.log ol li, .log .fail');
+    var av = cr.querySelector('.av'), commit = cr.querySelector('.commit');
+    var mock = sec.querySelector('[data-concept]'), adds = mock.querySelectorAll('.d.add');
+    var moves = sec.querySelector('.moves');
+
+    setState(st, 'fail', 'Failing'); rt.textContent = '0s';
+    gsap.set(now, {autoAlpha:0});
+    gsap.set(logLines, {autoAlpha:0});
+    gsap.set(av, {autoAlpha:0, y:-22, scale:.7});
+    gsap.set(commit, {autoAlpha:0, x:-10});
+    gsap.set(mock, {autoAlpha:0, y:14});
+    gsap.set(moves, {autoAlpha:0});
+
+    var tl = gsap.timeline({paused:true});
+    tl.call(function(){ setState(st, 'run', 'Running'); }, null, 0);
+    count(tl, rt, 0, 1.3);
+    tl.to(logLines, {autoAlpha:1, duration:.5, stagger:.07, ease:'none'}, .1);
+    tl.to(av, {autoAlpha:1, y:0, scale:1, duration:.5, ease:'back.out(2)'}, .55);
+    tl.to(commit, {autoAlpha:1, x:0, duration:.45, ease:'power3.out'}, .7);
+    tl.to(mock, {autoAlpha:1, y:0, duration:.6, ease:'power3.out'}, .8);
+    if (adds.length) tl.from(adds, {backgroundColor:'#c9e6d3', duration:.9, stagger:.12, ease:'power1.out', clearProps:'backgroundColor'}, 1.0);
+    tl.to(st, {scaleX:0, duration:.12, ease:'power1.in'}, 1.3);
+    tl.call(function(){ setState(st, 'pass', 'Passing with this commit'); }, null, 1.42);
+    tl.to(st, {scaleX:1, duration:.2, ease:'back.out(2)'}, 1.42);
+    tl.to(now, {autoAlpha:1, duration:.35}, 1.5);
+    tl.to(moves, {autoAlpha:1, duration:.4}, 1.6);
+
+    ScrollTrigger.create({trigger:sec, start:'top 62%', once:true, onEnter:function(){ tl.play(); }});
+  });
+
+  // Screen 5: the merge bar fills green from left to right.
+  var bar = document.querySelector('.mbar'), fill = bar.querySelector('.mfill'), text = bar.querySelector('.mtext');
+  var finalText = text.textContent;
+  bar.classList.add('wait'); text.textContent = 'Waiting on 3 checks…';
+  gsap.set(fill, {scaleX:0});
+  gsap.to(fill, {scaleX:1, duration:1.3, ease:'power2.inOut',
+    scrollTrigger:{trigger:bar, start:'top 85%', once:true},
+    onComplete:function(){ bar.classList.remove('wait'); text.textContent = finalText; }
+  });
+})();
+</script>
 </body>
 </html>

@@ -5,89 +5,904 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Uplane · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111827;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --wall:#e5e7eb; --paper:#ffffff; --crop:#5c5c5c; --ink:#0a0a0a; --cap:#5c5c5c;
+  --blue:#1a44ff; --sky:#39bbff; --rule:#dfe1e6; --soft:#f3f4f6;
+  --head:'Archivo','Helvetica Neue',Arial,sans-serif; --pencil:'Kalam','Comic Sans MS',cursive;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.55 var(--head);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
 .nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+
+/* ── proof sheet: white paper, crop marks, binder clip, logo strip ── */
+.proof{position:relative;background:var(--paper);box-shadow:0 1px 0 rgba(10,10,10,.05),0 14px 26px -22px rgba(10,10,10,.45)}
+.proof::before{content:"";position:absolute;inset:-12px;pointer-events:none;
+  background:
+   linear-gradient(var(--crop),var(--crop)) left 0 top 12px/8px 1px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) left 12px top 0/1px 8px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) right 0 top 12px/8px 1px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) right 12px top 0/1px 8px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) left 0 bottom 12px/8px 1px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) left 12px bottom 0/1px 8px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) right 0 bottom 12px/8px 1px no-repeat,
+   linear-gradient(var(--crop),var(--crop)) right 12px bottom 0/1px 8px no-repeat}
+.clip{position:absolute;top:-15px;left:50%;width:34px;height:26px;margin-left:-17px;z-index:3;pointer-events:none}
+.strip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule);font:600 12px/1.2 var(--head);font-stretch:88%;letter-spacing:.06em;text-transform:uppercase;color:var(--cap)}
+.strip img{width:16px;height:16px;flex:none}
+.src-l{font-size:13px;color:var(--cap);text-decoration:underline;text-decoration-color:#a8acb3;text-underline-offset:3px}
+.src-l:hover{color:var(--ink)}
+
+/* blue pencil */
+.mk{position:absolute;pointer-events:none;overflow:visible;z-index:2}
+.mk path{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 102;stroke-dashoffset:0}
+.mk-word{left:-10px;top:-7px;width:calc(100% + 20px);height:calc(100% + 14px)}
+.mk-box{left:-16px;top:-26px;width:calc(100% + 32px);height:calc(100% + 42px)}
+.mk-under{left:-4px;bottom:-10px;width:calc(100% + 8px);height:12px}
+.circ{position:relative;white-space:nowrap}
+.note{font:700 21px/1.15 var(--pencil);color:var(--blue);transform:rotate(-1.5deg)}
+.pen-arrow{overflow:visible}
+.pen-arrow path{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 102;stroke-dashoffset:0}
+
+/* stamps and tags */
+.ctag{display:inline-block;border:1.5px solid var(--blue);color:var(--blue);background:#fff;padding:3px 8px 2px;font:800 11.5px/1.2 var(--head);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase}
+.mock{position:relative}
+.mock>.ctag{position:absolute;top:10px;right:10px;z-index:4}
+.stamp{position:absolute;z-index:6;display:grid;justify-items:center;padding:7px 16px 6px;border:3.5px solid var(--blue);border-radius:3px;color:var(--blue);background:rgba(255,255,255,.55);font:800 30px/1 var(--head);font-stretch:72%;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-1.5deg);filter:url(#rough);pointer-events:none}
+.stamp small{display:block;margin-top:4px;padding-top:4px;border-top:2px solid var(--blue);font:700 11.5px/1 var(--head);font-stretch:85%;letter-spacing:.2em}
+.stamp .ink{position:absolute;inset:-4px;border:3.5px solid var(--blue);border-radius:4px;opacity:0}
+.rtag{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px 0 34px;background:var(--blue);color:#fff;text-decoration:none;font:700 16px/1 var(--head);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);transform:rotate(1deg);transition:transform .3s var(--ease)}
+.rtag::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--wall)}
+.rtag svg{width:18px;height:18px}
+.rtag:hover{transform:rotate(0) translateY(-2px)}
+.tagwrap{position:relative;display:inline-block;padding-top:10px}
+.tagwrap .clip{top:-4px;left:auto;right:22px;margin:0}
+
+/* buttons used inside concepts */
+.btn-b{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border-radius:7px;background:var(--ink);color:#fff;font:600 14px/1.2 var(--head);text-align:center}
+.btn-w{display:inline-flex;align-items:center;min-height:36px;padding:0 15px;border-radius:7px;background:#fff;color:var(--ink);font:600 14px/1 var(--head)}
+.wm{display:inline-flex;align-items:center;gap:7px;font:700 18px/1 var(--head);letter-spacing:-.02em}
+.wm img{width:20px;height:20px}
+
+/* ── masthead ── */
+.top{padding:18px 0 0}
+.top .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:20px;font:600 15px/1.3 var(--head)}
+.who .for{display:flex;align-items:center;gap:10px}
+.who .for img{width:26px;height:26px}
+.who .from{color:var(--cap);font-weight:500}
+
+/* ── first screen ── */
+.hero{padding:24px 0 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+h1{font:750 4rem/1.0 var(--head);font-stretch:94%;letter-spacing:-.035em;margin:6px 0 0;text-wrap:balance}
+.four{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.hp{display:flex;flex-direction:column}
+.hp q{display:block;flex:1;padding:12px 12px 10px;font:650 15.5px/1.3 var(--head);letter-spacing:-.01em;quotes:"\201C" "\201D"}
+.hp .src-l{display:block;padding:0 12px 11px;font-size:12.5px}
+.hero-path{display:grid;grid-template-columns:minmax(0,1fr) 112px 236px;align-items:center;gap:8px;margin-top:22px}
+.hero-path .note{text-align:right;align-self:start;margin-top:22px}
+.book .bk{padding:14px 14px 12px;display:grid;gap:9px}
+.book .btn-b{min-height:40px}
+.field{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:12.5px;color:var(--cap)}
+.field i{height:9px;border-radius:2px;background:var(--soft)}
+.book .cap{padding:0 14px 12px;font-size:13px;color:var(--cap)}
+.hero-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center;margin-top:30px}
+.hero-foot .tagwrap{justify-self:start}
+.fixes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);box-shadow:0 1px 0 rgba(10,10,10,.05)}
+.fixes li+li{border-left:1px solid var(--rule)}
+.fixes a{display:flex;align-items:center;gap:12px;height:100%;padding:16px 18px;text-decoration:none;font:650 17px/1.25 var(--head);letter-spacing:-.01em;transition:background-color .2s}
+.fixes a:hover{background:#f7f8fa}
+.fixes .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--blue);border-radius:50%;color:var(--blue);font:700 14px/1 var(--head)}
+
+/* ── problem sections ── */
+.sec{padding:44px 0 28px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:24px}
+h2{font:750 clamp(2rem,1.3rem + 2.4vw,3rem)/1.04 var(--head);font-stretch:94%;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.sec-head p{max-width:50ch;color:#2b2d31;font-size:17.5px}
+.col-h{display:flex;align-items:center;gap:9px;margin-bottom:20px;font:700 13px/1.2 var(--head);font-stretch:88%;letter-spacing:.1em;text-transform:uppercase;color:var(--cap)}
+.col-h svg{width:18px;height:18px;flex:none}
+.board{display:grid;gap:40px;align-items:start}
+.split-a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.moves{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid #cdd0d6;font:500 17px/1.35 var(--head)}
+.moves svg{width:22px;height:22px;color:var(--blue);flex:none}
+.moves b{font-weight:750}
+.fix{position:relative}
+
+/* section 2: the four lines are the hero cards above */
+.s2{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.s2-intro p{margin-top:18px;max-width:40ch;color:#2b2d31;font-size:17.5px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.pair-cap{margin-top:16px;font-size:14.5px;color:var(--cap)}
+
+/* concept: LinkedIn sponsored post */
+.li{background:#fff;border-radius:10px;box-shadow:0 1px 0 rgba(10,10,10,.06),0 14px 26px -22px rgba(10,10,10,.5);overflow:hidden;font-size:14px;line-height:1.45}
+.li-h{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.li-h img{width:40px;height:40px;border-radius:4px}
+.li-h b{display:block;font-size:14.5px}
+.li-h span{display:block;font-size:12.5px;color:var(--cap);line-height:1.3}
+.li-t{padding:2px 14px 12px}
+.li-media{background:var(--blue);aspect-ratio:1.91/1;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:16px 18px}
+.li-media .k{font:700 13px/1 var(--head);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase;color:#dfe6ff}
+.li{container-type:inline-size}
+.li-media .ln{font:800 clamp(19px,7cqi,26px)/1.04 var(--head);font-stretch:84%;letter-spacing:-.02em;text-wrap:balance}
+.li-media .ln em{font-style:normal;background:var(--sky);color:var(--ink);padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.li-media .by{display:flex;align-items:center;gap:8px;font-size:13px;color:#dfe6ff}
+.li-media .by img{width:20px;height:20px}
+.li-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#f3f6f8}
+.li-foot b{display:block;font-size:13.5px;line-height:1.3}
+.li-foot span{font-size:12px;color:var(--cap)}
+.li-foot .pill{flex:none;border:1.5px solid #0a66c2;color:#0a66c2;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+
+/* concept: landing hero */
+.lp{background:var(--blue);color:#fff;border-radius:10px;overflow:hidden;box-shadow:0 14px 26px -20px rgba(10,10,10,.6)}
+.lp-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#fff;color:var(--cap);font-size:12.5px}
+.lp-bar i{width:9px;height:9px;border-radius:50%;background:#d6d8dd}
+.lp-bar span{margin-left:8px;padding:3px 10px;border-radius:5px;background:var(--soft)}
+.lp-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.18)}
+.lp-hero{padding:24px 18px 22px}
+.lp-hero h3{margin:0 0 12px;font:700 27px/1.06 var(--head);letter-spacing:-.03em}
+.lp-hero p{font-size:14.5px;line-height:1.45;color:#e6eaff}
+.lp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.lp-cta small{font-size:13px;color:#e6eaff}
+.s2-stamp{bottom:-30px;right:-12px}
+
+/* section 3: five numbers */
+.today-row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:44px;align-items:end}
+.figs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.fig{display:flex;flex-direction:column}
+.fig .bd{flex:1;padding:12px 12px 6px}
+.fig .big{display:block;font:800 36px/1 var(--head);font-stretch:90%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig .big small{font-size:15px;font-weight:600;letter-spacing:0;margin-right:3px}
+.fig .bd span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:#2b2d31}
+.fig .src-l{display:block;padding:4px 12px 11px;font-size:12.5px}
+.figs-note{text-align:right;margin:0 8px 32px}
+.ent .bd{padding:14px 16px 16px}
+.btn-o{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:7px;border:1.5px solid var(--ink);font:600 14px/1 var(--head)}
+.ent .note{margin-top:16px}
+.ent .src-l{display:block;padding:0 16px 12px}
+.fix-row{display:grid;grid-template-columns:minmax(0,340px) 96px minmax(0,1fr);gap:10px;align-items:center}
+.meta{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 14px 26px -22px rgba(10,10,10,.5);font-size:14px;line-height:1.45}
+.meta-h{display:flex;align-items:center;gap:10px;padding:12px 14px 8px}
+.meta-h img{width:38px;height:38px;border-radius:50%}
+.meta-h b{display:block;font-size:14.5px}
+.meta-h span{display:block;font-size:12.5px;color:var(--cap)}
+.meta-t{padding:0 14px 12px}
+.meta-cr{aspect-ratio:1.6/1;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px}
+.meta-cr .k{font:700 13px/1 var(--head);font-stretch:85%;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.meta-cr .big{font:800 76px/.85 var(--head);font-stretch:80%;letter-spacing:-.04em}
+.meta-cr .big span{display:block;font-size:18px;letter-spacing:-.01em;font-stretch:100%;font-weight:650;margin-top:8px}
+.meta-cr .by{display:flex;align-items:center;gap:8px;font-size:13px;color:#d8dbe2}
+.meta-cr .by img{width:20px;height:20px}
+.meta-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#f2f3f5}
+.meta-f span{display:block;font-size:12px;color:var(--cap)}
+.meta-f b{font-size:14px}
+.meta-f .mbtn{flex:none;background:#e2e5e9;border-radius:6px;padding:8px 12px;font-weight:700;font-size:13px}
+.one{background:#fff;padding:26px 30px 28px;box-shadow:0 1px 0 rgba(10,10,10,.05),0 18px 30px -24px rgba(10,10,10,.5)}
+.one-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--rule);padding-right:88px}
+.one-top small{font:700 12px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--cap)}
+.one-brand{margin-top:20px;font:600 15px/1.2 var(--head);color:var(--cap)}
+.one-num{margin:6px 0 20px;font:800 46px/1 var(--head);font-stretch:88%;letter-spacing:-.03em}
+.one-num b{color:var(--blue);font-weight:800}
+.one blockquote{margin:0 0 22px;padding-left:18px;border-left:2px solid var(--ink);font:500 19px/1.4 var(--head);letter-spacing:-.01em}
+.one cite{display:block;margin-top:10px;font:400 14px/1.4 var(--head);color:var(--cap);font-style:normal}
+.one-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.s3-stamp{right:-14px;bottom:-22px}
+.dash-arrow{width:96px;height:40px;color:var(--ink)}
+
+/* section 4: the path */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.ss .bd,.form .bd{padding:14px 14px 16px}
+.ss h4{margin:0;font:700 20px/1.2 var(--head);letter-spacing:-.01em;display:inline-block}
+.ss .bd p{margin-top:4px;font-size:15.5px;color:#2b2d31}
+.ss .note,.form .note{margin-top:14px}
+.form .lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.opts-list{list-style:none;margin:0;padding:6px 0;border:1px solid #c9ccd2;border-radius:6px;font-size:14.5px}
+.opts-list li{padding:5px 12px}
+.opts-list .dim{color:var(--cap)}
+.src-row{display:block;padding:0 14px 12px}
+.opts{background:#fff;padding:22px 24px 20px;box-shadow:0 1px 0 rgba(10,10,10,.05),0 18px 30px -24px rgba(10,10,10,.5)}
+.opts-hd{font:700 22px/1.2 var(--head);letter-spacing:-.02em;margin-bottom:16px;padding-right:90px}
+.opts-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border:1.5px solid var(--ink);border-radius:8px;padding:16px}
+.opt b{display:block;font-size:18px;letter-spacing:-.01em}
+.opt .sub{display:block;margin:2px 0 10px;color:var(--blue);font-weight:600;font-size:14.5px}
+.opt p{font-size:14px;line-height:1.45;color:#2b2d31}
+.fitline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:8px;font-size:15px}
+.fitline>span:first-child{display:flex;align-items:center;gap:8px}
+.fitline svg{width:20px;height:20px;color:var(--blue);flex:none}
+.opts .less{margin-top:12px;font-size:14px;color:var(--cap)}
+.opts .less u{color:var(--ink);text-underline-offset:3px}
+.then{margin-top:30px}
+.mail{background:#fff;box-shadow:0 1px 0 rgba(10,10,10,.05),0 18px 30px -24px rgba(10,10,10,.5);font-size:15px;line-height:1.5}
+.mail-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);padding-right:100px}
+.mail-h img{width:36px;height:36px;border-radius:6px}
+.mail-h b{display:block;font-size:14.5px}
+.mail-h span{display:block;font-size:12.5px;color:var(--cap)}
+.mail-b{padding:16px 18px 18px;display:grid;gap:10px;justify-items:start}
+.mail-b .subj{font:700 18px/1.3 var(--head);letter-spacing:-.01em}
+.s4-stamp{top:-24px;right:96px}
+/* the options Concept rides along while the Today proofs and the email scroll past, so both columns end together */
+@media (min-width:1101px){.split-a>.fix{position:sticky;top:32px}}
+
+/* ── her proof ── */
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.story{padding:0 0 22px}
+.story .strip{margin-bottom:20px}
+.story h3{margin:0 24px 14px;font:750 25px/1.12 var(--head);letter-spacing:-.02em;text-wrap:balance}
+.story-a h3{padding-right:190px}
+.story dl{margin:0 24px;display:grid;gap:10px}
+.story dt{font:700 12px/1.3 var(--head);font-stretch:88%;letter-spacing:.1em;text-transform:uppercase;color:var(--cap)}
+.story dd{margin:2px 0 0;font-size:16px;line-height:1.45}
+.bridge{display:flex;gap:10px;margin:20px 24px 0;padding-top:14px;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.bridge svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--blue)}
+.funnel{list-style:none;margin:20px 24px 0;padding:0;display:grid;gap:7px}
+.funnel li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.funnel .bar{display:block;height:12px;background:var(--ink)}
+.funnel span{font-size:14.5px;line-height:1.3}
+.funnel b{font-variant-numeric:tabular-nums}
+.funnel .last{display:flex;align-items:center;gap:14px;margin-top:6px}
+.funnel .last .bar{width:12.6%;flex:none}
+.res{display:inline-flex;flex-direction:column;background:var(--sky);padding:10px 14px;transform:rotate(-1deg);box-shadow:0 6px 14px -10px rgba(10,10,10,.5)}
+.res b{font:800 30px/1 var(--head);font-stretch:85%}
+.res span{font-size:13px;font-weight:600}
+.s5-stamp{top:-22px;right:-12px}
+.pstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px}
+.pstrip>div{padding:18px 20px 20px}
+.pstrip>div+div{border-left:1px solid var(--rule)}
+.pstrip b{display:block;font:800 38px/1 var(--head);font-stretch:88%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.pstrip span{display:block;font-size:14.5px;line-height:1.4;color:#2b2d31}
+.plan{margin-top:36px;display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,2fr);gap:40px;align-items:start}
+.weeks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.weeks li{padding:16px 18px 18px}
+.weeks li+li{border-left:1px dashed #b9bdc4}
+.weeks small{display:block;font:700 12px/1.2 var(--head);font-stretch:88%;letter-spacing:.1em;text-transform:uppercase;color:var(--cap)}
+.weeks b{display:block;margin:8px 0 6px;font:800 30px/1 var(--head);font-stretch:88%;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
+.weeks span{display:block;font-size:15px;line-height:1.4}
+
+/* ── close ── */
+.close{padding:48px 0 28px}
+.close-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.close h2{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem)}
+.close p{margin-top:16px;max-width:52ch;color:#2b2d31}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:8px;font:700 16px/1 var(--head);text-decoration:none;transition:transform .3s var(--ease),background-color .2s,color .2s}
+.btn svg{width:20px;height:20px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink);background:var(--paper)}
+.btn-line:hover{background:var(--ink);color:#fff}
+footer{padding:24px 0 40px}
+footer .wrap{border-top:1px solid #c5c8ce;padding-top:18px;display:grid;gap:8px}
+footer .disc{font-size:14px;color:var(--cap)}
+.sources{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:11px;line-height:1.6;color:var(--cap)}
+.sources a{text-decoration:underline;text-decoration-color:#a8acb3;text-underline-offset:2px}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .split-a,.stories,.s2{grid-template-columns:1fr}
+  .today-col{display:contents}
+  .split-a>.fix{order:1}
+  .then{order:2;margin-top:0}
+  .today-row{grid-template-columns:1fr;gap:20px}
+  .plan{grid-template-columns:1fr;gap:20px}
+  .close-in{grid-template-columns:1fr}
+  .acts{justify-content:flex-start}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .who{padding-top:0;gap:6px 16px}
+  .hero{padding:12px 0 24px}
+  h1{font-size:clamp(2.3rem,1.2rem + 4.6vw,4rem)}
+  /* phone order: headline, the three problems, the four lines, the demo page, the tag */
+  .hero>.wrap{display:flex;flex-direction:column}
+  .hero-grid,.hero-r,.hero-foot{display:contents}
+  .hero h1{order:1}
+  .fixes{order:2;margin-top:16px}
+  /* phone: a tight 2x2 that keeps each page's label strip and source link, so all four read as real Uplane pages */
+  .four{order:3;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .four .clip,.four .proof::before{display:none}
+  .four .strip{padding:7px 10px}
+  .hp q{padding:9px 10px}
+  .hp .src-l{padding:0 10px 9px}
+  .four .mk-box{left:-7px;top:-7px;width:calc(100% + 14px);height:calc(100% + 14px)}
+  .hero-path{order:4;grid-template-columns:minmax(0,1fr) 52px 160px;gap:6px;margin-top:14px}
+  .hero-path .note{text-align:left;margin-top:0;align-self:center}
+  .hero-path .pen-arrow{width:52px;height:39px}
+  /* phone: the demo proof keeps its logo strip, its label and one form row */
+  .book .clip,.book .field~.field,.book .cap{display:none}
+  .book .strip{padding:7px 10px}
+  .book .bk{padding:9px 10px 10px;gap:8px}
+  .book .field{grid-template-columns:1fr;gap:4px}
+  .hero-foot .tagwrap{order:5;align-self:flex-start;margin-top:26px}
+  .fixes{grid-template-columns:1fr}
+  .fixes li+li{border-left:0;border-top:1px solid var(--rule)}
+  .fixes a{padding:11px 16px}
+  .sec{padding:32px 0 16px}
+  .sec-head{grid-template-columns:1fr;gap:14px;margin-bottom:20px}
+  .board{gap:30px}
+  .pair{grid-template-columns:1fr;gap:22px}
+  .meta-cr{aspect-ratio:1.91/1;padding:14px 18px}
+  .pair-cap{padding-right:170px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .fix-row{grid-template-columns:1fr;justify-items:stretch}
+  .dash-arrow{transform:rotate(90deg);justify-self:center}
+  .opts{padding:18px 16px 58px}
+  /* phone: pencil underlines instead of loops, so no stroke crosses a letter */
+  .mk-word{left:-4px;top:auto;bottom:-7px;width:calc(100% + 8px);height:12px}
+  .then{margin-top:14px}
+  .opts-hd{padding-right:110px}
+  .opts-row{grid-template-columns:1fr}
+  .one{padding:22px 18px}
+  .one-top{padding-right:110px}
+  .one-top small{display:none}
+  .one-num{font-size:38px}
+  .mail-h{padding-right:116px}
+  .src-l{overflow-wrap:anywhere}
+  .story-a h3{padding-right:0}
+  .pstrip{grid-template-columns:1fr 1fr}
+  .pstrip>div{padding:16px 14px 18px}
+  .pstrip>div:nth-child(3){border-left:0}
+  .pstrip>div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .weeks{grid-template-columns:1fr 1fr}
+  .weeks li{padding:14px 14px 16px}
+  .weeks li:nth-child(3){border-left:0}
+  .weeks li:nth-child(n+3){border-top:1px dashed #b9bdc4}
+  .s2-stamp{right:8px;bottom:-10px}
+  .s3-stamp{right:8px}
+  .one{padding-bottom:58px}
+  /* on a phone these two stamps overlap the bottom corner of their Concept, in padding kept clear for them */
+  .s4-stamp,.s5-stamp{top:auto;bottom:-22px;right:8px}
+  .story-a{padding-bottom:64px}
+  .moves{align-items:flex-start}
+  .close{padding:40px 0 24px}
+  /* nothing under 14px on a phone */
+  .strip,.src-l,.hp .src-l,.fig .src-l,.ctag,.stamp small,.field,.book .cap,.col-h,.li,.li-h span,.li-foot span,.li-foot b,.li-foot .pill,.li-media .k,.li-media .by,.lp-bar,.lp-cta small,.meta,.meta-cr .k,.meta-cr .by,.meta-h span,.meta-f span,.meta-f .mbtn,.one-top small,.form .lbl,.mail-h span,.story dt,.res span,.weeks small,.sources{font-size:14px}
+}
+@media (max-width:420px){
+  .stamp{font-size:24px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
+<!--
+THESIS: Uplane's buyers judge work on a review wall, so the page is one: every real Uplane page pinned as a proof and marked in blue pencil, a stamped Concept beside it. Refuses hero + three cards + feature grid.
+OWN-WORLD: wall #e5e7eb, white proofs with #5c5c5c crop marks, #0a0a0a ink, editor's blue pencil #1a44ff, rough-edged Approved stamp, #39bbff results stickers, binder clips. Archivo for type, Kalam for pencil notes only.
+STORY: four promises, five numbers, a "Self-Service" path that ends in a demo. One promise, one number, one path, each shipped as an ad with its page. Reply.
+MOTION: pencil draws over each original on scroll (stroke-dashoffset, scrub); then the Approved stamp drops (1.4 to 1, turns 2 degrees, ink spreads, wall shakes once). Proofs slide down from clips. No WebGL.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="clip" viewBox="0 0 34 26">
+      <path d="M11 13 8.5 3.2Q17 .6 25.5 3.2L23 13" fill="none" stroke="#5c5c5c" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M4 11.5h26l-2.4 13H6.4Z" fill="#0a0a0a"/>
+      <path d="M7 14.5h20" stroke="#3a3a3a" stroke-width="1"/>
+    </symbol>
+    <filter id="rough" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 0 0 2.75" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+<a class="sr" href="#promise">Skip to the first fix</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="who">
+      <p class="for"><img src="assets/logo.webp" width="26" height="26" alt="Uplane logo">For Julius and Marvin at Uplane</p>
+      <p class="from">From Bhagyashree Nandoskar · Growth and product marketer · San Francisco</p>
+    </div>
+    <span class="tagwrap">
+      <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+      <a class="rtag" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Uplane%3A%20one%20promise%2C%20one%20number%2C%20one%20path">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+    </span>
+  </div>
+</header>
+
 <main>
-<p class="for">For Julius and Marvin at Uplane</p>
-<header class="hero"><p class="kicker">The AI marketing team that runs your ads</p><p class="label">Uplane's goal right now</p><h1>Replace the agency at $100K+ a month</h1><div class="ba"><div class="ba-box"><span class="muted small">Now</span><p>Agencies, spreadsheets, siloed platforms</p></div><i class="ti ti-arrow-right accent" aria-hidden="true"></i><div class="ba-box next"><span class="small accent">Next</span><p>One AI team across Meta, Google, TikTok</p></div></div></header>
-<section class="sec sec-case-study"><p class="label">A customer story to tell</p><p class="hook">Aonic</p><ol class="story"><li><span class="num">1</span><b>Who</b><p>Aonic, wellness brand</p></li><li><span class="num">2</span><b>Result</b><p>60% better ROAS</p></li><li><span class="num">3</span><b>Her move</b><p>Case page, teardown post, demo clip</p></li></ol></section>
-<section class="sec sec-buyer-map"><p class="label">Who buys, and what each hears</p><div class="cards"><article class="card"><b>Head of growth</b><p class="muted small">ROAS on $100K+ spend</p><p class="hook">About 30% better ad ROI in six weeks</p></article><article class="card"><b>Performance marketer</b><p class="muted small">Siloed ad platforms</p><p class="hook">Meta, Google, TikTok, LinkedIn in one place</p></article><article class="card"><b>Enterprise CMO</b><p class="muted small">Agency speed and cost</p><p class="hook">Deutsche Bahn: agency work, fraction of the time</p></article></div></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. LinkedIn</span><p class="hook">Weekly AI ad teardown for $100K+ spenders</p><span class="accent small">Comment TEARDOWN</span></article><article class="card"><span class="muted">2. Founder post</span><p class="hook">Julius on <span class="nw">seven-figure</span> monthly ad budgets</p><span class="accent small">Reply DEMO</span></article><article class="card"><span class="muted">3. Demo clip</span><p class="hook">Hundreds of ads and landing pages, built live</p><span class="accent small">Book a demo</span></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1 id="h1">Four pages, four promises. I would get one approved so <span class="nw">$100K-a-month</span> advertisers book the demo.</h1>
+
+      <div class="hero-r">
+        <div class="four" role="group" aria-label="Uplane's one-line promise in four places">
+          <div class="proof hp">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Homepage</div>
+            <q>Uplane is full-funnel marketing software built for the AI era.</q>
+            <a class="src-l" href="https://uplane.com" rel="noopener">uplane.com</a>
+          </div>
+          <div class="proof hp">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Demo page</div>
+            <q>The AI marketing team that runs your ads.</q>
+            <a class="src-l" href="https://uplane.com/book-a-demo/" rel="noopener">/book-a-demo</a>
+          </div>
+          <div class="proof hp">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">LinkedIn</div>
+            <q>The AI system that runs your marketing</q>
+            <a class="src-l" href="https://www.linkedin.com/company/uplane-com" rel="noopener">LinkedIn page</a>
+          </div>
+          <div class="proof hp">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">YC profile</div>
+            <q>Replace marketing agencies with AI</q>
+            <a class="src-l" href="https://www.ycombinator.com/companies/uplane" rel="noopener">ycombinator.com</a>
+          </div>
+          <svg class="mk mk-box" data-mk="box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M12 2H92Q98 2 98 8V92Q98 98 92 98H8Q2 98 2 92V8Q2 2 14 3"/></svg>
+        </div>
+
+        <div class="hero-path">
+          <p class="note">Software, service or agency?</p>
+          <svg class="pen-arrow" viewBox="0 0 112 84" width="112" height="84" aria-hidden="true"><path pathLength="100" d="M8 6C14 44 46 66 102 60"/><path pathLength="100" d="M90 49 103 60 89 71"/></svg>
+          <div class="proof book">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Demo page</div>
+            <div class="bk">
+              <span class="btn-b">Book a demo</span>
+              <span class="field">Monthly ad spend<i></i></span>
+              <span class="field">Work email<i></i></span>
+              <span class="field">Phone<i></i></span>
+            </div>
+            <p class="cap">All four pages end here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span class="tagwrap">
+        <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+        <a class="rtag" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Uplane%3A%20one%20promise%2C%20one%20number%2C%20one%20path">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          Reply by email
+        </a>
+      </span>
+      <ol class="fixes">
+        <li><a href="#promise"><span class="n">1</span>One promise on every page.</a></li>
+        <li><a href="#number"><span class="n">2</span>One number buyers can check.</a></li>
+        <li><a href="#path"><span class="n">3</span>A path that says who it is for.</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · MESSAGING -->
+<section class="sec" id="promise" data-wall>
+  <div class="wrap">
+    <div class="board s2">
+      <div class="s2-intro">
+        <h2>One promise, from the ad to the page</h2>
+        <p>Software, an AI team, an AI system, an agency replacement: the four Uplane pages above describe one product. I would pick one line and run it from the ad to the page it opens.</p>
+      </div>
+
+      <div class="fix">
+        <p class="col-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>The fix: one line on the ad and its page</p>
+        <div class="pair">
+          <article class="mock li" data-concept aria-label="Concept: LinkedIn sponsored post">
+            <span class="ctag">Concept</span>
+            <header class="li-h"><img src="assets/logo.webp" width="40" height="40" alt="" loading="lazy"><div><b>Uplane</b><span>5,527 followers</span><span>Promoted</span></div></header>
+            <p class="li-t">Most teams wait weeks for the landing page behind a new ad. Uplane makes both and moves budget to what works.</p>
+            <div class="li-media">
+              <span class="k">Ads + landing pages</span>
+              <span class="ln">Your ads and the pages behind them, <em>run by one AI system.</em></span>
+              <span class="by"><img src="assets/logo.webp" width="20" height="20" alt="" loading="lazy">uplane.com</span>
+            </div>
+            <div class="li-foot"><div><b>Your ads and the pages behind them, run by one AI system.</b><span>uplane.com</span></div><span class="pill">Book a demo</span></div>
+          </article>
+
+          <article class="mock lp" data-concept aria-label="Concept: landing page hero">
+            <div class="lp-bar"><i></i><i></i><i></i><span>uplane.com</span></div>
+            <span class="ctag" style="position:absolute;top:46px;right:12px">Concept</span>
+            <div class="lp-nav"><span class="wm"><img src="assets/logo.webp" width="20" height="20" alt="" loading="lazy">uplane</span></div>
+            <div class="lp-hero">
+              <h3>Your ads and the pages behind them, run by one AI system.</h3>
+              <p>Hundreds of on-brand ads and matching landing pages, with budget moving to what performs. License it for your team, or let our strategists run it.</p>
+              <div class="lp-cta"><span class="btn-w">Book a demo</span><small>For teams spending $100K+ a month</small></div>
+            </div>
+          </article>
+        </div>
+        <p class="pair-cap">Same line on both.</p>
+        <div class="stamp s2-stamp" role="img" aria-label="Approved stamp">Approved<small>Ready to ship</small><span class="ink"></span></div>
+      </div>
+    </div>
+    <p class="moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span><b>Moves:</b> homepage visits that become demo requests.</span></p>
+  </div>
+</section>
+
+<!-- 3 · PROOF -->
+<section class="sec" id="number" data-wall>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One number buyers can check</h2>
+      <p>Five results, and no case study to open. I would lead with one named result, with its own page and ad.</p>
+    </div>
+    <div class="board">
+      <div class="today">
+        <p class="col-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>What your buyers see today</p>
+        <div class="today-row">
+          <div class="figs-col">
+          <p class="note figs-note">Which number?</p>
+          <div class="figs">
+            <div class="proof fig"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Homepage</div><div class="bd"><b class="big">31%</b><span>Average ROAS increase, eight weeks after go-live</span></div><a class="src-l" href="https://uplane.com" rel="noopener">uplane.com</a></div>
+            <div class="proof fig"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Launch YC</div><div class="bd"><b class="big">20-50%</b><span>increase in return on ad spend</span></div><a class="src-l" href="https://www.ycombinator.com/launches/Odk-uplane-replace-your-marketing-agency" rel="noopener">ycombinator.com</a></div>
+            <div class="proof fig"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Press</div><div class="bd"><b class="big"><small>about</small>30%</b><span>better ad ROI in about 6 weeks vs agency performance</span></div><a class="src-l" href="https://www.businessinsider.jp/article/2604-pitch-deck-uplane-raised-funding-to-replace-marketing-agencies-ai/" rel="noopener">businessinsider.jp</a></div>
+            <div class="proof fig"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Homepage</div><div class="bd"><b class="big">58%</b><span>ROAS improved, Arya</span></div><a class="src-l" href="https://uplane.com" rel="noopener">uplane.com</a></div>
+            <div class="proof fig"><svg class="clip" aria-hidden="true"><use href="#clip"/></svg><div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Press</div><div class="bd"><b class="big">60%</b><span>better ad ROI, Aonic</span></div><a class="src-l" href="https://www.businessinsider.jp/article/2604-pitch-deck-uplane-raised-funding-to-replace-marketing-agencies-ai/" rel="noopener">businessinsider.jp</a></div>
+            <svg class="mk mk-box" data-mk="box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M12 2H92Q98 2 98 8V92Q98 98 92 98H8Q2 98 2 92V8Q2 2 14 3"/></svg>
+          </div>
+          </div>
+          <div class="proof ent">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Enterprise Software page</div>
+            <div class="bd">
+              <span class="btn-o">Request a case study<svg class="mk mk-under" data-mk="under" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M2 7C30 10 65 4 98 8"/></svg></span>
+              <p class="note">No public cases</p>
+            </div>
+            <a class="src-l" href="https://uplane.com/enterprise-software/" rel="noopener">uplane.com/enterprise-software</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fix">
+        <p class="col-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>The fix: one named result, one page, one ad</p>
+        <div class="fix-row">
+          <article class="mock meta" data-concept aria-label="Concept: Meta feed ad">
+            <span class="ctag">Concept</span>
+            <header class="meta-h"><img src="assets/logo.webp" width="38" height="38" alt="" loading="lazy"><div><b>Uplane</b><span>Sponsored</span></div></header>
+            <p class="meta-t">Arya sells couples wellness, where the creative and targeting have to be exactly right. Here is what changed.</p>
+            <div class="meta-cr">
+              <span class="k">Customer story · Arya</span>
+              <span class="big">58%<span>ROAS improved</span></span>
+              <span class="by"><img src="assets/logo.webp" width="20" height="20" alt="" loading="lazy">uplane.com</span>
+            </div>
+            <div class="meta-f"><div><span>uplane.com</span><b>Read the Arya story</b></div><span class="mbtn">Learn more</span></div>
+          </article>
+          <svg class="dash-arrow" viewBox="0 0 96 40" aria-hidden="true"><path d="M6 20h76" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/><path d="m76 12 10 8-10 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="position:relative">
+            <article class="mock one" data-concept aria-label="Concept: Arya case one-pager">
+              <span class="ctag">Concept</span>
+              <div class="one-top"><span class="wm"><img src="assets/logo.webp" width="20" height="20" alt="" loading="lazy">uplane</span><small>Customer story</small></div>
+              <p class="one-brand">Arya · Couples wellness</p>
+              <p class="one-num">ROAS improved by <b>58%</b></p>
+              <blockquote>“Couples wellness is deeply personal, so the creative and targeting have to be exactly right.”<cite>Offer Yehudai, Co-founder &amp; CEO, Arya</cite></blockquote>
+              <div class="one-cta"><span class="btn-b">See creatives for your brand</span></div>
+            </article>
+            <div class="stamp s3-stamp" role="img" aria-label="Approved stamp">Approved<small>Ready to ship</small><span class="ink"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span><b>Moves:</b> demos booked from the enterprise page.</span></p>
+  </div>
+</section>
+
+<!-- 4 · CONVERSION -->
+<section class="sec" id="path" data-wall>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A path that says who it is for</h2>
+      <p>“Self-Service” has no signup, and the demo form welcomes spend under $50k. I would name both options plainly and give smaller buyers their own next step.</p>
+    </div>
+    <div class="board split-a">
+      <div class="today-col">
+      <div class="today">
+        <p class="col-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>What your buyers see today</p>
+        <div class="duo">
+          <div class="proof ss">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Homepage option</div>
+            <div class="bd">
+              <h4><span class="circ">Self-Service<svg class="mk mk-word" data-mk="loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M6 30C20 4 80 2 95 30S85 97 50 97 2 80 4 45 30 4 60 6"/></svg></span></h4>
+              <p>License the platform</p>
+              <p class="note">No signup here</p>
+            </div>
+            <a class="src-l src-row" href="https://uplane.com" rel="noopener">uplane.com</a>
+          </div>
+          <div class="proof form">
+            <svg class="clip" aria-hidden="true"><use href="#clip"/></svg>
+            <div class="strip"><img src="assets/logo.webp" width="16" height="16" alt="">Demo form</div>
+            <div class="bd">
+              <span class="lbl">Monthly ad spend</span>
+              <ul class="opts-list">
+                <li><span class="circ">Less than $50k<svg class="mk mk-word" data-mk="loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" vector-effect="non-scaling-stroke" d="M6 30C20 4 80 2 95 30S85 97 50 97 2 80 4 45 30 4 60 6"/></svg></span></li>
+                <li class="dim">…</li>
+                <li>$100M+</li>
+              </ul>
+              <p class="note">Target is $100K+</p>
+            </div>
+            <a class="src-l src-row" href="https://uplane.com/book-a-demo/" rel="noopener">uplane.com/book-a-demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="then">
+        <p class="col-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>Then: an email for spend under $50k</p>
+        <article class="mock mail" data-concept aria-label="Concept: follow-up email for smaller spenders">
+          <span class="ctag">Concept</span>
+          <div class="mail-h"><img src="assets/logo.webp" width="36" height="36" alt="" loading="lazy"><div><b>Uplane</b><span>Sent when the form says less than $50k</span></div></div>
+          <div class="mail-b">
+            <p class="subj">Before your spend reaches $100K a month</p>
+            <p>Uplane is built for teams spending $100K+ a month. Until then, here is the playbook our strategists work from. Reply when your spend grows.</p>
+            <span class="btn-b">Get the playbook</span>
+          </div>
+        </article>
+      </div>
+      </div>
+
+      <div class="fix">
+        <p class="col-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>The fix: two named options and a fit line</p>
+        <div style="position:relative">
+          <article class="mock opts" data-concept aria-label="Concept: options block">
+            <span class="ctag">Concept</span>
+            <p class="opts-hd">Two ways to work with Uplane</p>
+            <div class="opts-row">
+              <div class="opt"><b>Managed Growth</b><span class="sub">We run it for you</span><p>Strategy, creative, landing pages, budget and reporting. Two weeks from strategy call to launch.</p></div>
+              <div class="opt"><b>Enterprise Software</b><span class="sub">License the platform for your team</span><p>SOC 2 Type II, ISO 27001, on-premise hosting, and no model training on your data.</p></div>
+            </div>
+            <div class="fitline"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.6 2.6L16 9.5"/></svg><span>Built for teams spending <b>$100K+ a month</b> on digital marketing.</span></span><span class="btn-b">Book a demo</span></div>
+            <p class="less">Spending less? <u>Get the playbook by email</u></p>
+          </article>
+          <div class="stamp s4-stamp" role="img" aria-label="Approved stamp">Approved<small>Ready to ship</small><span class="ink"></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span><b>Moves:</b> share of demo bookings at $100K+ monthly spend.</span></p>
+  </div>
+</section>
+
+<!-- 5 · HER PROOF -->
+<section class="sec" id="proof" data-wall>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>I have done this before</h2>
+      <p>Two launches with the same fix: a story for each buyer, and one measured ask.</p>
+    </div>
+    <div class="board stories">
+      <div class="fix">
+        <article class="proof story story-a">
+          <div class="strip">Nibble &amp; Nurture LLC · B2B deals</div>
+          <h3>One product, three business buyers</h3>
+          <dl>
+            <div><dt>What I did</dt><dd>One app, My Curated Haven, and three buyers who each needed a different reason. I gave each its own story: a benefit for working parents (employers), trusted reach to mothers (sponsors), the helpful answer in a parent's day (healthcare partners). Then I worked the deals with the team.</dd></div>
+          </dl>
+          <p class="bridge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Uplane sells one engine two ways. Each buyer needs its own story.</p>
+        </article>
+        <div class="stamp s5-stamp" role="img" aria-label="Approved stamp">Approved<small>Winning proof</small><span class="ink"></span></div>
+      </div>
+
+      <article class="proof story">
+        <div class="strip">Instagram · comment-for-a-guide</div>
+        <h3>An ask on every post, each step measured</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Posts got views, but few viewers became followers I could reach again.</dd></div>
+        </dl>
+        <ol class="funnel">
+          <li><i class="bar" style="width:100%"></i><span><b>9,453</b> parents asked for a guide in 30 days</span></li>
+          <li><i class="bar" style="width:51.3%"></i><span><b>4,847</b> said yes</span></li>
+          <li><i class="bar" style="width:34.9%"></i><span><b>3,296</b> received it</span></li>
+          <li class="last"><i class="bar"></i><span class="res"><b class="num">1,187</b><span>became new followers</span></span></li>
+        </ol>
+        <p class="bridge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Uplane's ads can do the same: one ask, one matching page, counted to the demo.</p>
+      </article>
+    </div>
+
+    <div class="proof pstrip">
+      <div><b>1.4%</b><span>of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</span></div>
+      <div><b>46 of 50</b><span>sampled new followers still following after 21 days</span></div>
+      <div><b>~$75K</b><span>brand partnerships in 6 months</span></div>
+      <div><b>+30%</b><span>conversion at Urbanholds</span></div>
+    </div>
+
+    <div class="plan" id="plan">
+      <h2>My first 30 days</h2>
+      <ol class="proof weeks">
+        <li><small>Week 1</small><b>4 pages</b><span>Audit every page and pick one line.</span></li>
+        <li><small>Week 2</small><b>3 pages</b><span>Rewrite the homepage, demo page and LinkedIn.</span></li>
+        <li><small>Week 3</small><b>2 cases</b><span>Two case one-pagers with matching ads.</span></li>
+        <li><small>Week 4</small><b>1 path</b><span>Fix the path, test and report.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
 </main>
+
+<section class="close" id="reply">
+  <div class="wrap close-in">
+    <div>
+      <h2>Want one of these approved? Reply.</h2>
+      <p>Founder of Nibble &amp; Nurture LLC. Before that, digital marketing analyst at Urbanholds.</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Uplane%3A%20one%20promise%2C%20one%20number%2C%20one%20path">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5c0-1.9 1.2-3 2.8-3s2.7 1 2.7 3V17"/></svg>
+        Message on LinkedIn
+      </a>
+      <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
+        Resume (PDF)
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="disc">Concepts are my drafts, not Uplane's work.</p>
+    <ul class="sources">
+      <li>Sources, read December 2026:</li>
+      <li><a href="https://uplane.com" rel="noopener">uplane.com</a></li>
+      <li><a href="https://uplane.com/book-a-demo/" rel="noopener">Demo page</a></li>
+      <li><a href="https://uplane.com/enterprise-software/" rel="noopener">Enterprise Software</a></li>
+      <li><a href="https://uplane.com/managed-growth/" rel="noopener">Managed Growth</a></li>
+      <li><a href="https://uplane.com/blogs/" rel="noopener">Resources</a></li>
+      <li><a href="https://uplane.com/blogs/welcome-to-uplane/" rel="noopener">Welcome to Uplane</a></li>
+      <li><a href="https://www.linkedin.com/company/uplane-com" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.ycombinator.com/companies/uplane" rel="noopener">YC profile</a></li>
+      <li><a href="https://www.ycombinator.com/launches/Odk-uplane-replace-your-marketing-agency" rel="noopener">Launch YC</a></li>
+      <li><a href="https://www.businessinsider.jp/article/2604-pitch-deck-uplane-raised-funding-to-replace-marketing-agencies-ai/" rel="noopener">Business Insider Japan</a></li>
+      <li><a href="https://americanbazaaronline.com/?p=487603" rel="noopener">American Bazaar</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Pencil marks are rebuilt at their real pixel size so loops never stretch. */
+  function f(n){ return n.toFixed(1); }
+  function smooth(p){
+    var d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
+    for (var i = 0; i < p.length - 1; i++){
+      var p0 = p[i-1] || p[i], p1 = p[i], p2 = p[i+1], p3 = p[i+2] || p2;
+      d += ' C' + f(p1[0] + (p2[0]-p0[0])/6) + ' ' + f(p1[1] + (p2[1]-p0[1])/6) + ' ' +
+           f(p2[0] - (p3[0]-p1[0])/6) + ' ' + f(p2[1] - (p3[1]-p1[1])/6) + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+    }
+    return d;
+  }
+  function loop(w, h, s){
+    var cx = w/2, cy = h/2, rx = w/2 - 3, ry = h/2 - 3, pts = [], n = 44;
+    var a0 = Math.PI * (1.08 + (s % 5) * .02), turn = Math.PI * 2 * 1.09;
+    for (var k = 0; k <= n; k++){
+      var t = k/n, a = a0 + turn*t, r = 1 - .07*t + .014*Math.sin(t*9 + s);
+      pts.push([cx + Math.cos(a)*rx*r, cy + Math.sin(a)*ry*r]);
+    }
+    return smooth(pts);
+  }
+  /* A loose rounded box drawn in the margin around a row of proofs, so it never crosses their text. */
+  function box(w, h, s){
+    var m = 3, r = Math.min(22, (w - 2*m)/3, (h - 2*m)/3), X0 = m, Y0 = m, X1 = w - m, Y1 = h - m;
+    var a = X1 - X0 - 2*r, b = Y1 - Y0 - 2*r, q = Math.PI*r/2, P = 2*a + 2*b + 4*q;
+    function arc(cx, cy, t){ return [cx + Math.cos(t)*r, cy + Math.sin(t)*r, Math.cos(t), Math.sin(t)]; }
+    function at(d){
+      d = ((d % P) + P) % P;
+      if (d < a) return [X0 + r + d, Y0, 0, -1]; d -= a;
+      if (d < q) return arc(X1 - r, Y0 + r, d/r - Math.PI/2); d -= q;
+      if (d < b) return [X1, Y0 + r + d, 1, 0]; d -= b;
+      if (d < q) return arc(X1 - r, Y1 - r, d/r); d -= q;
+      if (d < a) return [X1 - r - d, Y1, 0, 1]; d -= a;
+      if (d < q) return arc(X0 + r, Y1 - r, d/r + Math.PI/2); d -= q;
+      if (d < b) return [X0, Y1 - r - d, -1, 0]; d -= b;
+      return arc(X0 + r, Y0 + r, d/r + Math.PI);
+    }
+    /* One full lap with a wobble of whole cycles, so the stroke closes exactly where it began and no tail doubles the line. */
+    var pts = [], n = Math.max(48, Math.round(P/12)), start = a*.12, span = P;
+    for (var k = 0; k <= n; k++){
+      var t = k/n, p = at(start + span*t), o = 1.3*Math.sin(t*Math.PI*6 + s);
+      pts.push([p[0] + p[2]*o, p[1] + p[3]*o]);
+    }
+    return smooth(pts);
+  }
+  function under(w, h){
+    var y = h - 4;
+    return 'M2 ' + f(y-1) + ' C' + f(w*.3) + ' ' + f(y+2) + ' ' + f(w*.62) + ' ' + f(y-3) + ' ' + f(w-2) + ' ' + f(y);
+  }
+  function build(){
+    var narrow = window.matchMedia('(max-width:760px)').matches;
+    document.querySelectorAll('svg.mk[data-mk]').forEach(function(svg, i){
+      var r = svg.getBoundingClientRect();
+      var w = svg.clientWidth || r.width, h = svg.clientHeight || r.height;
+      if (w < 4 || h < 4) return;
+      svg.setAttribute('viewBox', '0 0 ' + f(w) + ' ' + f(h));
+      svg.removeAttribute('preserveAspectRatio');
+      var p = svg.querySelector('path');
+      p.removeAttribute('vector-effect');
+      var kind = svg.getAttribute('data-mk');
+      if (kind === 'loop' && narrow) kind = 'under';
+      p.setAttribute('d', kind === 'under' ? under(w, h) : kind === 'box' ? box(w, h, i + 2) : loop(w, h, i + 2));
+    });
+  }
+  build();
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 150); });
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
+    if (document.fonts) document.fonts.ready.then(build);
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* First screen: headline sets line by line, proofs drop from their clips, then the pencil loops them. */
+  if (window.SplitText) {
+    SplitText.create('.hero h1', { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function(self){
+      return gsap.from(self.lines, { yPercent: 105, duration: .9, stagger: .08, ease: 'power3.out' });
+    }});
+  }
+  var heroPaths = document.querySelectorAll('.hero .mk path, .hero .pen-arrow path');
+  gsap.timeline({ delay: .15 })
+    .from('.hero .proof', { y: -22, autoAlpha: 0, duration: .6, stagger: .08, ease: 'power2.out' }, .25)
+    .fromTo(heroPaths, { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: .9, stagger: .35, ease: 'power1.inOut' }, 1.05)
+    .from('.hero .note', { autoAlpha: 0, y: 6, duration: .4 }, 1.6)
+    .from('.hero .fixes li', { autoAlpha: 0, y: 10, duration: .5, stagger: .08, ease: 'power2.out' }, .7);
+
+  /* Quiet reveal: proofs and mock-ups slide down from their clips. */
+  gsap.utils.toArray('.sec .proof, .sec .mock').forEach(function(el){
+    gsap.from(el, { y: -20, autoAlpha: 0, duration: .7, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+
+  /* Signature: pencil draws over the originals on scroll, then the stamp drops onto the Concept. */
+  document.querySelectorAll('.sec[data-wall]').forEach(function(sec){
+    var board = sec.querySelector('.board');
+    var today = sec.querySelector('.today');
+    if (today) {
+      /* Each mark draws in full, on its own, once the thing it marks is wholly on screen, so none is ever caught half-drawn. */
+      today.querySelectorAll('.mk path').forEach(function(p){
+        gsap.fromTo(p, { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: .7, delay: .15, ease: 'power1.inOut',
+          scrollTrigger: { trigger: p.parentNode.parentNode, start: 'bottom 88%', once: true } });
+      });
+      /* Each pencil note appears as soon as it is on screen, whatever the column height. */
+      today.querySelectorAll('.note').forEach(function(note){
+        gsap.from(note, { autoAlpha: 0, y: 6, duration: .45, ease: 'power2.out',
+          scrollTrigger: { trigger: note, start: 'top 88%', once: true } });
+      });
+    }
+    var stamp = sec.querySelector('.stamp');
+    if (!stamp) return;
+    var ink = stamp.querySelector('.ink');
+    gsap.set(stamp, { autoAlpha: 0, scale: 1.4, rotation: -3.5 });
+    ScrollTrigger.create({
+      trigger: stamp.parentNode, start: today ? 'top 42%' : 'top 60%', once: true,
+      onEnter: function(){
+        gsap.timeline()
+          .to(stamp, { autoAlpha: 1, scale: 1, rotation: -1.5, duration: .26, ease: 'power4.in' })
+          .fromTo(ink, { autoAlpha: .6, scale: 1 }, { autoAlpha: 0, scale: 1.12, duration: .55, ease: 'power2.out' })
+          .to(board, { keyframes: { x: [0, -3, 3, -1.5, 0] }, duration: .3, ease: 'none' }, '<');
+      }
+    });
+  });
+
+  if (document.fonts) document.fonts.ready.then(function(){ build(); ScrollTrigger.refresh(); });
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>

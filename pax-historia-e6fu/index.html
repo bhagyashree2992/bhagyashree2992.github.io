@@ -5,89 +5,1017 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Pax Historia · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14110d;--ink:#f2ead8;--accent:#c9a227;--radius:14px;--gap:30px;--pad:12px;--display:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --night:#00021e; --panel:#09090b; --node:#18181b; --line:#232326; --ink:#ffffff;
+  --lock:rgba(204,204,204,.35); --lock-ink:#cccccc; --violet:#4b3cf4; --violet-2:#7a70ff; --violet-ink:#b0a8ff;
+  --dim:#b9bcdb; --dim-2:#a9abc0;
+  --engrave:'Cinzel','Trajan Pro',Georgia,serif; --text:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif; --brand:'Poppins',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 18px/1.5 var(--text);-webkit-font-smoothing:antialiased;
+  background-color:var(--night)}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.vfly{flex-wrap:nowrap;gap:6px}.fly-step{gap:6px;min-width:0;white-space:normal}.vfly .node{font-size:12px;padding:6px 8px;text-align:center;white-space:normal}.vfly .ti{font-size:16px;flex:none}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--violet);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.gl{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── top strip ─────────────────────────────── */
+.top{border-bottom:1px solid var(--line);background:rgba(0,2,30,.92);font:600 15px/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;min-height:50px;padding-block:8px}
+.top .for{display:flex;align-items:center;gap:10px;color:#fff}
+.top .for img{width:26px;height:26px;filter:invert(1);mix-blend-mode:screen}
+
+/* ── hero: the research screen ─────────────── */
+.hero{position:relative;padding:24px 0 28px;overflow:hidden}
+.graticule{position:absolute;right:-150px;top:-170px;width:640px;height:640px;color:#262a4a;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:40px;align-items:end;margin-bottom:22px}
+h1{font:700 clamp(1.75rem,3.05vw,2.45rem)/1.2 var(--engrave);letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:66ch;color:var(--dim);font-size:18px}
+.strip{display:none;list-style:none;margin:0;padding:0;grid-template-columns:repeat(5,minmax(0,1fr));max-width:420px}
+.st{position:relative;display:flex;justify-content:center}
+.st:not(:first-child)::before{content:"";position:absolute;top:19px;left:-50%;right:50%;height:2px;background:var(--violet)}
+.st.locked::before,.st.locked + .st::before{background:repeating-linear-gradient(90deg,rgba(204,204,204,.45) 0 4px,transparent 4px 9px)}
+.st-c{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:600 15px/1.2 var(--text);text-decoration:none}
+.st .hex{position:relative;z-index:1;width:40px;height:40px}
+.st.locked .st-c{color:var(--lock-ink);text-decoration:underline dashed rgba(204,204,204,.5);text-underline-offset:4px}
+.st.locked .hex::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(204,204,204,.55);opacity:0;animation:pulse 3s ease-in-out infinite;pointer-events:none}
+.st:nth-child(3) .hex::after{animation-delay:-1s}
+.st:nth-child(4) .hex::after{animation-delay:-2s}
+.lede-m{display:none}
+.strip-keys{display:none;list-style:none;margin:-8px 0 0;padding:0;gap:6px}
+.strip-keys a{display:flex;align-items:center;gap:8px;font:500 16px/1.25 var(--text);color:#e2e3ef;text-decoration:none}
+.strip-keys svg{width:16px;height:16px;flex:none;color:var(--lock-ink)}
+.strip-keys b{font-weight:700;color:#fff}
+
+/* nodes */
+.node{position:relative;display:flex;flex-direction:column;gap:6px;padding:11px 12px 18px;border-radius:10px;
+  background:linear-gradient(#1d1d22,#18181b 55%,#141417);border:1px solid #2c2c31;color:#fff;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.5),0 0 0 3px var(--panel),0 0 0 4px var(--line)}
+.node.on{border-color:var(--violet)}
+.node.locked{background:#101013;border:1px dashed var(--lock);box-shadow:0 0 0 3px var(--panel),0 0 0 4px rgba(204,204,204,.12);transition:transform .3s var(--ease)}
+.node.locked:hover{transform:translateY(-2px)}
+.node.locked::after{content:"";position:absolute;inset:-8px;border-radius:14px;border:1px solid rgba(204,204,204,.55);opacity:0;animation:pulse 3s ease-in-out infinite;pointer-events:none}
+#n-allow::after{animation-delay:-1s}
+#n-offer::after{animation-delay:-2s}
+@keyframes pulse{50%{opacity:.85}}
+.node-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hex{flex:none;width:32px;height:32px}
+.hex svg{width:100%;height:100%;overflow:visible}
+.hx{fill:var(--violet);stroke:var(--violet-2);stroke-width:1.5}
+.ic{color:#fff}
+.locked .hx{fill:var(--node);stroke:var(--lock)}
+.locked .ic{color:rgba(204,204,204,.75)}
+.n-title{font:700 15px/1.2 var(--engrave);letter-spacing:.02em}
+.locked .n-title{color:var(--lock-ink)}
+.n-desc{font:500 15px/1.35 var(--text);color:var(--dim)}
+.locked .n-desc{color:var(--dim-2)}
+.bar{position:absolute;left:12px;right:12px;bottom:7px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--violet);transform-origin:left center}
+.locked .bar i{transform:scaleX(0)}
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:2px 10px;border-radius:999px;background:var(--line);border:1px solid #303036;font:600 14px/1 var(--text);letter-spacing:.05em;color:#e8e9f3;white-space:nowrap}
+.on .pill{color:var(--violet-ink);padding:2px 6px}
+.pill svg{width:14px;height:14px}
+
+.hire{background:var(--violet);border:1px solid var(--violet-2);padding:14px 16px 16px;gap:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.3),0 0 0 3px var(--night),0 0 0 4px var(--violet);transition:transform .3s var(--ease)}
+.hire:hover{transform:translateY(-3px)}
+.hire .hx{fill:var(--night);stroke:#fff}
+.hire .n-title{font-size:19px}
+.hire .n-desc{color:#ecebff}
+.hire .pill{background:rgba(0,2,30,.45);border-color:rgba(255,255,255,.35);color:#fff;padding:2px 10px}
+.hire .go{display:flex;align-items:center;gap:8px;margin-top:4px;font:700 18px/1 var(--text);letter-spacing:.02em}
+.hire .go svg{width:20px;height:20px;transition:transform .3s var(--ease)}
+.hire:hover .go svg{transform:translateX(4px)}
+
+/* the tree */
+.tree{position:relative;background:rgba(9,9,11,.86);border:1px solid var(--line);border-radius:16px;padding:18px 20px 12px}
+.tree-grid{position:relative;display:grid;grid-template-columns:214px repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:26px;row-gap:28px}
+.tree-grid::before{content:"";position:absolute;left:227px;top:0;bottom:0;width:1px;background:var(--line)}
+.links,.links-m{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links-m{display:none}
+.ln{fill:none;stroke-width:2}
+.ln.live{stroke:var(--violet)}
+.ln.lock{stroke:rgba(204,204,204,.35);stroke-dasharray:4 5}
+.ah.live{fill:var(--violet)}
+.ah.lock{fill:rgba(204,204,204,.45)}
+.col-h{display:flex;align-items:baseline;gap:8px;margin-bottom:-14px;padding-bottom:8px;border-bottom:1px solid var(--line);font:700 15px/1.2 var(--engrave);letter-spacing:.06em;color:#d6d8ee}
+.col-h .rn{color:var(--violet-ink)}
+.c1{grid-column:1}.c2{grid-column:2}.c3{grid-column:3}.c4{grid-column:4}.c5{grid-column:5}.c6{grid-column:6}
+.r1{grid-row:1}.r2{grid-row:2}.r3{grid-row:3}
+.done{grid-row:2/4;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.role{flex-direction:row;align-items:flex-start;gap:10px;padding:10px 11px 16px}
+.role .hex{width:28px;height:28px}
+.role-t{display:block;min-width:0}
+.role .n-title{display:block;font-size:14px;line-height:1.2}
+.role b{display:block;margin-top:3px;font:600 15px/1.3 var(--text);color:var(--violet-ink)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .hex{width:20px;height:20px}
+.legend .pill{min-height:20px}
+.legend .srcs{display:inline;margin-left:auto}
+.srcs a,.src a{color:var(--dim);text-decoration:underline;text-decoration-color:#4a4d72;text-underline-offset:3px}
+.srcs a:hover,.src a:hover{color:#fff}
+
+/* ── stages ────────────────────────────────── */
+main{position:relative}
+.spine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.stage{position:relative;padding:40px 0 34px;border-top:1px solid var(--line)}
+.stage-grid{position:relative;z-index:1;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:26px;row-gap:24px}
+.stage-grid > :not(.badge){grid-column:2}
+.badge{grid-column:1;grid-row:1;align-self:center;width:64px;height:64px}
+.badge svg{width:100%;height:100%;overflow:visible}
+.badge .hx{transition:fill .45s var(--ease),stroke .45s var(--ease)}
+.badge .lk{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s}
+.badge .spark{stroke:var(--violet-2);stroke-width:2.5;stroke-linecap:round;opacity:0}
+.is-locked .badge .hx{fill:var(--node);stroke:var(--lock)}
+.is-locked .badge .lk{stroke:rgba(204,204,204,.8)}
+.focus{flex-direction:row;align-items:center;gap:24px;padding:16px 22px 22px;border-color:var(--violet);transition:border-color .45s,background .45s}
+.is-locked .focus{border:1px dashed var(--lock);background:#101013}
+.focus h2{font:700 clamp(1.4rem,2.3vw,1.85rem)/1.2 var(--engrave);letter-spacing:.01em;margin:0 0 6px;text-wrap:balance}
+.focus h2:last-child{margin:0}
+.focus p{color:var(--dim);max-width:76ch}
+.focus .pill{margin-left:auto;align-self:flex-start;min-height:30px;padding:4px 12px;font-size:15px;color:#fff;background:var(--violet);border-color:var(--violet-2)}
+.is-locked .focus .pill{background:var(--line);border-color:#303036}
+.focus .bar{left:22px;right:22px;bottom:9px;height:4px}
+
+.exhibits{display:grid;gap:22px;align-items:start}
+.exhibits.two{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.exhibits.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr)}
+.today{margin:0;background:rgba(9,9,11,.92);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px}
+.today.span2{grid-column:span 2;align-self:stretch;display:flex;flex-direction:column}
+.today.span2 .pair{flex:1}
+.today.span2 .scard{display:flex;flex-direction:column}
+.today.span2 .scard dl{flex:1;align-content:space-evenly}
+.today.span2 .ex-note{margin-top:16px}
+.ex-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.ex-head svg{width:20px;height:20px;color:var(--violet-ink)}
+.ex-head h3{margin:0;font:700 17px/1.2 var(--engrave);letter-spacing:.03em}
+.shot{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.shot-crop{overflow:hidden;border-radius:8px;border:1px solid var(--line)}
+.shot-crop .shot{border:0;border-radius:0}
+.ex-note{margin-top:12px;color:var(--dim);font-size:17px}
+.ex-note q{color:#fff}
+.src{margin-top:10px;font-size:14px;color:var(--dim)}
+.move{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--dim)}
+.move svg{width:22px;height:22px;color:var(--violet-ink);flex:none}
+.move b{color:#fff;font-weight:600}
+
+/* source cards that disagree */
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.scard{background:var(--node);border:1px solid #2c2c31;border-radius:10px;padding:14px 16px}
+.scard header{display:flex;align-items:center;gap:8px;font:600 15px/1.25 var(--text);letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.scard header svg{width:18px;height:18px;flex:none}
+.scard dl{margin:0;display:grid;gap:10px}
+.scard dt{font-size:15px;color:var(--dim-2)}
+.scard dd{margin:0;font:600 19px/1.25 var(--text);color:#fff}
+.neq{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);z-index:1}
+.neq svg{width:100%;height:100%;overflow:visible}
+.neq .hx{fill:var(--panel);stroke:var(--lock)}
+.neq .gl{color:#fff}
+
+/* Concept wrappers */
+.concept{position:relative}
+.ctag{display:inline-flex;align-items:center;gap:6px;background:var(--violet);color:#fff;font:600 14px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+
+/* concept: landing hero */
+.br{background:#000;border:1px solid #2a2a30;border-radius:12px;overflow:hidden;font-family:var(--brand)}
+.br-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#0e0e12;border-bottom:1px solid var(--line)}
+.br-bar i{width:9px;height:9px;border-radius:50%;background:#3a3a42}
+.br-url{flex:1;margin:0 8px;padding:5px 12px;border-radius:999px;background:#18181b;color:#c4c6dc;font:500 12px/1 var(--brand)}
+.br-bar .ctag{flex:none}
+.br-hero{position:relative;padding:22px 22px 0;color:#fff;background:linear-gradient(#11121f,#000 70%)}
+.br-h{font:700 29px/1.15 var(--brand);letter-spacing:-.01em;margin:0 0 8px;max-width:12em}
+.br-sub{font:500 14px/1.5 var(--brand);color:#d8d9e8;max-width:34em}
+.br-chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.br-chips li{font:500 12px/1 var(--brand);padding:7px 10px;border-radius:999px;border:1px solid #33354d;color:#d8d9e8}
+.br-cta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:16px}
+.gs{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:10px;font:600 14px/1 var(--brand);color:#fff;
+  background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#e83e8c,#3b7cf6) border-box;border:2px solid transparent}
+.gs svg{width:16px;height:16px}
+.br-note{font:500 12px/1.4 var(--brand);color:#c4c6dc}
+.br-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.br-steps li{display:flex;gap:8px;align-items:flex-start;font:500 12px/1.35 var(--brand);color:#e4e5f2;background:#0e0e16;border:1px solid #23253a;border-radius:8px;padding:8px}
+.br-steps b{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--violet);font-size:12px}
+.br-map{position:relative;margin:14px -22px 0;height:110px;border-top:1px solid #1b1d30;background:#03041a}
+.br-map svg{width:100%;height:100%}
+.bubble{position:absolute;font:500 12px/1.35 var(--brand);padding:7px 10px;border-radius:10px;max-width:220px}
+.bubble.you{left:16px;top:12px;background:#fff;color:#111;border-bottom-left-radius:2px}
+.bubble.ai{right:16px;bottom:12px;background:var(--violet);color:#fff;border-bottom-right-radius:2px}
+.bubble b{font-weight:700}
+
+/* concept: onboarding card */
+.ob{background:#0b0b14;border:1px solid #2c2c3a;border-radius:14px;padding:18px;font-family:var(--brand)}
+.ob-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ob h4{margin:0;font:700 18px/1.25 var(--brand)}
+.ob-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ob-rows li{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#15151f;border:1px solid #23233a}
+.ob-rows b{font:700 21px/1 var(--brand);color:var(--violet-ink)}
+.ob-rows span{font:500 13px/1.35 var(--brand);color:#e3e4f0}
+.ob-rows small{display:block;font-size:12px;color:#b4b6cf}
+.ob-note{margin-top:12px;font:500 12.5px/1.45 var(--brand);color:#c9cbe0}
+.ob-warn{display:flex;gap:8px;margin-top:10px;padding:9px 11px;border-radius:9px;background:#1a1720;border:1px solid #3a3346;font:500 12.5px/1.4 var(--brand);color:#ece7f5}
+.ob-warn svg{width:16px;height:16px;flex:none;margin-top:1px;color:#ffcf6b}
+.ob-btn{display:block;margin-top:14px;padding:11px;border-radius:10px;background:var(--violet);color:#fff;text-align:center;font:600 14px/1 var(--brand)}
+
+/* concept: out-of-tokens */
+.oot{position:relative;border-radius:14px;overflow:hidden;border:1px solid #2c2c3a;background:#03041a;min-height:360px;font-family:var(--brand)}
+.oot > svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.oot .ctag{position:absolute;top:12px;left:12px;z-index:2}
+.modal{position:relative;z-index:1;margin:46px 16px 16px;background:rgba(11,11,20,.96);border:1px solid #34345a;border-radius:12px;padding:16px;box-shadow:0 24px 40px -20px rgba(0,0,0,.8)}
+.modal-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.modal-h svg{width:26px;height:26px;color:#ffcf6b}
+.modal h4{margin:0;font:700 17px/1.2 var(--brand)}
+.modal p{font:500 13px/1.45 var(--brand);color:#d0d2e6}
+.choice{display:block;margin-top:10px;padding:11px 12px;border-radius:10px;font:600 14px/1.25 var(--brand)}
+.choice small{display:block;margin-top:3px;font:500 12px/1.35 var(--brand)}
+.choice.yes{background:var(--violet);color:#fff}
+.choice.yes small{color:#e7e5ff}
+.choice.no{border:1px solid #3a3a52;color:#e3e4f0}
+.choice.no small{color:#b9bbd2}
+
+/* concept: email */
+.mail{background:#fff;color:#14141c;border-radius:14px;overflow:hidden;font-family:var(--brand);border:1px solid #2c2c3a}
+.mail-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e6e6ee}
+.mail-top img{width:30px;height:30px}
+.mail-top b{display:block;font:600 13px/1.2 var(--brand)}
+.mail-top span{font:500 12px/1.2 var(--brand);color:#5a5d70}
+.mail-top .ctag{margin-left:auto;color:#fff;font:600 14px/1 var(--text)}
+.mail-body{padding:14px 16px 16px}
+.mail-body h4{margin:0 0 8px;font:700 16px/1.3 var(--brand)}
+.mail-body p{font:500 13px/1.5 var(--brand);color:#3c3f52;margin-bottom:8px}
+.mail-body .mcta{display:inline-block;margin-top:4px;padding:10px 16px;border-radius:9px;background:var(--violet);color:#fff;font:600 13px/1 var(--brand)}
+.mail-body .fine{margin:10px 0 0;font-size:12px;color:#5a5d70}
+
+/* ── proof ─────────────────────────────────── */
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.story{flex-direction:row;gap:18px;padding:18px 20px 24px;align-items:center}
+.story-text{flex:1;min-width:0}
+.story h3{margin:0 0 10px;font:700 19px/1.25 var(--engrave);letter-spacing:.02em}
+.pwr{margin:0;display:grid;gap:8px}
+.pwr dt{font:600 14px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--violet-ink)}
+.pwr dd{margin:3px 0 0;font-size:17px;line-height:1.4;color:var(--dim)}
+.pwr dd.res{color:#fff;font-weight:600}
+.pwr dd.res strong{font:700 26px/1 var(--text);color:#fff}
+.bridge{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:17px;color:#fff}
+.story figure{margin:0;flex:none;width:172px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mini{width:172px;border-radius:24px;padding:7px;background:#000;border:1px solid #2c2c31}
+.mini-in{border-radius:18px;background:#fbf8f4;color:#1e1b24;padding:10px 9px;font:500 12px/1.35 var(--brand);display:flex;flex-direction:column;gap:6px;min-height:262px}
+.mini-in .who{font-weight:700;font-size:13px;text-align:center;padding-bottom:5px;border-bottom:1px solid #ebe5dd}
+.q{align-self:flex-end;background:#2b2433;color:#fff;padding:6px 9px;border-radius:12px 12px 2px 12px;max-width:85%}
+.a{background:#fff;border:1px solid #ebe5dd;padding:6px 9px;border-radius:12px 12px 12px 2px;max-width:94%}
+.pc{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #e3ddd4;border-radius:10px;padding:6px 7px}
+.pc i{flex:none;width:24px;height:24px;border-radius:7px;background:#efe7dc}
+.pc b{display:block;font-size:12px}
+.pc span{font-size:12px;color:#5d5866}
+
+.proof{display:grid;grid-template-columns:1fr;align-self:center;border:1px solid var(--line);border-radius:12px;background:rgba(9,9,11,.92);overflow:hidden}
+.proof div{display:flex;flex-direction:column;justify-content:center;padding:14px 18px}
+.proof div + div{border-top:1px solid var(--line)}
+.proof b{display:block;font:700 34px/1 var(--text);color:#fff;margin-bottom:6px}
+.proof span{display:block;font-size:16px;line-height:1.35;color:var(--dim)}
+
+.plan-h{margin:4px 0 12px;font:700 20px/1.2 var(--engrave);letter-spacing:.03em}
+.queue{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.queue .node{height:100%;padding:12px 14px 20px}
+.queue li{position:relative}
+.queue li:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:20px;height:2px;background:var(--violet)}
+.queue li:not(:last-child)::before{content:"";position:absolute;right:-27px;top:calc(50% - 5px);width:8px;height:10px;background:var(--violet);clip-path:polygon(0 0,100% 50%,0 100%)}
+.queue .node-top{align-items:flex-start}
+.queue .n-title{font-size:15px}
+.queue .metric{display:flex;gap:7px;align-items:flex-start;font-size:16px;color:var(--dim)}
+.queue .metric svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--violet-ink)}
+.queue .pill{color:#fff;padding:2px 9px}
+
+/* close */
+.close{border-top:1px solid var(--line);padding:40px 0 34px}
+.close-node{flex-direction:row;align-items:center;gap:26px;padding:22px 24px 26px}
+.close-node h2{font:700 clamp(1.35rem,2.2vw,1.7rem)/1.2 var(--engrave);margin:0 0 6px;text-wrap:balance}
+.close-node p{color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:10px;font:700 17px/1 var(--text);letter-spacing:.02em;text-decoration:none;transition:transform .3s var(--ease),background-color .2s,border-color .2s}
+.btn svg{width:20px;height:20px}
+.btn:hover{transform:translateY(-2px)}
+.btn-v{background:var(--violet);color:#fff;border:1px solid var(--violet-2)}
+.btn-g{border:1px solid #3a3a46;color:#fff;background:rgba(24,24,27,.6)}
+.btn-g:hover{border-color:#fff}
+
+footer{padding:0 0 36px;font-size:14px;color:var(--dim)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px 40px;border-top:1px solid var(--line);padding-top:22px}
+.me b{display:block;color:#fff;font:700 15px/1.3 var(--engrave);letter-spacing:.03em;margin-bottom:4px}
+.me p{margin-top:6px}
+.srclist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.srclist a{color:var(--dim);text-decoration:underline;text-decoration-color:#4a4d72;text-underline-offset:3px}
+.srclist a:hover{color:#fff}
+
+/* ── responsive ────────────────────────────── */
+@media (max-width:1060px){
+  .hero-top{grid-template-columns:1fr;gap:20px}
+  .hero-top .hire{max-width:420px}
+  .strip,.strip-keys{display:grid}
+  .tree{padding:16px}
+  .tree-grid{display:flex;flex-direction:column;gap:14px;max-width:560px}
+  .tree-grid::before,.links{display:none}
+  .links-m{display:block}
+  .col-h{margin:10px 0 0;padding-left:56px}
+  .col-h.c2{margin-top:0}
+  .col-h.c1{margin-top:26px;padding-left:0}
+  .tree-grid > .node.locked{margin-left:56px}
+  .done{display:flex;flex-direction:column;gap:12px}
+  .legend .srcs{margin-left:0}
+  .exhibits.three{grid-template-columns:1fr 1fr}
+  .exhibits.three .today.span2{grid-column:1/-1}
+  .queue{grid-template-columns:1fr 1fr;row-gap:22px}
+  .queue li::after,.queue li::before{display:none}
+  .stories{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .exhibits.two,.exhibits.three{grid-template-columns:1fr}
+  .exhibits.three .today.span2{grid-column:auto}
+  .close-node{flex-direction:column;align-items:flex-start}
+  .acts{margin-left:0}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .top{font-size:14px}
+  .hero{padding:22px 0 26px}
+  .lede{display:none}
+  .lede-m{display:block;margin-top:-2px;font:600 18px/1.35 var(--text);color:#e2e3ef}
+  .hero-top{gap:18px}
+  .ob-rows span{font-size:15px}
+  .ob-rows small{font-size:14px;color:#d6d8ea}
+  .choice small{font-size:14px}
+  .choice.no small{color:#d6d8ea}
+  .mail-body .fine{font-size:14px;color:#3c3f52}
+  .graticule{width:420px;height:420px;right:-200px;top:-120px}
+  .spine{display:none}
+  .stage{padding:32px 0 28px}
+  .legend{display:none}
+  .tree{display:none}
+  .hero-top{margin-bottom:0}
+  .tree .done,.tree .col-h.c1{display:none}
+  .tree-grid > .node.on{flex-direction:row;align-items:center;gap:10px;padding:7px 10px}
+  .tree-grid > .node.on .node-top{display:contents}
+  .tree-grid > .node.on .hex{width:26px;height:26px}
+  .tree-grid > .node.on .n-title{flex:1;order:1}
+  .tree-grid > .node.on .pill{order:2}
+  .tree-grid > .node.on .n-desc,.tree-grid > .node.on .bar{display:none}
+  .oot{min-height:0}
+  .shot-crop{position:relative;margin-inline:-18px;border-radius:0;border-inline:0;aspect-ratio:1000/344}
+  .shot-crop::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;aspect-ratio:810/90;background:url("assets/site.webp") no-repeat 54.26% 12.96%/158.02% auto}
+  .shot-crop .shot{width:232.73%;max-width:none;margin:-21.98% 0 0 -66.36%}
+  .stage-grid{grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:20px}
+  .stage-grid > :not(.badge):not(.focus):not(.close-node){grid-column:1/-1}
+  .badge{width:44px;height:44px;align-self:start;margin-top:14px}
+  .focus{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 16px 22px}
+  .focus .pill{margin-left:0;order:-1}
+  .focus .bar{left:16px;right:16px}
+  .pair{grid-template-columns:1fr;gap:6px}
+  .neq{position:static;transform:none;margin-inline:auto}
+  .story{padding:18px 16px 24px}
+  .story figure{display:none}
+  .queue{grid-template-columns:1fr}
+  .br-steps{grid-template-columns:1fr}
+  .br-h{font-size:25px}
+  .br-map{height:auto;min-height:110px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px 16px}
+  .br-map svg{position:absolute;inset:0}
+  .bubble.you,.bubble.ai{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .bubble.ai{align-self:flex-end}
+  .close{padding:32px 0 28px}
+  .close-node{padding:18px 16px 24px}
+}
+@media (max-width:420px){
+  .tree-grid{column-gap:10px}
+  .node{padding:10px 10px 18px}
+  .proof b{font-size:30px}
+  .proof div{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Eli and Ryan at Pax Historia</p>
-<header class="hero"><p class="kicker"><span class="nw">Player-made</span> worlds, uploaded for others to play</p><p class="label">Pax Historia's goal right now</p><h1>Turn 4,000+ presets into new players</h1><div class="vfly"><span class="fly-step"><span class="node">Publish</span></span><span class="fly-step"><i class="ti ti-arrow-right muted" aria-hidden="true"></i><span class="node">Share</span></span><span class="fly-step"><i class="ti ti-arrow-right muted" aria-hidden="true"></i><span class="node">Play</span><i class="ti ti-refresh accent" aria-hidden="true"></i></span></div></header>
-<section class="sec sec-loop"><p class="label">The loop I&#39;d build in week 1</p><ol class="loop" style="--n:5"><li class="step"><i class="ti ti-trophy" aria-hidden="true"></i><span>Pick the week&#39;s top preset</span></li><li class="step"><i class="ti ti-video" aria-hidden="true"></i><span>Cut a <span class="nw">30-second</span> clip</span></li><li class="step"><i class="ti ti-brand-tiktok" aria-hidden="true"></i><span>Post to TikTok, Shorts, Reels</span></li><li class="step"><i class="ti ti-star" aria-hidden="true"></i><span>Spotlight the creator</span></li><li class="step last"><i class="ti ti-user-plus" aria-hidden="true"></i><span>New fans play, then publish</span></li></ol></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. Short</span><p class="hook">What if one decision in 1914 went the other way?</p><span class="accent small">Comment PLAY</span></article><article class="card"><span class="muted">2. Creator spotlight</span><p class="hook">Meet this week&#39;s top preset creator</p><span class="accent small">Comment BUILD</span></article><article class="card"><span class="muted">3. YouTube Short</span><p class="hook">20 million rounds. The strangest ending.</p><span class="accent small">Comment WORLD</span></article></div></section>
-<section class="sec sec-storyboard"><p class="label">A first video, shot by shot</p><div class="phones"><figure class="phone"><span class="muted">Shot 1</span><p>Map of Europe in 1914, borders still</p><figcaption class="caption">Change one decision</figcaption></figure><figure class="phone"><span class="muted">Shot 2</span><p>Player types an order, AI nations reply</p><figcaption class="caption">Every nation reacts. No script.</figcaption></figure><figure class="phone"><span class="muted">Shot 3</span><p>Borders redraw, creator credited</p><figcaption class="caption">Play in your browser</figcaption></figure></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>~$75K</b><span>brand partnerships in 6 months</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!--
+THESIS: Pax Historia's path from free player to Pax Patron drawn as a research tree with three locked nodes; Bhagyashree is the research that opens them. Refuses hero + three cards + logo row.
+OWN-WORLD: night #00021e, panels #09090b, nodes #18181b, grid #232326, violet #4b3cf4 for researched nodes and live lines, locked gray #cccccc at 35%. Cartographer's blueprint grid, beveled nodes with hex badges and turn pills, right-angled arrowed connectors, padlocks. Cinzel over Barlow Semi Condensed.
+SIGNATURE MOTION: each stage node researches on arrival (bar fills, turn pill counts down, padlock opens into violet); the spine connector to the next node draws with scroll.
+-->
+<a class="skip" href="#discover">Skip to the first locked node</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.6 7.5h14.8M4.6 16.5h14.8"/></symbol>
+  <symbol id="i-guest" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17h16l1-9-5 3.5L12 5l-4 6.5L3 8l1 9Z"/><path d="M4 20.5h16"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.7-3s2.3 1 2.3 3V17"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7Z"/><path d="M12 14c0-3-2.5-5-7-5 0 4 2.5 5 7 5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.3c-.6-.8-1.5-1.3-2.5-1.3-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 1.9 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-neq" viewBox="0 0 24 24"><path d="M5 9.5h14M5 14.5h14M15 5 9 19"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14.5 8.5 17 11"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="map-land" viewBox="0 0 400 200">
+    <g stroke="#232326" stroke-width="1" fill="none"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M50 0v200M100 0v200M150 0v200M200 0v200M250 0v200M300 0v200M350 0v200"/></g>
+    <g fill="#18181b" stroke="#34364f" stroke-width="1">
+      <path d="M30 62 88 38l52 8 40-18 50 14 22 28-30 18-30-8-22 16-20-10-22 14-18-14-26 6-24-12Z"/>
+      <path d="M250 70 302 38l80 10 18 12v72l-70-6-40-16-30-14Z"/>
+      <path d="M40 148 120 128l70 6 62-6 50 12 22 60H30Z"/>
+    </g>
+  </symbol>
+  <symbol id="map-terr" viewBox="0 0 400 200">
+    <path d="m150 86 9 6 11 20 10 12-8 4-12-16-12-14Z" fill="#4b3cf4" stroke="#7a70ff"/>
+    <circle cx="161" cy="104" r="3" fill="#fff"/>
+  </symbol>
+</svg>
+
+<div class="top">
+  <div class="wrap">
+    <span class="for"><img src="assets/logo.webp" alt="Pax Historia logo" width="180" height="180">For Eli and Ryan at Pax Historia</span>
+    <span>From Bhagyashree Nandoskar · Growth and product marketer · San Francisco</span>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="graticule" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".5"><circle cx="100" cy="100" r="98"/><ellipse cx="100" cy="100" rx="70" ry="98"/><ellipse cx="100" cy="100" rx="38" ry="98"/><path d="M100 2v196M2 100h196M10 58h180M10 142h180M34 26h132M34 174h132"/></g></svg>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1 id="headline">Hundreds of thousands of people play Pax Historia. I want to unlock the path from Get Started to Pax Patron.</h1>
+        <p class="lede">Your funnel as a research tree, drawn from your wiki and public pages. Violet nodes work today. Three are locked, and each one opens to a fix below.</p>
+        <p class="lede-m">Players stall at three locked nodes.</p>
+      </div>
+      <ol class="strip" aria-label="Five stages from Get Started to Pax Patron; three are locked">
+        <li class="st locked"><a class="st-c" href="#discover"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-lock"/></svg></svg></span>Discover<span class="sr">, locked</span></a></li>
+        <li class="st"><span class="st-c"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-guest"/></svg></svg></span>Try<span class="sr">, works today</span></span></li>
+        <li class="st locked"><a class="st-c" href="#try"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-lock"/></svg></svg></span>Habit<span class="sr">, locked</span></a></li>
+        <li class="st locked"><a class="st-c" href="#commit"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-lock"/></svg></svg></span>Commit<span class="sr">, locked</span></a></li>
+        <li class="st"><span class="st-c"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-map"/></svg></svg></span>Create<span class="sr">, works today</span></span></li>
+      </ol>
+      <ul class="strip-keys" aria-label="The three locked nodes">
+        <li><a href="#discover"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Discover:</b> Homepage shows no game</span></a></li>
+        <li><a href="#try"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Habit:</b> Two answers on free</span></a></li>
+        <li><a href="#commit"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Commit:</b> No Patron offer at zero</span></a></li>
+      </ul>
+      <a class="node hire" id="n-hire" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Pax%20Historia%3A%20unlocking%20Get%20Started%20to%20Pax%20Patron">
+        <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-key"/></svg></svg></span><span class="pill">30 days</span></span>
+        <span class="n-title">Hire Bhagyashree</span>
+        <span class="n-desc">Opens all three locked nodes.</span>
+        <span class="go">Reply by email<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+
+    <div class="tree" role="group" aria-label="Pax Historia's path from Get Started to Pax Patron, drawn as a research tree">
+      <div class="tree-grid" id="tree">
+        <svg class="links" id="tree-links" aria-hidden="true"></svg>
+        <svg class="links-m" id="tree-links-m" aria-hidden="true"></svg>
+
+        <div class="col-h c2 r1"><span class="rn">I</span>Discover</div>
+        <div class="node on c2 r2" id="n-browse">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-globe"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Browser play</span>
+          <span class="n-desc">paxhistoria.co, no download</span>
+          <span class="bar"><i></i></span>
+        </div>
+        <a class="node locked c2 r3" id="n-home" href="#discover">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-lock"/></svg></svg></span><span class="pill">Wk 2</span></span>
+          <span class="n-title">Homepage shows no game</span>
+          <span class="n-desc">Visitors see one tagline and one button, no gameplay.</span>
+          <span class="bar"><i></i></span>
+        </a>
+
+        <div class="col-h c3 r1"><span class="rn">II</span>Try</div>
+        <div class="node on c3 r2" id="n-guest">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-guest"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Guest play</span>
+          <span class="n-desc">$0.04 in tokens, one time</span>
+          <span class="bar"><i></i></span>
+        </div>
+        <div class="node on c3 r3" id="n-signup">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-pen"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Sign up</span>
+          <span class="n-desc">$1 in tokens, one time</span>
+          <span class="bar"><i></i></span>
+        </div>
+
+        <div class="col-h c4 r1"><span class="rn">III</span>Habit</div>
+        <div class="node on c4 r2" id="n-daily">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-sun"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Daily tokens</span>
+          <span class="n-desc">$0.20 per day; does not stack</span>
+          <span class="bar"><i></i></span>
+        </div>
+        <a class="node locked c4 r3" id="n-allow" href="#try">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-lock"/></svg></svg></span><span class="pill">Wk 3</span></span>
+          <span class="n-title">Two answers on free</span>
+          <span class="n-desc">Wiki says $0.20 a day; a review says one token a day.</span>
+          <span class="bar"><i></i></span>
+        </a>
+
+        <div class="col-h c5 r1"><span class="rn">IV</span>Commit</div>
+        <div class="node on c5 r2" id="n-patron">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-crown"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Pax Patron</span>
+          <span class="n-desc">$12 a month, 300 free requests/day</span>
+          <span class="bar"><i></i></span>
+        </div>
+        <a class="node locked c5 r3" id="n-offer" href="#commit">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-lock"/></svg></svg></span><span class="pill">Wk 3</span></span>
+          <span class="n-title">No Patron offer at zero</span>
+          <span class="n-desc">The wiki warns free players they can run negative.</span>
+          <span class="bar"><i></i></span>
+        </a>
+
+        <div class="col-h c6 r1"><span class="rn">V</span>Create</div>
+        <div class="node on c6 r2" id="n-creator">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-map"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Preset creators</span>
+          <span class="n-desc">10% of eligible tokens after 150 rounds</span>
+          <span class="bar"><i></i></span>
+        </div>
+        <div class="node on c6 r3" id="n-presets">
+          <span class="node-top"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-stack"/></svg></svg></span><span class="pill"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Researched</span></span></span>
+          <span class="n-title">Community presets</span>
+          <span class="n-desc">Over 4k presets with 50+ plays each</span>
+          <span class="bar"><i></i></span>
+        </div>
+
+        <div class="col-h c1 r1">Already researched</div>
+        <div class="done c1">
+          <div class="node on role"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-sprout"/></svg></svg></span><span class="role-t"><span class="n-title">Founder, Nibble &amp; Nurture LLC</span><b>70,000+ downloads of My Curated Haven</b></span><span class="bar"><i></i></span></div>
+          <div class="node on role"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-chart"/></svg></svg></span><span class="role-t"><span class="n-title">Marketing analyst</span><b>+30% conversion at Urbanholds</b></span><span class="bar"><i></i></span></div>
+          <div class="node on role"><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="ic gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-bag"/></svg></svg></span><span class="role-t"><span class="n-title">Product launches</span><b>10+ product lines launched at Shoppers Stop</b></span><span class="bar"><i></i></span></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/></svg></span>Researched: works today</span>
+        <span><span class="hex"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5" fill="#18181b" stroke="rgba(204,204,204,.45)" stroke-width="1.5"/><svg class="gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24" style="color:#ccc"><use href="#i-lock"/></svg></svg></span>Locked: where players stall</span>
+        <span><span class="pill">Wk 2</span>Week of my plan</span>
+        <span class="srcs">Sources: <a href="https://www.paxhistoria.co" rel="noopener">homepage</a> · <a href="https://wiki.paxhistoria.co/wiki/Token_System" rel="noopener">Token System</a> · <a href="https://wiki.paxhistoria.co/wiki/Pax_Patron" rel="noopener">Pax Patron</a> · <a href="https://wiki.paxhistoria.co/wiki/FAQ" rel="noopener">FAQ</a> · <a href="https://www.startuphub.ai/ai-news/reviews/2026/pax-historia-review-ai-grand-strategy-game" rel="noopener">review</a> · <a href="https://www.ycombinator.com/launches/PMu-pax-historia-user-ai-powered-gaming-platform" rel="noopener">Launch YC</a></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <svg class="spine" id="spine" aria-hidden="true"></svg>
+
+  <!-- I · Discover -->
+  <section class="stage" id="discover" data-lock aria-labelledby="h-discover">
+    <div class="wrap stage-grid">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><g><path class="spark" d="M32 -1v-6"/><path class="spark" d="M60.6 15.5l5-3"/><path class="spark" d="M60.6 48.5l5 3"/><path class="spark" d="M32 65v6"/><path class="spark" d="M3.4 48.5l-5 3"/><path class="spark" d="M3.4 15.5l-5-3"/></g><polygon class="hx" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5"/><rect class="lk" x="22" y="31" width="20" height="15" rx="3"/><path class="lk shackle" d="M26 31v-5a6 6 0 0 1 12 0v5" transform="translate(0 -4) rotate(-40 38 31)"/><path class="lk" d="M32 36.5v4"/></svg>
+      </div>
+      <header class="node focus" data-weeks="2">
+        <div>
+          <h2 id="h-discover">Discover: show the game before asking for Get Started</h2>
+          <p>A first-time visitor gets a tagline and one button. Your best pitch is already written: the "what if" prompts on your Y Combinator page. I would lead with one and show how a turn works.</p>
+        </div>
+        <span class="pill"><span class="pill-n">Week 2</span></span>
+        <span class="bar"><i></i></span>
+      </header>
+
+      <div class="exhibits two">
+        <figure class="today rise">
+          <figcaption class="ex-head"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><h3>What your players see today</h3></figcaption>
+          <div class="shot-crop"><img class="shot" src="assets/site.webp" alt="The Pax Historia homepage: 'Welcome to Pax Historia', the line 'An alternate history sandbox game', a Get Started button and a dark planet." width="1280" height="800" loading="lazy" decoding="async"></div>
+          <p class="ex-note">The whole homepage: <q>An alternate history sandbox game</q> and Get Started. No screenshots, prices or player count.</p>
+          <p class="src">Source: <a href="https://www.paxhistoria.co" rel="noopener">paxhistoria.co</a>, December 2026</p>
+        </figure>
+
+        <div class="concept rise" data-concept>
+          <div class="br">
+            <div class="br-bar"><i></i><i></i><i></i><span class="br-url">paxhistoria.co</span><span class="ctag">Concept</span></div>
+            <div class="br-hero">
+              <p class="br-h">What if Rome never fell?</p>
+              <p class="br-sub">Choose a country, a moment in time, and rewrite the course of history.</p>
+              <ul class="br-chips"><li>What if the USSR hadn't broken apart?</li><li>What if the USA took over Greenland?</li><li>What if a zombie outbreak started in 2019?</li></ul>
+              <div class="br-cta"><span class="gs">Get Started, free<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="br-note">$1 in tokens at signup. No download.<br>Nearly 20 million rounds played.</span></div>
+              <ol class="br-steps"><li><b>1</b>Pick a country and a year</li><li><b>2</b>Give orders in plain words</li><li><b>3</b>Jump forward. AI nations answer.</li></ol>
+              <div class="br-map">
+                <svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map-land" x="0" y="-36" width="400" height="200"/></svg>
+                <p class="bubble you"><b>Your order:</b> Hold the Rhine. Offer the Goths land for peace.</p>
+                <p class="bubble ai"><b>Goths:</b> Agreed, for now.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="move"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Number to move: <b>homepage-to-signup rate</b></p>
+    </div>
+  </section>
+
+  <!-- II and III · Try and Habit -->
+  <section class="stage" id="try" data-lock aria-labelledby="h-try">
+    <div class="wrap stage-grid">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><g><path class="spark" d="M32 -1v-6"/><path class="spark" d="M60.6 15.5l5-3"/><path class="spark" d="M60.6 48.5l5 3"/><path class="spark" d="M32 65v6"/><path class="spark" d="M3.4 48.5l-5 3"/><path class="spark" d="M3.4 15.5l-5-3"/></g><polygon class="hx" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5"/><rect class="lk" x="22" y="31" width="20" height="15" rx="3"/><path class="lk shackle" d="M26 31v-5a6 6 0 0 1 12 0v5" transform="translate(0 -4) rotate(-40 38 31)"/><path class="lk" d="M32 36.5v4"/></svg>
+      </div>
+      <header class="node focus" data-weeks="3">
+        <div>
+          <h2 id="h-try">Try and Habit: one clear answer to "what is free?"</h2>
+          <p>Your wiki and a July review describe two different free tiers. I would put the wiki's exact amounts on the first screen, in plain words.</p>
+        </div>
+        <span class="pill"><span class="pill-n">Week 3</span></span>
+        <span class="bar"><i></i></span>
+      </header>
+
+      <div class="exhibits three">
+        <figure class="today span2 rise">
+          <figcaption class="ex-head"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><h3>What your players see today</h3></figcaption>
+          <div class="pair">
+            <div class="scard">
+              <header><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Your wiki: Token System</header>
+              <dl>
+                <div><dt>Guest</dt><dd>"$0.04 in tokens, one time"</dd></div>
+                <div><dt>Signup</dt><dd>"$1 in tokens, one time"</dd></div>
+                <div><dt>Every day</dt><dd>"$0.20 per day; does not stack"</dd></div>
+              </dl>
+            </div>
+            <span class="neq"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon class="hx" points="20,2 36.5,11.5 36.5,28.5 20,38 3.5,28.5 3.5,11.5"/><svg class="gl" x="10" y="10" width="20" height="20" viewBox="0 0 24 24"><use href="#i-neq"/></svg></svg><span class="sr">does not match</span></span>
+            <div class="scard">
+              <header><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg>StartupHub.ai review, July 2026</header>
+              <dl>
+                <div><dt>Every day</dt><dd>"one free token per day"</dd></div>
+                <div><dt>Extra tokens</dt><dd>"$1 each"</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="ex-note">A new player reading both can't tell if a free day means <q>$0.20</q> of play or <q>one free token</q>.</p>
+          <p class="src">Sources: <a href="https://wiki.paxhistoria.co/wiki/Token_System" rel="noopener">Pax Historia Wiki, Token System</a> · <a href="https://www.startuphub.ai/ai-news/reviews/2026/pax-historia-review-ai-grand-strategy-game" rel="noopener">StartupHub.ai review</a></p>
+        </figure>
+
+        <div class="concept rise" data-concept>
+          <div class="ob">
+            <div class="ob-top"><h4>Your free tokens, in plain words</h4><span class="ctag">Concept</span></div>
+            <ul class="ob-rows">
+              <li><b>$0.04</b><span>As a guest<small>One time, to try a turn</small></span></li>
+              <li><b>$1</b><span>When you sign up<small>One time</small></span></li>
+              <li><b>$0.20</b><span>Every day after that<small>Does not stack, so play daily</small></span></li>
+            </ul>
+            <p class="ob-note">Tokens pay for messages to AI nations, questions to your advisor, actions and time jumps.</p>
+            <p class="ob-warn"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-warn"/></svg>The Pro model can take you below zero on $0.20 a day.</p>
+            <span class="ob-btn">Start my first turn</span>
+          </div>
+        </div>
+      </div>
+      <p class="move"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Number to move: <b>day-7 return rate</b></p>
+    </div>
+  </section>
+
+  <!-- IV · Commit -->
+  <section class="stage" id="commit" data-lock aria-labelledby="h-commit">
+    <div class="wrap stage-grid">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><g><path class="spark" d="M32 -1v-6"/><path class="spark" d="M60.6 15.5l5-3"/><path class="spark" d="M60.6 48.5l5 3"/><path class="spark" d="M32 65v6"/><path class="spark" d="M3.4 48.5l-5 3"/><path class="spark" d="M3.4 15.5l-5-3"/></g><polygon class="hx" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5"/><rect class="lk" x="22" y="31" width="20" height="15" rx="3"/><path class="lk shackle" d="M26 31v-5a6 6 0 0 1 12 0v5" transform="translate(0 -4) rotate(-40 38 31)"/><path class="lk" d="M32 36.5v4"/></svg>
+      </div>
+      <header class="node focus" data-weeks="3">
+        <div>
+          <h2 id="h-commit">Commit: make the empty treasury the Patron moment</h2>
+          <p>Running out of tokens is when Pax Patron is worth most. I would offer the free month right there, then send one email that brings players back to their campaign.</p>
+        </div>
+        <span class="pill"><span class="pill-n">Week 3</span></span>
+        <span class="bar"><i></i></span>
+      </header>
+
+      <div class="exhibits three">
+        <figure class="today rise">
+          <figcaption class="ex-head"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><h3>What your players see today</h3></figcaption>
+          <div class="scard">
+            <header><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Your wiki: Pax Patron</header>
+            <dl>
+              <div><dt>Price</dt><dd>$12 each month, first month free with an eligible card</dd></div>
+              <div><dt>Includes</dt><dd>300 free requests/day through the provider of your choice</dd></div>
+            </dl>
+          </div>
+          <p class="ex-note">A different page, Token System, warns: <q>the Pro AI model _CAN_ and _WILL_ put you into the negatives if your living off of the 0.2$ daily tokens.</q></p>
+          <p class="src">Sources: <a href="https://wiki.paxhistoria.co/wiki/Pax_Patron" rel="noopener">Pax Patron</a> · <a href="https://wiki.paxhistoria.co/wiki/Token_System" rel="noopener">Token System</a></p>
+        </figure>
+
+        <div class="concept rise" data-concept>
+          <div class="oot">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map-land" width="400" height="200"/><use href="#map-terr" width="400" height="200"/></svg>
+            <span class="ctag">Concept</span>
+            <div class="modal">
+              <div class="modal-h"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coin"/></svg><h4>Your treasury is empty</h4></div>
+              <p>Today's $0.20 in tokens is spent. Your Rome campaign is saved right where you left it.</p>
+              <span class="choice yes">Become a Pax Patron<small>First month free, then $12 a month. 300 free requests a day.</small></span>
+              <span class="choice no">Wait for tomorrow<small>Your next $0.20 in tokens arrives in the morning.</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept rise" data-concept>
+          <div class="mail">
+            <div class="mail-top"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"><div><b>Pax Historia</b><span>The next morning</span></div><span class="ctag">Concept</span></div>
+            <div class="mail-body">
+              <h4>Rome is still standing. Your next turn is ready.</h4>
+              <p>You ran out of tokens in the middle of a campaign. Pax Patron gives you 300 free requests a day, so the war does not wait on your treasury.</p>
+              <p>Your first month is free with an eligible card. After that, it is $12 a month.</p>
+              <span class="mcta">Resume my campaign</span>
+              <p class="fine">Or come back for your free $0.20 in tokens today.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="move"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>Number to move: <b>free-to-Patron conversion</b></p>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="stage" id="proof" aria-labelledby="h-proof">
+    <div class="wrap stage-grid">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><polygon class="hx" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5"/><svg class="gl" x="20" y="20" width="24" height="24" viewBox="0 0 24 24" style="color:#fff"><use href="#i-check"/></svg></svg>
+      </div>
+      <header class="node focus">
+        <div><h2 id="h-proof">I have done this before</h2></div>
+        <span class="pill">Researched</span>
+        <span class="bar"><i></i></span>
+      </header>
+
+      <div class="stories">
+        <article class="node on story rise">
+          <div class="story-text">
+            <h3>The helpful moment became the revenue moment</h3>
+            <dl class="pwr">
+              <div><dt>Problem</dt><dd>Product picks inside a parenting chat could read as ads.</dd></div>
+              <div><dt>What I did</dt><dd>Bloom answers for the child's age, then suggests products as tappable cards below the answer.</dd></div>
+              <div><dt>Result</dt><dd class="res"><strong>~$250K</strong> in Amazon affiliate commissions from product picks inside the AI chat</dd></div>
+            </dl>
+            <p class="bridge">For you, that moment is running out of tokens.</p>
+          </div>
+          <figure aria-label="Illustration of the chat: a question, an answer and two product cards">
+            <span class="ctag">Illustration</span>
+            <div class="mini" aria-hidden="true">
+              <div class="mini-in">
+                <span class="who">Bloom</span>
+                <span class="q">my baby has a headache</span>
+                <span class="a">Here is what helps at 14 months, and when to call your doctor.</span>
+                <span class="pc"><i></i><span><b>Thermometer</b><span>Product pick · Amazon</span></span></span>
+                <span class="pc"><i></i><span><b>Cooling patch</b><span>Product pick · Amazon</span></span></span>
+              </div>
+            </div>
+          </figure>
+          <span class="bar"><i></i></span>
+        </article>
+
+        <div class="proof rise" role="list" aria-label="Proof">
+          <div role="listitem"><b>70,000+</b><span>downloads of My Curated Haven</span></div>
+          <div role="listitem"><b>+30%</b><span>conversion at Urbanholds</span></div>
+          <div role="listitem"><b>2.39M</b><span>accounts reached in 30 days</span></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="plan-h">My first 30 days</h3>
+        <ol class="queue">
+          <li class="rise"><div class="node on"><span class="node-top"><span class="n-title">Audit each step of the funnel</span><span class="pill">Wk 1</span></span><span class="metric"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>A baseline rate for all 5 stages</span><span class="bar"><i></i></span></div></li>
+          <li class="rise"><div class="node on"><span class="node-top"><span class="n-title">Test the homepage hero</span><span class="pill">Wk 2</span></span><span class="metric"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>2 heroes, read on homepage-to-signup rate</span><span class="bar"><i></i></span></div></li>
+          <li class="rise"><div class="node on"><span class="node-top"><span class="n-title">Ship the token explainer and the Patron prompt</span><span class="pill">Wk 3</span></span><span class="metric"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>2 rates: day-7 return, free-to-Patron</span><span class="bar"><i></i></span></div></li>
+          <li class="rise"><div class="node on"><span class="node-top"><span class="n-title">Launch creator clips from the top presets</span><span class="pill">Wk 4</span></span><span class="metric"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>10 clips, signups read per clip</span><span class="bar"><i></i></span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="reply" aria-labelledby="h-reply">
+    <div class="wrap stage-grid">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><polygon class="hx" points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5"/><svg class="gl" x="20" y="20" width="24" height="24" viewBox="0 0 24 24" style="color:#fff"><use href="#i-key"/></svg></svg>
+      </div>
+      <div class="node on close-node">
+        <div>
+          <h2 id="h-reply">Reply, and week 1 starts with your funnel</h2>
+          <p>If this tree matches what you see, reply to my email or message me on LinkedIn.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-v" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Pax%20Historia%3A%20unlocking%20Get%20Started%20to%20Pax%20Patron"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>Reply by email</a>
+          <a class="btn btn-g" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg>Message on LinkedIn</a>
+          <a class="btn btn-g" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>Resume (PDF)</a>
+        </div>
+        <span class="bar"><i></i></span>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="me">
+      <b>Bhagyashree Nandoskar</b>
+      Growth and product marketer, San Francisco.
+      <p>Anything marked Concept is a draft I made for this page, not a real Pax Historia screen or email. The Bloom chat marked Illustration is a sketch, not a screenshot.</p>
+    </div>
+    <ul class="srclist" aria-label="Sources">
+      <li><a href="https://www.paxhistoria.co" rel="noopener">paxhistoria.co</a></li>
+      <li><a href="https://wiki.paxhistoria.co/wiki/Token_System" rel="noopener">Wiki: Token System</a></li>
+      <li><a href="https://wiki.paxhistoria.co/wiki/Pax_Patron" rel="noopener">Wiki: Pax Patron</a></li>
+      <li><a href="https://wiki.paxhistoria.co/wiki/FAQ" rel="noopener">Wiki: FAQ</a></li>
+      <li><a href="https://www.startuphub.ai/ai-news/reviews/2026/pax-historia-review-ai-grand-strategy-game" rel="noopener">StartupHub.ai review, July 2026</a></li>
+      <li><a href="https://www.ycombinator.com/companies/pax-historia/jobs" rel="noopener">Y Combinator jobs page</a></li>
+      <li><a href="https://www.ycombinator.com/companies/pax-historia" rel="noopener">Y Combinator company page</a></li>
+      <li><a href="https://www.ycombinator.com/launches/PMu-pax-historia-user-ai-powered-gaming-platform" rel="noopener">Launch YC post</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap, ST = window.ScrollTrigger;
+  var motion = !reduce && !!G && !!ST;
+  if (motion) G.registerPlugin.apply(G, window.SplitText ? [ST, window.SplitText] : [ST]);
+
+  /* ── right-angled connectors with arrowheads ── */
+  function rel(el, box){
+    var r = el.getBoundingClientRect();
+    return {l:r.left-box.left, t:r.top-box.top, r:r.right-box.left, b:r.bottom-box.top, cx:(r.left+r.right)/2-box.left, cy:(r.top+r.bottom)/2-box.top};
+  }
+  function route(a, b, mode, rx){
+    var x1, y1, x2, y2, d, dir, A = 7;
+    if (mode === 'rail'){
+      /* phones: the live path runs down a rail through each node's badge */
+      x2 = rx; y2 = b.t - 5; dir = 'd';
+      d = 'M'+rx+' '+(a.b + 4)+'V'+(y2-A);
+    } else if (mode === 'branch'){
+      /* phones: a locked node hangs off the rail at its own stage */
+      x2 = b.l - 5; y2 = Math.round(b.cy); dir = 'r';
+      d = 'M'+rx+' '+y2+'H'+(x2-A);
+    } else if (mode === 'h'){
+      x1 = a.r + 4; y1 = a.cy; x2 = b.l - 5; y2 = b.cy; dir = 'r';
+      if (Math.abs(y1 - y2) < 1) d = 'M'+x1+' '+y1+'H'+(x2-A);
+      else { var xm = Math.round((x1+x2)/2); d = 'M'+x1+' '+y1+'H'+xm+'V'+y2+'H'+(x2-A); }
+    } else if (b.t > a.b){
+      x1 = a.cx; y1 = a.b + 4; x2 = b.cx; y2 = b.t - 5; dir = 'd';
+      d = Math.abs(x1-x2) < 1 ? 'M'+x1+' '+y1+'V'+(y2-A) : 'M'+x1+' '+y1+'V'+Math.round((y1+y2)/2)+'H'+x2+'V'+(y2-A);
+    } else {
+      x1 = a.cx; y1 = a.t - 4; x2 = b.cx; y2 = b.b + 5; dir = 'u';
+      d = Math.abs(x1-x2) < 1 ? 'M'+x1+' '+y1+'V'+(y2+A) : 'M'+x1+' '+y1+'V'+Math.round((y1+y2)/2)+'H'+x2+'V'+(y2+A);
+    }
+    return {d:d, x:x2, y:y2, dir:dir};
+  }
+  function arrow(x, y, dir){
+    if (dir === 'r') return 'M'+(x-8)+' '+(y-5)+'L'+x+' '+y+'L'+(x-8)+' '+(y+5)+'Z';
+    if (dir === 'd') return 'M'+(x-5)+' '+(y-8)+'L'+x+' '+y+'L'+(x+5)+' '+(y-8)+'Z';
+    return 'M'+(x-5)+' '+(y+8)+'L'+x+' '+y+'L'+(x+5)+' '+(y+8)+'Z';
+  }
+  function makeLinks(svg, list){
+    return list.map(function(l){
+      var p = document.createElementNS(NS,'path'), a = document.createElementNS(NS,'path');
+      p.setAttribute('class','ln '+l[3]); a.setAttribute('class','ah '+l[3]);
+      if (l[3] === 'live') p.setAttribute('pathLength','1');
+      svg.appendChild(p); svg.appendChild(a);
+      return {from:l[0], to:l[1], mode:l[2], kind:l[3], p:p, a:a};
+    });
+  }
+  function layout(svg, links){
+    if (!svg || getComputedStyle(svg).display === 'none') return;
+    var box = svg.getBoundingClientRect();
+    links.forEach(function(k){
+      if (!k.from || !k.to) return;
+      var hex = k.from.querySelector('.hex');
+      var r = route(rel(k.from, box), rel(k.to, box), k.mode, hex ? Math.round(rel(hex, box).cx) : 0);
+      k.p.setAttribute('d', r.d); k.a.setAttribute('d', arrow(r.x, r.y, r.dir));
+    });
+  }
+  var $ = function(id){ return document.getElementById(id); };
+
+  var treeSvg = $('tree-links');
+  var treeLinks = makeLinks(treeSvg, [
+    ['n-browse','n-guest','h','live'], ['n-guest','n-signup','v','live'], ['n-signup','n-daily','h','live'],
+    ['n-daily','n-patron','h','live'], ['n-patron','n-creator','h','live'], ['n-creator','n-presets','v','live'],
+    ['n-browse','n-home','v','lock'], ['n-home','n-signup','h','lock'], ['n-daily','n-allow','v','lock'],
+    ['n-allow','n-offer','h','lock'], ['n-offer','n-patron','v','lock']
+  ].map(function(l){ return [$(l[0]), $(l[1]), l[2], l[3]]; }));
+  var treeSvgM = $('tree-links-m');
+  var treeLinksM = makeLinks(treeSvgM, [
+    ['n-browse','n-guest','rail','live'], ['n-guest','n-signup','rail','live'], ['n-signup','n-daily','rail','live'],
+    ['n-daily','n-patron','rail','live'], ['n-patron','n-creator','rail','live'], ['n-creator','n-presets','rail','live'],
+    ['n-browse','n-home','branch','lock'], ['n-daily','n-allow','branch','lock'], ['n-patron','n-offer','branch','lock']
+  ].map(function(l){ return [$(l[0]), $(l[1]), l[2], l[3]]; }));
+
+  var spineSvg = $('spine');
+  var badges = [].slice.call(document.querySelectorAll('main .badge'));
+  var spineLinks = makeLinks(spineSvg, badges.slice(0, -1).map(function(b, i){ return [b, badges[i+1], 'v', 'live']; }));
+
+  function layoutAll(){ layout(treeSvg, treeLinks); layout(treeSvgM, treeLinksM); layout(spineSvg, spineLinks); }
+  layoutAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
+  window.addEventListener('load', layoutAll);
+
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ layoutAll(); if (motion) ST.refresh(); }, 150);
+  });
+
+  if (!motion) return;
+
+  /* ── hero: headline lines rise, the tree researches on arrival ── */
+  var h1 = $('headline');
+  var treeNodes = document.querySelectorAll('.tree .node.on');
+  var treeBars = document.querySelectorAll('.tree .node.on .bar i');
+  var lockedNodes = document.querySelectorAll('.tree .node.locked');
+  var allTree = window.matchMedia('(max-width:1060px)').matches ? treeLinksM : treeLinks;
+  var liveTree = allTree.filter(function(k){ return k.kind === 'live'; });
+  var lockTree = allTree.filter(function(k){ return k.kind === 'lock'; });
+  G.set(treeNodes, {autoAlpha:0, y:8});
+  G.set(lockedNodes, {autoAlpha:0});
+  G.set(treeBars, {scaleX:0});
+  liveTree.forEach(function(k){ k.p.style.strokeDasharray = '1'; k.p.style.strokeDashoffset = '1'; });
+  G.set(allTree.map(function(k){ return k.a; }), {opacity:0});
+  G.set(lockTree.map(function(k){ return k.p; }), {opacity:0});
+  G.set(h1, {autoAlpha:0});
+
+  var started = false;
+  function intro(){
+    if (started) return; started = true;
+    layoutAll();
+    var tl = G.timeline({defaults:{ease:'power2.out'}});
+    var split = window.SplitText ? SplitText.create(h1, {type:'lines', mask:'lines'}) : null;
+    G.set(h1, {autoAlpha:1});
+    if (split) tl.from(split.lines, {yPercent:105, duration:.9, stagger:.09, ease:'power3.out'}, 0);
+    tl.to(treeNodes, {autoAlpha:1, y:0, duration:.5, stagger:.04}, .3)
+      .to(treeBars, {scaleX:1, duration:.7, stagger:.04, ease:'power2.inOut'}, .45)
+      .to(liveTree.map(function(k){ return k.p; }), {strokeDashoffset:0, duration:.45, stagger:.12, ease:'none'}, .8)
+      .to(liveTree.map(function(k){ return k.a; }), {opacity:1, duration:.2, stagger:.12}, 1.15)
+      .to(lockedNodes, {autoAlpha:1, duration:.6, stagger:.1}, 1.4)
+      .to(lockTree.map(function(k){ return k.p; }).concat(lockTree.map(function(k){ return k.a; })), {opacity:1, duration:.6}, 1.5);
+    ST.refresh();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(intro);
+  setTimeout(intro, 1600);
+
+  /* ── signature: each locked node researches, then the line draws to the next ── */
+  document.querySelectorAll('.stage[data-lock]').forEach(function(sec){
+    var node = sec.querySelector('.focus'), pill = node.querySelector('.pill-n'), bar = node.querySelector('.bar i');
+    var shackle = sec.querySelector('.shackle'), sparks = sec.querySelectorAll('.spark');
+    var weeks = +node.getAttribute('data-weeks'), finalText = pill.textContent;
+    sec.classList.add('is-locked');
+    shackle.removeAttribute('transform');
+    G.set(shackle, {rotation:0, y:0, svgOrigin:'38 31'});
+    G.set(bar, {scaleX:0});
+    pill.textContent = weeks + ' turns';
+    var count = {v:weeks};
+    var tl = G.timeline({paused:true});
+    tl.to(bar, {scaleX:1, duration:1.3, ease:'power2.inOut'}, 0)
+      .to(count, {v:0, duration:1.3, ease:'none', onUpdate:function(){
+        var n = Math.ceil(count.v);
+        pill.textContent = n > 0 ? n + (n === 1 ? ' turn' : ' turns') : finalText;
+      }}, 0)
+      .add(function(){ sec.classList.remove('is-locked'); pill.textContent = finalText; }, 1.3)
+      .to(shackle, {rotation:-40, y:-4, svgOrigin:'38 31', duration:.5, ease:'back.out(3)'}, 1.3)
+      .fromTo(sparks, {opacity:0, scale:.3, transformOrigin:'50% 50%'}, {opacity:1, scale:1, duration:.22, stagger:.02}, 1.32)
+      .to(sparks, {opacity:0, duration:.45}, 1.65);
+    ST.create({trigger:node, start:'top 78%', once:true, onEnter:function(){ tl.play(); }});
+  });
+
+  spineLinks.forEach(function(k){
+    k.p.style.strokeDasharray = '1';
+    var tl = G.timeline({scrollTrigger:{trigger:k.from, start:'center 62%', endTrigger:k.to, end:'center 62%', scrub:.5}});
+    tl.fromTo(k.p, {strokeDashoffset:1}, {strokeDashoffset:0, ease:'none', duration:1})
+      .fromTo(k.a, {opacity:0}, {opacity:1, duration:.04});
+  });
+
+  /* ── quiet fades ── */
+  document.querySelectorAll('.rise').forEach(function(el){
+    G.from(el, {autoAlpha:0, y:18, duration:.8, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+
+  window.addEventListener('load', function(){ ST.refresh(); });
+})();
+</script>
 </body>
 </html>

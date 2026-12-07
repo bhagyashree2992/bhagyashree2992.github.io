@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Copperlane · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf9f6; --ink:#452619; --rule:#785036; --band:#cdbba0; --band-2:#c8b598; --alt:#f6f3ee;
+  --type:#c2451a; --stamp:#f1743a; --hi:#e1a46c; --desk:#ebe3d6;
+  --form:'Archivo',system-ui,sans-serif; --key:'Courier Prime','Courier New',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 var(--form);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--type);outline-offset:3px}
+
+/* ── sheets ─────────────────────────────────── */
+.sheet{position:relative;width:min(1180px,100% - 48px);margin:20px auto;background:var(--paper);padding:30px 40px 0;box-shadow:0 1px 0 #d8ccb8,0 30px 60px -40px rgba(69,38,25,.45)}
+.pg{display:flex;justify-content:space-between;gap:16px;margin:26px -40px 0;padding:12px 40px 14px;border-top:1.5px solid var(--rule);font:600 13px/1.3 var(--form);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:var(--rule)}
+.pg b{color:var(--ink)}
+.pg-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;padding-bottom:12px;border-bottom:3px solid var(--ink);font:800 clamp(1.6rem,3vw,2.2rem)/1.1 var(--form);letter-spacing:-.01em}
+.pg-title span{font:400 15px/1.4 var(--form);letter-spacing:0;color:var(--rule)}
+
+/* ── page 1 header ──────────────────────────── */
+.le-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.lender{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lender img{width:40px;height:40px}
+.lender-name{font:600 24px/1 var(--form);letter-spacing:-.01em}
+.le-title{font:800 clamp(2rem,4vw,2.7rem)/1 var(--form);letter-spacing:-.02em}
+.le-sub{margin-top:6px;font-size:15px;color:var(--rule)}
+.le-boxes{display:grid;gap:0;border:1.5px solid var(--rule)}
+.lebox{display:grid;grid-template-columns:9.5rem minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;transition:background-color .2s}
+.lebox+.lebox{border-top:1px solid var(--rule)}
+.lebox:hover{background:var(--alt)}
+.lebox small{font:700 13px/1.2 var(--form);font-stretch:75%;letter-spacing:.08em;text-transform:uppercase}
+.lebox span{font:700 15px/1.2 var(--key);color:var(--type)}
+.lebox svg{width:18px;height:18px}
+
+.fields{display:grid;grid-template-columns:.8fr 1.4fr .7fr 2fr;margin:0;border-bottom:1px solid var(--rule)}
+.fields div{padding:10px 14px 11px;border-left:1px solid var(--rule)}
+.fields div:first-child{border-left:0;padding-left:0}
+.fields dt{font:700 12px/1.2 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--rule)}
+.fields dd{margin:4px 0 0;font:700 15px/1.35 var(--key);color:var(--type)}
+
+h1{margin:30px 0 26px;max-width:22ch;font:800 clamp(2.4rem,4.6vw,3.6rem)/1.04 var(--form);letter-spacing:-.025em;text-wrap:balance}
+.hl{background:linear-gradient(var(--hi),var(--hi)) 0 88%/100% 38% no-repeat;padding:0 .08em;margin:0 -.08em}
+.motion .hl{background-size:0 38%;transition:background-size .9s var(--ease) .5s}
+.motion .hl.on{background-size:100% 38%}
+
+/* ── form tables ────────────────────────────── */
+.form{width:100%;border-collapse:collapse;border:1.5px solid var(--rule);background:var(--paper)}
+.form th,.form td{border-top:1px solid var(--rule);padding:10px 14px;text-align:left;vertical-align:middle}
+.form .band th{background:var(--band);border-top:0;padding:9px 14px;font:800 18px/1.2 var(--form)}
+.form .band th span{font-weight:400;font-size:15px}
+.form .cols th{background:var(--paper);padding:7px 14px;font:700 12.5px/1.2 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--rule)}
+.form tbody tr:nth-child(even){background:var(--alt)}
+.form tbody th{font-weight:600}
+.bm{display:none;font-style:normal;font-weight:400;font-size:15px}
+.typed,[data-type]{font-family:var(--key);font-weight:700;color:var(--type)}
+.t::after{content:"";display:inline-block;width:0;height:1.05em;margin-right:-2px;border-right:2px solid var(--type);vertical-align:-.18em}
+.u{color:transparent}
+
+/* yes / no checkboxes */
+.yn{display:inline-flex;gap:14px;white-space:nowrap}
+.cb{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--form);font-stretch:80%;letter-spacing:.08em}
+.cb svg{width:20px;height:20px;flex:none}
+.cb rect{fill:#fff;stroke:var(--rule);stroke-width:1.5}
+.cb .x{fill:none;stroke:var(--type);stroke-width:2.6;stroke-linecap:round}
+.cb.off{color:var(--rule)}
+.ln{display:inline-grid;place-items:center;min-width:40px;height:28px;padding:0 8px;border:1.5px solid var(--ink);font:700 14px/1 var(--key);text-decoration:none;transition:background-color .2s,color .2s}
+.ln:hover{background:var(--ink);color:var(--paper)}
+
+.p1-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.terms td:last-child{width:1%;text-align:center}
+.terms tbody th b{display:block;font-weight:600}
+.terms .det{display:block;margin-top:3px;font-size:14px;line-height:1.35}
+.stuck tbody th{width:1%}
+.stuck td{font-size:15.5px;line-height:1.4}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.acts .or{font-size:15px;color:var(--rule)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:3px;font:700 16px/1 var(--form);text-decoration:none;transition:transform .3s var(--ease),background-color .2s,color .2s}
+.btn svg{width:20px;height:20px}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{transform:translateY(-2px);background:#2f190f}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* ── page 2 line items ──────────────────────── */
+.line{padding-top:26px}
+.line+.line{margin-top:20px;border-top:1px dashed var(--rule)}
+.lband{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:16px;background:var(--band);padding:10px 16px}
+.lband .code{display:grid;place-items:center;width:44px;height:44px;background:var(--ink);color:var(--paper);font:700 20px/1 var(--key)}
+.lband .bt{font:800 20px/1 var(--form);font-stretch:85%;text-transform:uppercase;letter-spacing:.06em}
+.lband .amt{justify-self:end;text-align:right;font-size:15px;line-height:1.4}
+.lband .amt b{font:700 17px/1 var(--key)}
+.lband .amt a{font-size:13px;color:var(--ink)}
+.line h2{margin:22px 0 18px;max-width:30ch;font:800 clamp(1.7rem,3vw,2.35rem)/1.1 var(--form);letter-spacing:-.02em;text-wrap:balance}
+.facts{font-size:15px;line-height:1.5}
+.facts [data-type]{font-size:15px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.colh{margin-bottom:12px;padding:6px 10px;background:var(--band-2);font:700 13px/1.2 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase}
+.ev>*+*{margin-top:14px}
+.src-l{font-size:13.5px;color:var(--rule)}
+.src-l a{color:var(--ink);text-underline-offset:3px}
+.dots{display:inline-block;min-width:6.5em;border-bottom:1.5px dotted var(--rule);height:1em;vertical-align:-.1em}
+.sig td{font-size:14px}
+.quote{border:1.5px solid var(--rule);padding:14px 16px;background:#fff}
+.quote p{font:600 17px/1.4 var(--form)}
+.quote small{display:block;margin-top:8px;font-size:14px;color:var(--rule)}
+.quote small b{font:700 14px var(--key);color:var(--type)}
+.moves{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:24px;padding:12px 16px;border:1.5px solid var(--ink)}
+.moves .ml{font:700 13px/1.2 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase}
+.moves [data-type]{font-size:17px}
+.cmp .moves{margin-top:14px;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.cmp .moves .ml{grid-column:1/-1}
+
+/* concepts */
+[data-concept]{position:relative}
+.stamp{position:absolute;z-index:4;top:-12px;right:18px;padding:8px 12px 7px;background:var(--stamp);color:var(--ink);font:800 16px/1 var(--form);font-stretch:80%;letter-spacing:.2em;text-transform:uppercase;border-radius:3px;box-shadow:inset 0 0 0 2px var(--stamp),inset 0 0 0 3.5px rgba(250,249,246,.75);transform:rotate(-6deg)}
+.doc{background:#fff;border:1.5px solid var(--rule);box-shadow:0 26px 40px -30px rgba(69,38,25,.55)}
+
+/* A1 one-pager */
+.story-doc{padding:24px 24px 20px}
+.doc-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--ink);font:600 14px/1 var(--form);letter-spacing:.04em;text-transform:uppercase}
+.doc-top img{width:26px;height:26px}
+.story-doc h3{margin:16px 0 14px;font:800 23px/1.2 var(--form);letter-spacing:-.01em}
+.br{font-family:var(--key);font-weight:700;color:var(--type)}
+.kv{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule)}
+.kv div{padding:8px 10px;border-top:1px solid var(--rule)}
+.kv div:nth-child(-n+2){border-top:0}
+.kv div:nth-child(even){border-left:1px solid var(--rule)}
+.kv small{display:block;font:700 12px/1.2 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--rule)}
+.kv .wide{grid-column:1/-1;border-left:0!important}
+.story-doc blockquote{margin:14px 0 0;padding:12px 14px;background:var(--alt);font-size:16px;line-height:1.45}
+.sign{display:flex;align-items:flex-end;gap:10px;margin-top:16px;font-size:14px}
+.sign i{flex:1;border-bottom:1.5px solid var(--ink);height:22px}
+
+/* A2 homepage concept */
+.shot{border:1.5px solid var(--rule);overflow:hidden;background:#fff}
+.shot img{width:100%;height:110px;object-fit:cover;object-position:0 32%}
+.label-row .typed{font-size:15px}
+.label-row tr:last-child td{position:relative}
+.bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--band);background:var(--alt);font:400 13px/1 var(--key)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--band)}
+.bar span{margin-left:8px;padding:5px 10px;background:#fff;border:1px solid var(--band);flex:1}
+.nav{display:flex;align-items:center;gap:8px;padding:14px 22px 0;font:600 17px/1 var(--form)}
+.nav img{width:24px;height:24px}
+.nav b{margin-left:auto;padding:8px 12px;background:var(--ink);color:var(--paper);font-size:13px;border-radius:4px}
+.hero-m{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;padding:20px 22px 22px}
+.hero-m h3{margin:0 0 10px;font:500 31px/1.05 var(--form);letter-spacing:-.03em}
+.hero-m p{font-size:14.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{padding:4px 8px;border:1px solid var(--band);font-size:12.5px;border-radius:3px}
+.hero-m .demo{display:inline-block;margin-top:14px;padding:10px 14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;border-radius:4px}
+.fine{margin-top:12px;font-size:12.5px;line-height:1.4;color:var(--rule)}
+
+/* A3 email + post */
+.timeline{border:1.5px solid var(--rule);background:#fff;padding:12px 10px 6px}
+.timeline svg{width:100%;height:auto}
+.timeline.tl-m{display:none}
+.stack{display:grid;gap:22px}
+.mail-h{padding:14px 18px;border-bottom:1px solid var(--band);font-size:14px;line-height:1.5}
+.mail-h b{font-weight:700}
+.mail-b{padding:16px 18px 18px}
+.mail-b h3{margin:0 0 12px;font:800 22px/1.2 var(--form)}
+.mail-b ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.mail-b li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.45}
+.mail-b li>span{display:grid;place-items:center;width:26px;height:26px;background:var(--band);font:700 14px/1 var(--key)}
+.mail-b .go{display:inline-block;margin-top:14px;padding:10px 14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;border-radius:4px}
+.post{padding:14px 16px}
+.post-h{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
+.post-h img{width:38px;height:38px;border:1px solid var(--band);padding:4px;background:var(--paper)}
+.post-h small{display:block;color:var(--rule);font-size:12.5px}
+.post p{margin-top:10px;font-size:15px;line-height:1.45}
+.post-f{display:flex;gap:18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--band);font-size:13px;color:var(--rule)}
+.post-f span{display:inline-flex;align-items:center;gap:6px}
+.post-f svg{width:16px;height:16px}
+
+/* ── page 3 ─────────────────────────────────── */
+.p3 h2{margin:26px 0 16px;font:800 clamp(1.8rem,3.2vw,2.5rem)/1.1 var(--form);letter-spacing:-.02em}
+.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr);border:1.5px solid var(--rule);background:var(--paper)}
+.story+.story{border-top:0}
+.story.first{margin-top:22px}
+.story>div{padding:16px 18px}
+.story>div+div{border-left:1px solid var(--rule)}
+.story h3{margin:0 0 8px;font:800 20px/1.2 var(--form)}
+.res small,.cell-l{display:block;font:700 12px/1.2 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--rule);margin-bottom:6px}
+.res .typed{font-size:20px;line-height:1.25}
+.bridge{grid-column:1/-1;padding:12px 18px;border-left:0!important;border-top:1px solid var(--rule);background:var(--alt);font-size:15.5px}
+.bridge b{font-weight:700}
+.hub{width:100%;height:auto;max-width:300px;margin-inline:auto}
+.rel{display:grid;gap:6px}
+.rel div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--rule);background:#fff;font-size:13.5px;line-height:1.3}
+.rel b{display:grid;place-items:center;height:24px;background:var(--band);font:700 12px/1 var(--key)}
+.rel div.big b{background:var(--ink);color:var(--paper)}
+.five{display:grid;grid-template-columns:12rem minmax(0,1fr);align-items:center;border:1.5px solid var(--rule);border-top:0}
+.five>*{padding:12px 18px}
+.five .cell-l{margin:0;background:var(--band);align-self:stretch;display:flex;align-items:center;color:var(--ink)}
+.five .typed{font-size:17px}
+
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border:1.5px solid var(--rule)}
+.strip div{padding:16px 18px}
+.strip div+div{border-left:1px solid var(--rule)}
+.strip b{display:block;font:700 clamp(1.6rem,2.6vw,2.1rem)/1 var(--key);color:var(--type);margin-bottom:6px}
+.strip span{font-size:14.5px;line-height:1.35;display:block}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.plan td.typed{white-space:nowrap}
+.confirm{margin-top:22px;padding:22px 24px;border:1.5px solid var(--ink)}
+.confirm h2{margin:0 0 6px}
+.confirm .sigline{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,10rem);gap:10px;align-items:end;margin:20px 0 20px;font:700 12.5px/1 var(--form);font-stretch:75%;letter-spacing:.1em;text-transform:uppercase;color:var(--rule)}
+.sigline i{border-bottom:1.5px solid var(--ink);height:26px;position:relative}
+.sigline i span{position:absolute;left:6px;bottom:4px;font:700 18px/1 var(--key);letter-spacing:0;text-transform:none;color:var(--type)}
+.sources{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font:400 12px/1.6 var(--key)}
+.sources p{margin-bottom:4px;font-weight:700}
+.sources ol{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0;list-style:none}
+.sources li{max-width:100%;overflow-wrap:anywhere}
+.sources a{text-underline-offset:2px}
+@media (min-width:721px){.hub{max-width:240px}}
+
+@media (max-width:980px){
+  .cmp,.two{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr 1fr}
+  .story>div:first-child{grid-column:1/-1}
+  .story>div:nth-child(2){border-left:0;border-top:1px solid var(--rule)}
+  .story>div:nth-child(3){border-top:1px solid var(--rule)}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){border-left:0}
+  .strip div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .p1-grid{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields div:nth-child(3){border-left:0;padding-left:0}
+  .fields div:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:720px){
+  .sheet{width:100%;margin:0 0 10px;padding:16px 16px 0;box-shadow:none}
+  .pg{margin:28px -16px 0;padding:10px 16px 12px;font-size:13px}
+  .sources{font-size:13px}
+  .fields dt,.kv small,.res small,.cell-l,.rel b{font-size:13px}
+  .shot{aspect-ratio:4.5}
+  .shot img{width:178%;max-width:none;height:auto;object-fit:fill;margin:-29.4% 0 0 -4.2%}
+  .plan,.plan thead,.plan tbody,.plan .band,.plan .band th{display:block}
+  .plan tr.cols,.plan tbody tr{display:grid;grid-template-columns:3rem minmax(0,1fr)}
+  .plan .cols th:nth-child(3){display:none}
+  .plan tbody th{grid-row:span 2}
+  .plan tbody td{border-top:0}
+  .plan tbody th,.plan tbody td:nth-child(2){border-top:1px solid var(--rule)}
+  .plan td.typed{grid-column:2;padding-top:0;white-space:normal}
+  #p1{display:flex;flex-direction:column}
+  #p1 .fields{order:5;margin-top:22px}
+  #p1 .pg{order:6}
+  .le-head{grid-template-columns:1fr;padding-bottom:10px;border-bottom-width:2px}
+  .lender{margin-bottom:8px}
+  .lender img{width:30px;height:30px}
+  .lender-name{font-size:20px}
+  .le-title{font-size:1.75rem}
+  .le-sub,.le-boxes{display:none}
+  h1{margin:14px 0 14px;font-size:1.9rem;line-height:1.06}
+  .p1-grid{gap:12px}
+  .form th,.form td{padding:7px 10px}
+  .form .band th{padding:6px 10px;font-size:16px}
+  .form .band th span{display:none}
+  .form .cols th{padding:5px 10px;font-size:13px}
+  .terms .cols{display:none}
+  .terms .bm{display:inline}
+  .fields{grid-template-columns:1fr}
+  .fields div,.fields div:nth-child(3){padding:8px 0;border-left:0}
+  .fields div+div{border-top:1px solid var(--rule)}
+  .timeline{display:none}
+  .timeline.tl-m{display:block;padding:8px 8px 4px}
+  .terms tbody th b{font-size:15px;line-height:1.25}
+  .yn{gap:10px}
+  .cb svg{width:18px;height:18px}
+  .ln{min-width:36px;height:26px;font-size:13px}
+  .stuck td{font-size:15px;line-height:1.3}
+  .acts{margin-top:12px}
+  .acts .btn{width:100%;justify-content:center}
+  .acts .or{display:none}
+  .line{padding-top:26px}
+  .lband{grid-template-columns:auto minmax(0,1fr);gap:10px 12px;padding:10px 12px}
+  .lband .amt{grid-column:1/-1;justify-self:start;text-align:left}
+  .line h2{font-size:1.6rem}
+  .moves{grid-template-columns:1fr;gap:8px}
+  .hero-m{grid-template-columns:1fr}
+  .hero-m h3{font-size:28px}
+  .story{grid-template-columns:1fr}
+  .story>div+div{border-left:0;border-top:1px solid var(--rule)}
+  .five{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div{padding:14px 12px}
+  .confirm{padding:18px 16px}
+  .confirm .sigline{grid-template-columns:auto minmax(0,1fr)}
+  .confirm .btn{width:100%;justify-content:center}
+  .kv{grid-template-columns:1fr}
+  .kv div{border-left:0!important;border-top:1px solid var(--rule)!important}
+  .kv div:first-child{border-top:0!important}
+  .story-doc{padding:20px 16px 16px}
+  .stamp{right:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .motion .hl{background-size:100% 38%}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: a filled-in TRID Loan Estimate issued by Bhagyashree to "Applicant: Copperlane". Loan Terms is the funnel, Closing Cost Details lists each stuck point, Comparisons holds her proof.
+OWN-WORLD: paper #faf9f6, ink #452619, rules #785036, bands #cdbba0, typed values #c2451a in Courier Prime, Concept stamps #f1743a, highlighter #e1a46c. Archivo for the form.
+MOTION: values type into blank fields as each section arrives, then the YES box gets a red X; Concept stamps drop; rows reveal one by one. Reduced motion shows the filled form.
+-->
+<a class="sr" href="#a1">Skip to line A1</a>
+
+<main>
+<!-- ═════════ PAGE 1 ═════════ -->
+<article class="sheet" id="p1" aria-label="Page 1 of 3: Loan Estimate">
+  <header class="le-head">
+    <div>
+      <div class="lender"><img src="assets/logo.webp" width="180" height="180" alt="Copperlane logo"><span class="lender-name">Copperlane</span></div>
+      <p class="le-title">Loan Estimate</p>
+    </div>
+    <div class="le-boxes">
+      <a class="lebox" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Copperlane%3A%20marketing%20for%20Penny">
+        <small>Reply by email</small><span>bhagyashreebhagat21.bb@gmail.com</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+      </a>
+      <a class="lebox" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <small>LinkedIn</small><span>/in/bhagyashree-nandoskar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <dl class="fields">
+    <div><dt>Date issued</dt><dd>12/06/2026</dd></div>
+    <div><dt>Applicant</dt><dd>Copperlane: Athan Zhang, Brianna Lin</dd></div>
+    <div><dt>Product</dt><dd>Penny</dd></div>
+    <div><dt>Prepared by</dt><dd>Bhagyashree Nandoskar, growth and product marketer, San Francisco</dd></div>
+  </dl>
+
+  <h1>I want more lenders signing for Penny. Right now your proof is <span class="hl">unsigned</span>.</h1>
+
+  <div class="p1-grid">
+    <table class="form terms" data-group>
+      <caption class="sr">Loan Terms: the path from conference to active loan officers</caption>
+      <thead>
+        <tr class="band"><th colspan="3" scope="colgroup">Loan Terms <span>· from booth to busy LO</span><em class="bm">· can marketing raise it?</em></th></tr>
+        <tr class="cols"><th scope="col">Stage</th><th scope="col">Can this increase with marketing?</th><th scope="col">Line</th></tr>
+      </thead>
+      <tbody>
+        <tr class="r">
+          <th scope="row"><b>Awareness at conferences</b></th>
+          <td><span class="yn" aria-label="Yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span><span class="cb off"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/></svg>NO</span></span></td>
+          <td><a class="ln" href="#a3">A3</a></td>
+        </tr>
+        <tr class="r">
+          <th scope="row"><b>Demo booked</b></th>
+          <td><span class="yn" aria-label="Yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span><span class="cb off"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/></svg>NO</span></span></td>
+          <td><a class="ln" href="#a2">A2</a></td>
+        </tr>
+        <tr class="r">
+          <th scope="row"><b>Lender signed</b></th>
+          <td><span class="yn" aria-label="Yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span><span class="cb off"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/></svg>NO</span></span></td>
+          <td><a class="ln" href="#a1">A1</a></td>
+        </tr>
+        <tr class="r">
+          <th scope="row"><b>LOs active</b></th>
+          <td><span class="yn" aria-label="Yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span><span class="cb off"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/></svg>NO</span></span></td>
+          <td><a class="ln" href="#a3">A3</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div>
+      <table class="form stuck" data-group>
+        <caption class="sr">Line items: what is stuck</caption>
+        <thead><tr class="band"><th colspan="2" scope="colgroup">A. What's stuck <span>· details on page 2</span></th></tr></thead>
+        <tbody>
+          <tr class="r"><th scope="row"><a class="ln" href="#a1">A1</a></th><td><b>Proof:</b> no named lender, no case study.</td></tr>
+          <tr class="r"><th scope="row"><a class="ln" href="#a2">A2</a></th><td><b>Positioning:</b> the LOS fit is buried.</td></tr>
+          <tr class="r"><th scope="row"><a class="ln" href="#a3">A3</a></th><td><b>Launch:</b> no Penny news since June 17.</td></tr>
+        </tbody>
+      </table>
+      <div class="acts">
+        <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Copperlane%3A%20marketing%20for%20Penny">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          Reply by email
+        </a>
+        <span class="or">or <a href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">message me on LinkedIn</a></span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pg"><span>Loan Estimate · Applicant: Copperlane</span><b>Page 1 of 3</b></footer>
+</article>
+
+<!-- ═════════ PAGE 2 ═════════ -->
+<article class="sheet" id="p2" aria-label="Page 2 of 3: Closing Cost Details">
+  <p class="pg-title">Closing Cost Details <span>Anything stamped Concept is a draft I made for this page, not a Copperlane asset.</span></p>
+
+  <!-- A1 -->
+  <section class="line" id="a1" data-group>
+    <div class="lband">
+      <span class="code">A1</span><span class="bt">Proof</span>
+      <span class="amt">Lenders spend <b>$11,800</b> to originate a mortgage <a href="https://www.producthunt.com/posts/copperlane" rel="noopener">(Product Hunt)</a>. Top performers: <b>$6,000 to $7,000</b>. The worst: <b>$17,000</b> <a href="https://copperlane.ai/blog/california-mba-innovators-2026" rel="noopener">(your blog)</a>.</span>
+    </div>
+    <h2>Your proof has no names on it</h2>
+    <div class="cmp">
+      <div class="ev">
+        <p class="colh">What your buyers see today</p>
+        <table class="form sig">
+          <caption class="sr">Homepage testimonials, as signed</caption>
+          <thead><tr class="cols"><th scope="col">Signed as</th><th scope="col">Name</th><th scope="col">Lender</th></tr></thead>
+          <tbody>
+            <tr class="r"><td data-type>Loan Officer Assistant</td><td><span class="dots" aria-label="blank"></span></td><td><span class="dots" aria-label="blank"></span></td></tr>
+            <tr class="r"><td data-type>Chief Operating Officer</td><td><span class="dots" aria-label="blank"></span></td><td><span class="dots" aria-label="blank"></span></td></tr>
+            <tr class="r"><td data-type>Loan Officer</td><td><span class="dots" aria-label="blank"></span></td><td><span class="dots" aria-label="blank"></span></td></tr>
+            <tr class="r"><td data-type>Loan Officer Captain</td><td><span class="dots" aria-label="blank"></span></td><td><span class="dots" aria-label="blank"></span></td></tr>
+          </tbody>
+        </table>
+        <p class="facts r"><b><a href="https://copperlane.ai/resources" rel="noopener">Resources page</a>:</b> <span data-type>12 pieces, 0 case studies</span> · <b><a href="https://www.producthunt.com/products/copperlane" rel="noopener">Product Hunt</a>:</b> <span data-type>"No reviews yet"</span></p>
+        <div class="moves r">
+          <span class="ml">Number it should move</span>
+          <span data-type>Named testimonials: 0 of 4 today</span>
+          <span class="yn" aria-label="Can increase: yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span></span>
+        </div>
+      </div>
+
+      <div>
+        <p class="colh">What I would ship: a sales one-pager</p>
+        <div class="doc story-doc" data-concept>
+          <span class="stamp" data-rot="-6">Concept</span>
+          <div class="doc-top"><img src="assets/logo.webp" width="180" height="180" alt="" loading="lazy">Copperlane · Lender Story</div>
+          <h3>How <span class="br">[Lender]</span> closes more loans per LO with Penny</h3>
+          <div class="kv">
+            <div><small>Loans per LO, before</small><span class="br">[loans per LO]</span></div>
+            <div><small>Loans per LO, after</small><span class="br">[loans per LO]</span></div>
+          </div>
+          <blockquote>"<span class="br">[The LO's own words]</span>"<br><span class="br">[Name]</span>, <span class="br">[Title]</span>, <span class="br">[Lender]</span></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A2 -->
+  <section class="line" id="a2" data-group>
+    <div class="lband">
+      <span class="code">A2</span><span class="bt">Positioning</span>
+      <span class="amt"><b>1</b> product, <b>3</b> names</span>
+    </div>
+    <h2>Penny goes by three names</h2>
+    <div class="cmp">
+      <div class="ev">
+        <p class="colh">What your buyers see today</p>
+        <figure class="shot" style="margin:0">
+          <img src="assets/site.webp" width="1280" height="800" alt="Copperlane homepage: Meet Penny, Your AI Mortgage Assistant" loading="lazy">
+        </figure>
+        <table class="form label-row">
+          <caption class="sr">What each page calls Penny</caption>
+          <thead><tr class="cols"><th scope="col">Where</th><th scope="col">What Penny is called</th></tr></thead>
+          <tbody>
+            <tr class="r"><th scope="row"><a href="https://copperlane.ai" rel="noopener">Homepage</a></th><td data-type>AI Mortgage Assistant</td></tr>
+            <tr class="r"><th scope="row"><a href="https://www.producthunt.com/products/copperlane" rel="noopener">Product Hunt</a></th><td data-type>AI-native loan origination system</td></tr>
+            <tr class="r"><th scope="row"><a href="https://www.ycombinator.com/companies/copperlane" rel="noopener">Y Combinator</a></th><td data-type>Agentic Mortgage Origination</td></tr>
+            <tr class="r"><th scope="row"><a href="https://copperlane.ai/resources/penny-alternatives" rel="noopener">Comparison page</a></th><td><span class="hl">"Penny works on any LOS and POS"</span></td></tr>
+          </tbody>
+        </table>
+        <div class="moves r">
+          <span class="ml">Number it should move</span>
+          <span data-type>Demo requests from the homepage</span>
+          <span class="yn" aria-label="Can increase: yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span></span>
+        </div>
+      </div>
+
+      <div>
+        <p class="colh">What I would ship: the homepage hero</p>
+        <div class="doc browser" data-concept>
+          <span class="stamp" data-rot="5" style="transform:rotate(5deg)">Concept</span>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>copperlane.ai</span></div>
+          <div class="nav"><img src="assets/logo.webp" width="180" height="180" alt="" loading="lazy">Copperlane<b>Book a demo</b></div>
+          <div class="hero-m">
+            <div>
+              <h3>Penny works on your LOS and POS.</h3>
+              <p>Keep the systems your team knows. Penny talks with borrowers, checks their documents and hands your LOs clean files before underwriting.</p>
+              <span class="demo">Book a demo</span>
+            </div>
+            <svg viewBox="0 0 220 190" role="img" aria-label="Diagram: Penny sits on top of your existing LOS and POS">
+              <g font-family="Archivo, sans-serif" font-size="12" fill="#452619">
+                <rect x="60" y="6" width="100" height="30" rx="15" fill="#faf9f6" stroke="#785036" stroke-width="1.5"/>
+                <text x="110" y="25" text-anchor="middle">Borrower</text>
+                <path d="M110 36v18" stroke="#785036" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="14" y="56" width="192" height="44" rx="4" fill="#f1743a"/>
+                <text x="110" y="83" text-anchor="middle" font-weight="800" font-size="15">Penny</text>
+                <path d="M62 100v20M158 100v20" stroke="#785036" stroke-width="1.5"/>
+                <rect x="14" y="122" width="92" height="54" fill="#faf9f6" stroke="#785036" stroke-width="1.5"/>
+                <rect x="114" y="122" width="92" height="54" fill="#faf9f6" stroke="#785036" stroke-width="1.5"/>
+                <text x="60" y="146" text-anchor="middle" font-weight="700">Your LOS</text>
+                <text x="160" y="146" text-anchor="middle" font-weight="700">Your POS</text>
+                <text x="60" y="164" text-anchor="middle" font-family="Courier Prime, monospace" fill="#c2451a" font-weight="700">stays</text>
+                <text x="160" y="164" text-anchor="middle" font-family="Courier Prime, monospace" fill="#c2451a" font-weight="700">stays</text>
+              </g>
+            </svg>
+          </div>
+          <p class="fine" style="padding:0 22px 18px;margin:0">Penny does not approve or deny loans, set pricing or make underwriting decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A3 -->
+  <section class="line" id="a3" data-group>
+    <div class="lband">
+      <span class="code">A3</span><span class="bt">Launch</span>
+      <span class="amt">Brianna Lin: "Loan officers all have their own workflows." <a href="https://housingwire.com/videos/copperlane-on-making-mortgage-ai-adoption-stick/" rel="noopener">(HousingWire)</a></span>
+    </div>
+    <h2>Penny's releases stay hidden</h2>
+    <div class="cmp">
+      <div class="ev">
+        <p class="colh">What your buyers see today</p>
+        <div class="timeline r">
+          <svg viewBox="0 0 480 96" role="img" aria-label="Blog timeline, June to December 2026: one post on June 17, then nothing">
+            <g font-family="Courier Prime, monospace" font-size="12" fill="#452619">
+              <path d="M20 58H59" stroke="#452619" stroke-width="2.5"/>
+              <path d="M59 58H460" stroke="#785036" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+              <g stroke="#785036" stroke-width="1.5"><path d="M20 52v12M93 52v12M166 52v12M240 52v12M313 52v12M386 52v12M460 52v12"/></g>
+              <text x="20" y="82" text-anchor="middle">Jun</text><text x="93" y="82" text-anchor="middle">Jul</text><text x="166" y="82" text-anchor="middle">Aug</text><text x="240" y="82" text-anchor="middle">Sep</text><text x="313" y="82" text-anchor="middle">Oct</text><text x="386" y="82" text-anchor="middle">Nov</text><text x="460" y="82" text-anchor="middle">Dec</text>
+              <circle cx="59" cy="58" r="7" fill="#c2451a"/>
+              <text x="52" y="30" font-weight="700" fill="#c2451a">Jun 17: seed announcement</text>
+              <text x="260" y="44" text-anchor="middle" fill="#785036">no new product posts</text>
+            </g>
+          </svg>
+        </div>
+        <div class="timeline tl-m r">
+          <svg viewBox="0 0 340 92" role="img" aria-label="Blog timeline, June to December 2026: one post on June 17, then nothing">
+            <g font-family="Courier Prime, monospace" font-size="13" fill="#452619">
+              <path d="M22 56H48" stroke="#452619" stroke-width="2.5"/>
+              <path d="M48 56H318" stroke="#785036" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+              <g stroke="#785036" stroke-width="1.5"><path d="M22 50v12M71 50v12M121 50v12M170 50v12M219 50v12M269 50v12M318 50v12"/></g>
+              <text x="22" y="82" text-anchor="middle">Jun</text><text x="71" y="82" text-anchor="middle">Jul</text><text x="121" y="82" text-anchor="middle">Aug</text><text x="170" y="82" text-anchor="middle">Sep</text><text x="219" y="82" text-anchor="middle">Oct</text><text x="269" y="82" text-anchor="middle">Nov</text><text x="318" y="82" text-anchor="middle">Dec</text>
+              <circle cx="48" cy="56" r="7" fill="#c2451a"/>
+              <text x="12" y="20" font-weight="700" fill="#c2451a">Jun 17: seed announcement</text>
+              <text x="190" y="42" text-anchor="middle" fill="#785036">no new product posts</text>
+            </g>
+          </svg>
+        </div>
+        <p class="facts r"><b><a href="https://copperlane.ai/blog" rel="noopener">Blog</a>:</b> <span data-type>latest post June 17, 2026</span> · <b>Changelog:</b> <span data-type>sign-in required</span></p>
+        <p class="colh">What I would ship: a post for every release</p>
+        <div class="doc post" data-concept>
+          <span class="stamp" data-rot="6" style="transform:rotate(6deg)">Concept</span>
+          <div class="post-h"><img src="assets/logo.webp" width="180" height="180" alt="" loading="lazy"><div><b>Copperlane</b><small>LinkedIn post · monthly release</small></div></div>
+          <p>Missing paystub. Conflicting income. Penny flags both right away, so your team follows up with the borrower before the file reaches underwriting. Here's what else we shipped this month.</p>
+          <div class="post-f" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10h3Zm0 0 4-7c1.5 0 2.5 1 2.2 2.6L12.7 9H19a2 2 0 0 1 2 2.3l-1.2 6.7A2.5 2.5 0 0 1 17.3 20H7"/></svg>Like</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>Comment</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3"/></svg>Repost</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div>
+          <p class="colh">What I would ship: a monthly email to every LO</p>
+          <div class="doc" data-concept>
+            <span class="stamp" data-rot="-4" style="transform:rotate(-4deg)">Concept</span>
+            <div class="mail-h"><b>From:</b> Penny at Copperlane<br><b>To:</b> Loan officers at <span class="br">[Lender]</span><br><b>Subject:</b> What Penny learned this month</div>
+            <div class="mail-b">
+              <h3>What Penny learned this month</h3>
+              <ol>
+                <li><span>1</span><p><b>Large deposits, explained early.</b> Penny asks about deposits above typical income and drafts a compliant Letter of Explanation.</p></li>
+                <li><span>2</span><p><b><span class="br">[New this month]</span>.</b> Penny now handles <span class="br">[task]</span>, so it comes off your list.</p></li>
+                <li><span>3</span><p><b>From an LO:</b> "I tell my assistants and juniors to just ask Penny when they have questions."</p></li>
+              </ol>
+              <span class="go">Try it on your next file</span>
+            </div>
+          </div>
+        </div>
+        <div class="moves r" style="margin-top:0">
+          <span class="ml">Number it should move</span>
+          <span data-type>LOs active per lender</span>
+          <span class="yn" aria-label="Can increase: yes"><span class="cb"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18"/><path class="x" pathLength="1" d="M5 5l10 10"/><path class="x" pathLength="1" d="M15 5 5 15"/></svg>YES</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pg"><span>Loan Estimate · Applicant: Copperlane</span><b>Page 2 of 3</b></footer>
+</article>
+
+<!-- ═════════ PAGE 3 ═════════ -->
+<article class="sheet p3" id="p3" aria-label="Page 3 of 3: Comparisons">
+  <p class="pg-title">Comparisons <span>Use these to compare me with other marketers.</span></p>
+
+  <section data-group>
+    <div class="story first r">
+      <div>
+        <h3>One product, three business buyers</h3>
+        <p>My Curated Haven had three kinds of buyer, each asking a different question. I gave each its own story.</p>
+      </div>
+      <div class="res"><small>Result</small><span class="typed" data-type>~$75K brand partnerships in 6 months</span></div>
+      <div>
+        <svg class="hub" viewBox="0 0 300 190" role="img" aria-label="One product in the middle with three buyers: employers, sponsors, healthcare partners">
+          <g font-family="Archivo, sans-serif" font-size="13" fill="#452619">
+            <path d="M150 95 62 32M150 95l88-63M150 95v62" stroke="#785036" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <rect x="92" y="76" width="116" height="38" fill="#cdbba0" stroke="#785036" stroke-width="1.5"/>
+            <text x="150" y="100" text-anchor="middle" font-weight="800">My Curated Haven</text>
+            <rect x="8" y="12" width="108" height="34" fill="#fff" stroke="#785036" stroke-width="1.5"/><text x="62" y="34" text-anchor="middle">Employers</text>
+            <rect x="184" y="12" width="108" height="34" fill="#fff" stroke="#785036" stroke-width="1.5"/><text x="238" y="34" text-anchor="middle">Sponsors</text>
+            <rect x="76" y="146" width="148" height="34" fill="#fff" stroke="#785036" stroke-width="1.5"/><text x="150" y="168" text-anchor="middle">Healthcare partners</text>
+          </g>
+        </svg>
+      </div>
+      <p class="bridge"><b>For Copperlane:</b> Penny has three people to win too: the lender who signs, the LO who uses it daily and the borrower who talks to it.</p>
+    </div>
+
+    <div class="story r">
+      <div>
+        <h3>A launch sized to every release</h3>
+        <p>I shipped a new feature in My Curated Haven about once a month. Each got a brief, one success metric and a launch sized to match.</p>
+      </div>
+      <div class="res"><small>Result</small><span class="typed" data-type>122 milestones, 70 recipes and about 170 curated products in the app</span></div>
+      <div class="rel" aria-label="Release strip">
+        <div class="big"><b>L</b>Milestone tracker · full campaign</div>
+        <div><b>M</b>Recipes with an AI cooking helper</div>
+        <div><b>S</b>Wishlist and search · in-app message</div>
+      </div>
+      <p class="bridge"><b>For Copperlane:</b> every Penny release gets a size, a message and a number to watch, so LOs hear about it.</p>
+    </div>
+
+    <div class="five r"><span class="cell-l">In 5 years</span><span class="typed" data-type>A named lender behind every claim on copperlane.ai</span></div>
+
+    <div class="strip r" aria-label="More results">
+      <div><b>+30%</b><span>conversion at Urbanholds</span></div>
+      <div><b>+40%</b><span>product adoption at Urbanholds</span></div>
+      <div><b>70,000+</b><span>downloads of My Curated Haven</span></div>
+      <div><b>0 → 50K</b><span>followers grown</span></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section data-group>
+      <table class="form">
+        <caption class="sr">My roles</caption>
+        <thead><tr class="band"><th colspan="2" scope="colgroup">Other considerations</th></tr></thead>
+        <tbody>
+          <tr class="r"><th scope="row">Now</th><td>Founder, Nibble &amp; Nurture LLC: product marketing and go-to-market</td></tr>
+          <tr class="r"><th scope="row">Also</th><td>Independent product marketing strategist</td></tr>
+          <tr class="r"><th scope="row">Before</th><td>Digital marketing analyst, Urbanholds</td></tr>
+          <tr class="r"><th scope="row">Earlier</th><td>Product development and launch, Shoppers Stop: <span data-type>10+ product lines launched</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section data-group>
+      <table class="form plan">
+        <caption class="sr">30-day plan, one line per week</caption>
+        <thead><tr class="band"><th colspan="3" scope="colgroup">My first 30 days</th></tr><tr class="cols"><th scope="col">Week</th><th scope="col">Work</th><th scope="col">Number</th></tr></thead>
+        <tbody>
+          <tr class="r"><th scope="row">1</th><td>LO interviews, then positioning</td><td class="typed" data-type>8 interviews</td></tr>
+          <tr class="r"><th scope="row">2</th><td>Homepage copy around one name</td><td class="typed" data-type>3 labels → 1</td></tr>
+          <tr class="r"><th scope="row">3</th><td>First case study, lender-approved</td><td class="typed" data-type>1 named lender</td></tr>
+          <tr class="r"><th scope="row">4</th><td>Launch cadence: email, post, booth</td><td class="typed" data-type>12-month calendar set</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="confirm" data-group>
+    <h2>Sign here: reply, and I start on A1</h2>
+    <div class="sigline" aria-hidden="true">
+      <span>Applicant signature</span><i><span class="t-sig">Copperlane</span></i>
+      <span>Date</span><i></i>
+    </div>
+    <div class="acts">
+      <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Copperlane%3A%20marketing%20for%20Penny">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+        Message on LinkedIn
+      </a>
+      <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+        Resume (PDF)
+      </a>
+    </div>
+    <div class="sources">
+      <p>Copperlane facts come from these public pages:</p>
+      <ol>
+        <li><a href="https://copperlane.ai" rel="noopener">copperlane.ai</a></li>
+        <li><a href="https://copperlane.ai/resources" rel="noopener">copperlane.ai/resources</a></li>
+        <li><a href="https://copperlane.ai/resources/penny-alternatives" rel="noopener">copperlane.ai/resources/penny-alternatives</a></li>
+        <li><a href="https://copperlane.ai/blog" rel="noopener">copperlane.ai/blog</a></li>
+        <li><a href="https://copperlane.ai/blog/copperlane-seed-raise" rel="noopener">copperlane.ai/blog/copperlane-seed-raise</a></li>
+        <li><a href="https://copperlane.ai/blog/california-mba-innovators-2026" rel="noopener">copperlane.ai/blog/california-mba-innovators-2026</a></li>
+        <li><a href="https://copperlane.ai/about" rel="noopener">copperlane.ai/about</a></li>
+        <li><a href="https://help.copperlane.ai" rel="noopener">help.copperlane.ai</a></li>
+        <li><a href="https://www.producthunt.com/posts/copperlane" rel="noopener">producthunt.com/posts/copperlane</a></li>
+        <li><a href="https://www.producthunt.com/products/copperlane" rel="noopener">producthunt.com/products/copperlane</a></li>
+        <li><a href="https://www.ycombinator.com/companies/copperlane" rel="noopener">ycombinator.com/companies/copperlane</a></li>
+        <li><a href="https://housingwire.com/videos/copperlane-on-making-mortgage-ai-adoption-stick/" rel="noopener">housingwire.com (Brianna Lin video)</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="pg"><span>Bhagyashree Nandoskar · growth and product marketer · San Francisco</span><b>Page 3 of 3</b></footer>
+</article>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.documentElement.classList.add('motion');
+
+  // Typing: the full text stays in the layout (transparent), so nothing jumps while it types.
+  function prepType(el){
+    var full = el.textContent;
+    el.setAttribute('aria-label', full);
+    el.textContent = '';
+    var t = document.createElement('span'); t.className = 't';
+    var u = document.createElement('span'); u.className = 'u'; u.textContent = full;
+    t.setAttribute('aria-hidden','true'); u.setAttribute('aria-hidden','true');
+    el.appendChild(t); el.appendChild(u);
+    el._full = full; el._t = t; el._u = u;
+  }
+  function typeTween(el){
+    var o = {n:0}, len = el._full.length;
+    return gsap.to(o, {n:len, duration:Math.min(1.1, .25 + len*.022), ease:'none', onUpdate:function(){
+      var k = Math.round(o.n); el._t.textContent = el._full.slice(0,k); el._u.textContent = el._full.slice(k);
+    }, onComplete:function(){ el._t.classList.add('done'); el._t.className = ''; }});
+  }
+
+  document.querySelectorAll('[data-group]').forEach(function(g){
+    var rows = g.querySelectorAll('.r');
+    var typed = Array.prototype.filter.call(g.querySelectorAll('[data-type]'), function(el){ return el.closest('[data-group]') === g; });
+    var xs = g.querySelectorAll('.x');
+    var stamps = g.querySelectorAll('.stamp');
+    var hls = g.querySelectorAll('.hl');
+
+    typed.forEach(prepType);
+    if (rows.length) gsap.set(rows, {opacity:0, y:12});
+    if (xs.length) gsap.set(xs, {strokeDasharray:1, strokeDashoffset:1});
+    if (stamps.length) gsap.set(stamps, {opacity:0});
+
+    var tl = gsap.timeline({paused:true});
+    if (rows.length) tl.to(rows, {opacity:1, y:0, duration:.5, ease:'power2.out', stagger:.07}, 0);
+    typed.forEach(function(el, i){ tl.add(typeTween(el), .25 + i*.16); });
+    if (xs.length) tl.to(xs, {strokeDashoffset:0, duration:.14, ease:'power1.in', stagger:.07}, '>-0.1');
+    hls.forEach(function(h){ tl.call(function(){ h.classList.add('on'); }, null, .4); });
+    stamps.forEach(function(s, i){
+      var rot = parseFloat(s.getAttribute('data-rot')) || -6;
+      tl.fromTo(s, {opacity:0, scale:2.1, rotation:rot - 14}, {opacity:1, scale:1, rotation:rot, duration:.32, ease:'power3.in'}, .6 + i*.25)
+        .to(s, {y:1.5, duration:.06, yoyo:true, repeat:1, ease:'power1.inOut'});
+    });
+
+    ScrollTrigger.create({trigger:g, start:'top 82%', once:true, onEnter:function(){ tl.play(); }});
+  });
+
+  // Headline highlighter on load
+  var h1hl = document.querySelector('h1 .hl');
+  if (h1hl) requestAnimationFrame(function(){ h1hl.classList.add('on'); });
+})();
+</script>
+</body>
+</html>

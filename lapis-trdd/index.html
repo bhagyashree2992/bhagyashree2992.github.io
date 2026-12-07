@@ -5,89 +5,754 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Lapis · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#0f172a;--accent:#1d4ed8;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --paper:#f2f1ee; --table:#f3f1f1; --ink:#26251f; --ink-2:#4f4a43; --crop:#81746b; --slug:#6b5f57;
+  --board:#0f172b; --board-ink:#e9ecf4; --board-dim:#b4bdd3;
+  --blue:#2563eb; --red:#c8321e; --rule:#d6d0c8; --white:#ffffff;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'Courier Prime','Courier New',monospace;
+  --ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .12 0 0 0 -.55 .34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--board);color:var(--ink);font:18px/1.55 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue);text-underline-offset:3px}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+
+/* ── the mount board and its sheets ─────────────── */
+main{padding:30px 0 50px;display:flex;flex-direction:column;gap:44px}
+.sheet{position:relative;width:min(1180px,100% - 80px);margin-inline:auto;background:var(--paper) var(--grain);padding:0 48px 34px;box-shadow:0 1px 0 rgba(0,0,0,.25),0 18px 30px -18px rgba(0,0,0,.65)}
+.crop{position:absolute;left:-26px;top:-26px;width:26px;height:26px;pointer-events:none}
+.crop::before,.crop::after{content:"";position:absolute;background:var(--crop)}
+.crop::before{right:0;top:0;width:1px;height:19px}
+.crop::after{left:0;bottom:0;height:1px;width:19px}
+.crop.tr{left:auto;right:-26px;transform:scaleX(-1)}
+.crop.bl{top:auto;bottom:-26px;transform:scaleY(-1)}
+.crop.br{left:auto;top:auto;right:-26px;bottom:-26px;transform:scale(-1,-1)}
+
+.slug{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 -48px 24px;padding:11px 48px;border-bottom:1px solid var(--rule);font:400 14px/1.3 var(--mono);color:var(--slug);letter-spacing:.02em}
+.slug .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.slug .logo{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:700;letter-spacing:.08em}
+.slug .logo img{width:20px;height:20px;mix-blend-mode:multiply}
+.slug .sep{color:var(--crop)}
+.slug .proof{margin-left:auto;display:flex;align-items:center;gap:10px}
+.reg{width:18px;height:18px;flex:none;color:var(--crop)}
+
+/* rubber stamps */
+.stamp{--rot:-8deg;--ink:170%;display:inline-flex;flex-direction:column;align-items:center;padding:8px 18px 7px;border:3px solid currentColor;border-radius:5px;
+  box-shadow:0 0 0 3px var(--paper),0 0 0 5px currentColor;color:var(--red);font:700 30px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  transform:rotate(var(--rot));filter:url(#ink);mix-blend-mode:multiply;opacity:.9;
+  -webkit-mask-image:radial-gradient(circle at 46% 54%,#000 var(--ink),transparent calc(var(--ink) + 22%));mask-image:radial-gradient(circle at 46% 54%,#000 var(--ink),transparent calc(var(--ink) + 22%))}
+.stamp small{display:block;margin-top:6px;padding-top:5px;border-top:2px solid currentColor;font-size:13px;letter-spacing:.22em}
+.stamp.ok{color:var(--blue);--rot:6deg}
+
+/* red notes */
+.note{font:400 15px/1.45 var(--mono);color:var(--red)}
+.note b{font-weight:700}
+.note a{color:var(--red)}
+.mark{position:relative;display:inline-block;white-space:nowrap}
+.mark > svg{position:absolute;left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px);max-width:none;overflow:visible;pointer-events:none}
+.mark.tight > svg{left:-6px;top:-4px;width:calc(100% + 12px);height:calc(100% + 8px)}
+.ink-red{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2.5px;text-decoration-skip-ink:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;font:700 16px/1 var(--mono);letter-spacing:.02em;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,background-color .2s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 6px 14px -8px rgba(15,23,43,.7)}
+.btn-blue:hover{transform:translateY(-2px);background:#1d4fd0}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* ── sheet 1: the proof ─────────────────────────── */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.hero h1{font:500 clamp(2.2rem,4.3vw,3.4rem)/1.04 var(--serif);letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.lede{margin-top:16px;max-width:44ch;color:var(--ink-2);font-size:1.05rem}
+.lede a{color:var(--ink-2)}
+
+.ticket{position:relative;margin-top:30px;background:var(--table);border:1px solid var(--rule);box-shadow:0 10px 18px -16px rgba(38,37,31,.6)}
+.ticket-head{padding:10px 150px 10px 16px;border-bottom:1.5px solid var(--ink);font:700 14px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.ticket ol{list-style:none;margin:0;padding:0}
+.ticket li{border-bottom:1px dashed var(--rule)}
+.ticket li:last-child{border-bottom:0}
+.ticket li a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 16px;color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.35}
+.ticket li a:hover{background:#ebe8e3}
+.ticket .r{font:700 14px/1 var(--mono);color:var(--red);letter-spacing:.06em}
+.ticket .stamp{position:absolute;right:-12px;top:-26px;font-size:22px;padding:6px 12px 5px;--rot:7deg}
+.ticket .stamp small{font-size:12px}
+
+.proofcol{display:flex;flex-direction:column}
+.mount{position:relative;background:var(--board);padding:12px;box-shadow:0 14px 24px -16px rgba(15,23,43,.8)}
+.pclip{background:var(--paper) var(--grain);padding:18px 20px 16px}
+.pclip .src{font:400 14px/1.3 var(--mono);color:var(--slug)}
+.pclip .src a{color:var(--slug)}
+.shot{margin:0}
+.shot svg{width:100%;height:auto;background:#141110}
+.shot .ink-red{stroke-width:3.5}
+.shot .t-mono{font-family:var(--mono);font-weight:700;letter-spacing:.1em;fill:var(--slug)}
+.shot .t-serif{font-family:var(--serif);fill:var(--ink)}
+.shot .t-ui{font-family:var(--ui);font-weight:600;fill:#1c1b17}
+.shot .t-btn{font-family:var(--ui);font-weight:600;fill:#fff}
+.shot .t-red{font-family:var(--mono);font-weight:700;fill:var(--red)}
+.shot .vm{display:none}
+.shot .pclip{padding:12px 16px}
+.pclip .note{padding-left:12px;border-left:1.5px solid var(--red)}
+.mreply{display:none}
+.sm{display:none}
+.cap{margin-top:8px;font:400 14px/1.35 var(--mono);color:var(--slug)}
+.cap a{color:var(--slug)}
+
+.signoff{margin-top:18px;border:1.5px solid var(--ink);font:400 14px/1.35 var(--mono)}
+.signoff .row{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:12px;padding:8px 14px;border-bottom:1px solid var(--rule)}
+.signoff .row span:first-child{color:var(--slug);text-transform:uppercase;letter-spacing:.06em}
+.signoff .row b{font-weight:700}
+.signoff .sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:12px 14px}
+.signline{flex:1;min-width:150px;display:flex;flex-direction:column;gap:4px;color:var(--slug)}
+.signline i{display:block;height:24px;border-bottom:1.5px solid var(--ink)}
+
+/* ── rounds ─────────────────────────────────────── */
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start;margin-bottom:24px}
+.sheet h2{font:500 clamp(1.8rem,3.4vw,2.6rem)/1.08 var(--serif);letter-spacing:-.015em}
+.sheet-head p{margin-top:10px;max-width:62ch;color:var(--ink-2)}
+.sheet-head .stamp{margin:6px 10px 0 0}
+.sheet-head .move{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;color:var(--ink)}
+.move span{font:700 14px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slug)}
+.move b{font-weight:600}
+
+.pair{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:44px;align-items:start}
+.col h3{font:700 15px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;color:var(--ink)}
+.col h3 span{color:var(--slug);font-weight:400}
+
+.clip{position:relative;background:var(--table);border:1px dashed var(--crop);padding:20px 22px 18px;transform:rotate(-.6deg);box-shadow:0 10px 18px -16px rgba(38,37,31,.7)}
+.clip .src{font:400 14px/1.3 var(--mono);color:var(--slug)}
+.clip .src a{color:var(--slug)}
+.ltag{display:inline-block;margin-right:8px;padding:3px 7px;border:1.5px dashed var(--slug);border-radius:3px;font:700 12px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.clip q{display:block;margin:8px 0 16px;font:400 1.2rem/1.5 var(--serif);quotes:"\201C" "\201D"}
+.clip .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:6px;font:600 15px/1 var(--ui);background:var(--ink);color:#fff}
+.chip.plain{background:none;color:var(--ink);padding:0;font-weight:500}
+.clip + .note{margin-top:16px;padding-left:14px;border-left:1.5px solid var(--red)}
+
+/* concept frames */
+[data-concept]{position:relative;background:var(--white);border:1px solid #d9d3ca;border-radius:12px;box-shadow:0 18px 30px -24px rgba(15,23,43,.55);font-family:var(--ui);color:#1c1b17;overflow:hidden}
+.ctag{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1.5px solid var(--ink);border-radius:3px;font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--paper)}
+[data-concept] > .ctag{position:absolute;top:12px;right:12px;z-index:2}
+
+/* concept: pricing */
+.price{padding:48px 22px 14px}
+.price h4{margin:0 0 10px;font:500 1.5rem/1.15 var(--serif)}
+.path{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:11px 0;border-top:1px solid #ece8e2}
+.path b{display:block;font-size:16px}
+.path small{display:block;font-size:14px;color:#5a554d;line-height:1.35}
+.path .go{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap;background:#1c1b17;color:#fff}
+.path .go.blue{background:var(--blue)}
+.path .go.light{background:#fff;color:#1c1b17;border:1px solid #cfc9c0}
+.path.free{background:#f6f8ff;margin:0 -22px;padding:11px 22px;border-top:0;border-radius:8px}
+.groupline{margin:12px 0 2px;font:700 12.5px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#5a554d}
+
+/* concept: AI answer */
+.chat{padding:20px 20px 18px;background:#fbfbfa}
+.ask{margin-left:auto;max-width:78%;padding:10px 14px;border-radius:18px;background:#ececea;font-size:15px;line-height:1.4}
+.answer{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;margin-top:16px;font-size:15px;line-height:1.55}
+.bot{width:30px;height:30px;border-radius:50%;border:1.5px solid #1c1b17;display:grid;place-items:center}
+.bot svg{width:16px;height:16px}
+.answer p + p{margin-top:8px}
+.cites{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cites span{font-size:13px;padding:4px 9px;border-radius:999px;background:#ececea;color:#3e3a33}
+
+/* concept: two doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.door{padding:46px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.door + .door{border-left:1px solid #ece8e2;background:#f6f8ff}
+.door .btnlbl{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;background:#1c1b17;color:#fff}
+.door + .door .btnlbl{background:var(--blue)}
+.door .url{font:400 13px/1.3 var(--mono);color:#5a554d}
+.door h4{margin:0;font:500 1.3rem/1.2 var(--serif)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4a463f}
+.field i{display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:0 10px;border:1px solid #cfc9c0;border-radius:6px;background:#fff;font-style:normal;font-size:14px;color:#1c1b17}
+.field i svg{width:14px;height:14px}
+.door .submit{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;min-height:38px;border-radius:6px;font-size:14px;font-weight:600;background:var(--blue);color:#fff}
+.door:first-child .submit{background:#1c1b17}
+
+/* evidence: the demo page */
+.flow{display:flex;flex-direction:column;gap:12px}
+.flow .arrow{width:34px;height:34px;margin-left:24px}
+.mini{background:#fff;border:1px solid #cfc9c0;border-radius:8px;padding:16px;font-family:var(--ui)}
+.mini .url{font:400 13px/1.3 var(--mono);color:#5a554d;margin-bottom:8px}
+.mini h4{margin:0 0 14px;font:500 1.25rem/1.3 var(--serif);color:#1c1b17}
+
+/* ── final sheet ────────────────────────────────── */
+.ads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:36px}
+.gpt{padding:46px 18px 18px;background:#fbfbfa}
+.spons{margin:16px 0 0 42px;border:1px solid #dcd8d1;border-radius:12px;padding:14px;background:#fff}
+.spons .who{display:flex;align-items:center;gap:8px;font-size:13px;color:#5a554d;margin-bottom:8px}
+.spons .who img{width:22px;height:22px;border-radius:5px;border:1px solid #e6e2db}
+.spons h4{margin:0 0 6px;font:500 1.2rem/1.25 var(--serif)}
+.spons p{font-size:14px;color:#3e3a33;line-height:1.45}
+.spons .go{display:inline-flex;align-items:center;margin-top:12px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
+.li{padding:0}
+.li-top{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}
+.li-top img{width:44px;height:44px;border:1px solid #e6e2db}
+.li-top b{display:block;font-size:15px}
+.li-top span{font-size:13px;color:#5a554d}
+.li-text{padding:0 16px 12px;font-size:15px;line-height:1.45}
+.li-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#f4f2ee}
+.li-foot b{display:block;font-size:15px;line-height:1.3}
+.li-foot span{font-size:13px;color:#5a554d}
+.li-foot i{flex:none;font-style:normal;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border:1.5px solid var(--blue);border-radius:999px;color:var(--blue);font-size:14px;font-weight:600}
+
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.story{border-top:1.5px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.story h3{font:500 1.45rem/1.2 var(--serif)}
+.story p{font-size:1rem;line-height:1.45;color:var(--ink-2)}
+.big{font:500 clamp(1.5rem,2.4vw,1.9rem)/1.15 var(--serif);color:var(--ink)}
+.buyers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.buyers div{background:var(--table);border:1px solid var(--rule);padding:9px;font-size:14px;line-height:1.35}
+.buyers b{display:block;font:700 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.hub{display:flex;align-items:center;margin-top:-1px;color:var(--crop)}
+.hub svg{flex:1;height:22px;min-width:40px}
+.hubname{text-align:center;font:700 14px/1.3 var(--mono);margin-top:4px}
+.funnel{display:flex;flex-direction:column;gap:8px}
+.funnel div{font-size:15px;line-height:1.3;color:var(--ink)}
+.funnel i{display:block;height:12px;margin-bottom:3px;background:var(--board)}
+.funnel div:nth-child(4) i{background:var(--blue)}
+
+.final{margin-top:36px;border:1.5px solid var(--ink);background:var(--paper)}
+.final-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:12px 18px;border-bottom:1.5px solid var(--ink);font:700 14px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.final-head span:last-child{color:var(--slug);font-weight:400}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1.5px solid var(--ink)}
+.nums div{padding:16px 18px;border-right:1px solid var(--rule)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:500 clamp(1.7rem,2.8vw,2.3rem)/1 var(--serif);color:var(--blue);margin-bottom:8px;letter-spacing:-.01em}
+.nums span{font-size:15px;line-height:1.35;color:var(--ink-2);display:block}
+.wrapup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plan{padding:18px 18px 8px;border-right:1.5px solid var(--ink)}
+.plan h2,.close h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:8px}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);font-size:1.02rem;line-height:1.4}
+.weeks li:last-child{border-bottom:0}
+.weeks .wk{font:700 14px/1.3 var(--mono);letter-spacing:.06em;color:var(--slug)}
+.close{padding:18px}
+.close p{color:var(--ink-2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sources{margin-top:22px;font:400 14px/1.6 var(--mono);color:var(--slug)}
+.sources ol{display:inline;margin:0;padding:0;list-style:none}
+.sources li{display:inline}
+.sources li + li::before{content:" · "}
+.sources a{color:var(--slug)}
+.sources a:hover{color:var(--blue)}
+
+@media (max-width:980px){
+  .hero,.pair,.ads,.stories,.wrapup{grid-template-columns:1fr}
+  .hero{display:flex;flex-direction:column;gap:0}
+  .hero > div,.proofcol{display:contents}
+  .hero h1{order:1}
+  .mount{order:2;margin-top:18px}.cap{order:3}
+  .ticket{order:4}
+  .mreply{order:5;display:flex;margin-top:16px}
+  .lede{order:6;margin-top:24px}
+  .signoff{order:7}
+  .signoff .sign{display:none}
+  .signoff .row{border-bottom:0}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div{border-bottom:1px solid var(--rule)}
+  .nums div:nth-child(2n){border-right:0}
+  .nums div:nth-child(n+3){border-bottom:0}
+  .plan{border-right:0;border-bottom:1.5px solid var(--ink)}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  main{padding:22px 0 36px;gap:32px}
+  .sheet{width:calc(100% - 32px);padding:0 18px 26px}
+  .crop{left:-14px;top:-14px;width:14px;height:14px}
+  .crop::before{height:10px}.crop::after{width:10px}
+  .crop.tr{right:-14px}.crop.bl{bottom:-14px}.crop.br{right:-14px;bottom:-14px}
+  .slug{margin:0 -18px 20px;padding:10px 18px;font-size:13px}
+  .slug .proof{margin-left:0}
+  .hero h1{font-size:2.15rem}
+  .ticket{margin-top:34px}
+  .ticket-head{padding-right:140px}
+  .ticket .stamp{right:-8px;top:-30px}
+  .ticket li a{grid-template-columns:2.6rem minmax(0,1fr);padding:10px 12px}
+  .mount{padding:6px}
+  .shot .vd,.shot .pclip{display:none}
+  .shot .vm{display:block}
+  .ticket li .lg{display:none}
+  .ticket li .sm{display:inline}
+  .sheet-head{grid-template-columns:1fr;gap:14px;margin-bottom:20px}
+  .sheet-head .stamp{order:-1;justify-self:start;margin:4px 0 0 6px;font-size:24px}
+  .signoff .row{grid-template-columns:1fr;gap:2px}
+  .pair{gap:28px}
+  .clip{padding:16px 16px 14px}
+  .price{padding:48px 16px 12px}
+  .path.free{margin:0 -16px;padding:11px 16px}
+  .doors{grid-template-columns:1fr}
+  .door{padding:46px 16px 16px}
+  .door + .door{border-left:0;border-top:1px solid #ece8e2;padding-top:16px}
+  .spons{margin-left:0}
+  .buyers div{padding:8px 7px}
+  .nums div{padding:14px}
+  .weeks li{grid-template-columns:4rem minmax(0,1fr);gap:4px 10px}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: Lapis sells ads "without the usual three rounds of revisions," yet its own path to a demo needs three. The page is a creative proof, marked up in red and returned for sign-off.
+OWN-WORLD: proof sheets mounted on deep navy board; crop marks, slug lines with the Lapis mark, registration targets, rubber stamps with uneven ink, red margin notes, ruled sign-off boxes. Newsreader for text, Courier Prime for the proofroom.
+STORY: one pricing sentence breaks the demo funnel in three places; each round shows the evidence, a Concept fix and the number it moves; the last sheet is APPROVED with ads ready to run, proof of past work and a 30-day plan.
+MOTION: stamp drops at 1.5x with a twist, the sheet jolts two frames, the ink spreads, then red notes draw stroke by stroke. Reduced motion shows the finished proof.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-8%" y="-15%" width="116%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="11" result="n2"/>
+      <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="speck"/>
+      <feComposite in="d" in2="speck" operator="in"/>
+    </filter>
+    <symbol id="reg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 0v20M0 10h20" stroke="currentColor" stroke-width="1"/><circle cx="10" cy="10" r="2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<a class="sr" href="#round-1">Skip to round 1</a>
+
 <main>
-<p class="for">For Varunram and Sai at Lapis</p>
-<header class="hero"><p class="kicker">The <span class="nw">self-improving</span> ads engine for modern growth teams</p><p class="label">Lapis's goal right now</p><h1>Fill the ChatGPT ads founding advertiser program</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Weekly ad teardown</div><div class="vf-stage" style="width:83%">Keyword comment</div><div class="vf-stage" style="width:67%">DM plus email</div><div class="vf-stage" style="width:50%">Booked demo</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. LinkedIn carousel</span><p class="hook">Teardown: a DTC ad rebuilt for ChatGPT placement</p><span class="accent small">Comment CHATGPT</span></article><article class="card"><span class="muted">2. Reel</span><p class="hook">Agency retainer: $9,890 a month. Lapis Basic: $99.</p><span class="accent small">Comment AGENCY</span></article><article class="card"><span class="muted">3. Demo clip</span><p class="hook">One prompt, ads for six platforms, under 3 minutes</p><span class="accent small">Reply DEMO</span></article></div></section>
-<section class="sec sec-positioning"><p class="label">Where Lapis wins</p><table class="pos"><thead><tr><th></th><th scope="col">Lapis</th><th scope="col">vs Advertising agency, AdCreative.ai</th></tr></thead><tbody><tr><th scope="row">Platforms</th><td class="win">6, with ChatGPT</td><td>AdCreative.ai: 4</td></tr><tr><th scope="row">Capacity</th><td class="win">Scales with compute</td><td>Scales with headcount</td></tr><tr><th scope="row">Measurement</th><td class="win">Counted once</td><td>Monthly decks</td></tr></tbody></table></section>
-<section class="sec sec-sequence"><p class="label">A <span class="nw">three-touch</span> outreach sequence</p><ol class="timeline"><li><span class="accent small"><b>Day 0</b> · DM</span><p>Your teardown guide. Want one built for your brand?</p></li><li><span class="accent small"><b>Day 2</b> · Email</span><p>Founding advertisers get a permanent 20% discount and account manager.</p></li><li><span class="accent small"><b>Day 5</b> · LinkedIn</span><p>Used by Samsung and Domino&#39;s. Open to a demo this week?</p></li></ol></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!-- ═════════ SHEET 1 ═════════ -->
+<article class="sheet" data-sheet data-hero>
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="slug">
+    <span class="who">
+      <span class="logo"><img src="assets/logo.webp" alt="" width="20" height="20">LAPIS</span>
+      <span class="sep">/</span><span>trylapis.com</span>
+      <span class="sep">/</span><span>for: Varunram, Sai</span>
+      <span class="sep">/</span><span>from: Bhagyashree Nandoskar</span>
+    </span>
+    <span class="proof"><span>Proof 1 of 4</span><svg class="reg" aria-hidden="true"><use href="#reg"/></svg></span>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 class="fade">Your ads skip three rounds of revisions. Your path to a demo <em>still needs three.</em></h1>
+      <p class="lede fade">A lender on <a href="https://www.trylapis.com/customers" rel="noopener">your customers page</a> says Lapis gave them usable ads "without the usual three rounds of revisions." I proofed trylapis.com and found one pricing sentence sending buyers three ways.</p>
+
+      <div class="ticket fade">
+        <div class="ticket-head">Job ticket · /demo</div>
+        <ol>
+          <li><a href="#round-1"><span class="r">RD 1</span><span><span class="lg">Homepage says "$99 per month." The cards say custom.</span><span class="sm">Homepage: $99. Cards: custom.</span></span></a></li>
+          <li><a href="#round-2"><span class="r">RD 2</span><span><span class="lg">The FAQ still offers a free plan and a 14-day trial.</span><span class="sm">FAQ: free plan, 14-day trial.</span></span></a></li>
+          <li><a href="#round-3"><span class="r">RD 3</span><span><span class="lg">"Create your first ad" opens a sales form.</span><span class="sm">First-ad button: a sales form.</span></span></a></li>
+        </ol>
+        <div class="stamp" data-stamp>Revise<small>3 rounds</small></div>
+      </div>
+      <a class="btn btn-blue mreply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Lapis%20demo%20funnel%20proof">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+    </div>
+
+    <div class="proofcol">
+      <figure class="mount shot">
+        <svg class="vd" viewBox="0 0 640 300" role="img" aria-label="The trylapis.com homepage headline. Below it, the homepage line 'Self-serve plans start at $99 per month for Basic' is circled in red, with a red arrow to a pricing card on the same page that says Custom pricing and Book a Demo">
+          <rect width="640" height="300" fill="#141110"/>
+          <clipPath id="strip"><rect width="640" height="102"/></clipPath>
+          <image href="assets/site.webp" x="-145.5" y="-324.4" width="930.9" height="581.8" clip-path="url(#strip)"/>
+          <g transform="rotate(-.8 202 163)">
+            <rect x="16" y="116" width="372" height="94" fill="#f2f1ee"/>
+            <text class="t-mono" x="30" y="138" font-size="12">HOMEPAGE COPY</text>
+            <text class="t-serif" x="32" y="164" font-size="22" textLength="268" lengthAdjust="spacingAndGlyphs">“Self-serve plans start at</text>
+            <text class="t-serif" x="32" y="194" font-size="22" textLength="136" lengthAdjust="spacingAndGlyphs">$99 per month</text>
+            <text class="t-serif" x="178" y="194" font-size="22" textLength="104" lengthAdjust="spacingAndGlyphs">for Basic…”</text>
+            <path class="ink-red draw" pathLength="1" d="M26 198 C14 180 52 168 104 168 C156 168 184 178 182 190 C180 204 140 210 100 209 C52 208 16 200 22 184 C26 176 50 170 74 169"/>
+          </g>
+          <g transform="rotate(.8 514 216)">
+            <rect x="404" y="150" width="220" height="132" rx="10" fill="#fff"/>
+            <text class="t-mono" x="420" y="174" font-size="12">PRICING CARD</text>
+            <text class="t-ui" x="420" y="204" font-size="18" textLength="128" lengthAdjust="spacingAndGlyphs">Custom pricing</text>
+            <rect x="420" y="220" width="150" height="42" rx="6" fill="#1c1b17"/>
+            <text class="t-btn" x="495" y="247" font-size="17" text-anchor="middle" textLength="108" lengthAdjust="spacingAndGlyphs">Book a Demo</text>
+          </g>
+          <path class="ink-red draw" pathLength="1" d="M150 212 C170 262 300 272 410 243"/>
+          <path class="ink-red draw" pathLength="1" d="M394 232 L412 242 L397 255"/>
+        </svg>
+        <svg class="vm" viewBox="0 0 400 206" role="img" aria-label="The homepage line 'Self-serve plans start at $99 per month for Basic' circled in red, with a red arrow to a pricing card on the same page that says Custom pricing and Book a Demo">
+          <rect width="400" height="206" fill="#141110"/>
+          <g transform="rotate(-.8 190 57)">
+            <rect x="4" y="10" width="372" height="94" fill="#f2f1ee"/>
+            <text class="t-serif" x="20" y="58" font-size="22" textLength="268" lengthAdjust="spacingAndGlyphs">“Self-serve plans start at</text>
+            <text class="t-serif" x="20" y="88" font-size="22" textLength="136" lengthAdjust="spacingAndGlyphs">$99 per month</text>
+            <text class="t-serif" x="166" y="88" font-size="22" textLength="104" lengthAdjust="spacingAndGlyphs">for Basic…”</text>
+            <path class="ink-red draw" pathLength="1" d="M14 92 C2 74 40 62 92 62 C144 62 172 72 170 84 C168 98 128 104 88 103 C40 102 4 94 10 78 C14 70 38 64 62 63"/>
+          </g>
+          <g transform="rotate(.8 296 157)">
+            <rect x="200" y="112" width="192" height="90" rx="8" fill="#fff"/>
+            <text class="t-ui" x="214" y="136" font-size="16" textLength="112" lengthAdjust="spacingAndGlyphs">Custom pricing</text>
+            <rect x="214" y="148" width="124" height="38" rx="6" fill="#1c1b17"/>
+            <text class="t-btn" x="276" y="173" font-size="15" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs">Book a Demo</text>
+          </g>
+          <path class="ink-red draw" pathLength="1" d="M118 104 C122 160 160 170 206 168"/>
+          <path class="ink-red draw" pathLength="1" d="M193 158 L209 167 L194 178"/>
+          <rect x="2" y="174" width="186" height="30" rx="4" fill="#f2f1ee"/>
+          <text class="t-red" x="12" y="195" font-size="19" textLength="166" lengthAdjust="spacingAndGlyphs">$99, or custom?</text>
+        </svg>
+        <figcaption class="pclip">
+          <p class="note"><b>Pricing:</b> every card says custom, with "Book a Demo." The copy on the same page says "Self-serve plans start at $99 per month." <b>Which is true?</b></p>
+        </figcaption>
+      </figure>
+      <p class="cap">Proof 1 of 4 · <a href="https://www.trylapis.com/" rel="noopener">trylapis.com</a> homepage: screenshot and quoted copy, December 2026</p>
+
+      <div class="signoff fade">
+        <div class="row"><span>Marked up by</span><b>Bhagyashree Nandoskar, growth and product marketer, San Francisco</b></div>
+        <div class="sign">
+          <span class="signline"><i></i>Approved for Lapis</span>
+          <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Lapis%20demo%20funnel%20proof">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            Reply by email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ═════════ ROUND 1 ═════════ -->
+<article class="sheet" id="round-1" data-sheet>
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="slug">
+    <span class="who"><span class="logo"><img src="assets/logo.webp" alt="" width="20" height="20" loading="lazy">LAPIS</span><span class="sep">/</span><span>trylapis.com</span><span class="sep">/</span><span>pricing copy</span></span>
+    <span class="proof"><span>Proof 2 of 4 · Round 1 of 3</span><svg class="reg" aria-hidden="true"><use href="#reg"/></svg></span>
+  </header>
+  <div class="sheet-head">
+    <div>
+      <h2 class="fade">Your homepage says "$99 per month," but your pricing cards say custom.</h2>
+      <p class="fade">A buyer who reads both can't tell whether they can just buy.</p>
+      <p class="move fade"><span>The number it moves</span><b>Pricing-to-demo click rate</b></p>
+    </div>
+    <div class="stamp" data-stamp>Revise<small>Round 1</small></div>
+  </div>
+
+  <div class="pair">
+    <div class="col">
+      <h3 class="fade">What buyers see today</h3>
+      <div class="clip fade">
+        <p class="src"><span class="ltag">Live site</span>trylapis.com · homepage copy</p>
+        <q>Self-serve plans start at <span class="mark">$99 per month<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink-red draw" pathLength="1" d="M16 40 C8 16 70 4 120 6 C170 8 198 20 192 36 C186 52 140 58 96 56 C50 54 6 48 10 30 C14 18 40 10 66 9"/></svg></span> for Basic and $599 per month for Pro.</q>
+        <p class="src">Same page · pricing cards</p>
+        <div class="row">
+          <span class="chip plain">Custom pricing</span>
+          <span class="mark"><span class="chip">Book a Demo</span><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink-red draw" pathLength="1" d="M16 40 C8 16 70 4 120 6 C170 8 198 20 192 36 C186 52 140 58 96 56 C50 54 6 48 10 30 C14 18 40 10 66 9"/></svg></span>
+        </div>
+      </div>
+      <p class="note">Fix: cut the $99 sentence to match <a href="https://trylapis.com/pricing" rel="noopener">/pricing</a>, where all three plans are custom. Send "just trying" to the free generator.</p>
+    </div>
+
+    <div class="col">
+      <h3 class="fade">The fix <span>· one path per buyer</span></h3>
+      <div data-concept class="price fade">
+        <span class="ctag">Concept</span>
+        <h4>Choose how you want to start</h4>
+        <div class="path free">
+          <div><b>Try Lapis first</b><small>Free AI Ad Generator, no sign-up or card needed</small></div>
+          <span class="go light">Make a free ad</span>
+        </div>
+        <p class="groupline">Custom pricing · ad spend billed separately</p>
+        <div class="path">
+          <div><b>ChatSense</b><small>ChatGPT and LLM ad campaigns</small></div>
+          <span class="go blue">Book demo</span>
+        </div>
+        <div class="path">
+          <div><b>OmniSense</b><small>Creative and tests on up to 3 channels</small></div>
+          <span class="go">Book demo</span>
+        </div>
+        <div class="path">
+          <div><b>Enterprise</b><small>Adds SSO, SAML, RBAC and an SLA</small></div>
+          <span class="go">Talk to sales</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ═════════ ROUND 2 ═════════ -->
+<article class="sheet" id="round-2" data-sheet>
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="slug">
+    <span class="who"><span class="logo"><img src="assets/logo.webp" alt="" width="20" height="20" loading="lazy">LAPIS</span><span class="sep">/</span><span>llms.trylapis.com</span><span class="sep">/</span><span>FAQ</span></span>
+    <span class="proof"><span>Proof 3 of 4 · Round 2 of 3</span><svg class="reg" aria-hidden="true"><use href="#reg"/></svg></span>
+  </header>
+  <div class="sheet-head">
+    <div>
+      <h2 class="fade">Your FAQ still sells a free plan and a 14-day trial.</h2>
+      <p class="fade">llms.trylapis.com is written for AI assistants, so ChatGPT can repeat it to a buyer, who then reaches your demo form expecting a trial.</p>
+      <p class="move fade"><span>The number it moves</span><b>Demo forms that ask for a free trial (down)</b></p>
+    </div>
+    <div class="stamp" data-stamp style="--rot:-5deg">Revise<small>Round 2</small></div>
+  </div>
+
+  <div class="pair">
+    <div class="col">
+      <h3 class="fade">What buyers see today</h3>
+      <div class="clip fade" style="transform:rotate(.5deg)">
+        <p class="src"><span class="ltag">Live site</span><a href="https://llms.trylapis.com/faq" rel="noopener">llms.trylapis.com/faq</a> · pricing answer</p>
+        <q><span class="strike">Free at $0 (5 credits), Basic at $99/mo (25 credits), Pro at $599/mo</span></q>
+        <q><span class="strike">All paid plans include a 14-day free trial.</span> No credit card is required to start.</q>
+      </div>
+      <p class="note">Fix: match <a href="https://trylapis.com/pricing" rel="noopener">/pricing</a>. Three custom plans, no trial. Point "try it" at the Free AI Ad Generator.</p>
+    </div>
+
+    <div class="col">
+      <h3 class="fade">The fix <span>· what ChatGPT could say</span></h3>
+      <div data-concept class="chat fade">
+        <span class="ctag">Concept</span>
+        <p class="ask" style="margin-top:34px">What does Lapis cost? Is there a free trial?</p>
+        <div class="answer">
+          <span class="bot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span>
+          <div>
+            <p>Lapis has three managed plans, all custom priced: <b>ChatSense</b> for ChatGPT ads, <b>OmniSense</b> for up to 3 channels, and <b>Enterprise</b>. Ad spend is billed separately.</p>
+            <p>There is no free trial. To try it, the Free AI Ad Generator needs no sign-up or card. For a quote, book a demo at trylapis.com/demo.</p>
+            <div class="cites"><span>llms.trylapis.com/faq</span><span>trylapis.com/pricing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ═════════ ROUND 3 ═════════ -->
+<article class="sheet" id="round-3" data-sheet>
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="slug">
+    <span class="who"><span class="logo"><img src="assets/logo.webp" alt="" width="20" height="20" loading="lazy">LAPIS</span><span class="sep">/</span><span>trylapis.com/demo</span><span class="sep">/</span><span>first click</span></span>
+    <span class="proof"><span>Proof 4 of 4 · Round 3 of 3</span><svg class="reg" aria-hidden="true"><use href="#reg"/></svg></span>
+  </header>
+  <div class="sheet-head">
+    <div>
+      <h2 class="fade">"Create your first ad" opens a sales form.</h2>
+      <p class="fade">The page says "Get Started Free," then asks for monthly ad spend before a call. Only India and other designated regions skip it.</p>
+      <p class="move fade"><span>The number it moves</span><b>Demo form completion</b></p>
+    </div>
+    <div class="stamp" data-stamp style="--rot:-10deg">Revise<small>Round 3</small></div>
+  </div>
+
+  <div class="pair">
+    <div class="col">
+      <h3 class="fade">What buyers see today</h3>
+      <div class="clip flow fade">
+        <span class="chip" style="align-self:flex-start">Create your first ad</span>
+        <svg class="arrow" viewBox="0 0 34 34" fill="none" stroke="var(--crop)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3v26M8 20l9 9 9-9"/></svg>
+        <div class="mini">
+          <p class="url"><span class="ltag">Live site</span><a href="https://www.trylapis.com/demo" rel="noopener" style="color:inherit">trylapis.com/demo</a></p>
+          <h4>Get Started <span class="mark tight">Free<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ink-red draw" pathLength="1" d="M16 40 C8 16 70 4 120 6 C170 8 198 20 192 36 C186 52 140 58 96 56 C50 54 6 48 10 30 C14 18 40 10 66 9"/></svg></span> With Lapis AI Ad Generator</h4>
+          <div class="field">Monthly ad spend<i>Less than $1,000 … $50,000+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i></div>
+        </div>
+      </div>
+      <p class="note">Fix: "try" clicks go to /free-ad-generator. /demo stays for buyers ready to talk. <a href="https://www.trylapis.com/demo" rel="noopener">src: /demo</a></p>
+    </div>
+
+    <div class="col">
+      <h3 class="fade">The fix <span>· one door to try, one to talk</span></h3>
+      <div data-concept class="doors fade">
+        <span class="ctag">Concept</span>
+        <div class="door">
+          <span class="btnlbl">Try a free ad</span>
+          <span class="url">→ /free-ad-generator</span>
+          <h4>Make your first ad now, without a sign-up or a card</h4>
+          <span class="submit">Make my free ad</span>
+        </div>
+        <div class="door">
+          <span class="btnlbl">Book a ChatSense demo</span>
+          <span class="url">→ /demo/chatsense</span>
+          <h4>Run ads inside ChatGPT and get a custom quote on a call</h4>
+          <div class="field">Monthly ad spend<i>Less than $1,000 … $50,000+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i></div>
+          <span class="submit">Book my demo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ═════════ FINAL SHEET ═════════ -->
+<article class="sheet" id="approved" data-sheet>
+  <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+  <header class="slug">
+    <span class="who"><span class="logo"><img src="assets/logo.webp" alt="" width="20" height="20" loading="lazy">LAPIS</span><span class="sep">/</span><span>ChatSense</span><span class="sep">/</span><span>ChatGPT + LinkedIn</span></span>
+    <span class="proof"><span>Final · for sign-off</span><svg class="reg" aria-hidden="true"><use href="#reg"/></svg></span>
+  </header>
+  <div class="sheet-head">
+    <div>
+      <h2 class="fade">Approved: two ChatSense ads, ready once the path is clear.</h2>
+      <p class="fade">ChatSense sells ChatGPT ads, so I would run it inside ChatGPT and on LinkedIn. Both land on the new ChatSense demo page.</p>
+    </div>
+    <div class="stamp ok" data-stamp>Approved<small>Ready to run</small></div>
+  </div>
+
+  <div class="ads">
+    <div data-concept class="gpt fade">
+      <span class="ctag">Concept</span>
+      <p class="ask">How should a 10-person SaaS team start advertising in ChatGPT?</p>
+      <div class="spons">
+        <div class="who"><img src="assets/logo.webp" alt="" width="22" height="22" loading="lazy">Sponsored · Lapis</div>
+        <h4>You're reading an ad inside ChatGPT. Your buyers could be reading yours.</h4>
+        <p>ChatSense runs your ChatGPT ad campaigns. Wayfinder ties each one to confirmed sales and qualified leads.</p>
+        <span class="go">Book a ChatSense demo</span>
+      </div>
+    </div>
+    <div data-concept class="li fade">
+      <span class="ctag">Concept</span>
+      <div class="li-top"><img src="assets/logo.webp" alt="" width="44" height="44" loading="lazy"><div><b>Lapis</b><span>Promoted</span></div></div>
+      <p class="li-text">When a buyer asks ChatGPT for a tool like yours, is your ad in the answer? ChatSense plans are custom priced, with hands-on onboarding and Slack.</p>
+      <div class="li-foot"><div><b>ChatSense: ChatGPT ads, measured to the sale</b><span>trylapis.com</span></div><i>Request demo</i></div>
+    </div>
+  </div>
+
+  <h2 class="fade">I have done this before</h2>
+  <div class="stories">
+    <section class="story fade">
+      <h3>One product, three business buyers</h3>
+      <p>As founder of Nibble &amp; Nurture LLC, I wrote one pitch per buyer of My Curated Haven and worked the deals with the team.</p>
+      <div aria-hidden="true">
+        <div class="buyers">
+          <div><b>Employers</b>A benefit for parents</div>
+          <div><b>Brands</b>Reach to mothers</div>
+          <div><b>Healthcare</b>A helpful answer</div>
+        </div>
+        <div class="hub"><svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0 1v10h100V1M50 11v10" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+        <p class="hubname">My Curated Haven</p>
+      </div>
+      <p class="big">~$75K brand partnerships in 6 months</p>
+    </section>
+    <section class="story fade">
+      <h3>A clear ask, every step measured</h3>
+      <p>One comment keyword per post, a guide sent by DM, a follow ask, and a count at every step. Your demo path needs the same.</p>
+      <div class="funnel">
+        <div><i style="width:100%"></i>9,453 parents asked for a guide in 30 days</div>
+        <div><i style="width:51.3%"></i>4,847 said yes</div>
+        <div><i style="width:34.9%"></i>3,296 received it</div>
+        <div><i style="width:12.6%"></i>1,187 became new followers</div>
+      </div>
+      <p>46 of 50 sampled new followers still following after 21 days.</p>
+    </section>
+  </div>
+
+  <div class="final fade">
+    <div class="final-head"><span>Sign-off · Bhagyashree Nandoskar</span><span>approved numbers</span></div>
+    <div class="nums">
+      <div><b>1.41M</b> <span>views and 36,722 shares on one reel</span></div>
+      <div><b>2.39M</b> <span>accounts reached in 30 days</span></div>
+      <div><b>0 → 50K</b> <span>followers grown</span></div>
+      <div><b>~$75K</b> <span>brand partnerships in 6 months</span></div>
+    </div>
+    <div class="wrapup">
+      <div class="plan">
+        <h2>My first 30 days</h2>
+        <ol class="weeks">
+          <li><span class="wk">WEEK 1</span><span>Fix pricing copy on the homepage, FAQ and llms pages.</span></li>
+          <li><span class="wk">WEEK 2</span><span>Split "Create your first ad" into try and talk.</span></li>
+          <li><span class="wk">WEEK 3</span><span>Test the two ChatSense ads on ChatGPT and LinkedIn.</span></li>
+          <li><span class="wk">WEEK 4</span><span>Report demo funnel numbers, page by page.</span></li>
+        </ol>
+      </div>
+      <div class="close">
+        <h2>Sign here, and I start on round 1.</h2>
+        <p>Reply to my email or message me on LinkedIn.</p>
+        <div class="acts">
+          <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Lapis%20demo%20funnel%20proof">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            Reply by email
+          </a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.4 17 13v4"/></svg>
+            Message on LinkedIn
+          </a>
+          <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Resume (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sources">
+    Lapis facts checked December 2026. Concept marks my drafts. Sources:
+    <ol>
+      <li><a href="https://www.trylapis.com/" rel="noopener">trylapis.com</a></li>
+      <li><a href="https://trylapis.com/pricing" rel="noopener">/pricing</a></li>
+      <li><a href="https://www.trylapis.com/demo" rel="noopener">/demo</a></li>
+      <li><a href="https://www.trylapis.com/free-ad-generator" rel="noopener">/free-ad-generator</a></li>
+      <li><a href="https://www.trylapis.com/wayfinder" rel="noopener">/wayfinder</a></li>
+      <li><a href="https://www.trylapis.com/customers" rel="noopener">/customers</a></li>
+      <li><a href="https://llms.trylapis.com/faq" rel="noopener">llms.trylapis.com/faq</a></li>
+      <li><a href="https://www.ycombinator.com/companies/lapis" rel="noopener">Y Combinator</a></li>
+    </ol>
+  </div>
+</article>
 </main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('js');
+
+  document.querySelectorAll('[data-sheet]').forEach(function(sheet){
+    var hero = sheet.hasAttribute('data-hero');
+    var stamp = sheet.querySelector('[data-stamp]');
+    var draws = sheet.querySelectorAll('.draw');
+    var strikes = sheet.querySelectorAll('.strike');
+    var notes = sheet.querySelectorAll('.note');
+    var fades = sheet.querySelectorAll('.fade');
+    var rot = stamp ? parseFloat(getComputedStyle(stamp).getPropertyValue('--rot')) || -8 : 0;
+
+    gsap.set(fades, {autoAlpha:0, y:14});
+    gsap.set(notes, {autoAlpha:0, y:6});
+    gsap.set(draws, {autoAlpha:0, attr:{'stroke-dasharray':'1 2','stroke-dashoffset':1.01}});
+    gsap.set(strikes, {textDecorationColor:'rgba(200,50,30,0)'});
+    if (stamp) gsap.set(stamp, {autoAlpha:0, scale:1.5, rotation:rot + 14, '--ink':'30%'});
+
+    var tl = gsap.timeline({paused:true});
+    tl.to(fades, {autoAlpha:1, y:0, duration:.7, stagger:.07, ease:'power2.out'}, 0);
+    var land = hero ? .55 : .35;
+    if (stamp){
+      tl.to(stamp, {autoAlpha:.9, scale:1, rotation:rot, duration:.3, ease:'power4.in'}, land)
+        .to(sheet, {y:3, x:-1, duration:.034, ease:'none'}, land + .3)
+        .to(sheet, {y:-1, x:1, duration:.034, ease:'none'})
+        .to(sheet, {y:0, x:0, duration:.08, ease:'power1.out'})
+        .to(stamp, {'--ink':'170%', duration:.5, ease:'power2.out'}, land + .3);
+    }
+    var drawAt = stamp ? land + .55 : .4;
+    draws.forEach(function(p, i){
+      tl.set(p, {autoAlpha:1}, drawAt + i * .22)
+        .to(p, {attr:{'stroke-dashoffset':0}, duration:.5, ease:'power1.inOut'}, drawAt + i * .22);
+    });
+    strikes.forEach(function(s, i){
+      tl.to(s, {textDecorationColor:'rgba(200,50,30,1)', duration:.4, ease:'power1.out'}, drawAt + i * .25);
+    });
+    tl.to(notes, {autoAlpha:1, y:0, duration:.45, stagger:.12, ease:'power2.out'}, drawAt + .25);
+    tl.add(function(){ gsap.set(sheet, {clearProps:'transform'}); });
+
+    ScrollTrigger.create({trigger:sheet, start: hero ? 'top bottom' : 'top 72%', once:true, onEnter:function(){ tl.play(); }});
+  });
+})();
+</script>
 </body>
 </html>

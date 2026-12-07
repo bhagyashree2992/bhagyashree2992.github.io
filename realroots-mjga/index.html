@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RealRoots · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#f26130; --orange-ink:#b33d14; --blush:#fff5f2; --table:#fbe6dd; --ink:#110c0b; --ink-2:#5b4a45; --white:#ffffff; --rule:#e6e6e6;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --sans:'Figtree',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --stock:0 1px 0 rgba(17,12,11,.05),0 22px 44px -26px rgba(17,12,11,.42),0 6px 14px -8px rgba(17,12,11,.14);
+  --liner:radial-gradient(circle,rgba(17,12,11,.13) 1.3px,transparent 1.8px) 0 0/10px 10px,var(--orange);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--blush);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* hand-ticked checkbox */
+.box{width:20px;height:20px;flex:none;overflow:visible}
+.box rect{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.box .tick{fill:none;stroke:var(--orange-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* torn perforation along a card's top edge (holes punched in the ground colour) */
+.torn::before{content:"";position:absolute;left:8px;right:8px;top:-3px;height:6px;background:radial-gradient(circle,var(--table) 2.1px,transparent 2.6px) 0 50%/11px 6px repeat-x}
+
+/* ── top line ───────────────────────────────── */
+.top{background:var(--table);font-size:15px;color:var(--ink-2);border-bottom:1px dotted #e2c6ba}
+.top .wrap{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:14px 0 12px}
+.top b{color:var(--ink);font-weight:600}
+
+/* ── screen 1: the invitation ───────────────── */
+.hero{background:var(--table);padding:30px 0 48px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"stage head" "stage reply";gap:0 64px;align-items:start;align-content:start}
+.hero-head{grid-area:head}
+.brand{display:flex;align-items:center;gap:12px;font:600 21px/1 var(--sans);letter-spacing:-.01em;margin-bottom:22px}
+.brand img{width:48px;height:48px}
+h1{font:400 clamp(2.35rem,4.1vw,3.35rem)/1.04 var(--serif);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+h1 em{color:var(--orange-ink)}
+.lede{margin:0 0 22px;color:var(--ink-2);max-width:42ch}
+/* tear-off reply stub */
+.stub{grid-area:reply;position:relative;background:var(--white);border-radius:4px 4px 14px 14px;box-shadow:var(--stock)}
+.stub-in{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:18px 22px}
+.stub-h{margin:0;font:italic 400 1.9rem/1 var(--serif)}
+.stub-h small{display:block;margin-top:6px;font:400 15px/1.3 var(--sans);color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--sans);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn-ink{background:var(--ink);color:var(--blush);box-shadow:0 10px 20px -12px rgba(17,12,11,.7)}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(17,12,11,.75)}
+.hero-reply{display:none}
+
+/* envelope stage */
+.stage-wrap{grid-area:stage;margin:0;align-self:center}
+.stage{position:relative;--envH:170px;--tuck:44px;padding:18px 0 calc(var(--envH) - var(--tuck))}
+.stage.sealed{overflow:clip}
+.invite{position:relative;z-index:2;margin-inline:12%;background:var(--blush);border-radius:18px;box-shadow:var(--stock);padding-bottom:calc(var(--tuck) + 16px);rotate:-1.2deg}
+.invite-top{position:relative;background:var(--orange);border-radius:18px 18px 0 0;padding:28px 28px 26px}
+.invite-top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:6px;background:radial-gradient(circle,var(--blush) 1.6px,transparent 2.1px) 4px 50%/10px 6px repeat-x}
+.invite-h{margin:0;font:400 clamp(2.1rem,3.3vw,2.7rem)/1 var(--serif);color:var(--white)}
+.rows{margin:0;padding:8px 28px 0}
+.row{display:grid;grid-template-columns:4.3rem minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px dotted #d9c3ba}
+.row:last-child{border-bottom:0}
+.row dt{font:700 13px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.row dd{margin:0;font-weight:600;line-height:1.4}
+.blank{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:8px;font-weight:400;font-size:15px;color:var(--ink-2)}
+.slot{border-bottom:1.5px dashed #c9ada2;padding:0 2px 3px}
+.qtag{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 22px;background:var(--orange);color:var(--ink);font:600 15px/1.15 var(--sans);text-decoration:none;white-space:nowrap;border-radius:4px 10px 10px 4px;box-shadow:0 9px 16px -9px rgba(17,12,11,.6);rotate:2.5deg;transition:rotate .3s var(--ease)}
+.qtag:hover{rotate:0deg}
+.qtag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--blush);box-shadow:inset 0 0 0 1.5px rgba(17,12,11,.4)}
+.qtag .box{width:16px;height:16px}
+.row:nth-child(3) .qtag{rotate:-2deg}
+.row:nth-child(3) .qtag:hover{rotate:0deg}
+.env-back,.pocket{position:absolute;left:0;right:0;bottom:0;height:var(--envH)}
+.env-back{z-index:1;background:var(--white);border-radius:12px;box-shadow:var(--stock)}
+.env-back::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:58%;border-radius:6px;background:var(--liner)}
+.pocket{z-index:3;width:100%;border-radius:0 0 12px 12px;overflow:hidden}
+.flap{position:absolute;left:0;right:0;top:calc(100% - var(--envH));height:calc(var(--envH) * .82);z-index:0;transform-origin:50% 0;transform:perspective(900px) rotateX(180deg);transform-style:preserve-3d;pointer-events:none}
+.motion .flap{transform:none;z-index:4}
+.flap span{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flap-out{background:linear-gradient(#ffffff,#f1ebe9);clip-path:polygon(0 0,100% 0,50% 100%)}
+.flap-in{transform:rotateX(180deg);background:#fff;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.flap-in::before{content:"";position:absolute;inset:0;background:var(--liner);clip-path:polygon(50% 9%,95% 100%,5% 100%)}
+.stage-cap{margin:16px 12% 0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+
+/* ── problem screens ────────────────────────── */
+section{padding:52px 0}
+.q-white{background:var(--white)}
+.q-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.q-head{margin-bottom:26px}
+h2{margin:0 0 12px;font-weight:400}
+h2 .q{display:block;font:italic 400 clamp(2.3rem,3.9vw,3.1rem)/1 var(--serif);letter-spacing:-.01em;margin-bottom:10px}
+h2 .a{display:block;font:700 clamp(1.3rem,2.1vw,1.65rem)/1.2 var(--sans);letter-spacing:-.015em;text-wrap:balance}
+.q-head p{margin:0;color:var(--ink-2);max-width:56ch}
+h3{margin:0 0 12px;font:700 15px/1.3 var(--sans);color:var(--ink-2)}
+.frame{margin:0;background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.frame + .frame{margin-top:14px}
+.frame-bar{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding-bottom:11px;border-bottom:1px solid var(--rule);font:600 14px/1.2 var(--sans);color:var(--ink-2)}
+.frame-bar .ico{width:17px;height:17px}
+.frame blockquote{margin:0;font:500 1.12rem/1.45 var(--sans)}
+.frame p{margin:0}
+.src{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--ink-2);text-decoration:underline;text-decoration-color:#d6c4bd;text-underline-offset:3px}
+.src:hover{color:var(--ink)}
+.src .ico{width:15px;height:15px}
+.srcs{display:flex;flex-wrap:wrap;gap:0 18px}
+.rv-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rv-head img{width:40px;height:40px;border-radius:10px}
+.rv-head b{display:block;font-size:15px}
+.stars{display:flex;gap:2px;margin-top:3px}
+.stars svg{width:16px;height:16px}
+.frame .rv-title{font-weight:700;margin-bottom:4px}
+.terms{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.terms li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;line-height:1.4}
+.terms .ico{width:18px;height:18px;margin-top:2px;color:var(--orange-ink)}
+.shot{padding:0;overflow:hidden}
+.shot-img{position:relative}
+.shot-img img{width:100%;height:auto}
+.ring{position:absolute;transform:translate(-50%,-50%);border:2.5px solid var(--orange);border-radius:50%}
+.crops{display:none;grid-template-columns:171fr 116fr;gap:8px;padding:14px 14px 12px}
+.crop{position:relative;background:#fff url(assets/site.webp) no-repeat;border-radius:8px;box-shadow:inset 0 0 0 1px var(--rule)}
+.crop .ring{border-radius:999px;top:50%;height:72%}
+.crop-nav{aspect-ratio:171/56;background-size:748.538% auto;background-position:60.595% 3.763%}
+.crop-stats{aspect-ratio:116/56;background-size:1103.448% auto;background-position:48.282% 75.269%}
+.shot figcaption{padding:12px 18px 14px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}
+
+.fix{position:relative}
+.moves{display:flex;align-items:flex-start;gap:10px;margin:22px 0 0;font-size:16px;color:var(--ink-2)}
+.moves .ico{color:var(--orange-ink);margin-top:2px}
+.moves b{color:var(--ink)}
+
+/* concepts: shared invitation styling */
+[data-concept]{position:relative}
+.pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--blush);font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.inv{background:var(--blush);border-radius:16px;box-shadow:var(--stock)}
+.inv-h{margin:0 0 8px;font:400 1.9rem/1.05 var(--serif)}
+.drows{margin:0;padding:0}
+.drows div{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dotted #d9c3ba}
+.drows dt{font:700 13px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.drows dd{margin:0;font-weight:500;line-height:1.4}
+.ph{color:var(--ink-2)}
+.mock-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--orange);color:var(--ink);font:700 15px/1 var(--sans)}
+.mock-btn.alt{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* flip tag: question on the front, Concept detail on the back */
+.flip{position:absolute;top:-20px;right:-16px;z-index:6;rotate:4deg}
+.flip-in{display:grid;transform:perspective(700px) rotateY(180deg);transform-style:preserve-3d}
+.motion .flip-in{transform:none}
+.face{grid-area:1/1;position:relative;display:flex;align-items:center;gap:9px;padding:10px 15px 10px 25px;border-radius:5px 12px 12px 5px;font:600 15px/1.2 var(--sans);white-space:nowrap;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--blush);box-shadow:inset 0 0 0 1.5px rgba(17,12,11,.4)}
+.face.front{background:var(--orange);color:var(--ink);box-shadow:0 12px 20px -12px rgba(17,12,11,.6)}
+.face.back{background:var(--white);color:var(--ink);transform:rotateY(180deg);box-shadow:0 0 0 1px var(--rule),0 12px 20px -12px rgba(17,12,11,.6)}
+
+/* concept: confirmation email */
+.mail{background:var(--white);border:1px solid var(--rule);border-radius:16px;box-shadow:0 30px 50px -36px rgba(17,12,11,.5)}
+.mail-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.mail-head img{width:40px;height:40px;border-radius:10px}
+.mail-head b{display:flex;align-items:center;gap:10px;font-size:15px}
+.mail-head div > span{font-size:14px;color:var(--ink-2)}
+.mail-body{padding:20px}
+.mail .inv{padding:20px 22px}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cover div{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4;background:var(--white)}
+.cover b{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.cover .yes{box-shadow:inset 0 0 0 1.5px var(--orange)}
+.cover .bring{box-shadow:inset 0 0 0 1px var(--rule)}
+.cover .box{width:16px;height:16px}
+.mail-foot{margin:0 0 14px;font-size:15px;color:var(--ink-2)}
+
+/* concept: story ad + city check */
+.phones{display:flex;align-items:center;justify-content:center;gap:14px;padding:40px 0 4px}
+.phones > .pill{position:absolute;left:0;top:0}
+.phone{flex:none;width:min(222px,44%);aspect-ratio:9/18;display:flex;border-radius:32px;padding:8px;background:var(--ink);box-shadow:0 30px 50px -28px rgba(17,12,11,.55)}
+.ph-screen{flex:1;position:relative;border-radius:25px;padding:14px 13px 16px;display:flex;flex-direction:column}
+.ad .ph-screen{background:var(--orange);color:var(--ink)}
+.bars{display:flex;gap:4px;margin-bottom:10px}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.55)}
+.bars i:first-child{background:#fff}
+.who{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.2}
+.who img{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.story-q{margin:16px 0 8px;font:400 clamp(1.3rem,2.2vw,1.55rem)/1.1 var(--serif)}
+.story-by{margin:0 0 auto;font-size:13px;font-weight:700}
+.story-card{margin-top:14px;background:var(--blush);border-radius:12px;padding:10px 11px;font-size:14px;line-height:1.3}
+.story-card span{display:block;font:700 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.story-link{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;background:#fff;border-radius:999px;padding:9px 10px;font:700 14px/1 var(--sans)}
+.story-link .ico{width:15px;height:15px}
+.check .ph-screen{background:var(--blush)}
+.ck-h{margin:6px 0 12px;font:400 1.45rem/1.05 var(--serif)}
+.ck-field{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:9px 10px;font-size:13px;color:var(--ink-2)}
+.ck-field .ico{width:16px;height:16px;color:var(--orange-ink)}
+.ck-opt{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;margin-top:9px;background:#fff;border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.3;box-shadow:inset 0 0 0 1px var(--rule)}
+.ck-opt.on{box-shadow:inset 0 0 0 1.5px var(--orange)}
+.ck-opt .box{width:17px;height:17px}
+.ck-opt b{display:block;font-size:14px}
+.ck-email{margin-top:auto;border:1.5px dashed #c9ada2;border-radius:10px;padding:9px 10px;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.arrow{width:26px;height:26px;color:var(--orange-ink)}
+
+/* concept: checkout */
+.co{background:var(--white);border:1px solid var(--rule);border-radius:16px;box-shadow:0 30px 50px -36px rgba(17,12,11,.5)}
+.co-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--rule);font-weight:700}
+.co-head img{width:28px;height:28px}
+.co .inv{margin:20px;padding:20px 22px}
+.co-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.co-two div{border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4;background:#fff}
+.co-two b{display:flex;align-items:center;gap:7px;margin-bottom:4px;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.co-two .ico{width:17px;height:17px;color:var(--orange-ink)}
+.co-promise{box-shadow:inset 0 0 0 1.5px var(--orange)}
+.co-terms{box-shadow:inset 0 0 0 1px var(--rule)}
+.co-ok{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:15px;font-weight:600}
+.co-pay{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ── screen 5: proof ────────────────────────── */
+.proof .q-head{max-width:760px;margin-bottom:24px}
+.proof h2 .q{font-style:normal}
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.proof-side{display:grid;gap:20px}
+.story{background:var(--white);border-radius:18px;padding:26px 28px;box-shadow:0 1px 0 var(--rule),0 24px 44px -36px rgba(17,12,11,.4);display:flex;flex-direction:column}
+.story h3{font:400 1.7rem/1.1 var(--serif);color:var(--ink);margin:0 0 10px}
+.story p{margin:0 0 8px;font-size:16px;color:var(--ink-2)}
+.story p b{color:var(--ink)}
+.story .bridge{margin:6px 0 0;padding-top:14px;border-top:1px dotted #d9c3ba;color:var(--ink);font-weight:500}
+.tally{background:var(--blush);border-radius:14px;padding:16px 20px 12px;margin-bottom:20px}
+.story .tally-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 4px}
+.tally-h em{font:italic 400 1.6rem/1 var(--serif);color:var(--ink)}
+.tally-h span{font-size:14px}
+.tally ol{list-style:none;margin:0;padding:0}
+.tally li{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:5px 0}
+.tally li b{font:400 2rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.tally li span{font-size:15px;line-height:1.3}
+.bar{grid-column:1/-1;height:6px;border-radius:6px;background:#f0dcd4;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);border-radius:6px;background:var(--orange);transform-origin:left}
+
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;background:var(--white);border-radius:18px;box-shadow:0 1px 0 var(--rule),0 24px 44px -36px rgba(17,12,11,.4)}
+.strip div{position:relative;padding:22px 22px 24px}
+.strip div:nth-child(even)::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;background:radial-gradient(circle,#cdbab2 1.3px,transparent 1.8px) 50% 0/4px 8px repeat-y}
+.strip b{display:block;font:400 2.5rem/1.05 var(--serif);margin-bottom:8px}
+.strip b.long{font-size:2.1rem;line-height:1.25}
+.strip span{display:block;font-size:15px;line-height:1.4;color:var(--ink-2)}
+
+/* ── plan + reply ───────────────────────────── */
+.close{background:var(--table);padding:52px 0}
+.close-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start}
+.plan{background:var(--blush);border-radius:18px;padding:28px 30px 16px;box-shadow:var(--stock)}
+.plan h3{font:400 2.2rem/1 var(--serif);color:var(--ink);margin:0 0 6px}
+.plan > p{margin:0 0 12px;color:var(--ink-2);font-size:16px}
+.plan ol{list-style:none;margin:0;padding:0}
+.plan li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px dotted #d9c3ba;line-height:1.45}
+.plan li span{font:700 13px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-ink)}
+.reply{position:relative;background:var(--white);border-radius:4px 4px 18px 18px;box-shadow:var(--stock);padding:30px}
+.reply h2{margin:0 0 10px;font:italic 400 clamp(2.8rem,5vw,3.8rem)/.95 var(--serif)}
+.reply > p{margin:0 0 18px;color:var(--ink-2)}
+.ticks{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.ticks a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--blush);text-decoration:none;font-weight:700;transition:background-color .2s}
+.ticks a:hover{background:#ffe9e1}
+.ticks .box{width:24px;height:24px}
+.ticks .tick{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s var(--ease)}
+.ticks a:hover .tick,.ticks a:focus-visible .tick{stroke-dashoffset:0}
+.ticks small{display:block;font-weight:400;font-size:14.5px;color:var(--ink-2)}
+.resume{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-underline-offset:4px}
+.resume .ico{color:var(--orange-ink)}
+
+footer{background:var(--ink);color:#d9c9c3;padding:36px 0 44px;font-size:14px;line-height:1.5}
+footer .wrap{display:grid;gap:14px}
+footer p{margin:0;max-width:86ch}
+footer p b{color:var(--blush);font-weight:600}
+.sources{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #3a2f2b;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.sources a{color:#d9c9c3;text-decoration:underline;text-decoration-color:#6b5a54;text-underline-offset:3px}
+.sources a:hover{color:var(--blush)}
+
+/* ── responsive ─────────────────────────────── */
+@media (max-width:1020px){
+  .q-grid{grid-template-columns:1fr;gap:40px}
+  .stories{grid-template-columns:1fr}
+  .close-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "stage" "reply";gap:0}
+  .stage-wrap{margin:0 0 24px}
+  .sources{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{width:min(1160px,100% - 32px)}
+  .top{font-size:14px}
+  .hero{padding:22px 0 44px}
+  .brand{font-size:18px;margin-bottom:14px}
+  .brand img{width:36px;height:36px}
+  h1{font-size:1.95rem;margin-bottom:12px}
+  .lede{margin-bottom:12px}
+  .hero-reply{display:inline-flex;min-height:44px;padding:0 18px;font-size:15px;margin-bottom:8px}
+  .shot-img{display:none}
+  .crops{display:grid}
+  .stage{--envH:72px;--tuck:26px;padding-top:6px}
+  .invite{margin-inline:3%;border-radius:14px;padding-bottom:calc(var(--tuck) + 6px)}
+  .invite-top{border-radius:14px 14px 0 0;padding:12px 16px 11px}
+  .invite-h{font-size:1.45rem}
+  .rows{padding:0 16px}
+  .row{grid-template-columns:3.7rem minmax(0,1fr);gap:8px;padding:6px 0}
+  .row dt{line-height:1.6}
+  .row dd{line-height:1.3}
+  .blank{margin-top:4px;gap:4px 6px}
+  .qtag{font-size:14px;padding:5px 11px 5px 20px}
+  .stage-cap{margin:10px 3% 0}
+  section{padding:44px 0}
+  .flip{right:6px;top:-24px}
+  .face{font-size:14px;white-space:normal;max-width:220px}
+  .mail-head,.co-head{padding-top:34px}
+  .phones{flex-direction:column;gap:8px;padding-top:56px}
+  .phone{width:min(260px,82%);aspect-ratio:auto;border-radius:30px;padding:7px}
+  .ph-screen{border-radius:24px}
+  .story-by{margin-bottom:0}
+  .ck-email{margin-top:12px}
+  .arrow{rotate:90deg}
+  .mail-body{padding:14px}
+  .mail .inv{padding:18px 16px}
+  .cover,.co-two{grid-template-columns:1fr}
+  .co .inv{margin:14px;padding:18px 16px}
+  .drows div{grid-template-columns:1fr;gap:0}
+  .story{padding:22px 18px}
+  .strip b{font-size:2.1rem}
+  .strip div{padding:18px 16px 20px}
+  .close{padding:44px 0}
+  .plan,.reply{padding:24px 20px}
+  .plan li{grid-template-columns:1fr;gap:2px}
+  .stub-in{padding:16px 18px}
+}
+@media (min-width:641px){
+  .strip b.long{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: RealRoots sells an invitation, so the page is one: their card, the three questions guests ask before they RSVP, a rewritten detail for each, and a reply card. Refuses hero + three feature cards + testimonial strip.
+OWN-WORLD: blush card stock with an orange top, a white envelope with an orange liner, perforated tear-off reply cards, hand-ticked checkboxes, What / Who / When / Where rows. Newsreader over Figtree.
+MOTION: the envelope flap opens once (GSAP + ScrollTrigger) and the card slides out; each question tag flips to its Concept detail and ticks; the RSVP tally counts up. Reduced motion and no-JS show every card open and ticked.
+-->
+<a class="skip" href="#food">Skip to the three questions</a>
+
+<div class="top">
+  <div class="wrap">
+    <span>For <b>Dorothy and Tara</b> at RealRoots</span>
+    <span>From <b>Bhagyashree Nandoskar</b> · Growth and product marketer · San Francisco</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-head">
+      <div class="brand"><img src="assets/logo.svg" width="48" height="48" alt="RealRoots logo">RealRoots</div>
+      <h1>I'd fill more $25 Meet &amp; Greets by answering <em>the three questions</em> your invitation leaves open.</h1>
+      <p class="lede">“Make new friends. Guaranteed.” is a strong card. Guests still wait to RSVP until they know the details.</p>
+      <a class="btn btn-ink hero-reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=RealRoots%3A%20the%20three%20invitation%20questions">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply to Bhagyashree
+      </a>
+    </div>
+
+    <figure class="stage-wrap">
+      <div class="stage">
+        <div class="env-back" aria-hidden="true"></div>
+        <div class="flap" aria-hidden="true"><span class="flap-out"></span><span class="flap-in"></span></div>
+        <div class="invite">
+          <div class="invite-top"><p class="invite-h">Make new friends. Guaranteed.</p></div>
+          <dl class="rows">
+            <div class="row"><dt>What</dt><dd>Meet &amp; Greet, $25
+              <span class="blank">Refunds: <span class="slot"><a class="qtag" href="#cancel"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>Can I cancel?</a></span></span></dd></div>
+            <div class="row"><dt>Who</dt><dd>6-10 women and a guide</dd></div>
+            <div class="row"><dt>When</dt><dd>Then the series, weekly, with something covered each week
+              <span class="blank">Covered: <span class="slot"><a class="qtag" href="#food"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>Is food included?</a></span></span></dd></div>
+            <div class="row"><dt>Where</dt><dd>150+ cities
+              <span class="blank">Mine: <span class="slot"><a class="qtag" href="#city"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>Is my city on the list?</a></span></span></dd></div>
+          </dl>
+        </div>
+        <svg class="pocket" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L300 44 L600 0 V170 H0Z" fill="#fff"/>
+          <path d="M0 170 L300 78 L600 170" fill="none" stroke="#ece3df" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <path d="M0 0 L300 44 L600 0" fill="none" stroke="rgba(17,12,11,.10)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <figcaption class="stage-cap">Your card, from your homepage and series page. Group size from a third-party review. The blanks are mine.</figcaption>
+    </figure>
+
+    <div class="stub torn">
+      <div class="stub-in">
+        <p class="stub-h">Kindly reply<small>bhagyashreebhagat21.bb@gmail.com</small></p>
+        <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=RealRoots%3A%20the%20three%20invitation%20questions">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          Reply to Bhagyashree
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Screen 2 -->
+<section class="q-white" id="food">
+  <div class="wrap q-grid">
+    <div class="today">
+      <header class="q-head rise">
+        <h2><span class="q">“Is food included?”</span><span class="a">Say what $289 covers before she has to ask.</span></h2>
+        <p>Your homepage promises “something covered by RealRoots each week.” One guest read that as lunch.</p>
+        <a class="src" href="https://therealroots.com" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: therealroots.com</a>
+      </header>
+      <div class="rise">
+        <h3>What guests see today</h3>
+        <figure class="frame">
+          <div class="rv-head">
+            <img src="assets/app-icon.webp" width="40" height="40" alt="" loading="lazy">
+            <div><b>App Store review</b>
+              <span class="stars" role="img" aria-label="1 star out of 5">
+                <svg viewBox="0 0 24 24"><path fill="#b33d14" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#e6e6e6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#e6e6e6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#e6e6e6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#e6e6e6" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg>
+              </span>
+            </div>
+          </div>
+          <p class="rv-title">“Don't Waste Your Time and Money”</p>
+          <p>The reviewer expected meals, then learned the day before the first event that “the lunches aren't included at all.”</p>
+          <a class="src" href="https://apps.apple.com/us/app/realroots-make-new-friends/id6738930023" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: App Store listing, reviews</a>
+        </figure>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="mail" data-concept>
+        <div class="flip" aria-hidden="true"><div class="flip-in">
+          <span class="face front"><svg class="box" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>Is food included?</span>
+          <span class="face back"><svg class="box" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg>Covered / You bring, on every ticket</span>
+        </div></div>
+        <div class="mail-head">
+          <img src="assets/app-icon.webp" width="40" height="40" alt="" loading="lazy">
+          <div><b>RealRoots <span class="pill">Concept</span></b><span>You're in. Here are your Meet &amp; Greet details.</span></div>
+        </div>
+        <div class="mail-body">
+          <div class="inv">
+            <p class="inv-h">See you at your Meet &amp; Greet</p>
+            <dl class="drows">
+              <div><dt>When</dt><dd class="ph">[Day, date, time]</dd></div>
+              <div><dt>Where</dt><dd class="ph">[Venue name, address]</dd></div>
+            </dl>
+            <div class="cover">
+              <div class="yes"><b><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg>Covered</b><span class="ph">[What RealRoots pays for at this event]</span></div>
+              <div class="bring"><b><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>You bring</b><span class="ph">[Anything you order for yourself]</span></div>
+            </div>
+            <p class="mail-foot">Every week of your $289 series gets the same two lines.</p>
+            <span class="mock-btn">See what each week covers</span>
+          </div>
+        </div>
+      </div>
+      <p class="moves"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Should move: <b>Meet &amp; Greet to $289 series conversion</b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 3 -->
+<section id="city">
+  <div class="wrap q-grid">
+    <div class="today">
+      <header class="q-head rise">
+        <h2><span class="q">“Is my city on the list?”</span><span class="a">Let her check before you ask for her email.</span></h2>
+      </header>
+      <div class="rise">
+        <h3>What guests see today</h3>
+        <figure class="frame shot">
+          <div class="shot-img">
+            <img src="assets/site.webp" width="1280" height="800" alt="The RealRoots homepage: the headline Make new friends. Guaranteed., a Request a new city link in the menu, and the line 150+ cities." loading="lazy">
+            <span class="ring" style="left:59.1%;top:7%;width:15%;height:8.5%" aria-hidden="true"></span>
+            <span class="ring" style="left:48.4%;top:73.5%;width:10.5%;height:7.5%" aria-hidden="true"></span>
+          </div>
+          <div class="crops">
+            <div class="crop crop-nav" role="img" aria-label="Zoomed in: the Request a new city link in the RealRoots homepage menu."><span class="ring" style="left:50%;width:95%" aria-hidden="true"></span></div>
+            <div class="crop crop-stats" role="img" aria-label="Zoomed in: the line 150+ cities on the RealRoots homepage."><span class="ring" style="left:50%;width:92%" aria-hidden="true"></span></div>
+          </div>
+          <figcaption>Your homepage says 150+ cities, but the “Request a new city” page lists no cities. The App Store says only “most major and mid-sized cities across the US, Canada, and the UK.”
+            <span class="srcs">
+              <a class="src" href="https://therealroots.com/request-city" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: /request-city</a>
+              <a class="src" href="https://apps.apple.com/us/app/realroots-make-new-friends/id6738930023" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: App Store listing</a>
+              <a class="src" href="https://therealroots.com" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Screenshot: therealroots.com</a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="phones" data-concept>
+        <span class="pill">Concept</span>
+        <div class="flip" aria-hidden="true"><div class="flip-in">
+          <span class="face front"><svg class="box" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>Is my city on the list?</span>
+          <span class="face back"><svg class="box" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg>Live or Waitlist, before the email</span>
+        </div></div>
+        <div class="phone ad">
+          <div class="ph-screen">
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="who"><img src="assets/app-icon.webp" width="26" height="26" alt="" loading="lazy"><span><b>realrootsgals</b><br>Sponsored</span></div>
+            <p class="story-q">“Making friends in a new city as a young adult is so hard!”</p>
+            <p class="story-by">RealRoots member, 22</p>
+            <div class="story-card"><span>Where</span><b>150+ cities. Is yours live?</b></div>
+            <span class="story-link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Check my city</span>
+          </div>
+        </div>
+        <svg class="arrow ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <div class="phone check">
+          <div class="ph-screen">
+            <p class="ck-h">Is your city live?</p>
+            <div class="ck-field"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>[Your city]</div>
+            <div class="ck-opt on"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg><div><b>Live</b>Groups meet here. Take the survey.</div></div>
+            <div class="ck-opt"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/></svg><div><b>Waitlist</b>Not open yet. Ask us to open it.</div></div>
+            <div class="ck-email">Email field comes after the city check.</div>
+          </div>
+        </div>
+      </div>
+      <p class="moves"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Should move: <b>survey starts per ad click</b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 4 -->
+<section class="q-white" id="cancel">
+  <div class="wrap q-grid">
+    <div class="today">
+      <header class="q-head rise">
+        <h2><span class="q">“Can I cancel?”</span><span class="a">Show the guarantee where she reads the terms.</span></h2>
+      </header>
+      <div class="rise">
+        <h3>What guests see today</h3>
+        <figure class="frame">
+          <p class="frame-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6M12 17v.01"/></svg>therealroots.com/faq</p>
+          <ul class="terms">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2Z"/><path d="M12 6v12" stroke-dasharray="2 2.5"/></svg><span>Meet &amp; Greet tickets are nonrefundable.</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.9-1.4-1.300-2.5-1.300-1.5 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4 0 1.1-1 1.9-2.5 1.900-1.100 0-2-.4-2.5-1.300M12 6.5v1.7M12 15.8v1.7"/></svg><span>Cancel before the third meeting: a $100 fee. After that, no refund.</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>A 48-hour window to opt out after the Meet &amp; Greet.</span></li>
+          </ul>
+          <a class="src" href="https://therealroots.com/faq" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: FAQ</a>
+        </figure>
+        <figure class="frame">
+          <p class="frame-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/></svg>therealroots.com/series</p>
+          <p>No meaningful connection? A free rematch to another series, up to 2 times within 6 months.</p>
+          <a class="src" href="https://therealroots.com/series" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Source: series page</a>
+        </figure>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="co" data-concept>
+        <div class="flip" aria-hidden="true"><div class="flip-in">
+          <span class="face front"><svg class="box" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/></svg>Can I cancel?</span>
+          <span class="face back"><svg class="box" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg>The guarantee, beside the terms</span>
+        </div></div>
+        <div class="co-head"><img src="assets/logo.svg" width="28" height="28" alt="">Checkout <span class="pill">Concept</span></div>
+        <div class="inv">
+          <p class="inv-h">Your series</p>
+          <dl class="drows">
+            <div><dt>When</dt><dd class="ph">[Start date] · [Series length]</dd></div>
+            <div><dt>Price</dt><dd>$289, or $6/week over a year</dd></div>
+          </dl>
+          <div class="co-two">
+            <div class="co-promise"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg>Our promise</b>No meaningful connection? A free rematch, up to 2 times within 6 months.</div>
+            <div class="co-terms"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>If plans change</b>48 hours after your Meet &amp; Greet to opt out. Before meeting 3: a $100 fee.</div>
+          </div>
+          <p class="co-ok"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg>I've read both</p>
+          <div class="co-pay"><span class="mock-btn">Pay $289</span><span class="mock-btn alt">Pay over time: Klarna or Afterpay</span></div>
+        </div>
+      </div>
+      <p class="moves"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span>Should move: <b>checkout completion</b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 5 -->
+<section class="proof" id="proof">
+  <div class="wrap">
+    <header class="q-head rise">
+      <h2><span class="q">I have done this before.</span><span class="a">One clear ask, then I count every reply.</span></h2>
+    </header>
+    <div class="stories">
+      <article class="story rise">
+        <div class="tally">
+          <p class="tally-h"><em>Kindly reply</em><span>Replies in 30 days</span></p>
+          <ol>
+            <li><b data-count="9453">9,453</b><span>parents asked for a guide in 30 days</span><span class="bar"><i style="--w:100%"></i></span></li>
+            <li><b data-count="4847">4,847</b><span>said yes</span><span class="bar"><i style="--w:51.3%"></i></span></li>
+            <li><b data-count="3296">3,296</b><span>received it</span><span class="bar"><i style="--w:34.9%"></i></span></li>
+            <li><b data-count="1187">1,187</b><span>became new followers</span><span class="bar"><i style="--w:12.6%"></i></span></li>
+          </ol>
+        </div>
+        <h3>Comment for a guide, on Instagram</h3>
+        <p><b>Problem:</b> parents watched my posts, then scrolled on.</p>
+        <p><b>What I did:</b> every post asked for one keyword comment. A DM sent the guide, and people who didn't follow yet were asked to follow first.</p>
+        <p class="bridge">You have 255K followers on Instagram. The same ask, with a city keyword, turns that reach into survey starts you can count.</p>
+      </article>
+      <div class="proof-side">
+        <article class="story rise">
+          <h3>A recipe book, live in a day</h3>
+          <p><b>Problem:</b> parents kept asking for recipes, and there was nothing to buy.</p>
+          <p><b>What I did:</b> 12,650 parent recipe requests planned into a 20-book line. The first book shipped with free recipes, a clear price and a pay-first checkout inside Instagram.</p>
+          <p class="bridge">A $25 Meet &amp; Greet is a small checkout that has to win trust fast. I cut the steps between interest and payment.</p>
+        </article>
+        <div class="strip rise">
+          <div><b>0 → 50K</b><span>followers grown</span></div>
+          <div><b>2.39M</b><span>accounts reached in 30 days</span></div>
+          <div><b>1.4%</b><span>of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</span></div>
+          <div><b class="long">Under 24 hours</b><span>from final recipe list to live sale</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="reply">
+  <div class="wrap close-grid">
+    <div class="plan rise">
+      <h3>My first 30 days</h3>
+      <p>One number to report each week.</p>
+      <ol>
+        <li><span>Week 1</span><div>Collect every guest question from reviews, comments and the “Loading survey...” page into <b>1 list</b>.</div></li>
+        <li><span>Week 2</span><div>Rewrite the invitation details with <b>1 series length</b>. The site says both 6 and 7 weeks today.</div></li>
+        <li><span>Week 3</span><div>Launch a city check and keyword-comment ads in <b>3 cities</b>.</div></li>
+        <li><span>Week 4</span><div>Measure survey start to ticket in those <b>3 cities</b>, then report back.</div></li>
+      </ol>
+    </div>
+    <div class="reply torn rise">
+      <h2>Kindly reply</h2>
+      <p>If your guests ask these questions too, I'd like to help answer them. Tick one:</p>
+      <ul class="ticks">
+        <li><a href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=RealRoots%3A%20the%20three%20invitation%20questions"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg><span>Reply by email<small>bhagyashreebhagat21.bb@gmail.com</small></span></a></li>
+        <li><a href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="box" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4"/><path class="tick" d="M5 10.6c1.3.9 2.3 2.1 3.2 3.5C10 10.5 12.2 7.6 16.5 4.6"/></svg><span>Message on LinkedIn<small>linkedin.com/in/bhagyashree-nandoskar</small></span></a></li>
+      </ul>
+      <a class="resume" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Bhagyashree Nandoskar</b> · Growth and product marketer · San Francisco. Anything marked Concept is a draft I made for this page, not a RealRoots asset. Bracketed text stands in for your real details.</p>
+    <ul class="sources">
+      <li><a href="https://therealroots.com" rel="noopener">therealroots.com: homepage copy, 150+ cities, 6 weeks vs seven gatherings</a></li>
+      <li><a href="https://therealroots.com/series" rel="noopener">/series: $25 Meet &amp; Greet, free rematch</a></li>
+      <li><a href="https://therealroots.com/faq" rel="noopener">/faq: $289, $6/week, refund terms, Klarna and Afterpay</a></li>
+      <li><a href="https://therealroots.com/request-city" rel="noopener">/request-city: no city list</a></li>
+      <li><a href="https://therealroots.com/meet-your-matches" rel="noopener">/meet-your-matches: “Loading survey...”</a></li>
+      <li><a href="https://therealroots.com/testimonials" rel="noopener">/testimonials: member quote, age 22</a></li>
+      <li><a href="https://apps.apple.com/us/app/realroots-make-new-friends/id6738930023" rel="noopener">App Store: city coverage, 1-star review</a></li>
+      <li><a href="https://www.instagram.com/realrootsgals/" rel="noopener">Instagram @realrootsgals: 255K followers</a></li>
+      <li><a href="https://relationshiptech.substack.com/p/real-roots-relationship-tech-tool" rel="noopener">Relationship Tech review: groups of 6-10 women</a></li>
+      <li><a href="https://www.ycombinator.com/companies/realroots" rel="noopener">Y Combinator: founders Dorothy and Tara</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.SplitText) gsap.registerPlugin(SplitText);
+  document.documentElement.classList.add('motion');
+
+  /* Headline: one quiet word reveal */
+  var h1 = document.querySelector('.hero h1');
+  if (window.SplitText && SplitText.create) {
+    gsap.set(h1, {autoAlpha:0});
+    var revealed = false;
+    var reveal = function(){
+      if (revealed) return; revealed = true;
+      var split = SplitText.create(h1, {type:'words'});
+      gsap.set(h1, {autoAlpha:1});
+      gsap.from(split.words, {y:16, autoAlpha:0, duration:.8, ease:'power3.out', stagger:.03, delay:.1});
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(reveal);
+    setTimeout(reveal, 1400);
+  }
+
+  /* Signature: the envelope opens once and the card slides out */
+  var stage = document.querySelector('.stage');
+  var card = stage.querySelector('.invite');
+  var flap = stage.querySelector('.flap');
+  var back = stage.querySelector('.env-back');
+  var tags = stage.querySelectorAll('.qtag');
+  var drop = back.offsetTop + 14 - card.offsetTop;
+  stage.classList.add('sealed');
+  gsap.set(flap, {rotationX:0, transformPerspective:900, zIndex:4});
+  gsap.set(card, {y:drop});
+  var open = gsap.timeline({paused:true, onComplete:function(){ stage.classList.remove('sealed'); gsap.set(card, {clearProps:'transform'}); }});
+  open.to(flap, {rotationX:180, duration:.75, ease:'power2.inOut'}, .35)
+      .set(flap, {zIndex:0}, .72)
+      .to(card, {y:0, duration:1.05, ease:'power3.out'}, .85)
+      .from(tags, {scale:.3, autoAlpha:0, duration:.5, stagger:.14, ease:'back.out(2.2)'}, 1.55);
+  if (stage.getBoundingClientRect().bottom < 0) open.progress(1);
+  else ScrollTrigger.create({trigger:stage, start:'top 92%', once:true, onEnter:function(){ open.play(); }});
+
+  /* Each question tag flips to its Concept detail, then its box ticks */
+  document.querySelectorAll('.flip').forEach(function(f){
+    var inner = f.querySelector('.flip-in');
+    var tick = f.querySelector('.back .tick');
+    var len = tick.getTotalLength() + 2;
+    gsap.set(tick, {strokeDasharray:len, strokeDashoffset:len});
+    gsap.timeline({scrollTrigger:{trigger:f.parentNode, start:'top 72%', once:true}})
+      .to(inner, {rotationY:180, transformPerspective:700, duration:.8, ease:'power2.inOut', delay:.25})
+      .to(tick, {strokeDashoffset:0, duration:.35, ease:'power1.out'});
+  });
+
+  /* The RSVP tally counts up */
+  var tally = document.querySelector('.tally');
+  var nums = tally.querySelectorAll('[data-count]');
+  var bars = tally.querySelectorAll('.bar i');
+  gsap.set(bars, {scaleX:0});
+  var counter = gsap.timeline({scrollTrigger:{trigger:tally, start:'top 78%', once:true}});
+  nums.forEach(function(n, i){
+    var o = {v:0}, end = +n.getAttribute('data-count');
+    n.textContent = '0';
+    counter.to(o, {v:end, duration:1.5, ease:'power2.out', onUpdate:function(){ n.textContent = Math.round(o.v).toLocaleString('en-US'); }}, i * .18);
+  });
+  counter.to(bars, {scaleX:1, duration:1.3, ease:'power3.out', stagger:.18}, 0);
+
+  /* Everything else fades in quietly */
+  gsap.utils.toArray('.rise').forEach(function(el){
+    gsap.from(el, {y:20, autoAlpha:0, duration:.85, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+  });
+})();
+</script>
+</body>
+</html>

@@ -5,89 +5,897 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Koyal · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--accent:#cb430e;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --canvas:#ffffff; --panel:#f3f4f6; --lane:#e5e7eb; --text:#4b5563; --label:#6b7280;
+  --clip:#3b82f6; --sel:#1d4ed8; --tc:#000000; --mark:#dc2626;
+  --serif:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --dur:48;
+  /* visible window of the cut: start (--a) and length (--span) */
+  --a:0; --span:48;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--canvas);color:var(--text);font:15.5px/1.65 var(--mono);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--sel);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);color:var(--tc);font-weight:500;margin:0;text-wrap:balance;font-optical-sizing:auto}
+h1 em,h2 em{font-style:italic}
+
+/* editor bar: the reply button sits where Export would */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--lane)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3;color:var(--text);min-width:0}
+.who img{width:30px;height:30px;flex:none}
+.who b{color:var(--tc);font-weight:700}
+.who .sep{color:var(--label)}
+.export{display:inline-flex;align-items:center;gap:9px;flex:none;min-height:40px;padding:0 16px;border-radius:8px;background:var(--sel);color:#fff;font:700 14px/1 var(--mono);text-decoration:none;transition:background-color .2s,transform .3s var(--ease)}
+.export:hover{background:#1e40af;transform:translateY(-1px)}
+.export svg{width:17px;height:17px}
+
+/* hero */
+.hero{padding:24px 0 30px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.04;letter-spacing:-.012em}
+.hero h1 em,.hero h1 .nb{white-space:nowrap}
+.hero h1 .ln{display:block}
+.lede{font-size:15px;max-width:44ch}
+.lede b{color:var(--tc);font-weight:500}
+
+/* timeline panel */
+.tl{--rh:48px;--v2h:62px;--v1h:64px;--a1h:46px;background:var(--panel);border:1px solid var(--lane);border-radius:14px;overflow:hidden}
+.tl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 16px;border-bottom:1px solid var(--lane);background:#fff;font-size:14px}
+.tl-head .seq{display:flex;align-items:center;gap:10px;color:var(--text)}
+.tl-head .seq svg{width:18px;height:18px;color:var(--sel);flex:none}
+.tl-head .seq b{color:var(--tc);font-weight:700}
+.tcbox{font:500 17px/1 var(--mono);color:var(--tc);letter-spacing:.02em;font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--lane);border-radius:6px;padding:6px 10px;white-space:nowrap}
+.tl-view{position:relative}
+.tl-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.tl-grid{display:grid;grid-template-columns:72px minmax(0,1fr);min-width:900px}
+.clip .sm,.v2c .sm{display:none}
+.tl-more{display:none}
+.heads{background:#fff;border-right:1px solid var(--lane)}
+.heads div{display:flex;align-items:center;gap:7px;padding:0 12px;font:700 14px/1 var(--mono);color:var(--label);border-bottom:1px solid var(--lane)}
+.heads div:last-child{border-bottom:0}
+.heads svg{width:14px;height:14px;flex:none}
+.h-ruler{height:var(--rh)}.h-v2{height:var(--v2h)}.h-v1{height:var(--v1h)}.h-a1{height:var(--a1h)}
+.lanes{position:relative;padding:0 14px}
+.lanes-in{position:relative}
+.ruler{position:relative;height:var(--rh);border-bottom:1px solid #d1d5db}
+.ruler .ticks{position:absolute;left:calc(var(--a) / var(--span) * -100%);width:calc(48 / var(--span) * 100%);bottom:0;height:8px;background:repeating-linear-gradient(90deg,#9ca3af 0 1px,transparent 1px calc(100% / 48))}
+.ruler .ticks::after{content:"";position:absolute;inset:-6px 0 0;background:repeating-linear-gradient(90deg,#6b7280 0 1px,transparent 1px calc(100% / 6))}
+.ruler .num{position:absolute;top:7px;left:calc((var(--s) - var(--a)) / var(--span) * 100%);transform:translateX(-50%);font:500 13px/1 var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
+.ruler .num.first{transform:none}
+.ruler .num.last{transform:translateX(-100%)}
+.lane{position:relative;border-bottom:1px solid #dcdfe4;background:var(--lane)}
+.lane:last-child{border-bottom:0}
+.l-v2{height:var(--v2h);background:var(--panel)}
+.l-v1{height:var(--v1h)}
+.l-a1{height:var(--a1h);background:var(--panel)}
+.pos{position:absolute;left:calc((var(--s) - var(--a)) / var(--span) * 100%);width:calc(var(--d) / var(--span) * 100% - 4px)}
+
+.clip{top:8px;bottom:8px;border-radius:8px;background:var(--clip);color:#000;overflow:hidden;display:flex;align-items:flex-end;padding:0 6px 7px 38px;font:700 13px/1.2 var(--mono)}
+.clip::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,255,255,.45) 5px 9px)}
+.clip .th{position:absolute;left:0;top:7px;bottom:0;width:31px;background:rgba(0,0,0,.14);display:grid;place-items:center;color:#fff}
+.clip .th svg{width:17px;height:17px}
+.clip.sel{background:var(--sel);color:#fff;box-shadow:0 0 0 2px var(--tc)}
+.clip.gap{background:repeating-linear-gradient(135deg,#fff 0 7px,#eceef1 7px 14px);border:1.5px dashed var(--label);color:var(--text)}
+.clip.gap::before{display:none}
+.clip.gap .th{background:none;color:var(--label);top:0}
+.clip small{display:block;font-weight:500;font-size:13px}
+.v2c{top:8px;bottom:8px;border-radius:8px;border:1.5px dashed var(--sel);background:rgba(255,255,255,.75);color:var(--sel);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:0 10px;font:700 13px/1.15 var(--mono);text-decoration:none;overflow:hidden;transition:background-color .2s}
+.v2c:hover{background:#fff}
+.v2c b{padding:3px 6px;border-radius:4px;background:var(--sel);color:#fff;font-size:13px;font-weight:700;line-height:1}
+/* markers skip the V2 lane so they never cross a Concept label */
+.mk{position:absolute;top:0;bottom:var(--a1h);left:calc((var(--t) - var(--a)) / var(--span) * 100%);width:0;z-index:3;pointer-events:none}
+.mk::before,.mk::after{content:"";position:absolute;left:-1px;width:2px;background:var(--mark)}
+.mk::before{top:26px;height:calc(var(--rh) - 26px)}
+.mk::after{top:calc(var(--rh) + var(--v2h));bottom:0}
+.mk a{pointer-events:auto;position:absolute;top:24px;left:-1px;display:flex;align-items:center;height:20px;padding:0 7px;background:var(--mark);color:#fff;font:700 13px/1 var(--mono);text-decoration:none;border-radius:0 3px 3px 0}
+.mk.l a{left:auto;right:-1px;border-radius:3px 0 0 3px}
+.ph{position:absolute;top:0;bottom:0;left:calc((var(--t) - var(--a)) / var(--span) * 100%);width:0;z-index:5;pointer-events:none}
+.ph::before{content:"";position:absolute;top:26px;bottom:0;left:-1px;width:2px;background:var(--sel)}
+.ph i{position:absolute;top:24px;left:-8px;width:16px;height:20px;background:var(--sel);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.wave{position:absolute;top:8px;left:calc(var(--a) / var(--span) * -100%);width:calc(48 / var(--span) * 100%);height:calc(100% - 16px)}
+.a1tag{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:#fff;border:1px solid var(--lane);border-radius:6px;padding:4px 8px;font:500 13px/1.25 var(--mono);color:var(--text);white-space:nowrap}
+.a1tag b{color:var(--tc)}
+.a1tag.l{left:1%}
+.a1tag.r{right:1%}
+
+.notes{list-style:none;margin:14px 0 0;padding:0;display:grid;border-top:1px solid var(--lane)}
+.notes li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--lane);font-size:15px}
+.flag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:0 3px 3px 0;background:var(--mark);color:#fff;font:700 13px/1 var(--mono);font-variant-numeric:tabular-nums}
+.notes b{color:var(--tc);font-weight:700}
+.notes a{font-size:14px;color:var(--text);text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px}
+.notes a:hover{color:var(--sel)}
+
+/* scenes */
+.scene{padding:34px 0;border-top:1px solid var(--lane)}
+.mini{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:20px}
+.mini-cap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;line-height:1.35;color:var(--text)}
+.mini-cap b{color:var(--tc)}
+.mini-cap .tc{font:500 14px/1 var(--mono);color:var(--tc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mtrack{display:grid;grid-template-columns:38px minmax(0,1fr);border:1px solid var(--lane);border-radius:10px;overflow:hidden;background:var(--panel)}
+.mtrack .mh{display:grid;grid-template-rows:22px 26px;background:#fff;border-right:1px solid var(--lane)}
+.mtrack .mh span{display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--mono);color:var(--label)}
+.mlanes{position:relative;margin:0 10px}
+.mrow{position:relative}
+.mrow.v2{height:22px}
+.mrow.v1{height:26px;border-top:1px solid #dcdfe4}
+.mrow i{position:absolute;top:4px;bottom:4px;border-radius:3px;background:var(--clip)}
+.mrow i.gap{background:repeating-linear-gradient(135deg,#fff 0 4px,#d9dce1 4px 8px);outline:1px dashed var(--label);outline-offset:-1px}
+.mrow i.sel{background:var(--sel);box-shadow:0 0 0 1.5px var(--tc)}
+.mrow.v2 i{background:var(--clip)}
+.mrow.v2 i.now{background:var(--sel);box-shadow:0 0 0 1.5px var(--tc)}
+.mmk{position:absolute;top:0;bottom:0;width:0;left:calc(var(--t) / var(--dur) * 100%);z-index:2}
+.mmk::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#9ca3af;transition:background-color .5s}
+.mmk::after{content:"";position:absolute;top:0;left:-5px;width:10px;height:8px;background:#9ca3af;clip-path:polygon(0 0,100% 0,50% 100%);transition:background-color .5s}
+.mmk.live::before,.mmk.live::after{background:var(--mark)}
+.mph{position:absolute;top:0;bottom:0;width:0;left:calc(var(--t) / var(--dur) * 100%);z-index:3}
+.mph::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--tc)}
+
+.scene-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:end;margin-bottom:22px}
+.scene h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.01em}
+.scene-head p{max-width:52ch}
+.scene-head p b{color:var(--tc);font-weight:500}
+
+.monitors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.mon{margin:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--lane);border-radius:14px;overflow:hidden}
+.mon-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--lane);font-size:14px;color:var(--tc);font-weight:700}
+.mon-h a{font-weight:500;color:var(--text);text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px;overflow-wrap:anywhere}
+.mon-h a:hover{color:var(--sel)}
+.mon-b{flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.concept-tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:5px;background:var(--sel);color:#fff;font:700 13px/1 var(--mono);letter-spacing:.02em}
+.mon.cc{border-color:#bfd0f5}
+.mon.cc .mon-h span:last-child{font-weight:500;color:var(--text)}
+.move{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px;border:1px solid var(--lane);border-radius:10px;font-size:15px}
+.move svg{width:20px;height:20px;flex:none;color:var(--sel)}
+.move b{color:var(--tc);font-weight:700}
+.quote a{text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px}
+
+/* browser frames */
+.brow{background:#fff;border:1px solid var(--lane);border-radius:10px;overflow:hidden}
+.brow-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--lane);background:#fafafa}
+.brow-bar .dots{display:flex;gap:5px}.brow-bar .dots i{width:9px;height:9px;border-radius:50%;background:#d1d5db}
+.brow-bar .url{flex:1;min-width:0;padding:4px 10px;border-radius:6px;background:var(--panel);font:500 13px/1.2 var(--mono);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* homepage screenshot cropped to the nav, so Start creating stays readable */
+.shot{position:relative;overflow:hidden;aspect-ratio:4/1}
+.shot img{position:absolute;top:0;left:-220%;width:320%;max-width:none;height:auto}
+.shot .hit{position:absolute;left:50.75%;top:31%;width:40.25%;height:45%;border:2.5px solid var(--mark);border-radius:7px}
+.arrow-down{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text)}
+.arrow-down svg{width:20px;height:20px;color:var(--mark);flex:none}
+.arrow-down a{text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px}
+/* the login page, redrawn: it carries one line of text and nothing else */
+.login{position:relative;display:grid;place-items:center;aspect-ratio:5/1;background:#fff}
+.login span{padding:6px 12px;border:2.5px solid var(--mark);border-radius:7px;font:500 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--tc)}
+/* the pricing page, redrawn: its plan area is empty; the only prices sit on a clipped card beside it */
+.pr-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:center}
+.pr-row .brow-bar .url{white-space:normal;text-overflow:clip}
+.pricing{display:grid;padding:16px;background:#fff}
+.pricing .empty{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:132px;padding:10px;border-radius:7px;background:var(--panel)}
+.pricing .empty i{border:1.5px dashed #c4c8cf;border-radius:6px;background:#fff}
+.pricing .empty b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:8px 14px;border:1.5px solid var(--mark);border-radius:6px;background:#fff;font:700 15px/1.2 var(--mono);color:#b91c1c;white-space:nowrap}
+.cut{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 14px 14px;background:#fff;border:1.5px dashed #9ca3af;border-radius:4px;transform:rotate(-1deg);box-shadow:0 10px 18px -14px rgba(0,0,0,.35);font-size:14px;line-height:1.4;color:var(--text)}
+.cut .sc{position:absolute;top:-10px;left:12px;width:18px;height:18px;padding:1px;background:var(--panel);color:var(--label)}
+.cut-k{font-weight:700;color:var(--tc)}
+.cut ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cut li b{display:block;color:var(--tc);font-weight:700}
+.cut a{text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px;overflow-wrap:anywhere}
+.cut a:hover{color:var(--sel)}
+.quote{background:#fff;border:1px solid var(--lane);border-radius:10px;padding:14px 16px;font-size:14px}
+.quote b{color:var(--tc);font-weight:700}
+
+/* concept 2: landing hero */
+.land{background:#fff;border:1px solid var(--lane);border-radius:10px;overflow:hidden}
+.land-in{padding:16px 18px 18px}
+.land h3{font-size:clamp(1.45rem,2.3vw,1.85rem);line-height:1.08;margin:0 0 6px}
+.land .sub{font-size:13.5px;margin-bottom:12px}
+.player{position:relative;aspect-ratio:10/3;border-radius:8px;overflow:hidden;background:#0b1720}
+/* a real Koyal frame: the painted sky and bird from the koyal.ai homepage, cropped clear of its text and graded like a film still */
+.player .still,.screen .still{position:absolute;left:0;top:0;max-width:none;height:auto;filter:contrast(1.06) saturate(1.1)}
+.player .still{width:382.1%;transform:translate(0,-43.75%)}
+.player::after,.screen::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 65%,rgba(0,0,0,.4)),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.3))}
+.player .credit{position:absolute;right:12px;bottom:22px;z-index:2;padding:3px 7px;border-radius:5px;background:rgba(0,0,0,.6);color:#fff;font:500 13px/1 var(--mono)}
+.player .pbar{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}
+.player .pbar i{position:absolute;inset:0;border-radius:4px;background:#fff;transform-origin:left}
+.player .play{position:absolute;z-index:2;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;background:rgba(0,0,0,.6);color:#fff;font:500 13px/1 var(--mono)}
+.player .play svg{width:12px;height:12px}
+.land-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.land-cta .go{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--tc);color:#fff;font:700 14px/1 var(--mono)}
+.land-cta span:last-child{font-size:13px}
+
+/* concept 3: plan strip */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;background:var(--lane);border-radius:10px}
+.plan{position:relative;background:#fff;border-radius:8px;padding:22px 14px 14px;display:flex;flex-direction:column;gap:6px;min-width:0;overflow:hidden}
+.plan::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--clip)}
+.plan::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,255,255,.5) 5px 9px)}
+.plan.mid::before{background:var(--sel)}
+.plan h4{margin:0;font:700 14px/1 var(--mono);color:var(--tc)}
+.plan .price{font:500 clamp(1.5rem,2.4vw,2rem)/1 var(--serif);color:var(--tc)}
+.plan .price small{font:500 13px/1 var(--mono);color:var(--text)}
+.plan .what{font-size:13px;line-height:1.4;min-height:2.8em}
+.plan .pick{margin-top:auto;text-align:center;padding:8px 6px;border-radius:6px;border:1.5px solid var(--tc);color:var(--tc);font:700 13px/1.1 var(--mono)}
+.plan.mid .pick{background:var(--tc);color:#fff}
+.tbc{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45}
+.tbc svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--sel)}
+
+/* scene 4: four promises, reel, post */
+.takes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.take{background:#fff;border:1px solid var(--lane);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+.take q{font:500 1.12rem/1.2 var(--serif);color:var(--tc)}
+.take a{font-size:13px;text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px}
+.take a:hover{color:var(--sel)}
+.ig{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;background:#fff;border:1px solid var(--lane);border-radius:10px;padding:12px 14px;font-size:14px}
+.ig svg{width:22px;height:22px;flex:none;color:var(--tc)}
+.ig b{color:var(--tc);font-size:1.05rem}
+.pair{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.phone{position:relative;width:200px;aspect-ratio:9/16;border-radius:28px;padding:8px;background:#111;box-shadow:0 24px 40px -26px rgba(0,0,0,.55)}
+.screen{position:relative;height:100%;border-radius:21px;overflow:hidden;color:#fff;background:#4f8f9c}
+.screen .still{width:419.7%;transform:translate(-75.39%,-21%)}
+.screen .top{position:absolute;left:8px;right:8px;top:9px;z-index:2;display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:999px;background:rgba(0,0,0,.5);font:500 13px/1.1 var(--mono);white-space:nowrap}
+.screen .top img{width:20px;height:20px;border-radius:50%;background:#fff}
+.screen .tagpos{position:absolute;left:10px;top:44px;z-index:2}
+.screen .cap{position:absolute;left:10px;right:10px;top:72px;z-index:2;font:700 15px/1.45 var(--mono)}
+.screen .cap span{display:inline-block;white-space:nowrap;background:#fff;color:#000;padding:1px 5px;border-radius:4px;margin-bottom:3px}
+/* solid fade under the comment bubble, so no homepage text from the still shows below it */
+.screen::before{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,23,32,0),#0b1720 55%)}
+.screen .cmt{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;background:#fff;color:#000;border-radius:11px;padding:7px 9px;font:500 13px/1.25 var(--mono)}
+.screen .cmt b{font-weight:700}
+.rail{position:absolute;right:8px;bottom:84px;z-index:2;display:flex;flex-direction:column;gap:12px}
+.rail svg{width:22px;height:22px}
+.post{background:#fff;border:1px solid var(--lane);border-radius:10px;overflow:hidden}
+.post-h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--lane);font-size:13px}
+.post-h img{width:20px;height:20px}
+.post-h .concept-tag{margin-left:auto}
+.post-b{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.post-b h3{font-size:1.4rem;line-height:1.1}
+.post-b p{font-size:13.5px;line-height:1.55}
+.post-b .go{align-self:flex-start;padding:9px 13px;border-radius:7px;background:var(--tc);color:#fff;font:700 13px/1 var(--mono)}
+
+/* screen 5: proof */
+.proof{padding:34px 0 30px;border-top:1px solid var(--lane)}
+.proof h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.06;margin-bottom:20px}
+.stories{border:1px solid var(--lane);border-radius:14px;overflow:hidden}
+.story{display:grid;grid-template-columns:72px minmax(0,.95fr) minmax(0,1.05fr);border-bottom:1px solid var(--lane)}
+.story:last-child{border-bottom:0}
+.story .trk{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:22px;background:#fff;border-right:1px solid var(--lane);font:700 14px/1 var(--mono);color:var(--label)}
+.story .trk svg{width:16px;height:16px}
+.story .txt{padding:20px 24px;background:#fff;font-size:14.5px}
+.story h3{font-size:1.5rem;line-height:1.12;margin-bottom:10px}
+.bridge{margin-top:12px;padding-top:10px;border-top:1px dashed #cdd1d7;font-size:14.5px;color:var(--tc)}
+.story .vis{padding:20px 24px;background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.big{font:500 clamp(2.2rem,4vw,3.2rem)/1 var(--serif);color:var(--tc)}
+.big small{display:block;margin-top:6px;font:500 14px/1.4 var(--mono);color:var(--text)}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--lane);padding:6px;border-radius:8px}
+.rel span{position:relative;display:flex;align-items:flex-end;min-height:40px;padding:10px 6px 6px;border-radius:5px;background:var(--clip);color:#000;font:700 13px/1.1 var(--mono)}
+.rel span::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:5px 5px 0 0;background:repeating-linear-gradient(90deg,transparent 0 4px,rgba(255,255,255,.45) 4px 8px)}
+.rel span:last-child{background:var(--sel);color:#fff}
+.funnel{background:var(--lane);border-radius:8px;padding:8px}
+.funnel svg{width:100%;height:60px}
+.fsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fsteps div{font-size:13px;line-height:1.35}
+.fsteps b{display:block;font:500 1.35rem/1.1 var(--serif);color:var(--tc)}
+
+.pstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:20px;padding:6px;background:var(--lane);border-radius:12px}
+.pstrip div{position:relative;background:#fff;border-radius:8px;padding:18px 16px 14px;font-size:14px;line-height:1.45}
+.pstrip div::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:8px 8px 0 0;background:var(--clip)}
+.pstrip b{display:block;margin-bottom:6px;font:500 clamp(1.7rem,2.8vw,2.3rem)/1 var(--serif);color:var(--tc)}
+
+.plan30{margin-top:28px}
+.plan30 h3{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:12px}
+.weeks{list-style:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;background:var(--lane);border-radius:12px}
+.weeks li{background:#fff;border-radius:8px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.45}
+.weeks .wk{display:flex;justify-content:space-between;align-items:center;font:700 13px/1 var(--mono);color:var(--label)}
+.weeks .wk span+span{color:var(--tc);font-variant-numeric:tabular-nums}
+.weeks b{color:var(--tc);font-weight:700}
+
+/* close */
+.close{padding:34px 0 30px;border-top:1px solid var(--lane);background:var(--panel)}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center}
+.close h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin-bottom:10px}
+.close p{max-width:54ch}
+.acts{display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:9px;font:700 15px/1 var(--mono);text-decoration:none;transition:transform .3s var(--ease),background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-main{background:var(--sel);color:#fff}
+.btn-main:hover{background:#1e40af;transform:translateY(-1px)}
+.btn-line{border:1.5px solid var(--tc);color:var(--tc);background:#fff}
+.btn-line:hover{background:var(--tc);color:#fff}
+.sign{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--lane);font-size:14px}
+.sign i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tc);color:#fff;font:500 17px/1 var(--serif);font-style:normal;flex:none}
+.sign b{color:var(--tc)}
+.src{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px;font-size:13px;line-height:1.5}
+.src>span{grid-column:1/-1}
+.src a{text-decoration:underline;text-decoration-color:#c4c8cf;text-underline-offset:3px;overflow-wrap:anywhere}
+.src a:hover{color:var(--sel)}
+
+@media (max-width:980px){
+  .hero-top,.scene-head{grid-template-columns:1fr;gap:18px}
+  .mini{grid-template-columns:1fr;gap:8px}
+  .mini-cap{flex-direction:row;justify-content:space-between;align-items:center;gap:12px}
+  .monitors{grid-template-columns:1fr}
+  .story{grid-template-columns:56px minmax(0,1fr)}
+  .story .vis{grid-column:2}
+  .pstrip,.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .close .wrap{grid-template-columns:1fr}
+  .acts{flex-direction:row;flex-wrap:wrap}
+  .src{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{width:calc(100% - 32px)}
+  .who{font-size:13px;gap:10px}
+  .who .long{display:none}
+  .export{padding:0 12px;font-size:13px;gap:7px}
+  .hero{padding-top:14px}
+  /* phones: headline, timeline, the three markers, then the lede */
+  .hero .wrap{display:flex;flex-direction:column}
+  .hero-top{display:contents}
+  .hero h1{order:1;margin-bottom:14px}
+  .tl{order:2}
+  .notes{order:3}
+  .lede{order:4;margin-top:14px}
+  .tl{--rh:46px;--v2h:58px;--v1h:52px}
+  .tl-head .seq span{display:none}
+  /* phones: one strip at a readable scale, cropped to Homepage through Sign in with only M1; one arrow chip points to M2, M3 off-screen */
+  .tl-scroll{overflow:hidden}
+  .tl-grid{min-width:calc(6px + (100% - 6px) * 48 / 26);grid-template-columns:minmax(0,1fr)}
+  .ruler .num[style="--s:24"]{display:none}
+  .tl-grid .heads,.tl-grid .l-a1,.tl .late{display:none}
+  .tl-grid .mk{bottom:0}
+  .lanes{padding:0 0 0 6px;overflow:hidden}
+  .ruler{overflow:hidden}
+  .tl-more{display:flex;align-items:center;position:absolute;top:4px;right:4px;z-index:9;height:18px;padding:0 6px;border-radius:3px;background:var(--mark);color:#fff;font:700 13px/1 var(--mono);white-space:nowrap}
+  .clip{padding:0 2px 6px;white-space:nowrap}
+  .clip.gap{background:#d1d5db;color:#000}
+  .clip.gap .sm{padding:1px 2px;border-radius:3px;background:#fff}
+  .clip .th{display:none}
+  .clip .lg,.v2c .lg{display:none}
+  .clip .sm,.v2c .sm{display:inline}
+  .v2c{padding:0 4px;overflow:visible;white-space:nowrap}
+  .notes{margin-top:12px}
+  .notes li{grid-template-columns:auto minmax(0,1fr);gap:12px}
+  .notes li>:last-child{display:none}
+  .scene{padding:30px 0 32px}
+  .mini-cap{font-size:13px}
+  .mon-b{padding:16px}
+  .mon-h{flex-wrap:wrap}
+  .pr-row{grid-template-columns:1fr;gap:18px}
+  .pricing .empty{height:96px}
+  .cut{transform:none}
+  .pr-row .brow-bar .url,#plan .mon:first-child .flag{font-size:14px}
+  .pair{grid-template-columns:1fr;justify-items:center}
+  .post{width:100%}
+  .plans{grid-template-columns:1fr}
+  .plan{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:18px 12px 12px}
+  .plan h4{grid-column:1;grid-row:1}
+  .plan .price{grid-column:2;grid-row:1;text-align:right}
+  .plan .what{grid-column:1;grid-row:2;min-height:0}
+  .plan .pick{grid-column:2;grid-row:2;margin:0}
+  .takes{gap:8px}
+  .take{padding:10px 12px}
+  .story{grid-template-columns:1fr}
+  .story .trk{flex-direction:row;padding:12px 16px;border-right:0;border-bottom:1px solid var(--lane)}
+  .story .vis{grid-column:auto}
+  .story .txt,.story .vis{padding:18px 16px}
+  .fsteps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .pstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pstrip div{padding:18px 12px 12px}
+  .weeks{grid-template-columns:1fr}
+  .weeks li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 14px}
+  .weeks .wk{flex-direction:column;align-items:flex-start;gap:6px;padding-top:4px}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: Koyal's funnel is a cut that doesn't play through yet. A light editing timeline: clips in order, red markers on each break, my fixes on V2 as Concept replacement clips. Refuses hero + three cards + testimonial.
+OWN-WORLD: koyal.ai's own grays and blues as an editor (white canvas, #f3f4f6 panels, #e5e7eb lanes, #3b82f6 clips, #1d4ed8 playhead and selection, #000 timecode). Marker red #dc2626 only on breaks. Bodoni Moda headlines, JetBrains Mono for labels and body.
+SIGNATURE: each scene's minimap playhead scrubs with scroll while the timecode ticks; its V2 Concept clip snaps down over the marker and the marker turns gray.
+-->
+<a class="sr" href="#signin">Skip to the first fix</a>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="who">
+      <img src="assets/logo.svg" alt="Koyal logo" width="30" height="30">
+      <span><b>For Mehul and Gauri</b><span class="long"> <b>at Koyal</b> <span class="sep">·</span> from Bhagyashree Nandoskar, growth and product marketer, San Francisco</span></span>
+    </div>
+    <a class="export" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Koyal%203.0%20creator%20path">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      Reply to Bhagyashree
+    </a>
+  </div>
+</header>
+
 <main>
-<p class="for">For Mehul and Gauri at Koyal</p>
-<header class="hero"><p class="kicker">Agentic AI filmmaking: turn a script or audio into cinema</p><p class="label">Koyal's goal right now</p><h1>Turn every Koyal video into new Creator plan signups</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Watch Koyal video</div><div class="vf-stage" style="width:83%">Visit koyal.ai</div><div class="vf-stage" style="width:67%">Start free</div><div class="vf-stage" style="width:50%">Creator at $29/mo</div></div></header>
-<section class="sec sec-loop"><p class="label">The loop I&#39;d build in week 1</p><ol class="loop" style="--n:5"><li class="step"><i class="ti ti-player-play" aria-hidden="true"></i><span>Artist or YC launch video ships</span></li><li class="step"><i class="ti ti-star" aria-hidden="true"></i><span>End card: Made with Koyal</span></li><li class="step"><i class="ti ti-message-circle" aria-hidden="true"></i><span>Viewer comments KOYAL</span></li><li class="step"><i class="ti ti-send" aria-hidden="true"></i><span>DM sends free plan link</span></li><li class="step last"><i class="ti ti-user-plus" aria-hidden="true"></i><span>Viewer makes first free video</span></li></ol></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. Reel</span><p class="hook">How a song became a music video without filming</p><span class="accent small">Comment SONG</span></article><article class="card"><span class="muted">2. LinkedIn post</span><p class="hook">22 YC startups shipped launch videos in days, not weeks</p><span class="accent small">Reply LAUNCH</span></article><article class="card"><span class="muted">3. X thread</span><p class="hook">Direct scenes in plain words, no complex prompts</p><span class="accent small">Reply DIRECT</span></article></div></section>
-<section class="sec sec-positioning"><p class="label">Where Koyal wins</p><table class="pos"><thead><tr><th></th><th scope="col">Koyal</th><th scope="col">vs Runway, HeyGen</th></tr></thead><tbody><tr><th scope="row">Starts from</th><td class="win">Your song, script or voiceover</td><td>VFX edits or talking avatars</td></tr><tr><th scope="row">Best for</th><td class="win">Music videos, ads, launch videos</td><td>VFX editing, corporate talking heads</td></tr></tbody></table></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="h1"><span class="ln">Koyal 3.0 is ready.</span> <span class="ln">The cut breaks at <span class="nb"><em>Sign in</em>,</span></span> <span class="ln">and I'd fix that first.</span></h1>
+      <p class="lede">I played koyal.ai to a shared film as one cut. <b>It stops at Sign in.</b> Three replacement clips fix it.</p>
+    </div>
+
+    <div class="tl" role="figure" aria-label="The creator path as a timeline: Homepage, Pick a product, Sample (missing), Sign in, Plans (none), First film, Share. Red markers at Sign in, Choose a plan and Share. The playhead is parked on Sign in.">
+      <div class="tl-head">
+        <span class="seq">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v4M12 5v4M17 5v4"/></svg>
+          <b>Creator path</b><span>· koyal.ai to a shared film</span>
+        </span>
+        <span class="tcbox" id="tc" aria-label="Playhead timecode">00:00:23:12</span>
+      </div>
+      <div class="tl-view" id="tlview">
+      <div class="tl-scroll" id="tlscroll">
+        <div class="tl-grid a">
+          <div class="heads" aria-hidden="true">
+            <div class="h-ruler"></div>
+            <div class="h-v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>V2</div>
+            <div class="h-v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>V1</div>
+            <div class="h-a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>A1</div>
+          </div>
+          <div class="lanes">
+            <div class="lanes-in" id="lanes">
+              <div class="ruler" aria-hidden="true">
+                <span class="ticks"></span>
+                <span class="num first" style="--s:0">00:00</span>
+                <span class="num" style="--s:8">00:08</span>
+                <span class="num" style="--s:16">00:16</span>
+                <span class="num" style="--s:24">00:24</span>
+                <span class="num late" style="--s:32">00:32</span>
+                <span class="num late" style="--s:40">00:40</span>
+                <span class="num last late" style="--s:48">00:48</span>
+              </div>
+              <div class="lane l-v2">
+                <a class="v2c pos" style="--s:14;--d:12" href="#signin"><b>Concept</b>Sample film</a>
+                <a class="v2c pos late" style="--s:26;--d:7" href="#plan"><b>Concept</b><span class="lg">Plan strip</span><span class="sm">Pricing</span></a>
+                <a class="v2c pos late" style="--s:40;--d:8" href="#share"><b>Concept</b><span class="lg">One promise</span><span class="sm">Promise</span></a>
+              </div>
+              <div class="lane l-v1">
+                <div class="clip pos" style="--s:0;--d:7"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><span class="lg">Home&shy;page</span><span class="sm">Home</span></div>
+                <div class="clip pos" style="--s:7;--d:7"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="lg">Pick a product</span><span class="sm">Product</span></div>
+                <div class="clip gap pos" style="--s:14;--d:6"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></span><span class="lg">No sample</span><span class="sm">Sample</span></div>
+                <div class="clip sel pos" style="--s:20;--d:6"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Sign in</div>
+                <div class="clip gap pos late" style="--s:26;--d:7"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span><span class="lg">No plans</span><span class="sm">Plans</span></div>
+                <div class="clip pos late" style="--s:33;--d:7"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM4 10l2-5h14l-2 5"/><path d="M9 5l-2 5M14 5l-2 5"/></svg></span><span class="lg">First film</span><span class="sm">Film</span></div>
+                <div class="clip pos late" style="--s:40;--d:8"><span class="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>Share</div>
+              </div>
+              <div class="lane l-a1">
+                <svg class="wave" id="wave" viewBox="0 0 960 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <span class="a1tag l">Music videos: <b>1.5M+ views</b> each</span>
+                <span class="a1tag r">@koyal.ai: <b>650 followers</b></span>
+              </div>
+              <span class="mk l" style="--t:20"><a href="https://v3.koyal.ai/login" rel="noopener" aria-label="Marker M1, v3.koyal.ai/login">M1</a></span>
+              <span class="mk late" style="--t:26"><a href="https://koyal.ai/pricing" rel="noopener" aria-label="Marker M2, koyal.ai/pricing">M2</a></span>
+              <span class="mk late" style="--t:40"><a href="https://koyal.ai/news" rel="noopener" aria-label="Marker M3, koyal.ai/news">M3</a></span>
+              <span class="ph" id="ph" style="--t:23.5"><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-more" aria-hidden="true">M2, M3 &rarr;</div>
+      </div>
+    </div>
+
+    <ul class="notes" aria-label="Markers">
+      <li><span class="flag">M1</span><b>No sample before sign-in</b><span><a href="https://koyal.ai" rel="noopener">koyal.ai</a>, <a href="https://v3.koyal.ai/login" rel="noopener">v3.koyal.ai/login</a></span></li>
+      <li><span class="flag">M2</span><b>No plans on koyal.ai/pricing</b><a href="https://koyal.ai/pricing" rel="noopener">koyal.ai/pricing</a></li>
+      <li><span class="flag">M3</span><b>Four promises, no launch post</b><a href="https://koyal.ai/news" rel="noopener">koyal.ai/news</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Sign in -->
+<section class="scene" id="signin" aria-labelledby="h-signin">
+  <div class="wrap">
+    <div class="mini" data-from="23.5" data-at="23.5">
+      <div class="mini-cap"><span>Clip 04 / 07 · <b>Sign in</b> · marker M1</span><span class="tc" aria-hidden="true">00:00:23:12</span></div>
+      <div class="mtrack" aria-hidden="true">
+        <div class="mh"><span>V2</span><span>V1</span></div>
+        <div class="mlanes">
+          <div class="mrow v2"><i class="pos now drop" style="--s:14;--d:12"></i></div>
+          <div class="mrow v1"><i class="pos" style="--s:0;--d:7"></i><i class="pos" style="--s:7;--d:7"></i><i class="pos gap" style="--s:14;--d:6"></i><i class="pos sel" style="--s:20;--d:6"></i><i class="pos gap" style="--s:26;--d:7"></i><i class="pos" style="--s:33;--d:7"></i><i class="pos" style="--s:40;--d:8"></i></div>
+          <span class="mmk fix" style="--t:20"></span><span class="mmk live" style="--t:26"></span><span class="mmk live" style="--t:40"></span>
+          <span class="mph" style="--t:23.5"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-head">
+      <h2 id="h-signin">Sign in: let the film play before the form</h2>
+      <div>
+        <p>Start creating opens a bare <b>Sign in · Koyal Studio</b> page, so a new creator meets a form before any film. I'd play one sample film first.</p>
+        <p class="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Number to move: <b>visitors who start a first film.</b></span></p>
+      </div>
+    </div>
+
+    <div class="monitors">
+      <figure class="mon">
+        <div class="mon-h"><span>What a creator sees today</span><a href="https://koyal.ai" rel="noopener">koyal.ai</a></div>
+        <div class="mon-b">
+          <div class="brow">
+            <div class="brow-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">koyal.ai</span></div>
+            <div class="shot">
+              <img src="assets/site.webp" alt="Top right of the koyal.ai homepage, with the Start creating button circled" width="1280" height="800" loading="lazy">
+              <span class="hit" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="arrow-down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+            <span>Start creating leads to <a href="https://v3.koyal.ai/login" rel="noopener">v3.koyal.ai/login</a></span>
+          </div>
+          <div class="brow">
+            <div class="brow-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">v3.koyal.ai/login · redrawn</span></div>
+            <div class="login" role="img" aria-label="The v3.koyal.ai/login page, redrawn: one line, Sign in · Koyal Studio, and nothing else"><span>Sign in · Koyal Studio</span></div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="mon cc" data-concept>
+        <div class="mon-h"><span class="concept-tag">Concept</span><span>V2 · before the sign-in</span></div>
+        <div class="mon-b">
+          <div class="land">
+            <div class="brow-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">koyal.ai</span></div>
+            <div class="land-in">
+              <h3>A voice note in. A film out.</h3>
+              <p class="sub">Watch one first. Same characters in every scene.</p>
+              <div class="player">
+                <img class="still" src="assets/site.webp" alt="" width="1280" height="800" loading="lazy">
+                <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>Sample film</span>
+                <span class="credit">Image: koyal.ai</span>
+                <span class="pbar"><i id="pfill"></i></span>
+              </div>
+              <div class="land-cta"><span class="go">Start creating</span><span>Sign in comes after the film.</span></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Choose a plan -->
+<section class="scene" id="plan" aria-labelledby="h-plan">
+  <div class="wrap">
+    <div class="mini" data-from="23.5" data-at="29.5">
+      <div class="mini-cap"><span>Clip 05 / 07 · <b>Choose a plan</b> · marker M2</span><span class="tc" aria-hidden="true">00:00:29:12</span></div>
+      <div class="mtrack" aria-hidden="true">
+        <div class="mh"><span>V2</span><span>V1</span></div>
+        <div class="mlanes">
+          <div class="mrow v2"><i class="pos" style="--s:14;--d:12"></i><i class="pos now drop" style="--s:26;--d:7"></i></div>
+          <div class="mrow v1"><i class="pos" style="--s:0;--d:7"></i><i class="pos" style="--s:7;--d:7"></i><i class="pos gap" style="--s:14;--d:6"></i><i class="pos" style="--s:20;--d:6"></i><i class="pos gap sel" style="--s:26;--d:7"></i><i class="pos" style="--s:33;--d:7"></i><i class="pos" style="--s:40;--d:8"></i></div>
+          <span class="mmk" style="--t:20"></span><span class="mmk fix" style="--t:26"></span><span class="mmk live" style="--t:40"></span>
+          <span class="mph" style="--t:29.5"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-head">
+      <h2 id="h-plan">Choose a plan: put three prices where creators look</h2>
+      <div>
+        <p>koyal.ai/pricing lists no plans; the only prices sit in a third-party review. I'd publish a three-plan strip and link it from sign-in.</p>
+        <p class="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Number to move: <b>signups that choose a plan.</b></span></p>
+      </div>
+    </div>
+
+    <div class="monitors">
+      <figure class="mon">
+        <div class="mon-h"><span>What a creator finds today</span><a href="https://koyal.ai/pricing" rel="noopener">koyal.ai/pricing</a></div>
+        <div class="mon-b">
+          <div class="pr-row">
+            <div class="brow">
+              <div class="brow-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">koyal.ai/pricing · redrawn</span></div>
+              <div class="pricing" role="img" aria-label="The koyal.ai/pricing page, redrawn: the plan area is empty, with no plans listed"><span class="empty"><i></i><i></i><i></i><b>No plans listed</b></span></div>
+            </div>
+            <div class="cut">
+              <svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+              <span class="cut-k">The only plan details</span>
+              <ul>
+                <li><b>Free</b> 45-second videos with watermark</li>
+                <li><b>Creator</b> $29/month</li>
+                <li><b>Pro</b> $79/month</li>
+              </ul>
+              <a href="https://outlierkit.com/resources/koyal-review/" rel="noopener">Source: third-party review, outlierkit.com</a>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="mon cc" data-concept>
+        <div class="mon-h"><span class="concept-tag">Concept</span><span>V2 · plan strip on koyal.ai/pricing</span></div>
+        <div class="mon-b">
+          <div class="plans">
+            <div class="plan"><h4>Free</h4><span class="price">$0</span><span class="what">45-second videos with watermark</span><span class="pick">Start free</span></div>
+            <div class="plan mid"><h4>Creator</h4><span class="price">$29<small>/month</small></span><span class="pick">Choose Creator</span></div>
+            <div class="plan"><h4>Pro</h4><span class="price">$79<small>/month</small></span><span class="pick">Choose Pro</span></div>
+          </div>
+          <p class="tbc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Prices: third-party review, outlierkit.com, Koyal to confirm.</span></p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Share -->
+<section class="scene" id="share" aria-labelledby="h-share">
+  <div class="wrap">
+    <div class="mini" data-from="29.5" data-at="44">
+      <div class="mini-cap"><span>Clip 07 / 07 · <b>Share</b> · marker M3</span><span class="tc" aria-hidden="true">00:00:44:00</span></div>
+      <div class="mtrack" aria-hidden="true">
+        <div class="mh"><span>V2</span><span>V1</span></div>
+        <div class="mlanes">
+          <div class="mrow v2"><i class="pos" style="--s:14;--d:12"></i><i class="pos" style="--s:26;--d:7"></i><i class="pos now drop" style="--s:40;--d:8"></i></div>
+          <div class="mrow v1"><i class="pos" style="--s:0;--d:7"></i><i class="pos" style="--s:7;--d:7"></i><i class="pos gap" style="--s:14;--d:6"></i><i class="pos" style="--s:20;--d:6"></i><i class="pos gap" style="--s:26;--d:7"></i><i class="pos" style="--s:33;--d:7"></i><i class="pos sel" style="--s:40;--d:8"></i></div>
+          <span class="mmk" style="--t:20"></span><span class="mmk" style="--t:26"></span><span class="mmk fix" style="--t:40"></span>
+          <span class="mph" style="--t:44"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-head">
+      <h2 id="h-share">Share: one promise, said where people follow</h2>
+      <div>
+        <p>The music videos draw <b>1.5M+ views</b> each; <b>@koyal.ai</b> has <b>650 followers</b>. I'd carry one promise into a launch post and a reel that asks for a comment.</p>
+        <p class="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Number to move: <b>Instagram followers, from 650.</b></span></p>
+      </div>
+    </div>
+
+    <div class="monitors">
+      <figure class="mon">
+        <div class="mon-h"><span>What a creator sees today</span><a href="https://koyal.ai/news" rel="noopener">koyal.ai/news</a></div>
+        <div class="mon-b">
+          <div class="takes">
+            <div class="take"><q>The AI Film Company</q><a href="https://koyal.ai" rel="noopener">koyal.ai</a></div>
+            <div class="take"><q>Turn your audio into personalized films using AI</q><a href="https://www.producthunt.com/products/koyal" rel="noopener">producthunt.com/<wbr>…/<wbr>koyal</a></div>
+            <div class="take"><q>Agentic AI Filmmaking Platform</q><a href="https://www.ycombinator.com/companies/koyal" rel="noopener">ycombinator.com/<wbr>…/<wbr>koyal</a></div>
+            <div class="take"><q>An AI research lab purpose built for filmmaking</q><a href="https://www.instagram.com/koyal.ai" rel="noopener">instagram.com/<wbr>koyal.ai</a></div>
+          </div>
+          <div class="ig">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>
+            <span>@koyal.ai · <b>650</b> followers</span>
+            <span>Koyal News: essays and research, no Koyal 3.0 post</span>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="mon cc" data-concept>
+        <div class="mon-h"><span class="concept-tag">Concept</span><span>V2 · one promise, two places</span></div>
+        <div class="mon-b">
+          <div class="pair">
+            <div class="phone">
+              <div class="screen">
+                <img class="still" src="assets/site.webp" alt="" width="1280" height="800" loading="lazy">
+                <div class="top"><img src="assets/logo.svg" alt="" width="20" height="20">koyal.ai</div>
+                <span class="tagpos concept-tag">Concept</span>
+                <p class="cap"><span>A voice note in.</span><br><span>A film out.</span></p>
+                <div class="rail" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2 4.4-9.5 9-9.5 9Z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="#fff"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-10 5 1-5 4-10 10-11V4Z"/></svg>
+                </div>
+                <div class="cmt"><b>Comment FILM</b> and get the sample film in your DMs</div>
+              </div>
+            </div>
+            <article class="post">
+              <div class="post-h"><img src="assets/logo.svg" alt="" width="20" height="20">koyal.ai/news<span class="concept-tag">Concept</span></div>
+              <div class="post-b">
+                <h3>Koyal 3.0: a script or a voice note in, a film out</h3>
+                <p>Koyal 3.0 turns a script or a voice recording into a film with consistent characters and locations. We first showed it at Uncanny India in October 2026.</p>
+                <span class="go">Watch the sample film</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Proof -->
+<section class="proof" id="proof" aria-labelledby="h-proof">
+  <div class="wrap">
+    <div class="mini" data-from="44" data-at="47.6">
+      <div class="mini-cap"><span><b>All three Concept clips in place.</b> The cut plays through.</span><span class="tc" aria-hidden="true">00:00:47:14</span></div>
+      <div class="mtrack" aria-hidden="true">
+        <div class="mh"><span>V2</span><span>V1</span></div>
+        <div class="mlanes">
+          <div class="mrow v2"><i class="pos" style="--s:14;--d:12"></i><i class="pos" style="--s:26;--d:7"></i><i class="pos" style="--s:40;--d:8"></i></div>
+          <div class="mrow v1"><i class="pos" style="--s:0;--d:7"></i><i class="pos" style="--s:7;--d:7"></i><i class="pos" style="--s:14;--d:6"></i><i class="pos" style="--s:20;--d:6"></i><i class="pos" style="--s:26;--d:7"></i><i class="pos" style="--s:33;--d:7"></i><i class="pos" style="--s:40;--d:8"></i></div>
+          <span class="mmk" style="--t:20"></span><span class="mmk" style="--t:26"></span><span class="mmk" style="--t:40"></span>
+          <span class="mph" style="--t:47.6"></span>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="h-proof">I have done this before</h2>
+
+    <div class="stories">
+      <article class="story">
+        <div class="trk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>V1</div>
+        <div class="txt">
+          <h3>A new AI app, launched feature by feature</h3>
+          <p>I took My Curated Haven, an AI companion for parents, to the App Store one feature at a time, each with one success metric.</p>
+          <p class="bridge">Koyal 3.0 is the same job: each step of the cut gets a message and a number to watch.</p>
+        </div>
+        <div class="vis">
+          <div class="rel" aria-label="Launch order: prototype, onboarding, Bloom chat, milestones, recipes, shop">
+            <span>Prototype</span><span>Onboarding</span><span>Bloom chat</span><span>Milestones</span><span>Recipes</span><span>Shop</span>
+          </div>
+          <p class="big">70,000+<small>downloads of My Curated Haven</small></p>
+        </div>
+      </article>
+      <article class="story">
+        <div class="trk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>A1</div>
+        <div class="txt">
+          <h3>Views that turned into followers</h3>
+          <p>A keyword ask on every post: a comment opened a DM, the DM sent a guide, and people not yet following were asked to follow first.</p>
+          <p class="bridge">Koyal's music videos already draw the views. The same ask would send viewers to @koyal.ai.</p>
+        </div>
+        <div class="vis">
+          <div class="funnel"><svg id="fwave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <div class="fsteps">
+            <div><b>9,453</b>parents asked for a guide in 30 days</div>
+            <div><b>4,847</b>said yes</div>
+            <div><b>3,296</b>received it</div>
+            <div><b>1,187</b>became new followers</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pstrip">
+      <div><b>1.41M</b>views and 36,722 shares on one reel</div>
+      <div><b>2.39M</b>accounts reached in 30 days</div>
+      <div><b>0 → 50K</b>followers grown</div>
+      <div><b>1.4%</b>of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</div>
+    </div>
+
+    <div class="plan30">
+      <h3>My first 30 days</h3>
+      <ol class="weeks">
+        <li><span class="wk"><span>Week 1</span><span>M1</span></span><span><b>Sample film and one promise</b> on the landing hero.</span></li>
+        <li><span class="wk"><span>Week 2</span><span>M2</span></span><span><b>Plan strip</b> on koyal.ai/pricing, with your confirmed prices.</span></li>
+        <li><span class="wk"><span>Week 3</span><span>M3</span></span><span><b>Launch post and keyword reel</b> for Koyal 3.0.</span></li>
+        <li><span class="wk"><span>Week 4</span></span><span><b>Measure each step</b> and fix the worst break.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="close" id="reply">
+  <div class="wrap">
+    <div>
+      <h2>Reply, and I'll start with the sample film.</h2>
+      <p>If this cut reads right to you, answer my email or message me on LinkedIn.</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-main" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Koyal%203.0%20creator%20path">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>
+        Message on LinkedIn
+      </a>
+      <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>
+        Resume (PDF)
+      </a>
+    </div>
+    <div class="sign"><i aria-hidden="true">BN</i><span><b>Bhagyashree Nandoskar</b> · Founder of Nibble &amp; Nurture LLC (product marketing and go-to-market); before that, digital marketing analyst at Urbanholds and product development and launch at Shoppers Stop. Anything labeled Concept is a draft I made for this page, not a Koyal ad, screen or price.</span></div>
+    <div class="src">
+      <span>Koyal facts, read in December 2026:</span>
+      <a href="https://koyal.ai" rel="noopener">koyal.ai: homepage, Start creating, sky image in the Concepts</a>
+      <a href="https://v3.koyal.ai/login" rel="noopener">v3.koyal.ai/login: sign-in page</a>
+      <a href="https://koyal.ai/pricing" rel="noopener">koyal.ai/pricing: no plans</a>
+      <a href="https://outlierkit.com/resources/koyal-review/" rel="noopener">outlierkit.com: plan prices</a>
+      <a href="https://koyal.ai/news" rel="noopener">koyal.ai/news: no launch post</a>
+      <a href="https://www.producthunt.com/products/koyal" rel="noopener">Product Hunt: tagline</a>
+      <a href="https://www.ycombinator.com/companies/koyal" rel="noopener">Y Combinator: tagline, 1.5M+ views</a>
+      <a href="https://www.instagram.com/koyal.ai" rel="noopener">Instagram @koyal.ai: 650 followers</a>
+      <a href="https://theprint.in/india/poster-of-jamlok-billed-as-worlds-first-ai-horror-film-unveiled/3068766/" rel="noopener">ThePrint: Koyal 3.0 at Uncanny India</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var PARK = 23.5;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tc(t){ var s = Math.floor(t), f = Math.floor((t - s) * 24); return '00:00:' + pad(s) + ':' + pad(f); }
+
+  // Waveform bars (decorative)
+  function bars(svg, n, w, h, amp, fill){
+    var out = '', bw = w / n;
+    for (var i = 0; i < n; i++){
+      var a = amp(i / n) * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43)));
+      var bh = Math.max(1.5, a * h);
+      out += '<rect x="' + (i * bw + bw * .2).toFixed(1) + '" y="' + ((h - bh) / 2).toFixed(1) + '" width="' + (bw * .6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1"/>';
+    }
+    svg.innerHTML = '<g fill="' + fill + '">' + out + '</g>';
+  }
+  // A1 in the hero: loud music-video audio that goes quiet under Share
+  document.querySelectorAll('.wave').forEach(function(w){
+    bars(w, 160, 960, 44, function(p){ return p < .3 ? .9 : p < .8 ? .45 : .08; }, '#6b7280');
+  });
+  // A1 in the proof: 9,453 → 4,847 → 3,296 → 1,187
+  var fw = document.getElementById('fwave');
+  if (fw){
+    var vals = [9453, 4847, 3296, 1187];
+    bars(fw, 80, 400, 70, function(p){ return vals[Math.min(3, Math.floor(p * 4))] / 9453 * .95; }, '#1d4ed8');
+    var lines = '';
+    for (var k = 1; k < 4; k++) lines += '<line x1="' + (k * 100) + '" x2="' + (k * 100) + '" y1="0" y2="70" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>';
+    fw.insertAdjacentHTML('beforeend', lines);
+  }
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero: headline lines rise, clips slide in 12px, the playhead runs to Sign in while the timecode ticks
+  gsap.from('.hero h1 .ln', { y: 18, autoAlpha: 0, duration: .8, ease: 'power3.out', stagger: .09 });
+  var ph = document.getElementById('ph'), tcEl = document.getElementById('tc');
+  var o = { t: 0 };
+  ph.style.setProperty('--t', 0); tcEl.textContent = tc(0);
+  var hero = gsap.timeline({ delay: .25 });
+  hero.from('.l-v1 .clip', { x: -12, autoAlpha: 0, duration: .5, ease: 'power2.out', stagger: .06 })
+      .from('.l-a1 .wave, .a1tag', { autoAlpha: 0, duration: .5 }, '<.2')
+      .from('.mk', { autoAlpha: 0, y: -6, duration: .3, stagger: .12 }, '-=.1')
+      .to(o, { t: PARK, duration: 1.6, ease: 'power2.inOut', onUpdate: function(){ ph.style.setProperty('--t', o.t); tcEl.textContent = tc(o.t); } }, .35)
+      .from('.l-v2 .v2c', { y: -12, autoAlpha: 0, duration: .45, ease: 'power2.out', stagger: .1 }, '-=.2');
+
+  // Signature: each minimap's playhead scrubs with scroll; then its V2 Concept clip snaps down and the marker goes gray
+  document.querySelectorAll('.mini').forEach(function(mini){
+    var from = +mini.dataset.from, at = +mini.dataset.at;
+    var head = mini.querySelector('.mph'), out = mini.querySelector('.tc');
+    var drop = mini.querySelector('.drop'), mark = mini.querySelector('.mmk.fix');
+    var st = { t: from };
+    head.style.setProperty('--t', from); out.textContent = tc(from);
+    if (drop) gsap.set(drop, { y: -16, autoAlpha: 0 });
+    if (mark) mark.classList.add('live');
+    gsap.to(st, { t: at, ease: 'none',
+      scrollTrigger: { trigger: mini, start: 'top 95%', end: 'top 35%', scrub: .4 },
+      onUpdate: function(){ head.style.setProperty('--t', st.t); out.textContent = tc(st.t); } });
+    var done = false;
+    function land(){
+      if (done) return; done = true;
+      if (drop) gsap.to(drop, { y: 0, autoAlpha: 1, duration: .32, ease: 'back.out(2.4)' });
+      if (mark) mark.classList.remove('live');
+    }
+    ScrollTrigger.create({ trigger: mini, start: 'top 38%', once: true, onEnter: land, onLeave: land });
+  });
+
+  // Quiet reveals: 12px, once
+  gsap.utils.toArray('.mon, .story, .pstrip, .weeks li').forEach(function(el){
+    gsap.from(el, { y: 12, autoAlpha: 0, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+
+  // Concept sample film plays once in view, then Start creating is the next step
+  var pf = document.getElementById('pfill');
+  if (pf){
+    gsap.fromTo(pf, { scaleX: 0 }, { scaleX: 1, duration: 4.2, ease: 'none', scrollTrigger: { trigger: pf, start: 'top 80%', once: true },
+      onComplete: function(){ gsap.fromTo('.land-cta .go', { scale: 1 }, { scale: 1.06, duration: .18, yoyo: true, repeat: 1, ease: 'power1.out' }); } });
+  }
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>

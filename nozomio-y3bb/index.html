@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nozomio · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --table:#000000; --back:#171717; --back-2:#1a1a1a; --slot:#232323; --curse:#525252; --meta:#a3a3a3; --common:#d4d4d4; --white:#ffffff;
+  --display:'Dela Gothic One','Arial Black',Impact,sans-serif;
+  --mono:'JetBrains Mono',SFMono-Regular,Menlo,monospace;
+  --ios:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --bar-h:60px;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{background:var(--table)}
+body{margin:0;background:var(--table);color:var(--white);font:400 16px/1.65 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:6px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ── top bar ───────────────────────────── */
+.bar{position:sticky;top:0;z-index:60;height:var(--bar-h);background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--slot)}
+.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.who{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--meta);min-width:0}
+.who img{width:30px;height:30px;border-radius:8px;flex:none}
+.who b{color:var(--white);font-weight:500}
+.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;font:500 16px/1 var(--mono);text-decoration:none;white-space:nowrap;transition:transform .35s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn-white{background:var(--white);color:#000}
+.btn-white:hover{transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--curse);color:var(--white)}
+.btn-line:hover{border-color:var(--white)}
+.btn-lg{min-height:52px;padding:0 24px;font-size:16px}
+.bar .btn{min-height:40px;padding:0 16px;font-size:13px}
+
+/* ── hero ───────────────────────────────── */
+.hero{min-height:min(calc(100vh - var(--bar-h)),720px);display:flex;align-items:center;padding:28px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 580px;gap:44px;align-items:center}
+h1{font:400 clamp(2.25rem,4.1vw,3.25rem)/1.08 var(--display);letter-spacing:.005em;margin:0 0 22px;text-wrap:balance}
+h1 .hl{white-space:nowrap;box-shadow:inset 0 -.14em 0 var(--curse)}
+.lede{font-size:20px;line-height:1.5;color:var(--common);max-width:44ch;margin-bottom:22px}
+.leaks{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px;max-width:56ch}
+.leaks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.5;color:var(--white)}
+.leaks li::before{content:"";width:9px;height:9px;margin:7px 0 0 5px;transform:rotate(45deg);border:1.5px solid var(--meta)}
+.leaks q{quotes:"\201C" "\201D"}
+
+/* ── the fan ───────────────────────────── */
+.stage{position:relative;height:640px;margin:0;--kw:118px;--cw:184px;--k:1;--sp:1;--ct:250px}
+.stage figcaption{position:absolute;left:0;right:0;bottom:-6px;font-size:13px;line-height:1.5;color:var(--meta);text-align:center;z-index:5}
+.fan{position:absolute;inset:0;list-style:none;margin:0;padding:0}
+.fan li{position:absolute;container-type:inline-size}
+.fan .k{left:calc(50% - var(--kw) / 2);top:22px;width:var(--kw);rotate:calc(var(--a) * var(--k) * 1deg);transform-origin:50% 290%;z-index:2}
+.fan .x{left:calc(50% - var(--cw) / 2 + var(--dx) * var(--cw) * var(--sp));top:var(--ct);width:var(--cw);rotate:var(--r);z-index:3}
+.fan .x:nth-child(10){z-index:4;margin-top:-14px}
+.fan .x:nth-child(11){z-index:5}
+.wrapper{position:absolute;left:50%;bottom:30px;width:250px;margin-left:-125px;z-index:1;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.torn{position:absolute;left:3%;bottom:150px;width:170px;rotate:-17deg;z-index:1}
+.pack-gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.gl-wait .wrapper,.gl-wait .torn,.gl-on .wrapper,.gl-on .torn{display:none}
+
+/* ── cards ─────────────────────────────── */
+.card{--frame:var(--common);--bar:var(--slot);--barink:var(--common);position:relative;width:100%;aspect-ratio:5/7;border-radius:16px;background:var(--back) var(--noise);padding:8px;box-shadow:0 0 0 1px #2a2a2a,0 26px 44px -26px #000;color:var(--white)}
+.card>.in{position:relative;height:100%;border:2px solid var(--frame);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.rb{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:26px;padding:0 10px;background:var(--bar);color:var(--barink);font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--frame)}
+.pips{display:flex;gap:5px}
+.pips i{width:7px;height:7px;transform:rotate(45deg);border:1.5px solid currentColor}
+.pips i.on{background:currentColor}
+.cbody{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:10px;padding:11px 12px 0;min-height:0}
+.cname{font:400 20px/1.1 var(--display);margin:0;letter-spacing:.01em}
+.art{position:relative;flex:1;min-height:0;border-radius:6px;background:var(--slot);overflow:hidden}
+.code{position:relative;z-index:1;flex:none;display:flex;justify-content:space-between;align-items:center;font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--meta);padding:10px 12px 11px}
+.cursed{--frame:var(--curse);--bar:repeating-linear-gradient(135deg,#232323 0 6px,#2e2e2e 6px 8px)}
+.upgrade{--frame:var(--white);--bar:var(--white);--barink:#000}
+
+/* mini cards in the fan scale with their own width */
+.mini{border-radius:9cqw;padding:4.4cqw}
+.mini>.in{border-radius:5cqw}
+.mini .rb{height:max(20px,14cqw);font-size:13px;letter-spacing:.06em;padding:0 5cqw}
+.mini .pips i{width:3.6cqw;height:3.6cqw}
+.mini .cbody{padding:6cqw 6cqw 0;gap:5cqw}
+.mini .cname{font-size:16px;max-width:70cqw}
+.mini .code{font-size:13px;letter-spacing:0;padding:5cqw 6cqw 6cqw}
+.mini .art{display:grid;place-items:center;align-content:center;text-align:center;gap:2cqw;padding:4cqw}
+.mini .big{font:400 40px/1 var(--display)}
+.mini .sub{font-size:13px;line-height:1.25;color:var(--common)}
+.no-links{display:grid;grid-template-columns:1fr 1fr;gap:5cqw 7cqw;color:var(--meta)}
+.no-links span{position:relative;display:grid;place-items:center}
+.no-links svg{width:15cqw;height:15cqw}
+.no-links span::after{content:"";position:absolute;left:50%;top:50%;width:22cqw;height:1.5px;background:var(--common);rotate:-45deg;translate:-50% -50%}
+.common-face{border-radius:9cqw;padding:4.4cqw}
+.common-face>.in{border-radius:5cqw;flex-direction:row}
+.common-face .spine{writing-mode:vertical-rl;rotate:180deg;font:400 13px/1.05 var(--display);padding:8cqw 6cqw;color:var(--white);white-space:nowrap}
+.common-face .pat{flex:1;margin:6cqw 6cqw 6cqw 0;border-radius:4cqw;background:repeating-linear-gradient(45deg,#1d1d1d 0 5px,#232323 5px 6px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding:6cqw;font:500 13px/1 var(--mono);color:var(--meta);letter-spacing:.08em}
+.common-face .pat i{width:6cqw;height:6cqw;transform:rotate(45deg);background:var(--common)}
+
+/* card back */
+.cardback{width:100%;height:100%;border-radius:16px;background:var(--back-2);padding:8px;box-shadow:0 0 0 1px #2a2a2a,0 26px 44px -26px #000}
+.cardback .in{height:100%;border:2px solid var(--slot);border-radius:10px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#1a1a1a 0 7px,#202020 7px 8px)}
+.cardback img{width:38%;height:auto;border-radius:22%;box-shadow:0 0 0 6px var(--back-2),0 0 0 7.5px var(--curse)}
+
+/* flip */
+.flip{position:relative;perspective:1400px}
+.flip-in{position:relative;transform-style:preserve-3d}
+.face{-webkit-backface-visibility:hidden;backface-visibility:hidden;position:relative}
+.face.back{position:absolute;inset:0;transform:rotateY(180deg)}
+.glint{position:absolute;inset:0;z-index:3;border-radius:16px;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:100% 0;mix-blend-mode:overlay}
+.edge{position:absolute;top:3%;bottom:3%;left:50%;width:3px;margin-left:-1.5px;border-radius:3px;background:linear-gradient(transparent,#fff 18%,#d4d4d4 50%,#fff 82%,transparent);opacity:0;pointer-events:none;z-index:4}
+
+/* ── duel screens ──────────────────────── */
+.screen{padding:56px 0;border-top:1px solid var(--back)}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) 330px 330px;gap:44px;align-items:center}
+h2{font:400 clamp(2rem,3vw,2.5rem)/1.1 var(--display);margin:0 0 18px;letter-spacing:.005em;text-wrap:balance}
+.say p{color:var(--common);font-size:16px}
+.say p+p{margin-top:12px}
+.say q{quotes:"\201C" "\201D";color:var(--white)}
+.say b{color:var(--white);font-weight:500}
+.say .moves{margin-top:20px;color:var(--white);font-size:13px}
+.col{display:flex;flex-direction:column;gap:12px}
+.cap{font-size:13px;letter-spacing:.04em;color:var(--white);font-weight:500;min-height:20px}
+.src-line{font-size:13px;line-height:1.45;color:var(--meta)}
+.src-line a{color:var(--common);text-underline-offset:3px;text-decoration-color:var(--curse);overflow-wrap:anywhere}
+.src-line a:hover{color:var(--white)}
+.moves{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--white);font-size:13px;line-height:1.25}
+.moves b{font-weight:700}
+.slot{border-radius:18px;outline:1.5px dashed var(--slot);outline-offset:8px}
+
+/* App Store mock (light, like the store) */
+.as{position:absolute;inset:0;background:#fff;color:#000;font-family:var(--ios);padding:12px;display:flex;flex-direction:column;gap:10px}
+.as-top{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}
+.as-top img{width:52px;height:52px;border-radius:12px}
+.as-top b{display:block;font-size:16px;line-height:1.2}
+.as-top span{display:block;font-size:13px;line-height:1.3;color:#525252}
+.as-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;padding:8px 0}
+.as-stats div{text-align:center;padding:0 4px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.as-stats div+div{border-left:1px solid #d4d4d4}
+.as-stats small{font-size:13px;line-height:1.15;color:#525252;text-transform:uppercase;letter-spacing:.02em}
+.as-stats b{font-size:20px;line-height:1.1}
+.as-stats b.cat{font-size:13px;line-height:1.25}
+.as-stats .hit{position:relative}
+.upgrade .as-stats .hit::after{content:"";position:absolute;inset:-5px 2px;border:2px dashed #525252;border-radius:10px}
+.as-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0}
+.shot{background:#000;color:#fff;border-radius:12px;padding:10px 9px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.shot b{font-size:13px;line-height:1.2}
+.call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:9px;background:#1a1a1a;font-size:13px;color:#d4d4d4}
+.call .t{font:700 20px/1 var(--ios);color:#fff}
+.bub{font-size:13px;line-height:1.3;padding:6px 8px;border-radius:10px;background:#232323;color:#fff;max-width:94%}
+.as-price{font-size:13px;line-height:1.35;color:#000;padding:7px 9px;border:1.5px solid #000;border-radius:8px}
+
+/* TikTok concept */
+.tt{position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,#2a2a2a,#0a0a0a 70%);font-family:var(--ios);color:#fff;padding:12px}
+.tt .capn{display:inline;font-weight:700;font-size:16px;line-height:1.55;background:#fff;color:#000;padding:2px 6px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tt .note{position:absolute;left:12px;right:46px;top:70px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;padding:9px 10px;border-radius:14px;background:rgba(64,64,64,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tt .note img{width:28px;height:28px;border-radius:7px}
+.tt .note small{display:flex;justify-content:space-between;font-size:13px;color:#d4d4d4}
+.tt .note p{font-size:13px;line-height:1.3}
+.tt .clock{position:absolute;left:14px;top:168px;font:700 44px/1 var(--ios);letter-spacing:-.02em;color:#fff}
+.tt .clock small{font-size:16px;font-weight:600;margin-left:4px;color:#d4d4d4}
+.tt .rail{position:absolute;right:9px;bottom:62px;display:grid;gap:13px;color:#fff}
+.tt .rail svg{width:24px;height:24px}
+.tt .ask{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;background:#fff;color:#000;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.3}
+.tt .ask b{font-weight:800;letter-spacing:.04em}
+.tt .ask img{width:22px;height:22px;border-radius:50%;flex:none}
+.foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:6px;background:#000;font-size:13px;color:var(--common)}
+.foot div{display:flex;gap:10px;color:var(--white)}
+.foot svg{width:18px;height:18px}
+
+/* evidence cards: words copied from the source, set as plain text, never redrawn as a screen */
+.ev{aspect-ratio:auto}
+.ev .art{flex:none;background:var(--back-2)}
+.ev .code{padding-top:12px}
+.src{padding:14px;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.45;color:var(--common)}
+.src .from{display:flex;align-items:center;gap:8px;color:var(--meta);letter-spacing:.04em;text-transform:uppercase}
+.src .from::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--curse);flex:none}
+.src dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.src dt{color:var(--meta)}
+.src dd{margin:0;color:var(--white)}
+.src dd.hit{font:400 20px/1.2 var(--display)}
+.src blockquote{margin:0;padding:10px 12px;border-left:2px solid var(--curse);background:var(--back);color:var(--white);font-size:16px;line-height:1.4}
+.src .mine{padding-top:10px;border-top:1px dashed var(--curse)}
+.src .mine b{color:var(--white);font-weight:500}
+
+/* referral concept */
+.ref{position:absolute;inset:0;background:#0a0a0a;font-family:var(--ios);color:#fff;padding:13px;display:flex;flex-direction:column;gap:10px}
+.ref h4{margin:0;font-size:16px}
+.steps{list-style:none;margin:0;padding:0 0 0 4px;display:grid;gap:0}
+.steps li{position:relative;display:flex;justify-content:space-between;gap:8px;padding:0 0 9px 22px;font-size:13px;line-height:1.3;color:#d4d4d4}
+.steps li::before{content:"";position:absolute;left:0;top:3px;width:10px;height:10px;border-radius:50%;background:#fff}
+.steps li::after{content:"";position:absolute;left:4.5px;top:15px;bottom:-1px;width:1.5px;background:#525252}
+.steps li:last-child::after{display:none}
+.steps li.next::before{background:transparent;border:2px solid #fff}
+.steps li.next{color:#fff;font-weight:700}
+.ref .pay{padding:9px 11px;border-radius:10px;border:1.5px solid #fff;font-size:13px;line-height:1.35}
+.ref .pay b{display:block;font-size:16px}
+.ref .inv{margin-top:auto;text-align:center;background:#fff;color:#000;border-radius:999px;padding:8px;font-weight:700;font-size:13px}
+
+/* ── proof screen ──────────────────────── */
+.proof .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:center}
+.proof .intro{color:var(--common);font-size:16px;margin-bottom:24px;max-width:60ch}
+.stories{display:grid;gap:18px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;padding:20px 22px;border-radius:14px;background:var(--back) var(--noise);border:1px solid var(--slot)}
+.story h3{font:400 20px/1.25 var(--display);margin:0 0 10px}
+.story dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:16px;line-height:1.5}
+.story dt{color:var(--meta)}
+.story dd{margin:0;color:var(--common)}
+.story .bridge{margin-top:10px;font-size:16px;color:var(--white)}
+.vis{display:flex;flex-direction:column;gap:6px}
+.tl{list-style:none;margin:0 0 6px;padding:0;display:grid}
+.tl li{position:relative;padding:0 0 6px 20px;font-size:13px;line-height:1.25;color:var(--common)}
+.tl li::before{content:"";position:absolute;left:0;top:2px;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--meta)}
+.tl li::after{content:"";position:absolute;left:4.5px;top:14px;bottom:0;width:1px;background:var(--curse)}
+.tl li:last-child{color:var(--white);font-weight:700}
+.tl li:last-child::before{background:var(--white);border-color:var(--white)}
+.tl li:last-child::after{display:none}
+.funnel{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.funnel li{display:grid;gap:3px;font-size:13px;line-height:1.3;color:var(--meta)}
+.funnel i{display:block;height:10px;border-radius:2px;background:var(--common);width:var(--w)}
+.funnel li:last-child i{background:var(--white)}
+.funnel b{color:var(--white);font-weight:700;margin-right:6px}
+
+/* holo card */
+.holo-col{display:flex;flex-direction:column;gap:14px}
+.tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.holo>.in{border:2px solid transparent;background:linear-gradient(var(--back),var(--back)) padding-box,conic-gradient(from 210deg,#d4d4d4,#ffd6ee,#fff1bf,#c8fbe2,#cbe6ff,#e0d2ff,#d4d4d4) border-box}
+.holo .rb{background:conic-gradient(from calc(var(--mx,.3) * 360deg) at 30% 50%,#ffe0f2,#fff6cf,#d6ffec,#d8eeff,#eadcff,#ffe0f2);color:#000;border-bottom-color:transparent}
+.sheen{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at calc(var(--mx,.3) * 100%) calc(var(--my,.2) * 100%),rgba(255,255,255,.16),transparent 45%),conic-gradient(from calc(var(--mx,.3) * 240deg) at calc(var(--mx,.3) * 100%) calc(var(--my,.2) * 100%),#d8e8ff,#f2f2f2,#d6f5ff,#e6ddff,#d8e8ff);mix-blend-mode:soft-light;opacity:.35}
+.holo .cname{font-size:28px}
+.holo .role{font-size:13px;line-height:1.4;color:var(--common);margin-top:-4px}
+.hstats{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.hstats li{display:grid;gap:2px;padding:9px 0;border-top:1px solid #2e2e2e}
+.hstats b{font:400 28px/1.05 var(--display)}
+.hstats span{font-size:13px;line-height:1.35;color:var(--common)}
+.holo-col .src-line{color:var(--common)}
+
+/* ── plan + close ──────────────────────── */
+.close{padding:64px 0 40px;border-top:1px solid var(--back)}
+.close .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:start}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 20px;padding:14px 18px;border-radius:12px;background:var(--back);border:1px solid var(--slot)}
+.plan .wk{grid-row:span 2;font:400 16px/1.3 var(--display);color:var(--white)}
+.plan .do{font-size:16px;line-height:1.5}
+.plan .n{font-size:13px;color:var(--meta)}
+.plan .n b{color:var(--white);font-weight:500}
+.reply p{color:var(--common);margin-bottom:22px}
+.reply .acts{flex-direction:column;align-items:stretch}
+.reply .btn{justify-content:flex-start}
+.reply .note{margin:22px 0 0;font-size:13px;line-height:1.55;color:var(--meta)}
+.sources{margin-top:40px;padding-top:22px;border-top:1px solid var(--slot);font-size:13px;line-height:1.55;color:var(--meta)}
+.sources ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px}
+.sources a{color:var(--common);text-underline-offset:3px;text-decoration-color:var(--curse);overflow-wrap:anywhere}
+.sources a:hover{color:var(--white)}
+
+/* ── responsive ────────────────────────── */
+@media (max-width:1180px){
+  .duel{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center;gap:32px 40px}
+  .duel .say{grid-column:1/-1;max-width:72ch}
+  .story{grid-template-columns:minmax(0,1fr) 200px}
+}
+@media (max-width:1060px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 500px;gap:28px}
+  .stage{--kw:104px;--cw:160px;--ct:220px;height:580px}
+}
+@media (max-width:899px){
+  .hero{min-height:0;padding:24px 0 36px}
+  .proof .wrap,.close .grid{grid-template-columns:1fr}
+  .hero .wrap{display:flex;flex-direction:column;gap:0}
+  .pitch{display:contents}
+  .pitch .lede{order:2;margin-bottom:8px}
+  .stage{order:3;width:min(560px,100%);margin:0 auto 28px}
+  .leaks{order:4}
+  .pitch>.acts{order:5}
+  .screen{padding:48px 0}
+  .proof .wrap{gap:40px}
+  .holo-col{width:min(330px,100%);margin-inline:auto}
+}
+@media (max-width:640px){
+  html{overflow-x:clip}
+  .who span{display:none}
+  .bar .btn-line{padding:0;width:40px}
+  .bar .btn-line .lbl{display:none}
+  h1{margin-bottom:16px}
+  .lede{font-size:16px}
+  .stage{--kw:92px;--cw:114px;--sp:1.25;--ct:136px;height:380px;margin-bottom:20px}
+  .fan .k{top:6px;rotate:calc(var(--m) * 1deg)}
+  .fan .m-off{display:none}
+  .fan .x{rotate:calc(var(--r) / 2)}
+  .fan .x:nth-child(10){margin-top:-8px}
+  .common-face .spine{padding:7cqw 4cqw;text-align:end}
+  .mini .art{padding:0}
+  .mini .big{font-size:28px}
+  .mini .cname{font-size:13px}
+  .wrapper,.torn{display:none}
+  .stage figcaption{bottom:-4px}
+  .duel{grid-template-columns:minmax(0,330px)}
+  .story{grid-template-columns:1fr;gap:18px;padding:18px}
+  .plan li{grid-template-columns:1fr}
+  .plan .wk{grid-row:auto}
+  .close{padding:64px 0 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sheen{display:none}
+  .tilt{transform:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Folk's growth as a pack nobody has opened. A sealed pack fans into cards; Folk's leaks are cursed cards that flip into my fixes; my proof is the one holo card. Refuses hero + three-column grid + logo strip.
+OWN-WORLD: nozomio.com's greys on a black table. Matte card stock, a torn foil pack, rarity bars and pips, 5:7 cards with set codes, the Folk icon on every card back. Dela Gothic One + JetBrains Mono. Color only as holo foil on one card.
+STORY: three fixable leaks between attention and installs, then proof I grew an audience and an app from zero, then reply.
+MOTION: signature card flip per screen, played once as it scrolls into view; Three.js pack turns and tears open on load, dealing the fan onto the first screen (desktop only); holo sheen follows the pointer. Reduced motion: pack open, cards face up, no sheen.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.8v.01M11.5 16v-5.5M11.5 13.2c0-1.7 1-2.7 2.4-2.7s2.1 1 2.1 2.7V16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11a3.75 3.75 0 1 1-3.75-3.75"/><path d="M14 3.5c.6 2.7 2.4 4.4 5 4.7"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.7"/><path d="M16.8 7.2v.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4h4.2l10.8 16h-4.2Z"/><path d="M19.2 4l-6 6.8M10.8 13.2 4.8 20"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M8.2 6.4C10.7 5.6 13.3 5.6 15.8 6.4c1.7 2.4 2.6 5.1 2.6 8.3-1.3 1.1-2.8 1.8-4.4 2.2l-.9-1.7M10.9 15.2l-.9 1.7c-1.6-.4-3.1-1.1-4.4-2.2 0-3.2.9-5.9 2.6-8.3"/><path d="M9.6 12.3v.01M14.4 12.3v.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-9-9.3A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.7C19.5 15.5 12 20 12 20Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4V5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4.5 20.5 11 14 17.5v-4c-4.8 0-7.8 1.4-10 4.8.8-4.8 3.8-9.3 10-10.2Z"/></symbol>
+</svg>
+
+<a class="sr" href="#listing">Skip to the first fix</a>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="who">
+      <img src="assets/app-icon.webp" alt="" width="30" height="30">
+      <span><b>Bhagyashree Nandoskar</b> · for Arlan at Nozomio</span>
+    </div>
+    <div class="acts">
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener" aria-label="Message me on LinkedIn"><svg class="ico"><use href="#i-in"/></svg><span class="lbl">LinkedIn</span></a>
+      <a class="btn btn-white" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Folk%20growth%20at%20Nozomio"><svg class="ico"><use href="#i-mail"/></svg>Reply to my email</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ═════ 1 · the sealed pack ═════ -->
+<section class="hero" id="pack">
+  <div class="wrap">
+    <div class="pitch">
+      <h1 id="h1">Folk is built to spread. Today it sits at <span class="hl">#20 in Books.</span></h1>
+      <p class="lede">I'm Bhagyashree, a growth and product marketer in San Francisco. Here's where I would start.</p>
+      <ol class="leaks">
+        <li><span><q>#20 in Books</q>: listed where people looking for friends don't browse.</span></li>
+        <li><span>No TikTok, Instagram, X or Discord links on folk.com.</span></li>
+        <li><span><q>$75 sits in 'awaiting payout'</q>: the referral loop stalls.</span></li>
+      </ol>
+      <div class="acts">
+        <a class="btn btn-white btn-lg" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Folk%20growth%20at%20Nozomio"><svg class="ico"><use href="#i-mail"/></svg>Reply to my email</a>
+        <a class="btn btn-line btn-lg" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ico"><use href="#i-in"/></svg>LinkedIn</a>
+      </div>
+    </div>
+
+    <figure class="stage" id="stage" aria-label="Folk's growth as an opened card pack: common cards for the channels Folk runs or plans, and three cursed cards for the leaks">
+      <svg class="torn" viewBox="0 0 250 52" aria-hidden="true">
+        <defs><linearGradient id="foilA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".35" stop-color="#0f0f0f"/><stop offset=".6" stop-color="#2e2e2e"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient></defs>
+        <path d="M0 6 8 0l8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 8 6 8-6 10 6V40l-9 5-7-4-10 6-6-5-9 4-8-6-7 5-10-3-6 6-9-5-8 3-7-5-9 6-8-4-9 5-6-6-10 4-7-3-9 5-8-6-8 4-9-3-7 5-8-6-9 4V6Z" fill="url(#foilA)" stroke="#525252" stroke-width="1.2"/>
+        <path d="M18 30h214" stroke="#525252" stroke-dasharray="4 4"/>
+      </svg>
+      <svg class="wrapper" viewBox="0 0 250 260" aria-hidden="true">
+        <defs><linearGradient id="foilB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2e2e"/><stop offset=".3" stop-color="#0c0c0c"/><stop offset=".55" stop-color="#333"/><stop offset=".8" stop-color="#0c0c0c"/><stop offset="1" stop-color="#1a1a1a"/></linearGradient>
+        <clipPath id="ic"><rect x="85" y="92" width="80" height="80" rx="18"/></clipPath></defs>
+        <path d="M0 22l9-6 7 5 10-7 6 6 9-4 8 6 7-5 10 3 6-6 9 5 8-3 7 5 9-6 8 4 9-5 6 6 10-4 7 3 9-5 8 6 8-4 9 3 7-5 8 6 11-3V260H0Z" fill="url(#foilB)" stroke="#525252" stroke-width="1.2"/>
+        <image href="assets/app-icon.webp" x="85" y="92" width="80" height="80" clip-path="url(#ic)"/>
+        <path d="M95 206h60" stroke="#525252" stroke-width="2"/>
+      </svg>
+
+      <ol class="fan" aria-label="Cards in the pack">
+        <li class="k" style="--a:-28;--m:-16"><div class="card common-face"><div class="in"><span class="spine">Paid Meta</span><div class="pat"><span>01</span><i></i></div></div></div></li>
+        <li class="k" style="--a:-20;--m:-8"><div class="card common-face"><div class="in"><span class="spine">TikTok ads</span><div class="pat"><span>02</span><i></i></div></div></div></li>
+        <li class="k m-off" style="--a:-12"><div class="card common-face"><div class="in"><span class="spine">Google ads</span><div class="pat"><span>03</span><i></i></div></div></div></li>
+        <li class="k" style="--a:-4;--m:0"><div class="card common-face"><div class="in"><span class="spine">UGC video</span><div class="pat"><span>04</span><i></i></div></div></div></li>
+        <li class="k" style="--a:4;--m:8"><div class="card common-face"><div class="in"><span class="spine">SEO blog</span><div class="pat"><span>05</span><i></i></div></div></div></li>
+        <li class="k m-off" style="--a:12"><div class="card common-face"><div class="in"><span class="spine">OC Maker</span><div class="pat"><span>06</span><i></i></div></div></div></li>
+        <li class="k m-off" style="--a:20"><div class="card common-face"><div class="in"><span class="spine">Product Hunt</span><div class="pat"><span>07</span><i></i></div></div></div></li>
+        <li class="k" style="--a:28;--m:16"><div class="card common-face"><div class="in"><span class="spine">Referral</span><div class="pat"><span>08</span><i></i></div></div></div></li>
+
+        <li class="x" style="--dx:-.8;--r:-8deg">
+          <div class="card cursed mini"><div class="in">
+            <div class="rb"><span>Cursed</span><span class="pips"><i></i></span></div>
+            <div class="cbody"><p class="cname">Wrong Aisle</p>
+              <div class="art"><span class="big">#20</span><span class="sub">in Books</span></div></div>
+            <div class="code"><span>FOLK 09/12</span></div>
+          </div></div>
+        </li>
+        <li class="x" style="--dx:0;--r:0deg">
+          <div class="card cursed mini"><div class="in">
+            <div class="rb"><span>Cursed</span><span class="pips"><i></i></span></div>
+            <div class="cbody"><p class="cname">No Links</p>
+              <div class="art"><div class="no-links" role="img" aria-label="No TikTok, Instagram, X or Discord links">
+                <span><svg class="ico"><use href="#i-tiktok"/></svg></span><span><svg class="ico"><use href="#i-ig"/></svg></span><span><svg class="ico"><use href="#i-x"/></svg></span><span><svg class="ico"><use href="#i-discord"/></svg></span>
+              </div></div></div>
+            <div class="code"><span>FOLK 10/12</span></div>
+          </div></div>
+        </li>
+        <li class="x" style="--dx:.8;--r:8deg">
+          <div class="card cursed mini"><div class="in">
+            <div class="rb"><span>Cursed</span><span class="pips"><i></i></span></div>
+            <div class="cbody"><p class="cname">Stuck Payout</p>
+              <div class="art"><span class="big">$75</span><span class="sub">awaiting payout</span></div></div>
+            <div class="code"><span>FOLK 11/12</span></div>
+          </div></div>
+        </li>
+      </ol>
+      <figcaption>Commons: Folk's channels. Cursed: the three leaks.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════ 2 · App Store listing ═════ -->
+<section class="screen" id="listing">
+  <div class="wrap duel">
+    <div class="say rv">
+      <h2>Move Folk out of the Books aisle</h2>
+      <p>Folk's listing says <q>friends who text you first</q>, then files the app under Books, where people looking for an AI friend don't browse.</p>
+      <p>I would move it to a social category, lead the screenshots with what reviewers praise, <b>wake-up calls and help with real tasks</b>, and say plainly what folk+ adds.</p>
+      <p class="moves">moves: <b>installs from App Store search</b></p>
+    </div>
+    <div class="col rv">
+      <p class="cap">What the listing says today</p>
+      <div class="card cursed ev"><div class="in">
+        <div class="rb"><span>Cursed · Quoted</span><span class="pips"><i></i></span></div>
+        <div class="cbody"><p class="cname">Wrong Aisle</p>
+          <div class="art">
+            <div class="src">
+              <p class="from">App Store listing</p>
+              <dl>
+                <dt>Name</dt><dd>Folk: AI friends &amp; characters</dd>
+                <dt>Subtitle</dt><dd>friends who text you first</dd>
+                <dt>Chart</dt><dd class="hit">#20 in Books</dd>
+                <dt>Rating</dt><dd>4.7 out of 5 (768 Ratings)</dd>
+                <dt>In-app</dt><dd>folk+ $14.99; folk+ weekly $4.99</dd>
+              </dl>
+            </div>
+          </div></div>
+        <div class="code"><span>FOLK 09/12</span><span>2026</span></div>
+      </div></div>
+      <p class="src-line">Copied word for word from the App Store listing, checked 4 Dec 2026: <a href="https://apps.apple.com/us/app/id6800439069" rel="noopener">apps.apple.com/…/id6800439069</a></p>
+    </div>
+    <div class="col rv">
+      <p class="cap">My fix, as a Concept</p>
+      <div class="flip slot">
+        <span class="edge" aria-hidden="true"></span>
+        <div class="flip-in">
+          <div class="face front">
+            <div class="card upgrade" data-concept><div class="in">
+              <div class="rb"><span>Upgrade · Concept</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="cbody"><p class="cname">Social Shelf</p>
+                <div class="art">
+                  <div class="as">
+                    <div class="as-top"><img src="assets/app-icon.webp" alt="" width="52" height="52" loading="lazy"><div><b>Folk: AI friends &amp; characters</b><span>friends who text you first</span></div></div>
+                    <div class="as-stats" style="grid-template-columns:1fr 2fr">
+                      <div><small>Rating</small><b>4.7</b></div>
+                      <div class="hit"><small>Category</small><b class="cat">Social Networking</b></div>
+                    </div>
+                    <div class="as-shots">
+                      <div class="shot"><b>they call to wake you up</b>
+                        <div class="call"><span class="t">7:00</span>folk is calling</div></div>
+                      <div class="shot"><b>they fight for your money</b>
+                        <span class="bub">got your refund.</span></div>
+                    </div>
+                    <div class="as-price">Free to chat. folk+ weekly $4.99: unlimited messages.</div>
+                  </div>
+                </div></div>
+              <div class="code"><span>FOLK 09/12</span><span>2026</span></div>
+            </div></div>
+            <span class="glint" aria-hidden="true"></span>
+          </div>
+          <div class="face back" aria-hidden="true"><div class="cardback"><div class="in"><img src="assets/app-icon.webp" alt="" width="120" height="120" loading="lazy"></div></div><span class="glint"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 3 · folk.com and video ═════ -->
+<section class="screen" id="video">
+  <div class="wrap duel">
+    <div class="say rv">
+      <h2>Give every video a place to land</h2>
+      <p>You're hiring a creator to post a short video every day. Today folk.com links to no TikTok, Instagram, X or Discord account.</p>
+      <p>I would add those links, open each video with a character texting first, and end on a comment keyword that DMs the app link. On my account, <b>1.4% of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one.</b></p>
+      <p class="moves">moves: <b>video viewers who install</b></p>
+    </div>
+    <div class="col rv">
+      <p class="cap">What folk.com says today</p>
+      <div class="card cursed ev"><div class="in">
+        <div class="rb"><span>Cursed · Quoted</span><span class="pips"><i></i></span></div>
+        <div class="cbody"><p class="cname">No Links</p>
+          <div class="art">
+            <div class="src">
+              <p class="from">folk.com homepage</p>
+              <blockquote>“a million friends are waiting for you”</blockquote>
+              <p class="mine"><b>My check:</b> the page links to no TikTok, Instagram, X or Discord account.</p>
+            </div>
+          </div></div>
+        <div class="code"><span>FOLK 10/12</span><span>2026</span></div>
+      </div></div>
+      <p class="src-line">Headline copied word for word from the folk.com homepage, checked 4 Dec 2026: <a href="https://www.folk.com" rel="noopener">folk.com</a></p>
+    </div>
+    <div class="col rv">
+      <p class="cap">My fix, as a Concept</p>
+      <div class="flip slot">
+        <span class="edge" aria-hidden="true"></span>
+        <div class="flip-in">
+          <div class="face front">
+            <div class="card upgrade" data-concept><div class="in">
+              <div class="rb"><span>Upgrade · Concept</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="cbody"><p class="cname">First Text</p>
+                <div class="art">
+                  <div class="tt">
+                    <span class="capn">pov: your AI friend texts first</span>
+                    <div class="note"><img src="assets/app-icon.webp" alt="" width="28" height="28" loading="lazy"><div><small><span>folk</span><span>now</span></small><p>good morning. you said 7. calling in 2 min, no snoozing.</p></div></div>
+                    <p class="clock">6:58<small>am</small></p>
+                    <div class="rail" aria-hidden="true"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-chat"/></svg><svg class="ico"><use href="#i-share"/></svg></div>
+                    <div class="ask"><img src="assets/app-icon.webp" alt="" width="22" height="22" loading="lazy"><span>Comment <b>WAKE</b> and I'll DM you the app link</span></div>
+                  </div>
+                </div>
+                <div class="foot"><span>folk.com footer</span><div role="img" aria-label="TikTok, Instagram, X and Discord links"><svg class="ico"><use href="#i-tiktok"/></svg><svg class="ico"><use href="#i-ig"/></svg><svg class="ico"><use href="#i-x"/></svg><svg class="ico"><use href="#i-discord"/></svg></div></div>
+              </div>
+              <div class="code"><span>FOLK 10/12</span><span>2026</span></div>
+            </div></div>
+            <span class="glint" aria-hidden="true"></span>
+          </div>
+          <div class="face back" aria-hidden="true"><div class="cardback"><div class="in"><img src="assets/app-icon.webp" alt="" width="120" height="120" loading="lazy"></div></div><span class="glint"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 4 · referral payouts ═════ -->
+<section class="screen" id="referral">
+  <div class="wrap duel">
+    <div class="say rv">
+      <h2>Show people when their referral pays</h2>
+      <p>Referral only keeps turning when inviters get paid and can see it.</p>
+      <p>App Store reviewers say referral rewards sit unpaid and payout tickets go unanswered. I would show payout status and a date on the invite screen, and answer payout tickets first.</p>
+      <p class="moves">moves: <b>invites sent per user</b></p>
+    </div>
+    <div class="col rv">
+      <p class="cap">What reviewers say today</p>
+      <div class="card cursed ev"><div class="in">
+        <div class="rb"><span>Cursed · Quoted</span><span class="pips"><i></i></span></div>
+        <div class="cbody"><p class="cname">Stuck Payout</p>
+          <div class="art">
+            <div class="src">
+              <p class="from">App Store review</p>
+              <blockquote>“$75 sits in 'awaiting payout'”</blockquote>
+              <blockquote>“7 support tickets with zero human reply”</blockquote>
+              <p class="mine"><b>Another review, in short:</b> their referral account was stuck under review.</p>
+            </div>
+          </div></div>
+        <div class="code"><span>FOLK 11/12</span><span>2026</span></div>
+      </div></div>
+      <p class="src-line">Quoted from App Store reviews, checked 4 Dec 2026: <a href="https://apps.apple.com/us/app/id6800439069?see-all=reviews" rel="noopener">apps.apple.com/…/id6800439069?see-all=reviews</a></p>
+    </div>
+    <div class="col rv">
+      <p class="cap">My fix, as a Concept</p>
+      <div class="flip slot">
+        <span class="edge" aria-hidden="true"></span>
+        <div class="flip-in">
+          <div class="face front">
+            <div class="card upgrade" data-concept><div class="in">
+              <div class="rb"><span>Upgrade · Concept</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="cbody"><p class="cname">Paid On Time</p>
+                <div class="art">
+                  <div class="ref">
+                    <h4>your invites</h4>
+                    <ol class="steps">
+                      <li><span>invite sent</span><span>Nov 28</span></li>
+                      <li><span>friend joined</span><span>Dec 1</span></li>
+                      <li><span>reward approved</span><span>Dec 3</span></li>
+                      <li class="next"><span>payout</span><span>Fri, Dec 11</span></li>
+                    </ol>
+                    <div class="pay"><b>arrives Fri, Dec 11</b>questions about a payout go to a person, not a queue.</div>
+                    <span class="inv">invite a friend</span>
+                  </div>
+                </div></div>
+              <div class="code"><span>FOLK 11/12</span><span>2026</span></div>
+            </div></div>
+            <span class="glint" aria-hidden="true"></span>
+          </div>
+          <div class="face back" aria-hidden="true"><div class="cardback"><div class="in"><img src="assets/app-icon.webp" alt="" width="120" height="120" loading="lazy"></div></div><span class="glint"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 5 · proof ═════ -->
+<section class="screen proof" id="proof">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">I have done this before</h2>
+      <p class="intro rv">Folk needs app growth fed by daily short video. I have done both.</p>
+      <div class="stories">
+        <article class="story rv">
+          <div>
+            <h3>My Curated Haven, an AI app for parents</h3>
+            <dl>
+              <dt>Problem</dt><dd>A new AI app that had to find its first users.</dd>
+              <dt>I did</dt><dd>Wrote the App Store positioning, keywords and a brief per feature, then launched with Instagram, Google and TikTok ads and user-made videos.</dd>
+            </dl>
+            <p class="bridge">For Folk: the listing rewrite and the first paid tests.</p>
+          </div>
+          <div class="vis">
+            <ol class="tl" aria-label="Launch path">
+              <li>concept</li><li>onboarding</li><li>Bloom chat</li><li>milestones</li><li>recipes</li><li>shop, in the App Store</li>
+            </ol>
+          </div>
+        </article>
+        <article class="story rv">
+          <div>
+            <h3>Comment-for-a-guide on Instagram</h3>
+            <dl>
+              <dt>Problem</dt><dd>Posts drew views, but viewers left without following.</dd>
+              <dt>I did</dt><dd>A keyword ask on every post. A comment opened a DM that sent a guide, new people were asked to follow first, and I counted every step.</dd>
+            </dl>
+            <p class="bridge">For Folk: every daily video ends with the same ask.</p>
+          </div>
+          <div class="vis">
+            <ol class="funnel" aria-label="9,453 parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers">
+              <li><i style="--w:100%"></i><span><b>9,453</b>parents asked for a guide in 30 days</span></li>
+              <li><i style="--w:51.3%"></i><span><b>4,847</b>said yes</span></li>
+              <li><i style="--w:34.9%"></i><span><b>3,296</b>received it</span></li>
+              <li><i style="--w:12.6%"></i><span><b>1,187</b>became new followers</span></li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="holo-col rv">
+      <div class="flip" id="holo-flip">
+        <span class="edge" aria-hidden="true"></span>
+        <div class="flip-in">
+          <div class="face front">
+            <div class="tilt" id="tilt">
+              <div class="card holo" id="holo"><div class="in">
+                <span class="sheen" aria-hidden="true"></span>
+                <div class="rb"><span>Holo · top rarity</span><span class="pips"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+                <div class="cbody"><p class="cname">Bhagyashree</p>
+                  <p class="role">Growth and product marketer · San Francisco</p>
+                  <ul class="hstats">
+                    <li><b>0 → 50K</b><span>followers grown</span></li>
+                    <li><b>2.39M</b><span>accounts reached in 30 days</span></li>
+                    <li><b>70,000+</b><span>downloads of My Curated Haven</span></li>
+                    <li><b>1.41M</b><span>views and 36,722 shares on one reel</span></li>
+                  </ul>
+                </div>
+                <div class="code"><span>PROOF 01/01</span><span>2026</span></div>
+              </div></div>
+            </div>
+            <span class="glint" aria-hidden="true"></span>
+          </div>
+          <div class="face back" aria-hidden="true"><div class="cardback"><div class="in"><img src="assets/app-icon.webp" alt="" width="120" height="120" loading="lazy"></div></div><span class="glint"></span></div>
+        </div>
+      </div>
+      <p class="src-line">Founder of Nibble &amp; Nurture LLC, where I run product marketing and go-to-market. Before that: independent product marketing strategist, Urbanholds, Shoppers Stop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ plan + reply ═════ -->
+<section class="close" id="reply">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2 class="rv">My first 30 days</h2>
+        <ol class="plan">
+          <li class="rv"><span class="wk">Week 1</span><span class="do">Audit the path from ad to install. Rewrite the listing, category and pricing line.</span><span class="n">Watch: <b>installs from App Store search</b></span></li>
+          <li class="rv"><span class="wk">Week 2</span><span class="do">Add social links. Start a daily video slate with keyword asks.</span><span class="n">Watch: <b>video viewers who install</b></span></li>
+          <li class="rv"><span class="wk">Week 3</span><span class="do">Show referral payouts. Run small paid Meta and TikTok tests with UGC.</span><span class="n">Watch: <b>invites sent per user</b></span></li>
+          <li class="rv"><span class="wk">Week 4</span><span class="do">Read each step, cut the losers, scale the top two.</span><span class="n">Watch: <b>cost per install</b></span></li>
+        </ol>
+      </div>
+      <div class="reply rv">
+        <h2>Reply, and I'll start with the listing</h2>
+        <p>Reply to my email or message me on LinkedIn.</p>
+        <div class="acts">
+          <a class="btn btn-white btn-lg" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Folk%20growth%20at%20Nozomio"><svg class="ico"><use href="#i-mail"/></svg>Reply by email</a>
+          <a class="btn btn-line btn-lg" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ico"><use href="#i-in"/></svg>Message on LinkedIn</a>
+          <a class="btn btn-line btn-lg" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ico"><use href="#i-file"/></svg>Resume (PDF)</a>
+        </div>
+        <p class="note">Cards marked Concept are drafts I made for this page, not Folk screens or ads. Rarity marks are decoration.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <span>Sources, checked 4 December 2026:</span>
+      <ul>
+        <li><a href="https://apps.apple.com/us/app/id6800439069" rel="noopener">App Store listing</a></li>
+        <li><a href="https://apps.apple.com/us/app/id6800439069?see-all=reviews" rel="noopener">App Store reviews</a></li>
+        <li><a href="https://www.folk.com" rel="noopener">folk.com</a></li>
+        <li><a href="https://www.folk.com/blog" rel="noopener">folk.com/blog</a></li>
+        <li><a href="https://www.folk.com/tools" rel="noopener">folk.com/tools</a></li>
+        <li><a href="https://www.ycombinator.com/companies/nozomio/jobs/bT2YpAU-founding-growth" rel="noopener">YC growth job</a></li>
+        <li><a href="https://www.ycombinator.com/companies/nozomio/jobs/rZv0CK8-short-form-content-creator" rel="noopener">YC creator job</a></li>
+        <li><a href="https://www.producthunt.com/products/folk-3" rel="noopener">Product Hunt</a></li>
+        <li><a href="https://www.ycombinator.com/companies/nozomio" rel="noopener">YC company page</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+  window.__pack = { p: 0 };
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  var stage = document.getElementById('stage');
+  var commons = gsap.utils.toArray('.fan .k');
+  var cursed = gsap.utils.toArray('.fan .x');
+
+  // Smooth scroll, desktop only
+  if (window.Lenis && window.matchMedia('(min-width: 900px)').matches) {
+    var lenis = new Lenis({ lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // Headline: one 12px word reveal
+  var split = new SplitText('#h1', { type: 'words' });
+  gsap.from(split.words, { y: 12, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, delay: 0.1 });
+  gsap.from('.pitch > :not(h1)', { y: 12, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.06, delay: 0.45 });
+
+  // The signature: a card turns over, a foil glint runs across it and lights the edge.
+  // Scrolling a card into view plays its flip once, so it always comes to rest face up.
+  function flipOnView(f, start){
+    var tl = gsap.timeline({ paused: true });
+    flipTimeline(f, tl, 0);
+    ScrollTrigger.create({ trigger: f, start: start, once: true, onEnter: function(){ tl.play(); } });
+  }
+  function flipTimeline(scope, tl, at){
+    var inner = scope.querySelector('.flip-in');
+    var glints = scope.querySelectorAll('.glint');
+    var edge = scope.querySelector('.edge');
+    gsap.set(inner, { rotationY: -180 });
+    tl.to(inner, { rotationY: 0, duration: 1, ease: 'power2.inOut' }, at)
+      .fromTo(glints, { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 1, ease: 'none' }, at)
+      .to(edge, { opacity: 1, duration: 0.14, ease: 'none' }, at + 0.36)
+      .to(edge, { opacity: 0, duration: 0.14, ease: 'none' }, at + 0.5);
+  }
+
+  var mm = gsap.matchMedia();
+
+  mm.add('(min-width: 900px)', function(){
+    stage.classList.add('gl-wait');
+    var t = setTimeout(function(){ if (!stage.classList.contains('gl-on')) stage.classList.remove('gl-wait'); }, 3000);
+
+    // Cards wait inside the pack; it tears open on its own as the page loads and deals them out,
+    // so the three cursed cards are on the first screen without any scrolling.
+    // GSAP folds the CSS rotate into its own transform, so read the fan angles first.
+    var angle = function(el){ return parseFloat(getComputedStyle(el).rotate) || 0; };
+    var kA = commons.map(angle), xA = cursed.map(angle);
+    gsap.set(commons, { y: 150, rotation: 0, opacity: 0, scale: 0.8 });
+    gsap.set(cursed, { y: 170, rotation: 0, opacity: 0, scale: 0.8 });
+    var hero = gsap.timeline({ paused: true });
+    hero.to(window.__pack, { p: 0.5, duration: 0.4, ease: 'none' }, 0)
+        .to(window.__pack, { p: 1, duration: 0.45, ease: 'none' }, 0.4)
+        .to(commons, { y: 0, rotation: function(i){ return kA[i]; }, opacity: 1, scale: 1, duration: 0.38, ease: 'power2.out', stagger: 0.035 }, 0.3)
+        .to(cursed, { y: 0, rotation: function(i){ return xA[i]; }, opacity: 1, scale: 1, duration: 0.32, ease: 'power3.out', stagger: 0.07 }, 0.6);
+    // Open once the 3D pack is on screen, or after 600ms if it is slow or unavailable.
+    var opened = false;
+    var open = function(){ if (opened) return; opened = true; hero.timeScale(0.9).play(); };
+    window.addEventListener('pack-ready', open);
+    var o = setTimeout(open, 600);
+
+    return function(){ clearTimeout(t); clearTimeout(o); window.removeEventListener('pack-ready', open); stage.classList.remove('gl-wait'); };
+  });
+
+  mm.add('(max-width: 899px)', function(){
+    gsap.from('.fan li', { y: 12, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.06, delay: 0.3 });
+  });
+
+  // One flip per screen; the holo card flips last
+  document.querySelectorAll('.flip').forEach(function(f){ flipOnView(f, 'top 85%'); });
+
+  // Quiet reveals, dealt 60ms apart
+  var rv = gsap.utils.toArray('.rv');
+  gsap.set(rv, { y: 12, opacity: 0 });
+  ScrollTrigger.batch(rv, {
+    start: 'top 90%', once: true,
+    onEnter: function(b){ gsap.to(b, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.06, overwrite: true }); }
+  });
+
+  // Holo sheen follows the pointer
+  var holo = document.getElementById('holo'), tilt = document.getElementById('tilt');
+  if (holo && window.matchMedia('(hover: hover)').matches) {
+    holo.addEventListener('pointermove', function(e){
+      var r = holo.getBoundingClientRect();
+      var mx = (e.clientX - r.left) / r.width, my = (e.clientY - r.top) / r.height;
+      holo.style.setProperty('--mx', mx.toFixed(3));
+      holo.style.setProperty('--my', my.toFixed(3));
+      tilt.style.setProperty('--ry', ((mx - 0.5) * 12).toFixed(2) + 'deg');
+      tilt.style.setProperty('--rx', ((0.5 - my) * 12).toFixed(2) + 'deg');
+    });
+    holo.addEventListener('pointerleave', function(){
+      tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script type="module">
+import * as THREE from './assets/vendor/three.module.min.js';
+
+const stage = document.getElementById('stage');
+const ok = window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches;
+if (ok && stage && window.gsap) init().catch(() => stage.classList.remove('gl-wait'));
+
+function loadImg(src){
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+
+async function init(){
+  const probe = document.createElement('canvas');
+  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no webgl');
+
+  const icon = await loadImg('assets/app-icon.webp');
+  await Promise.race([
+    Promise.all([document.fonts.load('150px "Dela Gothic One"'), document.fonts.load('500 40px "JetBrains Mono"')]),
+    new Promise(r => setTimeout(r, 1500))
+  ]);
+
+  // ── pack print, foil map and emboss ──
+  const CW = 1024, CH = 1480, SEAM = 196;
+  const art = document.createElement('canvas'); art.width = CW; art.height = CH;
+  const mr = document.createElement('canvas'); mr.width = CW; mr.height = CH;
+  const bump = document.createElement('canvas'); bump.width = CW; bump.height = CH;
+  const g = art.getContext('2d'), m = mr.getContext('2d'), b = bump.getContext('2d');
+
+  g.fillStyle = '#555555'; g.fillRect(0, 0, CW, CH);
+  m.fillStyle = 'rgb(0,58,255)'; m.fillRect(0, 0, CW, CH);
+  b.fillStyle = '#808080'; b.fillRect(0, 0, CW, CH);
+  b.strokeStyle = '#9a9a9a'; b.lineWidth = 2;
+  for (let i = -CH; i < CW; i += 12) { b.beginPath(); b.moveTo(i, 0); b.lineTo(i + CH, CH); b.stroke(); }
+  // crimped ends
+  [[0, 120], [CH - 120, CH]].forEach(([y0, y1]) => {
+    g.fillStyle = '#3a3a3a'; g.fillRect(0, y0, CW, y1 - y0);
+    m.fillStyle = 'rgb(0,120,255)'; m.fillRect(0, y0, CW, y1 - y0);
+    b.fillStyle = '#808080'; b.fillRect(0, y0, CW, y1 - y0);
+    b.strokeStyle = '#b0b0b0'; b.lineWidth = 5;
+    for (let y = y0 + 8; y < y1; y += 14) { b.beginPath(); b.moveTo(0, y); b.lineTo(CW, y); b.stroke(); }
+  });
+  // seam
+  g.strokeStyle = '#a3a3a3'; g.lineWidth = 4; g.setLineDash([18, 14]);
+  g.beginPath(); g.moveTo(40, SEAM); g.lineTo(CW - 40, SEAM); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#d4d4d4'; g.font = '500 30px "JetBrains Mono", monospace'; g.textAlign = 'left';
+  g.fillText('TEAR HERE', 60, SEAM - 22);
+  // matte print panel
+  const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  g.fillStyle = '#0b0b0b'; rr(g, 110, 300, CW - 220, 960, 36); g.fill();
+  m.fillStyle = 'rgb(0,215,0)'; rr(m, 110, 300, CW - 220, 960, 36); m.fill();
+  b.fillStyle = '#808080'; rr(b, 110, 300, CW - 220, 960, 36); b.fill();
+  g.strokeStyle = '#525252'; g.lineWidth = 3; rr(g, 128, 318, CW - 256, 924, 26); g.stroke();
+  g.save(); rr(g, 322, 390, 380, 380, 86); g.clip(); g.drawImage(icon, 322, 390, 380, 380); g.restore();
+  g.textAlign = 'center';
+  g.fillStyle = '#ffffff'; g.font = '150px "Dela Gothic One", sans-serif'; g.fillText('FOLK', CW / 2, 960);
+  g.fillStyle = '#d4d4d4'; g.font = '500 38px "JetBrains Mono", monospace'; g.fillText('GROWTH PACK · 12 CARDS', CW / 2, 1040);
+  g.fillStyle = '#a3a3a3'; g.font = '500 32px "JetBrains Mono", monospace'; g.fillText('SEALED FOR NOZOMIO', CW / 2, 1180);
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(CW / 2 - 66 + i * 44, 1100); g.rotate(Math.PI / 4); g.fillStyle = '#d4d4d4'; g.fillRect(-9, -9, 18, 18); g.restore(); }
+
+  const map = new THREE.CanvasTexture(art); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+  const mrTex = new THREE.CanvasTexture(mr);
+  const bumpTex = new THREE.CanvasTexture(bump);
+
+  // ── renderer and scene ──
+  const canvas = document.createElement('canvas'); canvas.className = 'pack-gl'; canvas.setAttribute('aria-hidden', 'true');
+  stage.insertBefore(canvas, stage.firstChild);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 50); camera.position.set(0, 0, 9);
+
+  // a dark room with three light strips for the foil to catch
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0x050505, side: THREE.BackSide })));
+  [[-4, 0.5, 3, 1.1, 9, 5], [4.2, 1, 2.5, 0.6, 9, 7], [0, 4.5, 2, 9, 0.7, 3]].forEach(([x, y, z, w, h, k]) => {
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color().setScalar(k), side: THREE.DoubleSide }));
+    s.position.set(x, y, z); s.lookAt(0, 0, 0); env.add(s);
+  });
+  scene.environment = pmrem.fromScene(env, 0.03).texture;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(2, 3, 5); scene.add(key);
+  const glintLight = new THREE.PointLight(0xffffff, 18, 12); glintLight.position.set(0, 1, 3); scene.add(glintLight);
+
+  // ── pack geometry: crimped ends, jagged seam ──
+  const W = 2.3, H = W * CH / CW, top = H / 2, bot = -H / 2, seamY = top - (SEAM / CH) * H;
+  let seed = 11; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const seam = []; const N = 34;
+  for (let i = 0; i <= N; i++) seam.push([-W / 2 + (W * i) / N, i === 0 || i === N ? seamY : seamY + (rnd() - 0.5) * 0.07]);
+  const teeth = 26, tooth = 0.05;
+  const topShape = new THREE.Shape(); topShape.moveTo(-W / 2, seamY);
+  for (let i = 0; i <= teeth; i++) topShape.lineTo(-W / 2 + (W * i) / teeth, i % 2 ? top : top - tooth);
+  for (let i = N; i > 0; i--) topShape.lineTo(seam[i][0], seam[i][1]);
+  const bodyShape = new THREE.Shape(); bodyShape.moveTo(seam[0][0], seam[0][1]);
+  for (let i = 1; i <= N; i++) bodyShape.lineTo(seam[i][0], seam[i][1]);
+  for (let i = teeth; i >= 0; i--) bodyShape.lineTo(-W / 2 + (W * i) / teeth, i % 2 ? bot : bot + tooth);
+  const uvFix = (geo) => {
+    const p = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + W / 2) / W, (p.getY(i) + H / 2) / H);
+    uv.needsUpdate = true; return geo;
+  };
+  const mat = () => new THREE.MeshPhysicalMaterial({
+    map, metalnessMap: mrTex, roughnessMap: mrTex, bumpMap: bumpTex, bumpScale: 0.15,
+    metalness: 1, roughness: 1, clearcoat: 0.5, clearcoatRoughness: 0.35, transparent: true, side: THREE.DoubleSide
+  });
+  const topMat = mat(), bodyMat = mat();
+  const topMesh = new THREE.Mesh(uvFix(new THREE.ShapeGeometry(topShape, 4)), topMat);
+  const bodyMesh = new THREE.Mesh(uvFix(new THREE.ShapeGeometry(bodyShape, 4)), bodyMat);
+  const pack = new THREE.Group();
+  const topPivot = new THREE.Group(); topPivot.position.set(W / 2, seamY, 0);
+  topMesh.position.set(-W / 2, -seamY, 0); topPivot.add(topMesh);
+  pack.add(topPivot, bodyMesh); scene.add(pack);
+
+  // ── size, visibility, loop ──
+  const size = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  };
+  size(); new ResizeObserver(size).observe(stage);
+
+  let visible = true, raf = 0, px = 0, py = 0;
+  const clock = new THREE.Clock();
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5;
+  });
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (v) => 1 - Math.pow(1 - v, 3);
+
+  const frame = () => {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    const t = clock.getElapsedTime();
+    const p = window.__pack.p;
+    const tear = ease(clamp(p / 0.5)), drop = ease(clamp((p - 0.45) / 0.55));
+    pack.rotation.y = Math.sin(t * 0.45) * 0.32 + px * 0.25;
+    pack.rotation.x = -0.04 + Math.sin(t * 0.33) * 0.06 - py * 0.12;
+    pack.position.y = Math.sin(t * 0.7) * 0.04 - drop * 2.2;
+    pack.scale.setScalar(1 - drop * 0.1);
+    topPivot.rotation.z = tear * 0.75;
+    topPivot.position.set(W / 2 + tear * 1.4, seamY + tear * 1.3, tear * 0.6);
+    topMat.opacity = 1 - clamp((tear - 0.55) / 0.45);
+    topMesh.visible = topMat.opacity > 0.01;
+    bodyMat.opacity = 1 - drop;
+    bodyMesh.visible = bodyMat.opacity > 0.01;
+    glintLight.position.set(Math.sin(t * 0.6) * 3.2, 1.2 + Math.cos(t * 0.4), 3);
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; start(); }).observe(stage);
+  document.addEventListener('visibilitychange', start);
+
+  renderer.render(scene, camera);
+  stage.classList.add('gl-on'); stage.classList.remove('gl-wait');
+  start();
+  window.dispatchEvent(new Event('pack-ready'));
+}
+</script>
+</body>
+</html>

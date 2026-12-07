@@ -5,89 +5,746 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Thunder Compute · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+/* Motion start state is set only when JS runs and motion is allowed. A safety timer always shows the page. */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h = document.documentElement; h.classList.add('motion');
+  setTimeout(function(){ h.classList.add('ready'); }, 3000);
+})();
+</script>
 <style>
-:root{--bg:#ffffff;--ink:#111111;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --bg:#2a2a31; --panel:#34343d; --frame:#000000; --ink:#fdfffa; --rule:#3f6a96; --busy:#8cc8ff; --paper:#e6f4ff;
+  --dim:#c3c6d4; --dim-2:#a9adbf;
+  --p-ink:#2a2a31; --p-dim:#3d4f63; --p-line:#b9d3ea;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,monospace; --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:var(--busy);text-underline-offset:3px}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--busy);outline-offset:3px}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* block cursor */
+.cur{display:inline-block;width:.6em;height:1.05em;margin-left:.12em;background:currentColor;vertical-align:-.16em;animation:blink 1.06s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* box frames: drawn by CSS, redrawn by JS lines when motion is on */
+.box{position:relative;border:1px solid var(--rule)}
+.box.lined{border-color:transparent}
+.ln{position:absolute;background:var(--rule);pointer-events:none;z-index:3}
+.box>.ln{display:block;padding:0;border:0}
+.ln-t{top:-1px;left:-1px;right:-1px;height:1px;transform-origin:left center}
+.ln-r{top:-1px;right:-1px;bottom:-1px;width:1px;transform-origin:center top}
+.ln-b{bottom:-1px;left:-1px;right:-1px;height:1px;transform-origin:right center}
+.ln-l{top:-1px;left:-1px;bottom:-1px;width:1px;transform-origin:center bottom}
+
+/* status cells */
+.st{display:inline-flex;align-items:center;gap:6px;font:700 15px/1 var(--mono);letter-spacing:.08em;padding:6px 9px;white-space:nowrap;text-decoration:none}
+.st.busy{color:var(--busy);box-shadow:inset 0 0 0 1px var(--rule)}
+.st.idle{background:var(--ink);color:var(--bg)}
+a.st.idle:hover{background:var(--busy);color:#000}
+.st .ic{width:13px;height:13px;stroke-width:2.2}
+
+/* ── header bar ─────────────────────────────── */
+.bar{position:sticky;top:0;z-index:50;background:var(--bg);border-block:3px double var(--rule)}
+.bar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch;min-height:52px}
+.bar-logo{display:grid;place-items:center;padding:0 12px;background:var(--frame);border-inline:1px solid var(--rule)}
+.bar-logo img{width:28px;height:28px}
+.bar-title{display:flex;align-items:center;gap:12px;padding:0 16px;font:500 15px/1.3 var(--mono);color:var(--dim);min-width:0}
+.bar-title b{color:var(--ink);font-weight:800;letter-spacing:.04em}
+.bar-title .sep{color:var(--rule)}
+.strip{display:flex;align-items:center;gap:4px;margin:0;padding:0 14px;list-style:none;border-left:1px solid var(--rule)}
+.strip a{display:grid;place-items:center;width:24px;height:24px;font:700 13px/1 var(--mono);text-decoration:none}
+.strip .busy{color:var(--busy);box-shadow:inset 0 0 0 1px var(--rule)}
+.strip .idle{background:var(--ink);color:var(--bg)}
+.reply{display:flex;align-items:center;padding:0 20px;font:700 15px/1 var(--mono);color:var(--busy);text-decoration:none;border-inline:1px solid var(--rule);white-space:nowrap}
+.reply:hover{background:var(--busy);color:#000}
+
+/* ── hero ───────────────────────────────────── */
+.hero{padding:22px 0 24px}
+.watch{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 13px/1.5 var(--mono);color:var(--dim-2);margin-bottom:16px}
+.watch time{color:var(--dim)}
+h1{font:800 clamp(2rem,1.1rem + 2.6vw,2.75rem)/1.12 var(--mono);letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+h1 .idle-word{background:var(--ink);color:var(--bg);padding:0 .18em}
+h1 .cur{color:var(--busy)}
+.intro{color:var(--dim);max-width:70ch;margin-bottom:24px}
+.goal-m{display:none;font:500 15px/1.5 var(--mono);color:var(--dim);margin-bottom:14px}
+.goal-m b{color:var(--ink)}
+
+.smi{background:var(--panel)}
+.smi-row{display:grid;grid-template-columns:4.6rem 13.5rem minmax(0,1fr) 9.4rem;align-items:stretch;border-top:1px solid var(--rule)}
+.smi-row>*{padding:9px 16px;display:flex;align-items:center;border-left:1px solid var(--rule);min-width:0}
+.smi-row>:first-child{border-left:0}
+.smi-head{border-top:0;border-bottom:3px double var(--rule);font:700 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2)}
+.smi-head+.smi-row{border-top:0}
+.c-gpu{font:700 17px/1 var(--mono);justify-content:center}
+.c-stage{font:700 15px/1.3 var(--mono)}
+.c-meet{font-size:17px;line-height:1.4;color:var(--dim)}
+.c-meet q{color:var(--ink)}
+.alerts{list-style:none;margin:0;padding:14px 16px;border-top:3px double var(--rule);display:grid;gap:8px}
+.alerts li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:12px;align-items:baseline;font-size:17px;line-height:1.45}
+.alerts b{font:700 13px/1.3 var(--mono);color:var(--bg);background:var(--ink);padding:3px 6px;text-align:center}
+.alerts span{color:var(--dim)}
+.alerts q{color:var(--ink)}
+.smi-foot{padding:10px 16px;border-top:1px solid var(--rule);background:var(--frame);font:400 13px/1.5 var(--mono);color:var(--dim)}
+.smi-foot b{color:var(--ink)}
+
+/* ── problem screens ────────────────────────── */
+.screen{padding:36px 0 8px;scroll-margin-top:60px}
+.gpu-row{display:grid;grid-template-columns:7rem 11rem minmax(0,1fr) auto;background:var(--panel)}
+.gpu-row>*{padding:10px 16px;display:flex;align-items:center;gap:10px;border-left:1px solid var(--rule);font:500 15px/1.3 var(--mono);color:var(--dim);min-width:0}
+.gpu-row>:first-child{border-left:0;font-weight:800;color:var(--ink)}
+.gpu-row .nm{font-weight:700;color:var(--ink)}
+.gpu-row .mv b{color:var(--busy)}
+.gpu-row .mv .ic{color:var(--busy)}
+h2{font:800 clamp(1.6rem,1.05rem + 1.7vw,2.4rem)/1.15 var(--mono);letter-spacing:-.03em;margin:20px 0 8px;text-wrap:balance}
+.lede{max-width:78ch;color:var(--dim)}
+.lede q{color:var(--ink)}
+.pair{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;margin-top:20px;align-items:start}
+.pair>*{min-width:0}
+.today{background:var(--panel)}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:3px double var(--rule);font:700 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.p-body{padding:16px;display:grid;gap:14px}
+.p-body>*{min-width:0}
+.replica{background:var(--frame);border:1px solid var(--rule);min-width:0}
+.url-bar,.c-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;font:400 13px/1.3 var(--mono);min-width:0}
+.url-bar{border-bottom:1px solid var(--rule);color:var(--dim-2)}
+.url-bar i,.c-bar i{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule)}
+.url-bar span,.c-bar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replica .in{padding:16px}
+.r-h{font:500 22px/1.2 var(--sans);margin:0 0 10px;color:var(--ink)}
+.r-sub{font-size:15px;line-height:1.45;color:var(--dim);margin-bottom:12px}
+.site-btn{display:inline-block;font:500 15px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:var(--busy);color:#000;padding:10px 14px;box-shadow:inset 0 -3px 0 var(--rule)}
+.pointer{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.45;color:var(--dim)}
+.pointer .st{flex:none;font-size:13px;padding:4px 7px}
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+.tabs span{font:500 13px/1 var(--mono);padding:9px 10px;color:var(--dim)}
+.tabs span:first-child{color:var(--ink);box-shadow:inset 0 -2px 0 var(--busy)}
+.quote-line{font:400 17px/1.5 var(--sans);color:var(--dim)}
+.quote-line mark{background:var(--ink);color:var(--bg);padding:1px 4px}
+.listing{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--rule);background:var(--frame)}
+.listing img{width:44px;height:44px}
+.listing .src-name{font:700 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim-2);margin-bottom:4px}
+.listing b{display:block;font:600 17px/1.3 var(--sans)}
+.listing p{font-size:15px;color:var(--dim);margin-top:2px}
+.listing .nums{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:700 15px/1.3 var(--mono);color:var(--ink)}
+
+/* ── concept surfaces ───────────────────────── */
+.concept{background:var(--paper);color:var(--p-ink);padding:20px;display:grid;gap:16px;min-width:0}
+.concept>*{min-width:0}
+.tag{display:inline-flex;align-items:center;font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--p-ink);color:var(--paper);padding:6px 8px}
+.c-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 15px/1.4 var(--mono);color:var(--p-dim)}
+.c-frame{background:#fff;border:1px solid var(--p-line);min-width:0}
+.c-bar{border-bottom:1px solid var(--p-line);color:var(--p-dim)}
+.c-in{padding:20px}
+.c-h{font:600 2rem/1.15 var(--sans);letter-spacing:-.02em;margin:0 0 10px}
+.c-h.sm{font-size:22px}
+.c-sub{color:var(--p-dim);font-size:17px;margin-bottom:16px;max-width:46ch}
+.c-acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.c-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);letter-spacing:.03em;text-transform:uppercase;padding:12px 15px;background:var(--busy);color:#000;box-shadow:inset 0 -3px 0 var(--rule)}
+.c-btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--rule);color:var(--p-ink)}
+.cli{background:var(--frame);color:var(--ink);padding:14px 16px;font:400 15px/1.7 var(--mono);overflow-wrap:anywhere}
+.cli .cm{color:#b6bccb}
+.cli .pr{color:var(--busy)}
+.cli .cur{color:var(--ink)}
+.c-small{font:400 13px/1.5 var(--mono);color:var(--p-dim);overflow-wrap:anywhere}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:17px;line-height:1.4}
+.steps .dot{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--rule);font:700 13px/1 var(--mono);color:var(--rule)}
+.steps .done .dot{background:var(--rule);color:#fff}
+.steps .now .dot{background:var(--busy);color:#000;border-color:var(--busy)}
+.steps .ic{width:14px;height:14px;stroke-width:2.4}
+.paths{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.paths span{font:500 13px/1 var(--mono);padding:7px 9px;border:1px solid var(--p-line);background:var(--paper)}
+.paths span:first-child{border-color:var(--rule);box-shadow:inset 0 0 0 1px var(--rule)}
+.amt{background:var(--busy);color:#000;padding:0 5px;font:700 .95em var(--mono);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.st .st-c{font-weight:500}
+.mail-head{padding:14px 18px;border-bottom:1px solid var(--p-line);display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
+.mail-head img{width:36px;height:36px}
+.mail-head b{display:block;font-size:15px}
+.mail-head span{font-size:15px;color:var(--p-dim)}
+.mail-body{padding:16px 18px 20px;font-size:17px;line-height:1.55}
+.mail-body h4{font:600 22px/1.3 var(--sans);margin:0 0 10px}
+.mail-body p+p{margin-top:10px}
+.mail-body .go{margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.ph{padding:18px}
+.ph-top{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.ph-top img{width:44px;height:44px}
+.ph-top b{display:block;font-size:17px}
+.ph-top p{font-size:15px;color:var(--p-dim);line-height:1.4}
+.upvote{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 12px;border:1px solid var(--rule);font:700 13px/1 var(--mono);color:var(--p-ink)}
+.ph-maker{margin-top:14px;padding-top:14px;border-top:1px solid var(--p-line);font-size:15px;line-height:1.5}
+.ph-maker b{font-size:15px}
+.xp{padding:16px 18px}
+.xp-top{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.xp-top img{width:40px;height:40px;border-radius:50%}
+.xp-top b{font-size:15px}
+.xp-top span{display:block;font-size:13px;color:var(--p-dim)}
+.xp p{font-size:15px;line-height:1.5}
+.xp blockquote{margin:0 0 10px;padding:10px 12px;border:1px solid var(--p-line);background:var(--paper);font-size:17px}
+.xp blockquote cite{display:block;margin-top:4px;font:normal 13px/1.4 var(--mono);color:var(--p-dim)}
+.xp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.xp-links span{display:inline-flex;align-items:center;gap:6px;font:600 15px/1 var(--sans);padding:9px 12px;border:1px solid var(--rule);color:var(--p-ink)}
+
+/* ── processes ──────────────────────────────── */
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:24px}
+.story{background:var(--panel);display:flex;flex-direction:column}
+.story h3{font:800 22px/1.3 var(--mono);margin:0;padding:14px 18px;border-bottom:3px double var(--rule)}
+.story dl{margin:0;padding:14px 18px 0;display:grid;gap:10px}
+.story dt{font:700 13px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2)}
+.story dd{margin:2px 0 0;font-size:17px;line-height:1.5;color:var(--dim)}
+.story dd strong{color:var(--ink);font-weight:600}
+.viz{margin:14px 18px;padding:12px 14px;background:var(--frame);border:1px solid var(--rule);display:grid;gap:6px}
+.fun{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:10px;align-items:center;font:400 13px/1.3 var(--mono);color:var(--dim)}
+.fun i{display:block;height:14px;background:var(--busy);width:var(--w);min-width:6px}
+.fun:last-child i{background:var(--ink)}
+.steps3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;font:500 13px/1.3 var(--mono);color:var(--dim);text-align:center}
+.steps3 .s{border:1px solid var(--rule);padding:8px 6px}
+.steps3 .s b{display:block;margin-top:4px;font-size:15px;color:var(--busy)}
+.steps3 .ic{color:var(--rule)}
+.bridge{margin-top:auto;padding:12px 18px;border-top:1px solid var(--rule);font-size:17px;color:var(--ink)}
+.bridge span{font:700 13px/1 var(--mono);color:var(--busy);margin-right:6px}
+
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;background:var(--frame)}
+.proof div{padding:16px 18px;border-left:1px solid var(--rule)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font:800 2.75rem/1 var(--mono);color:var(--busy);margin-bottom:8px;letter-spacing:-.02em}
+.proof span{font-size:15px;line-height:1.4;color:var(--dim)}
+
+.plan{background:var(--panel);margin-top:20px}
+.plan-row{display:grid;grid-template-columns:5.2rem minmax(0,1fr) 10rem;border-top:1px solid var(--rule)}
+.plan-row>*{padding:10px 16px;border-left:1px solid var(--rule);display:flex;align-items:center;font-size:17px;line-height:1.45;min-width:0}
+.plan-row>:first-child{border-left:0;font:800 15px/1 var(--mono)}
+.plan-row .n{font:700 15px/1.3 var(--mono);color:var(--busy)}
+.plan-row.head{border-top:0;border-bottom:3px double var(--rule)}
+.plan-row.head>*{font:700 13px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2)}
+.plan-row.head+.plan-row{border-top:0}
+.plan-row span{color:var(--dim)}
+.plan-row q{color:var(--ink)}
+
+/* ── close ──────────────────────────────────── */
+.close{padding:48px 0 36px}
+.close h2{margin-top:0}
+.who{color:var(--dim);max-width:64ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;font:700 15px/1 var(--mono);text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.btn:hover{background:var(--panel)}
+.btn .pfx{color:var(--busy)}
+.btn.pri{background:var(--busy);color:#000;box-shadow:inset 0 -3px 0 var(--rule)}
+.btn.pri .pfx{color:#000}
+.btn.pri:hover{background:var(--ink)}
+.disc{margin-top:22px;font-size:15px;color:var(--dim)}
+.src{margin:22px 0 0;padding:14px 0 0;border-top:3px double var(--rule);list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;font:400 13px/1.6 var(--mono);color:var(--dim-2)}
+.src li{min-width:0;overflow-wrap:anywhere}
+.src a{color:var(--dim)}
+
+@media (max-width:1000px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof div:nth-child(3){border-left:0}
+  .proof div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .bar-title .goal,.bar-title .sep{display:none}
+  .goal-m{display:block}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 32px)}
+  .bar .wrap{width:100%;min-height:48px}
+  .bar-logo{border-left:0}
+  .reply{border-right:0;padding:0 16px}
+  .hero{padding-top:16px}
+  .watch{margin-bottom:12px}
+  .watch .w-time{display:none}
+  .intro{margin-bottom:18px}
+  .smi-row{grid-template-columns:2.8rem minmax(0,1fr) auto}
+  .smi-row>*{padding:7px 10px}
+  .smi-row .c-gpu{grid-row:span 2}
+  .smi-row .c-meet{grid-column:2/4;grid-row:2;padding-top:0;font-size:15px}
+  .smi-row .c-st{justify-content:flex-end;border-left:0}
+  .smi-head .h-meet{display:none}
+  .alerts{padding:12px 10px}
+  .alerts li{grid-template-columns:1fr;gap:4px;font-size:15px}
+  .alerts b{justify-self:start}
+  .smi-foot{padding:10px}
+  .screen{padding-top:44px}
+  .gpu-row{grid-template-columns:auto minmax(0,1fr) auto}
+  .gpu-row>*{padding:9px 12px}
+  .gpu-row .mv{grid-column:1/-1;grid-row:2;border-left:0;border-top:1px solid var(--rule)}
+  .gpu-row .st-c{display:none}
+  h2{margin-top:18px}
+  .pair{margin-top:18px;gap:18px}
+  .p-body{padding:12px}
+  .replica .in{padding:14px 12px}
+  .concept{padding:12px}
+  .c-in{padding:16px 14px}
+  .cli{padding:12px;font-size:13px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .viz{margin:12px;padding:12px}
+  .steps3{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+  .steps3 .s{padding:8px 2px;overflow-wrap:anywhere}
+  .proof b{font-size:2rem}
+  .plan-row{grid-template-columns:3.6rem minmax(0,1fr)}
+  .plan-row>*{padding:9px 12px}
+  .plan-row .n{grid-column:2;border-top:1px dashed var(--rule)}
+  .plan-row.head .n{display:none}
+  .close{padding-top:44px}
+  .btn{width:100%;justify-content:center}
+}
+@media (max-width:520px){
+  .strip{display:none}
+  .bar-title{padding:0 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cur{animation:none}
+}
+.motion:not(.ready) .pre{visibility:hidden}
 </style>
 </head>
 <body>
+<!--
+THESIS: one live nvidia-smi readout of Thunder Compute's funnel. Each GPU row is a funnel stage; IDLE rows are where agent teams stall before a sandbox. Refuses hero + three feature cards + testimonial carousel.
+OWN-WORLD: terminal #2a2a31, panels #34343d, frame #000, ink #fdfffa, rules #3f6a96, BUSY #8cc8ff, Concept paper #e6f4ff. IDLE in inverse video. JetBrains Mono tables and headlines, Hanken Grotesk prose.
+MOTION: watch -n 1 refresh. Boxes draw in, rows type in, each section's IDLE flips to "BUSY · with Concept" in one redraw frame only while its Concept is on screen, and back to IDLE when it leaves.
+-->
+<a class="sr" href="#gpu3">Skip to the first fix</a>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="bar-logo"><img src="assets/logo.webp" alt="Thunder Compute logo" width="28" height="28"></div>
+    <div class="bar-title"><b>THUNDER-SMI</b><span class="sep" aria-hidden="true">│</span><span class="goal">Goal: move agent, RL and eval teams onto sandboxes</span></div>
+    <ol class="strip" aria-label="Funnel rows">
+      <li><a href="#smi" class="busy" data-g="0" aria-label="GPU 0 Blog and SEO: busy">0</a></li>
+      <li><a href="#smi" class="busy" data-g="1" aria-label="GPU 1 Console signup: busy">1</a></li>
+      <li><a href="#gpu2" class="idle" data-g="2" aria-label="GPU 2 Quickstart: idle">2</a></li>
+      <li><a href="#gpu3" class="idle" data-g="3" aria-label="GPU 3 Sandboxes: idle">3</a></li>
+      <li><a href="#gpu4" class="idle" data-g="4" aria-label="GPU 4 Proof: idle">4</a></li>
+      <li><a href="#smi" class="busy" data-g="5" aria-label="GPU 5 Referral: busy">5</a></li>
+    </ol>
+    <a class="reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Thunder%20Compute%3A%20your%20sandbox%20funnel" aria-label="Reply to Bhagyashree by email">$ reply<span class="cur" aria-hidden="true"></span></a>
+  </div>
+</header>
+
 <main>
-<p class="for">For Carl and Brian at Thunder Compute</p>
-<header class="hero"><p class="kicker">GPU instances for developers. Full Ubuntu sandboxes for agents.</p><p class="label">Thunder Compute's goal right now</p><h1>Turn 10,000+ users into paying agent and RL sandbox teams</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Price benchmark</div><div class="vf-stage" style="width:83%">Console signup</div><div class="vf-stage" style="width:67%">First sandbox run</div><div class="vf-stage" style="width:50%">Team switch</div></div></header>
-<section class="sec sec-benchmark"><p class="label">H100 sandbox price per second</p><div class="bench"><div class="bench-row"><span>Thunder Compute</span><div class="bench-track"><div class="bench-bar" style="width:74%"></div></div><b>73.9 % of Modal</b></div><div class="bench-row"><span>Daytona</span><div class="bench-track"><div class="bench-bar" style="width:96%"></div></div><b>95.9 % of Modal</b></div><div class="bench-row"><span>Modal</span><div class="bench-track"><div class="bench-bar" style="width:100%"></div></div><b>100 % of Modal</b></div></div><p class="muted small bench-source">Source: thundercompute.com</p></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. LinkedIn post</span><p class="hook">One H100 sandbox, priced per second against Modal</p><span class="accent small">Comment RATES</span></article><article class="card"><span class="muted">2. Demo clip</span><p class="hook">Watch an agent launch GPU sandboxes through the MCP server</p><span class="accent small">Try the template</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">One MLE got nine teammates to switch. Invite yours.</p><span class="accent small">Invite a teammate</span></article></div></section>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">Signup</div><p>Split drips: <span class="nw">long-lived</span> instances or agent sandboxes</p></div><div class="ff-row"><div class="ff-bar" style="width:85%">First run</div><p>Day 1 email with a ready RL template</p></div><div class="ff-row"><div class="ff-bar" style="width:70%">Week 2</div><p>Show savings against Daytona and Modal list rates</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">Team</div><p>Prompt teammate invites after the third run</p></div></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<section class="hero">
+  <div class="wrap">
+    <div class="watch" aria-hidden="true"><span>Every 1.0s: thunder-smi --funnel</span></div>
+    <p class="goal-m"><b>Goal:</b> move agent, RL and eval teams onto sandboxes</p>
+    <h1 class="pre"><span class="h1t">Your homepage leads with sandboxes. Three rows between a reader and a running sandbox still read <span class="idle-word">IDLE</span>.</span><span class="cur" aria-hidden="true"></span></h1>
+    <p class="intro">I'm Bhagyashree Nandoskar, a growth and product marketer in San Francisco. I read your funnel the way your users read a GPU table, row by row, looking for what sits idle.</p>
+
+    <div class="smi box" id="smi" role="table" aria-label="Thunder Compute funnel as GPU rows">
+      <div class="smi-row smi-head" role="row"><span role="columnheader">GPU</span><span role="columnheader">Funnel stage</span><span role="columnheader" class="h-meet">Role in the funnel</span><span role="columnheader">State</span></div>
+      <div class="smi-row pre" role="row">
+        <span class="c-gpu" role="cell">0</span>
+        <span class="c-stage ty" role="cell">Blog / SEO</span>
+        <span class="c-meet ty" role="cell">Comparisons and pricing guides, nearly every recent post</span>
+        <span class="c-st" role="cell"><a class="st busy" href="https://www.thundercompute.com/blog" rel="noopener">BUSY</a></span>
+      </div>
+      <div class="smi-row pre" role="row">
+        <span class="c-gpu" role="cell">1</span>
+        <span class="c-stage ty" role="cell">Console signup</span>
+        <span class="c-meet ty" role="cell">Open self-serve signup for instances</span>
+        <span class="c-st" role="cell"><a class="st busy" href="https://www.thundercompute.com/" rel="noopener">BUSY</a></span>
+      </div>
+      <div class="smi-row pre" role="row">
+        <span class="c-gpu" role="cell">2</span>
+        <span class="c-stage ty" role="cell">Quickstart</span>
+        <span class="c-meet ty" role="cell">Takes a new account to its first GPU run</span>
+        <span class="c-st" role="cell"><a class="st idle" href="https://www.thundercompute.com/docs" rel="noopener" aria-label="IDLE, source: Thunder Compute docs">IDLE<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+      </div>
+      <div class="smi-row pre" role="row">
+        <span class="c-gpu" role="cell">3</span>
+        <span class="c-stage ty" role="cell">Sandboxes</span>
+        <span class="c-meet ty" role="cell">The product your homepage leads with</span>
+        <span class="c-st" role="cell"><a class="st idle" href="https://www.thundercompute.com/products/sandboxes" rel="noopener" aria-label="IDLE, source: sandboxes page">IDLE<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+      </div>
+      <div class="smi-row pre" role="row">
+        <span class="c-gpu" role="cell">4</span>
+        <span class="c-stage ty" role="cell">Proof</span>
+        <span class="c-meet ty" role="cell">Public reviews a buyer checks before paying</span>
+        <span class="c-st" role="cell"><a class="st idle" href="https://ch.trustpilot.com/review/thundercompute.com" rel="noopener" aria-label="IDLE, source: Trustpilot">IDLE<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+      </div>
+      <div class="smi-row pre" role="row">
+        <span class="c-gpu" role="cell">5</span>
+        <span class="c-stage ty" role="cell">Referral</span>
+        <span class="c-meet ty" role="cell">3% in credits on referred customers' lifetime spend</span>
+        <span class="c-st" role="cell"><a class="st busy" href="https://www.thundercompute.com/referrals" rel="noopener">BUSY</a></span>
+      </div>
+      <ul class="alerts pre">
+        <li><b>GPU 3</b><span>The sandbox product your homepage leads with sits behind a <q>Request access</q> form.</span></li>
+        <li><b>GPU 2</b><span>The quickstart asks new users to <q>add a payment method</q> before a first run, with no free credits or trial named.</span></li>
+        <li><b>GPU 4</b><span>Trustpilot shows 0 reviews and <a href="https://www.producthunt.com/products/thunder-compute/reviews" rel="noopener">Product Hunt</a> shows 1 review.</span></li>
+      </ul>
+      <p class="smi-foot">Fleet, per <a href="https://www.thundercompute.com/blog/thunder-compute-series-a" rel="noopener">your Series A post</a>: <b>an average of five percent utilization</b> · <b>$200 billion of wasted compute sitting idle today</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GPU 3 ─────────────────────────────── -->
+<section class="screen" id="gpu3" data-gpu="3">
+  <div class="wrap">
+    <div class="gpu-row box" data-for="3">
+      <span class="ty">GPU 3</span>
+      <span class="nm ty">Sandboxes</span>
+      <span class="mv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/></svg><span class="ty">Moves: <b>sandbox signups per week</b></span></span>
+      <span><b class="st idle"><span class="st-w">IDLE</span></b></span>
+    </div>
+    <h2>GPU 3 · Swap <q>Request access</q> for a first run</h2>
+    <p class="lede">Your homepage says Get started. One click deeper, the sandbox page offers only a request form, so an agent team has nothing to run tonight.</p>
+
+    <div class="pair">
+      <div class="today box">
+        <div class="p-head"><span>What your buyers see today</span></div>
+        <div class="p-body">
+          <div class="replica">
+            <div class="url-bar"><i></i><i></i><i></i><span>thundercompute.com</span></div>
+            <div class="in">
+              <p class="r-h">The GPU sandbox company</p>
+              <p class="r-sub">GPU instances for developers. Full Ubuntu sandboxes for agents running ML experiments, CUDA code, and other GPU workloads.</p>
+              <span class="site-btn">Get started</span>
+            </div>
+          </div>
+          <div class="replica">
+            <div class="url-bar"><i></i><i></i><i></i><span>…/products/sandboxes</span></div>
+            <div class="in">
+              <p class="r-h">GPU sandboxes for agents</p>
+              <span class="site-btn">Request access</span>
+            </div>
+          </div>
+          <p class="pointer"><span class="st idle">IDLE</span><span>Words from your <a href="https://www.thundercompute.com/" rel="noopener">homepage</a> and <a href="https://www.thundercompute.com/products/sandboxes" rel="noopener">sandboxes page</a>, layout redrawn, 3 Dec 2026.</span></p>
+        </div>
+      </div>
+
+      <div class="concept" data-concept>
+        <div class="c-note"><span class="tag">Concept</span><span>Sandbox hero with a self-serve first run</span></div>
+        <div class="c-frame">
+          <div class="c-bar"><i></i><i></i><i></i><span>…/products/sandboxes</span></div>
+          <div class="c-in">
+            <p class="c-h">GPU sandboxes for agents</p>
+            <p class="c-sub">Full Ubuntu sandboxes for RL rollouts, evals and GPU CI, billed by the second with no egress fees.</p>
+            <div class="c-acts">
+              <span class="c-btn">Run your first sandbox<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              <span class="c-btn ghost">Talk to sales</span>
+            </div>
+            <div class="cli">
+              <div class="cm"># sandbox rates from your pricing page, per GPU-second</div>
+              <div><span class="pr">H100 SXM</span> $0.000819</div>
+              <div><span class="pr">A100 80GB</span> $0.000542</div>
+              <div class="cm"># start from VS Code, CLI, Console or MCP Server<span class="cur" aria-hidden="true"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GPU 2 ─────────────────────────────── -->
+<section class="screen" id="gpu2" data-gpu="2">
+  <div class="wrap">
+    <div class="gpu-row box" data-for="2">
+      <span class="ty">GPU 2</span>
+      <span class="nm ty">Quickstart</span>
+      <span class="mv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/></svg><span class="ty">Moves: <b>signup to first GPU run</b></span></span>
+      <span><b class="st idle"><span class="st-w">IDLE</span></b></span>
+    </div>
+    <h2>GPU 2 · One free GPU run before the card</h2>
+    <p class="lede">All four setup paths in your quickstart reach the same payment step, and neither the quickstart nor the pricing page names free credits or a trial.</p>
+
+    <div class="pair">
+      <div class="today box">
+        <div class="p-head"><span>What your buyers see today</span></div>
+        <div class="p-body">
+          <div class="replica">
+            <div class="url-bar"><i></i><i></i><i></i><span>thundercompute.com/docs</span></div>
+            <div class="in">
+              <p class="r-h">Quickstart</p>
+              <div class="tabs"><span>VS Code</span><span>CLI</span><span>Console</span><span>MCP Server</span></div>
+              <p class="quote-line">… <mark>add a payment method to your account</mark> …</p>
+            </div>
+          </div>
+          <p class="pointer"><span class="st idle">IDLE</span><span>Quoted from the <a href="https://www.thundercompute.com/docs" rel="noopener">docs quickstart</a>, checked against the <a href="https://www.thundercompute.com/pricing" rel="noopener">pricing page</a>.</span></p>
+        </div>
+      </div>
+
+      <div class="concept" data-concept>
+        <div class="c-note"><span class="tag">Concept</span><span>Console onboarding plus a day-1 email</span></div>
+        <div class="two">
+          <div class="c-frame">
+            <div class="c-bar"><i></i><i></i><i></i><span>console.thundercompute.com</span></div>
+            <div class="c-in">
+              <p class="c-h sm">Your first run is on us</p>
+              <ol class="steps">
+                <li class="done"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span>Account created</span></li>
+                <li class="now"><span class="dot">2</span><span>Pick how you work<span class="paths"><span>VS Code</span><span>CLI</span><span>Console</span><span>MCP Server</span></span></span></li>
+                <li><span class="dot">3</span><span>Run a sandbox on <span class="amt">$[your amount]</span> in credits</span></li>
+                <li><span class="dot">4</span><span>Add a payment method, after your first run</span></li>
+              </ol>
+              <span class="c-btn">Start first run</span>
+            </div>
+          </div>
+          <div class="c-frame">
+            <div class="mail-head"><img src="assets/logo.webp" alt="" width="36" height="36" loading="lazy"><div><b>Thunder Compute</b><span>Day 1 · Your first GPU run is on us</span></div></div>
+            <div class="mail-body">
+              <h4>Run one job before you add a card</h4>
+              <p>You signed up yesterday. <span class="amt">$[your amount]</span> in credits is in your account for a first run on an H100 or A100 80GB, billed by the second.</p>
+              <p class="go"><span class="c-btn">Start my first run</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GPU 4 ─────────────────────────────── -->
+<section class="screen" id="gpu4" data-gpu="4">
+  <div class="wrap">
+    <div class="gpu-row box" data-for="4">
+      <span class="ty">GPU 4</span>
+      <span class="nm ty">Proof</span>
+      <span class="mv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/></svg><span class="ty">Moves: <b>public review count</b></span></span>
+      <span><b class="st idle"><span class="st-w">IDLE</span></b></span>
+    </div>
+    <h2>GPU 4 · Turn homepage praise into public reviews</h2>
+    <p class="lede">Your homepage quotes an ML engineer who <q>convinced nine</q> colleagues to switch. Off your site, a buyer finds 1 review and an old Product Hunt tagline.</p>
+
+    <div class="pair">
+      <div class="today box">
+        <div class="p-head"><span>What your buyers see today</span></div>
+        <div class="p-body">
+          <div class="listing">
+            <img src="assets/logo.webp" alt="" width="44" height="44" loading="lazy">
+            <div>
+              <div class="src-name">Trustpilot</div>
+              <b>thundercompute.com</b>
+              <div class="nums"><span>0 reviews</span></div>
+            </div>
+          </div>
+          <div class="listing">
+            <img src="assets/logo.webp" alt="" width="44" height="44" loading="lazy">
+            <div>
+              <div class="src-name">Product Hunt</div>
+              <b>Thunder Compute</b>
+              <p>Self-host AI/ML with the world's cheapest GPU cloud</p>
+              <div class="nums"><span>5.0</span><span>1 review</span><span>139 followers</span></div>
+            </div>
+          </div>
+          <p class="pointer"><span class="st idle">IDLE</span><span>From <a href="https://ch.trustpilot.com/review/thundercompute.com" rel="noopener">Trustpilot</a> and <a href="https://www.producthunt.com/products/thunder-compute/reviews" rel="noopener">Product Hunt</a>, checked 3 Dec 2026.</span></p>
+        </div>
+      </div>
+
+      <div class="concept" data-concept>
+        <div class="c-note"><span class="tag">Concept</span><span>Product Hunt relaunch and an X post</span></div>
+        <div class="two">
+          <div class="c-frame ph">
+            <div class="ph-top">
+              <img src="assets/logo.webp" alt="" width="44" height="44" loading="lazy">
+              <div><b>Thunder Compute</b><p>GPU sandboxes for agents, billed by the second</p></div>
+            </div>
+            <p class="ph-maker"><b>Maker comment</b><br>Last time you met us as a cheap GPU cloud. Now we run GPU sandboxes for agents. If you have used us, a review here helps the next team decide.</p>
+            <span class="upvote"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>UPVOTE</span>
+          </div>
+          <div class="c-frame xp">
+            <div class="xp-top"><img src="assets/logo.webp" alt="" width="40" height="40" loading="lazy"><div><b>Thunder Compute</b><span>Post on X</span></div></div>
+            <blockquote>“I ship faster and our CEO loves the savings. So far, I've convinced nine of our MLEs to switch.”<cite>ML Engineer, Series B startup</cite></blockquote>
+            <div class="xp-links"><span>Review us on Product Hunt</span><span>Refer a team, earn 3% in credits</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Processes ─────────────────────────── -->
+<section class="screen" id="proc">
+  <div class="wrap">
+    <h2 style="margin-top:0">Processes: two funnels I have run</h2>
+
+    <div class="stories">
+      <article class="story box">
+        <h3>S5 · Comment-for-a-guide funnel</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>My posts reached parents, but views did not turn into people I could reach again.</dd></div>
+          <div><dt>What I did</dt><dd>I put one keyword ask on every post: a comment opened a DM, a reply sent a guide, and non-followers were asked to follow first.</dd></div>
+          <div><dt>Result</dt><dd><strong>9,453 parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers.</strong></dd></div>
+        </dl>
+        <div class="viz" aria-hidden="true">
+          <div class="fun"><span>asked</span><i style="--w:100%"></i></div>
+          <div class="fun"><span>said yes</span><i style="--w:51.3%"></i></div>
+          <div class="fun"><span>received</span><i style="--w:34.9%"></i></div>
+          <div class="fun"><span>followed</span><i style="--w:12.6%"></i></div>
+        </div>
+        <p class="bridge"><span>→ GPU 2, 3, 4</span>I would give each idle row one ask and one number.</p>
+      </article>
+
+      <article class="story box">
+        <h3>S9 · Urbanholds signup to first use</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Users signed up, then stopped before they used the product.</dd></div>
+          <div><dt>What I did</dt><dd>As digital marketing analyst, I reworked onboarding and lifecycle messages for each persona and tracked conversion at each step.</dd></div>
+          <div><dt>Result</dt><dd><strong>+40% product adoption at Urbanholds</strong> and <strong>+30% conversion at Urbanholds</strong>.</dd></div>
+        </dl>
+        <div class="viz" aria-hidden="true">
+          <div class="steps3">
+            <span class="s">signup</span>
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="s">first use<b>+40%</b></span>
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span class="s">conversion<b>+30%</b></span>
+          </div>
+        </div>
+        <p class="bridge"><span>→ GPU 2</span>I would work your signup-to-first-run step the same way.</p>
+      </article>
+    </div>
+
+    <div class="proof box">
+      <div><b>2.39M</b> <span>accounts reached in 30 days</span></div>
+      <div><b>1.41M</b> <span>views and 36,722 shares on one reel</span></div>
+      <div><b>70,000+</b> <span>downloads of My Curated Haven</span></div>
+      <div><b>10+</b> <span>product lines launched at Shoppers Stop</span></div>
+    </div>
+
+    <h2>First 30 days: one row a week</h2>
+    <div class="plan box" role="table" aria-label="30-day plan">
+      <div class="plan-row head" role="row"><span role="columnheader">Week</span><span role="columnheader">Job</span><span role="columnheader" class="n">Count</span></div>
+      <div class="plan-row" role="row"><span role="cell">Wk1</span><span role="cell">Put every row, blog visit to referral, on one dashboard.</span><span role="cell" class="n">6 rows</span></div>
+      <div class="plan-row" role="row"><span role="cell">Wk2</span><span role="cell"><span>Test <q>Request access</q> against <q>Run your first sandbox</q>.</span></span><span role="cell" class="n">2 variants</span></div>
+      <div class="plan-row" role="row"><span role="cell">Wk3</span><span role="cell">Ship first-run onboarding with a review ask after each run.</span><span role="cell" class="n">4 setup paths</span></div>
+      <div class="plan-row" role="row"><span role="cell">Wk4</span><span role="cell">Relaunch on Product Hunt and send every reviewer a referral link.</span><span role="cell" class="n">3% credit ask</span></div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="close" id="reply">
+  <div class="wrap">
+    <h2>Reply, and I start with GPU 3 in week one.</h2>
+    <p class="who">Bhagyashree Nandoskar · growth and product marketer in San Francisco · founder of Nibble &amp; Nurture LLC, where I run product marketing and go-to-market.</p>
+    <div class="acts">
+      <a class="btn pri" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Thunder%20Compute%3A%20your%20sandbox%20funnel"><span class="pfx" aria-hidden="true">$</span>Reply by email</a>
+      <a class="btn" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>Message on LinkedIn</a>
+      <a class="btn" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Resume (PDF)</a>
+    </div>
+    <p class="disc">Anything marked Concept is a draft I made for this page, not a Thunder Compute asset.</p>
+    <ol class="src">
+      <li>Sources, checked 3 Dec 2026:</li>
+      <li><a href="https://www.thundercompute.com/" rel="noopener">homepage</a></li>
+      <li><a href="https://www.thundercompute.com/products/sandboxes" rel="noopener">sandboxes</a></li>
+      <li><a href="https://www.thundercompute.com/docs" rel="noopener">docs</a></li>
+      <li><a href="https://www.thundercompute.com/pricing" rel="noopener">pricing</a></li>
+      <li><a href="https://www.thundercompute.com/blog" rel="noopener">blog</a></li>
+      <li><a href="https://www.thundercompute.com/referrals" rel="noopener">referrals</a></li>
+      <li><a href="https://www.thundercompute.com/blog/thunder-compute-series-a" rel="noopener">Series A post</a></li>
+      <li><a href="https://ch.trustpilot.com/review/thundercompute.com" rel="noopener">Trustpilot</a></li>
+      <li><a href="https://www.producthunt.com/products/thunder-compute/reviews" rel="noopener">Product Hunt</a></li>
+    </ol>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var html = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText){
+    html.classList.add('ready');
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Box borders draw in clockwise from the top-left corner
+  function lines(box){
+    if (box._ln) return box._ln;
+    box.classList.add('lined');
+    box._ln = ['t','r','b','l'].map(function(k){
+      var i = document.createElement('i'); i.className = 'ln ln-' + k; i.setAttribute('aria-hidden','true'); box.appendChild(i); return i;
+    });
+    return box._ln;
+  }
+  function draw(box, tl, at){
+    var l = lines(box), d = .22;
+    tl.from(l[0], {scaleX:0, duration:d, ease:'none'}, at)
+      .from(l[1], {scaleY:0, duration:d*.6, ease:'none'}, '>')
+      .from(l[2], {scaleX:0, duration:d, ease:'none'}, '>')
+      .from(l[3], {scaleY:0, duration:d*.6, ease:'none'}, '>');
+  }
+
+  // Screen 1: frame draws, headline and rows type themselves in
+  var splits = [];
+  function type(targets, tl, at, per){
+    var s = new SplitText(targets, {type:'words,chars'}); splits.push(s);
+    tl.from(s.chars, {autoAlpha:0, duration:.001, stagger:per, ease:'none'}, at);
+  }
+  var hero = gsap.timeline({delay:.1, onComplete:function(){ splits.forEach(function(s){ s.revert(); }); splits = []; }});
+  draw(document.getElementById('smi'), hero, 0);
+  type(document.querySelector('.h1t'), hero, 0, .013);
+  document.querySelectorAll('#smi .smi-row.pre').forEach(function(row, i){
+    var at = .35 + i * .24;
+    hero.from(row, {autoAlpha:0, duration:.001}, at);
+    type(row.querySelectorAll('.ty'), hero, at, .004);
+    hero.from(row.querySelector('.st'), {autoAlpha:0, duration:.001}, at + .17);
+  });
+  hero.from('#smi .alerts li', {autoAlpha:0, y:6, duration:.35, stagger:.12, ease:'power2.out'}, '>-.1');
+  html.classList.add('ready');
+
+  // Each section's GPU row: frame draws in, then the row types
+  document.querySelectorAll('.gpu-row').forEach(function(row){
+    var s = new SplitText(row.querySelectorAll('.ty'), {type:'words,chars'});
+    var tl = gsap.timeline({scrollTrigger:{trigger:row, start:'top 88%', once:true}, onComplete:function(){ s.revert(); }});
+    draw(row, tl, 0);
+    tl.from(s.chars, {autoAlpha:0, duration:.001, stagger:.006, ease:'none'}, .1);
+  });
+  document.querySelectorAll('.today.box, .story.box, .proof.box, .plan.box').forEach(function(box){
+    draw(box, gsap.timeline({scrollTrigger:{trigger:box, start:'top 88%', once:true}}), 0);
+  });
+
+  // Quiet reveals for the mock-ups and panels
+  gsap.utils.toArray('.concept, .today .p-body, .story dl, .viz, .proof div, .plan-row:not(.head)').forEach(function(el){
+    gsap.from(el, {autoAlpha:0, y:18, duration:.7, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+  });
+  gsap.utils.toArray('.fun i').forEach(function(bar, i){
+    gsap.from(bar, {scaleX:0, transformOrigin:'left center', duration:.6, delay:i * .12, ease:'power2.out', scrollTrigger:{trigger:bar, start:'top 92%', once:true}});
+  });
+
+  // Signature: only while a section's Concept is on screen, its IDLE cell reads "BUSY · with Concept".
+  // When the Concept leaves the viewport, the row goes back to IDLE, the founders' state today.
+  function flip(g, on){
+    var row = document.querySelector('.gpu-row[data-for="' + g + '"]');
+    var st = row && row.querySelector('.st');
+    if (!st || !!row._on === on) return;
+    row._on = on;
+    var cell = document.querySelector('.strip [data-g="' + g + '"]');
+    var label = cell && cell.getAttribute('aria-label').replace(/: .*$/, '');
+    row.style.visibility = 'hidden';
+    requestAnimationFrame(function(){
+      if (row._on !== on) return;
+      st.classList.toggle('idle', !on); st.classList.toggle('busy', on);
+      st.querySelector('.st-w').innerHTML = on ? 'BUSY<span class="st-c"> · with Concept</span>' : 'IDLE';
+      if (cell){ cell.classList.toggle('idle', !on); cell.classList.toggle('busy', on); cell.setAttribute('aria-label', label + (on ? ': busy with the Concept' : ': idle')); }
+      requestAnimationFrame(function(){ row.style.visibility = ''; });
+    });
+  }
+  document.querySelectorAll('[data-concept]').forEach(function(c){
+    var sec = c.closest('[data-gpu]'); if (!sec) return;
+    ScrollTrigger.create({trigger:c, start:'top 70%', end:'bottom 30%', onToggle:function(self){ flip(sec.dataset.gpu, self.isActive); }});
+  });
+})();
+</script>
 </body>
 </html>

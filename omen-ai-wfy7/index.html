@@ -5,89 +5,903 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Omen AI · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--accent:#0b6e99;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --sheet:#eff1ec; --ink:#101828; --ink-2:#3d4757; --frame:#252525; --pdu:#adbcce; --flag:#b91c1c;
+  --con:#f8a06f; --con-fill:#fab98a; --face:#ffffff; --hair:rgba(16,24,40,.14);
+  --head:'Archivo','Arial Narrow',sans-serif; --mono:'Martian Mono',ui-monospace,monospace;
+  --u:clamp(11px,calc((100vh - 340px) / 42),12px); --rail:22px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--head);-webkit-font-smoothing:antialiased;background:var(--sheet);padding-bottom:24px}
+img,svg{display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.hero,.slot-sec,.done,.close{overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,h4{margin:0;font-family:var(--head);font-stretch:75%;text-wrap:balance}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+
+/* ── top strip ───────────────────────────── */
+.strip{border-bottom:1px solid var(--ink);background:var(--sheet)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;min-height:52px;padding-block:10px;font:500 13px/1.3 var(--mono);letter-spacing:.02em}
+.strip .to{display:flex;align-items:center;gap:12px}
+.strip img{width:26px;height:26px}
+
+/* ── hero: the elevation ─────────────────── */
+.hero{padding:24px 0 20px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 610px;gap:48px;align-items:start}
+.hero h1{font-weight:750;font-size:clamp(2.6rem,4.6vw,4.1rem);line-height:.98;letter-spacing:-.01em;margin-top:36px}
+.hero-fig{margin:0}
+.lede{margin-top:22px;max-width:40ch;font-size:1.08rem;color:var(--ink-2)}
+.legend{list-style:none;margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--ink);display:grid;gap:10px;font:500 12.5px/1.3 var(--mono);color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend i{flex:none;width:34px;height:14px;border:1px solid var(--ink);background:var(--face)}
+.legend .lg-gap{border-color:var(--flag);background:repeating-linear-gradient(45deg,rgba(185,28,28,.28) 0 2px,#fff 2px 6px)}
+.legend .lg-con{background:var(--con-fill);box-shadow:inset 6px 0 0 var(--con),inset -6px 0 0 var(--con)}
+
+/* title block: drawn by + reply */
+.tblock{display:inline-grid;grid-template-columns:auto auto auto;margin-top:26px;background:var(--face);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(16,24,40,.12)}
+.tb-c{padding:7px 14px;border-right:1px solid var(--ink);font:500 12px/1.2 var(--mono);color:var(--ink-2)}
+.tb-c b{display:block;margin-top:3px;font:650 15px/1.1 var(--head);font-stretch:75%;color:var(--ink);white-space:nowrap}
+.tb-reply{display:flex;align-items:center;gap:8px;padding:0 18px;background:var(--ink);color:#fff;font:650 16px/1 var(--head);font-stretch:85%;text-decoration:none;transition:background-color .2s}
+.tb-reply:hover{background:#25324a}
+.tb-reply svg{width:18px;height:18px}
+.tb-pin{position:fixed;right:10px;bottom:12px;z-index:50;display:flex;align-items:center;height:44px;padding:0 14px;background:var(--ink);color:#fff;border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(16,24,40,.14);font:650 16px/1 var(--head);font-stretch:85%;text-decoration:none;transition:opacity .25s,transform .25s,visibility .25s,background-color .2s}
+.tb-pin:hover{background:#25324a}
+.tb-pin.off{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+
+/* power budget meter */
+.meter{margin-bottom:14px}
+.m-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 12px/1.3 var(--mono);color:var(--ink-2);margin-bottom:28px}
+.m-top a{text-underline-offset:3px}
+.m-bar{position:relative;height:16px;border:1px solid var(--ink);background:var(--face)}
+.m-fill{position:absolute;left:0;top:0;bottom:0;width:25%;background:var(--ink)}
+.m-hatch{position:absolute;left:25%;top:0;bottom:0;width:5%;background:repeating-linear-gradient(45deg,var(--ink) 0 1.5px,transparent 1.5px 4px)}
+.m-tag{position:absolute;bottom:calc(100% + 6px);font:650 14px/1.1 var(--head);font-stretch:75%;white-space:nowrap}
+.m-tag.now{left:0}
+.m-tag.goal{right:0;text-align:right}
+.m-scale{position:relative;height:42px;font:500 12px/1 var(--mono);color:var(--ink-2)}
+.m-scale span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
+.m-scale span::before{content:"";position:absolute;left:50%;top:-8px;height:5px;border-left:1px solid var(--ink)}
+.m-scale .start{left:0;transform:none}.m-scale .start::before{left:0}
+.m-scale .end{left:100%;transform:translateX(-100%)}.m-scale .end::before{left:auto;right:0}
+.m-dim{position:absolute;left:30%;width:70%;top:32px;border-top:1px dashed var(--ink)}
+.m-dim::before,.m-dim::after{content:"";position:absolute;top:-5px;height:9px;border-left:1px solid var(--ink)}
+.m-dim::before{left:0}.m-dim::after{right:0}
+.m-dim em{position:absolute;left:50%;top:-7px;transform:translateX(-50%);background:var(--sheet);padding:0 6px;font:500 12px/1 var(--mono);font-style:normal;white-space:nowrap}
+
+/* the rack grid */
+.elev{display:grid;
+  grid-template-columns:[pdu] 92px [gap] 12px [rl] var(--rail) [bay] 166px [rr] var(--rail) [flow] 30px [co] minmax(0,1fr) [end];
+  grid-template-rows:repeat(42,var(--u));margin-top:14px;margin-bottom:16px}
+.frame{grid-column:rl/flow;grid-row:1/43;position:relative;display:grid;grid-template-columns:var(--rail) 1fr var(--rail)}
+.frame::before,.frame::after{content:"";position:absolute;left:-4px;right:-4px;background:var(--frame)}
+.frame::before{top:-12px;height:12px}
+.frame::after{bottom:-14px;height:14px}
+.rail{background:var(--frame);
+  background-image:linear-gradient(to bottom,transparent 0 calc(50% - 2px),#6b6f75 calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px));
+  background-size:5px var(--u);background-repeat:repeat-y}
+.rail.l{background-position:right 3px top}
+.rail.r{background-position:left 3px top}
+.bay{background:#e5e8e2;background-image:linear-gradient(to bottom,transparent calc(var(--u) - 1px),rgba(16,24,40,.13) calc(var(--u) - 1px));background-size:100% var(--u)}
+
+.dev{grid-column:rl/flow;position:relative;z-index:2;margin:1px -3px;display:flex;align-items:center;gap:8px;padding:0 30px;background:var(--face);border:1px solid var(--ink);font:650 13px/1 var(--head);font-stretch:75%;letter-spacing:.06em;text-transform:uppercase;overflow:hidden}
+.dev .vent{margin-left:auto;width:34px;height:60%;max-height:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 4px);opacity:.5}
+.dev .led{width:6px;height:6px;border-radius:50%;border:1px solid var(--ink);background:var(--pdu)}
+.dev.gap{border-color:var(--flag);background:repeating-linear-gradient(45deg,rgba(185,28,28,.2) 0 2px,#fff 2px 7px);color:var(--flag)}
+.dev.gap .dl{background:#fff;padding:2px 4px}
+.flag{background:var(--flag);color:#fff;font:600 12px/1 var(--mono);letter-spacing:.06em;padding:3px 5px;text-transform:uppercase;margin-left:auto}
+.u1 .dl,.u1 .flag{display:none}
+.scr{position:absolute;width:7px;height:7px;border-radius:50%;border:1px solid var(--ink);background:#fff linear-gradient(45deg,transparent 45%,var(--ink) 45% 58%,transparent 58%)}
+.dev .scr.a{left:8px;top:6px}.dev .scr.b{left:8px;bottom:6px}.dev .scr.c{right:8px;top:6px}.dev .scr.d{right:8px;bottom:6px}
+.u1 .scr.a,.u1 .scr.c{top:calc(50% - 3.5px)}
+
+.pdu{grid-column:pdu/gap;grid-row:1/43;background:var(--pdu);border:1px solid var(--ink);margin:-12px 0 -14px;padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+.pdu b{font:600 12px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.pdu ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.pdu li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:600 12.5px/1.1 var(--head);font-stretch:75%}
+.pdu li svg{width:22px;height:14px}
+
+.flow{grid-column:flow/co;grid-row:4/41;position:relative}
+.flow::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--pdu)}
+.flow::after{content:"";position:absolute;left:calc(50% - 4px);top:46%;width:10px;height:7px;background:var(--pdu);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tap{grid-column:flow/co;align-self:start;width:calc(50% + 1px);border-top:2px solid var(--pdu);position:relative;z-index:1}
+.tap.in::before{content:"";position:absolute;left:-1px;top:-6px;width:7px;height:10px;background:var(--pdu);clip-path:polygon(0 50%,100% 0,100% 100%)}
+.tap.out::before{content:"";position:absolute;left:-3px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--pdu)}
+
+.co{grid-column:co/end;align-self:center;position:relative;z-index:3;padding-left:12px;font-size:14px;line-height:1.3;color:var(--ink-2);text-decoration:none}
+.co b{display:block;font:650 16px/1.15 var(--head);font-stretch:75%;color:var(--ink)}
+.co b small{font:500 12px/1 var(--mono);color:var(--ink-2);margin-right:6px;white-space:nowrap}
+.co.gap b,.co.gap b small{color:var(--flag)}
+.co.gap:hover b span{text-decoration:underline;text-underline-offset:3px}
+.co .lead{position:absolute;right:100%;top:.65em;width:42px;border-top:1px solid var(--ink)}
+.co .lead::before{content:"";position:absolute;left:-3px;top:-3.5px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.co.gap .lead{border-top-style:dashed;border-color:var(--flag)}.co.gap .lead::before{background:var(--flag)}
+.co.up{align-self:end}.co.dn{align-self:start}
+
+/* ── left U rail ─────────────────────────── */
+.urail{position:fixed;left:22px;top:50%;transform:translateY(-50%);height:min(60vh,520px);width:14px;z-index:40;display:none}
+.ur-track{position:absolute;inset:0;border:1px solid var(--ink);background:var(--face);
+  background-image:linear-gradient(to bottom,transparent calc(100% - 1px),rgba(16,24,40,.25) calc(100% - 1px));background-size:100% calc(100% / 42)}
+.ur-track i{position:absolute;left:1px;right:1px;background:var(--face);border:1px solid var(--ink)}
+.ur-track i.g{background:var(--flag);border-color:var(--flag);transition:background-color .5s,border-color .5s}
+.ur-track i.g.on{background:var(--con);border-color:var(--ink)}
+.ur-mark{position:absolute;left:100%;bottom:0;transform:translateY(50%);display:flex;align-items:center;gap:3px;font:600 12px/1 var(--mono);white-space:nowrap}
+.ur-mark::before{content:"";width:6px;height:10px;background:var(--ink);clip-path:polygon(0 50%,100% 0,100% 100%)}
+.ur-mark b{background:var(--ink);color:#fff;padding:3px 4px;font-weight:600}
+
+/* ── slot sections ───────────────────────── */
+.slot-sec{padding:28px 0 12px}
+.slot{display:grid;grid-template-columns:72px minmax(0,1fr) 18px 34px;height:56px;margin-bottom:20px}
+.slot.u1s{height:34px}
+.post{background:var(--frame);background-image:linear-gradient(to bottom,transparent 0 calc(50% - 2px),#6b6f75 calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px));background-size:5px 14px;background-repeat:repeat-y;background-position:right 5px top 5px;position:relative}
+.post .ear-u{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:600 12px/1 var(--mono);color:#eff1ec;white-space:nowrap}
+.post.r{background-position:center top 5px}
+.sbay{position:relative;background:#e5e8e2;background-image:linear-gradient(to bottom,transparent 13px,rgba(16,24,40,.13) 13px);background-size:100% 14px;border-block:1px solid var(--frame);clip-path:inset(-200px 0 -200px 0)}
+.sdev,.blank{position:absolute;inset:3px -1px;display:flex;align-items:center;gap:14px;padding:0 30px;border:1px solid var(--ink)}
+.sdev{background:var(--con-fill);box-shadow:inset 20px 0 0 var(--con),inset -20px 0 0 var(--con)}
+.sdev .sl{font:700 21px/1.05 var(--head);font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.sdev .sc{font:500 12px/1.3 var(--mono)}
+.sdev .vent,.blank .vent{margin-left:auto;width:60px;height:44%;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 5px);opacity:.45;flex:none}
+.u1s .sdev .sl{font-size:16px}.u1s .vent{display:none}
+.blank{display:none;background:repeating-linear-gradient(45deg,rgba(185,28,28,.22) 0 2px,#fff 2px 8px);border-color:var(--flag);color:var(--flag)}
+.motion .blank{display:flex}
+.blank .bl{font:700 21px/1 var(--head);font-stretch:75%;letter-spacing:.04em;text-transform:uppercase;background:#fff;padding:3px 6px;white-space:nowrap}
+.u1s .blank .bl{font-size:16px;padding:1px 6px}
+.blank .flag{margin-left:0;padding:4px 7px}
+.sdev .scr.a,.blank .scr.a{left:6px;top:8px}.sdev .scr.b,.blank .scr.b{left:6px;bottom:8px}
+.sdev .scr.c,.blank .scr.c{right:6px;top:8px}.sdev .scr.d,.blank .scr.d{right:6px;bottom:8px}
+.u1s .sdev .scr.a,.u1s .sdev .scr.c,.u1s .blank .scr.a,.u1s .blank .scr.c{top:3px}
+.u1s .sdev .scr.b,.u1s .sdev .scr.d,.u1s .blank .scr.b,.u1s .blank .scr.d{bottom:3px}
+.dimv{position:relative;font:500 12px/1 var(--mono);color:var(--ink-2)}
+.dimv i{position:absolute;left:6px;top:0;bottom:0;width:10px;border-block:1px solid var(--ink)}
+.dimv i::before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1px solid var(--ink)}
+.dimv span{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+
+.sec-text{max-width:60ch}
+h2{font-weight:750;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.02;letter-spacing:-.005em;margin-bottom:14px}
+.sec-text p{color:var(--ink-2)}
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:22px}
+
+.today{margin:0;background:var(--face);border:1px solid var(--ink);position:relative}
+.today-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--ink);font:650 15px/1.1 var(--head);font-stretch:75%;letter-spacing:.02em}
+.today-h span{font:500 12px/1 var(--mono);color:var(--ink-2)}
+.today .cap{padding:10px 12px 12px;border-top:1px solid var(--ink);font-size:14.5px;line-height:1.4}
+.src-l{display:block;margin-top:6px;font:500 12px/1.4 var(--mono);color:var(--ink-2)}
+.src-l a{text-underline-offset:3px}
+.crop{position:relative;overflow:hidden;aspect-ratio:var(--w)/var(--h);background:var(--sheet)}
+.crop img{position:absolute;max-width:none;height:auto;width:calc(100% * 1280 / var(--w));left:calc(100% * var(--x) / var(--w) * -1);top:calc(100% * var(--y) / var(--h) * -1)}
+.crop-site{--x:0;--y:60;--w:1280;--h:380}
+.crop-nav{--x:372;--y:76;--w:690;--h:64}
+.crop-cta{--x:640;--y:325;--w:344;--h:64}
+
+.moves{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--ink);font:500 13px/1.4 var(--mono);color:var(--ink-2)}
+.moves b{font:700 18px/1.1 var(--head);font-stretch:75%;color:var(--ink);letter-spacing:.01em}
+.moves svg{width:22px;height:22px;flex:none;color:var(--ink)}
+
+/* Concept frames */
+[data-concept]{position:relative;border:1.5px solid var(--con);background:var(--face)}
+.ctag{position:absolute;top:-1.5px;right:-1.5px;z-index:2;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--con);color:var(--ink);padding:6px 8px;border:1px solid var(--ink)}
+.ph{color:#8a4b23;background:#fdebdc;padding:0 3px;font-family:var(--mono);font-size:max(12px,.82em);letter-spacing:-.01em}
+
+/* concept: proof one-pager */
+.onep{padding:24px 24px 20px;font-size:13.5px;line-height:1.4;box-shadow:8px 8px 0 rgba(16,24,40,.07)}
+.op-head{display:flex;align-items:center;gap:8px;font:650 15px/1 var(--head);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.op-head img{width:22px;height:22px}
+.op-head span{margin-left:8px;font:500 12px/1 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.onep h4{font-size:25px;line-height:1.05;font-weight:700;margin:16px 0 14px}
+.onep h4 .ph{font-size:.72em}
+.op-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink)}
+.op-f div{padding:8px 9px;border-right:1px solid var(--ink)}
+.op-f div:last-child{border-right:0}
+.k{display:block;font:500 12px/1.2 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chips span{font:500 12px/1 var(--mono);border:1px solid var(--ink);padding:5px 6px}
+.op-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.op-q{margin-top:14px;padding-top:12px;border-top:1px solid var(--ink);font:600 16px/1.3 var(--head);font-stretch:85%}
+.op-q small{display:block;margin-top:6px;font:500 12.5px/1.3 var(--head);font-stretch:100%}
+.op-foot{margin-top:14px;font:500 12px/1.4 var(--mono);color:var(--ink-2)}
+
+/* concept: guide landing */
+.guide{background:var(--sheet);background-image:radial-gradient(rgba(16,24,40,.18) 1px,transparent 1.2px);background-size:12px 12px}
+.chrome{display:flex;align-items:center;gap:6px;padding:8px 100px 8px 10px;background:#fff;border-bottom:1px solid var(--ink)}
+.chrome i{flex:none;width:8px;height:8px;border-radius:50%;border:1px solid var(--ink)}
+.chrome span{flex:1;min-width:0;margin-left:6px;font:500 12px/1 var(--mono);background:var(--sheet);padding:5px 8px;border:1px solid rgba(16,24,40,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 18px 0;background:#141414;color:#fff;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.g-nav b{padding:9px 12px;font:700 13px/1 var(--head);letter-spacing:.14em}
+.g-nav span{padding:9px 12px;background:var(--con);color:var(--ink);white-space:nowrap}
+.g-body{padding:20px 18px}
+.g-body h4{font:600 30px/1.02 var(--head);font-stretch:100%;letter-spacing:-.025em}
+.g-body h4 em{font-style:normal;box-shadow:inset 0 -9px 0 var(--con-fill)}
+.g-body .sub{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.chap{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ink)}
+.chap li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid rgba(16,24,40,.25);font-size:13.5px;line-height:1.35}
+.chap li i{font:500 12px/1.6 var(--mono);font-style:normal;color:var(--ink-2)}
+.chap li b{font-weight:650}
+.form{display:flex;margin-top:14px;border:1px solid var(--ink);background:#fff}
+.form span{flex:1;min-width:0;padding:10px;font:500 12px/1.2 var(--mono);color:#5b6473;overflow:hidden;text-overflow:ellipsis}
+.form b{background:#141414;color:#fff;padding:10px 12px;font:500 12px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+
+/* concept: linkedin post */
+.li{border-radius:8px;padding:16px 16px 6px;font-size:14px;line-height:1.45}
+.li-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-right:80px}
+.li-h img{width:40px;height:40px;border:1px solid rgba(16,24,40,.2);border-radius:4px;padding:4px;background:#fff}
+.li-h b{display:block;font-size:14px}
+.li-h span{font-size:12.5px;color:#5b6473}
+.li p+p{margin-top:8px}
+.li ul{list-style:none;margin:6px 0 8px;padding:0}
+.li ul li{padding-left:18px;position:relative}
+.li ul li::before{content:"→";position:absolute;left:0}
+.li-card{margin:12px -16px 0;border-block:1px solid rgba(16,24,40,.18)}
+.li-cover{background:var(--con-fill);padding:16px;display:flex;align-items:center;gap:14px}
+.li-cover svg{width:50px;height:50px;flex:none}
+.li-cover b{font:700 22px/1 var(--head);font-stretch:75%;text-transform:uppercase;letter-spacing:.02em}
+.li-meta{padding:8px 16px;font-size:12.5px;color:#5b6473;background:#f6f7f4}
+.li-meta b{display:block;color:var(--ink);font-size:13px}
+
+/* three columns: today + two Concept pieces */
+.trio{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.trio.t3{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.95fr)}
+.sheetcap{padding:0 0 18px}
+.sc-bar{background:#141414;color:#fff;padding:10px 14px;padding-right:100px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sheetcap h4{font:650 23px/1.08 var(--head);font-stretch:85%;margin:16px 16px 12px;letter-spacing:-.01em}
+.spec{margin:0 16px;border-top:1px solid var(--ink)}
+.spec div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid rgba(16,24,40,.25);font-size:13.5px;line-height:1.35}
+.spec dt{font:500 12px/1.5 var(--mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.02em}
+.spec dd{margin:0}
+.sheetcap .form{margin:14px 16px 0}
+.nocall{margin:10px 16px 0;font-size:13px;color:var(--ink-2)}
+.mail{font-size:13.5px;line-height:1.45}
+.mail-h{padding:12px 14px;padding-right:100px;border-bottom:1px solid var(--ink);display:grid;gap:3px;font-size:13px;color:var(--ink-2)}
+.mail-h b{color:var(--ink);font-weight:600}
+.mail-h .subj{font:650 16px/1.2 var(--head);color:var(--ink);margin-top:4px}
+.mail-b{padding:14px}
+.mail-b p+p{margin-top:9px}
+.attach{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;border:1px solid var(--ink);font:500 12px/1.2 var(--mono);background:var(--sheet);overflow-wrap:anywhere}
+.attach svg{width:18px;height:18px;flex:none}
+.btn-demo{display:inline-block;margin-top:10px;background:var(--con);color:var(--ink);padding:8px 11px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* ── section 5 ───────────────────────────── */
+.done{padding:32px 0 16px}
+.done h2{margin-bottom:22px}
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.story{background:var(--face);border:1px solid var(--ink);padding:22px 24px 20px;display:flex;flex-direction:column}
+.story h3{font-size:1.6rem;line-height:1.05;font-weight:700;margin-bottom:12px}
+.story .pr{font-size:15.5px;line-height:1.45}
+.vis{border:1px solid var(--ink);padding:10px;background:var(--sheet);margin:16px 0;max-width:290px}
+.vis svg{width:100%;height:auto}
+.vis text{font-family:var(--head);font-stretch:75%;font-size:14px;font-weight:650;fill:var(--ink)}
+.vis text.m{font-family:var(--mono);font-size:14px;font-weight:500;fill:var(--ink-2)}
+.bridge{margin-top:auto;padding-top:14px;border-top:1px solid var(--ink);font-weight:600;font-size:15.5px;line-height:1.45}
+
+.plate{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;margin-top:24px}
+.plate-face{position:relative;background:var(--face);border:1px solid var(--ink);margin:4px -1px;padding:18px 34px}
+.plate-face .scr.a{left:10px;top:12px}.plate-face .scr.b{left:10px;bottom:12px}.plate-face .scr.c{right:10px;top:12px}.plate-face .scr.d{right:10px;bottom:12px}
+.plate-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.plate-top h3{font-size:1.9rem;line-height:1.05;font-weight:750;letter-spacing:.02em;text-transform:uppercase}
+.plate-top h3 span{white-space:nowrap}
+.plate-top p{font:500 12.5px/1.5 var(--mono);color:var(--ink-2)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums div{padding:14px 16px 2px;border-right:1px solid var(--ink)}
+.nums div:first-child{padding-left:0}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:750 2.3rem/1 var(--head);font-stretch:75%;white-space:nowrap}
+.nums span{display:block;margin-top:6px;font-size:14.5px;line-height:1.35;color:var(--ink-2)}
+
+.plan{margin-top:28px}
+.plan h3{font-size:1.75rem;font-weight:700;margin-bottom:12px}
+.wk{display:grid;grid-template-columns:72px minmax(0,1fr) 18px;min-height:48px}
+.wk+.wk{margin-top:6px}
+.wk-face{position:relative;background:var(--face);border:1px solid var(--ink);margin:2px -1px;padding:10px 30px;display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap}
+.wk-face .scr.a{left:9px;top:calc(50% - 3.5px)}.wk-face .scr.c{right:9px;top:calc(50% - 3.5px)}
+.wk-face b{font:700 18px/1.25 var(--head);font-stretch:75%;text-transform:uppercase;letter-spacing:.03em;min-width:190px}
+.wk-face span{font-size:15.5px;line-height:1.4;color:var(--ink-2)}
+.wk-face strong{color:var(--ink)}
+
+.close{padding:24px 0 20px}
+.close-in{border:1.5px solid var(--ink);background:var(--face);padding:30px 36px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:center}
+.close h2{font-size:clamp(2.2rem,4.4vw,3.4rem);margin-bottom:10px}
+.close-in > div > p{color:var(--ink-2);max-width:46ch}
+.acts{display:flex;flex-direction:column;gap:10px;min-width:250px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;font:650 16px/1 var(--head);text-decoration:none;border:1.5px solid var(--ink);transition:background-color .2s,color .2s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#25324a}
+.btn-line{background:var(--face);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.note{font:400 14px/1.45 var(--head);color:var(--ink-2)}
+.sources{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--ink);font:500 12.5px/1.55 var(--mono);color:var(--ink-2)}
+.sources ol{margin:8px 0 0;padding-left:24px;columns:3;column-gap:36px}
+.sources li{break-inside:avoid;margin-bottom:5px}
+.sources a{color:var(--ink);text-underline-offset:3px;text-decoration-color:rgba(16,24,40,.45)}
+
+@media (min-width:1240px){
+  .urail{display:block}
+  .wrap{width:min(1100px,100% - 180px)}
+}
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero h1{margin-top:8px;max-width:20ch}
+  .hero-fig{max-width:610px}
+}
+@media (max-width:900px){
+  .pair,.trio,.trio.t3,.stories{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums div:nth-child(2){border-right:0}
+  .nums div:nth-child(3){padding-left:0;padding-top:16px}
+  .nums div:nth-child(4){padding-top:16px}
+  .close-in{grid-template-columns:minmax(0,1fr)}
+  .acts{min-width:0}
+  .sources ol{columns:1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .strip .wrap{font-size:12px}
+  .hero{padding:22px 0 20px}
+  /* nothing under 13px on a phone */
+  .strip .wrap,.tb-c,.m-top,.m-scale,.m-dim em,.pdu b,.co b small,.flag,.post .ear-u,.dimv,.today-h span,.src-l,.ctag,.op-head span,.k,.chips span,.op-foot,.chrome span,.g-nav,.chap li i,.form span,.form b,.sc-bar,.spec dt,.attach,.btn-demo,.legend,.li-h span,.li-meta,.op-q small,.plate-top p,.sources{font-size:13px}
+  .ph{font-size:max(13px,.82em)}
+  /* first screen: headline, Reply, the 1 GW goal, then the rack with its three empty slots; the key follows */
+  .hero .wrap{gap:0}
+  .hero-txt,.hero-fig{display:contents}
+  .hero h1{order:0}
+  .lede,.pdu,.co-x{display:none}
+  .tblock{order:1;margin-top:16px;justify-self:start;grid-template-columns:auto auto}
+  .meter{order:2;margin:22px 0 0}
+  .m-top{margin-bottom:26px}
+  .m-scale{height:38px}
+  :root{--u:9px;--rail:16px}
+  /* the empty U above the three gaps is drawn short so the gaps reach the first screen */
+  .elev{order:3;grid-template-columns:[pdu gap rl] var(--rail) [bay] 118px [rr] var(--rail) [flow] 18px [co] minmax(0,1fr) [end];grid-template-rows:repeat(5,var(--u)) repeat(13,3px) repeat(24,var(--u));margin:22px 0 28px}
+  .tblock .tb-c:first-child{display:none}
+  .tb-reply{min-height:48px}
+  .legend{order:4;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;padding-top:14px}
+  .dev{padding:0 20px;font-size:13px;letter-spacing:.02em}
+  .dev .scr.a,.dev .scr.b{left:6px}.dev .scr.c,.dev .scr.d{right:6px}
+  .dev.gap .dl,.dev .vent,.dev .led,.u1 .scr{display:none}
+  .co{font-size:13px;padding-left:10px}
+  .co b{font-size:15px}
+  .co .lead{width:26px}
+  .co.up{align-self:start}
+  .slot{grid-template-columns:80px minmax(0,1fr) 12px 36px;height:60px;margin-bottom:18px}
+  .slot.u1s{height:48px}
+  .post .ear-u{left:6px}
+  .dimv i{left:3px}.dimv span{left:15px}
+  .sdev,.blank{padding:0 20px;gap:4px 10px;flex-wrap:wrap;align-content:center}
+  .sdev .sl,.blank .bl{font-size:18px}
+  .u1s .sdev .sl,.u1s .blank .bl{font-size:15px}
+  .sdev .sc,.sdev .vent,.blank .vent{display:none}
+  .sdev .scr.a,.blank .scr.a,.sdev .scr.b,.blank .scr.b{left:5px}
+  .sdev .scr.c,.blank .scr.c,.sdev .scr.d,.blank .scr.d{right:5px}
+  .crop-site{--x:0;--y:196;--w:620;--h:224}
+  .crop-nav{--w:508}
+  .g-body h4{font-size:26px}
+  .slot-sec{padding:28px 0 12px}
+  .story{padding:20px 18px}
+  .vis{max-width:none}
+  .plate{grid-template-columns:12px minmax(0,1fr) 12px}
+  .plate .post .ear-u{display:none}
+  .plate-face{padding:18px}
+  .plate-top h3{font-size:1.5rem}
+  .onep{padding:20px 18px 18px;font-size:15px}
+  .op-f,.op-row{grid-template-columns:minmax(0,1fr)}
+  .op-f div{border-right:0;border-bottom:1px solid var(--ink)}
+  .op-f div:last-child{border-bottom:0}
+  .op-row{gap:14px}
+  .onep .ph,.op-foot,.op-q small{font-size:14px}
+  .g-body .sub{font-size:15px}
+  .chap li{font-size:15.5px;line-height:1.4;padding:10px 0}
+  .chap li i{font-size:14px}
+  .li{font-size:15px}
+  .li-h b{font-size:15px}
+  .li-h span{font-size:14px}
+  .li-meta{font-size:14px;padding:10px 16px}
+  .li-meta b{font-size:15.5px;margin-bottom:2px}
+  .wk{grid-template-columns:50px minmax(0,1fr) 12px}
+  .wk .post .ear-u{left:6px}
+  .wk-face{padding:10px 22px}
+  .wk-face b{min-width:0}
+  .close-in{padding:24px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .motion .blank{display:none}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: omen.ai is a rack with three slots left empty. One front elevation, read from U1 upward as you scroll.
+OWN-WORLD: drawing sheet #eff1ec, linework #101828, frame #252525, PDU #adbcce, red #b91c1c only on the three gaps, Concept devices #f8a06f/#fab98a. Archivo condensed + Martian Mono.
+SIGNATURE MOTION: racking a device. Screws spin out, the blanking panel drops, the Concept device slides in, the U counter ticks up.
+-->
+<a class="sr" href="#proof">Skip to the first empty slot</a>
+
+<div class="strip">
+  <div class="wrap">
+    <span class="to"><img src="assets/logo.webp" alt="Omen AI logo" width="180" height="180">For Zach Laberge and the team at Omen AI</span>
+    <span>From Bhagyashree Nandoskar · Growth and product marketer · San Francisco</span>
+  </div>
+</div>
+
+<div class="urail" aria-hidden="true">
+  <div class="ur-track">
+    <i style="bottom:0;height:9.52%"></i>
+    <i style="bottom:9.52%;height:9.52%"></i>
+    <i class="g" data-slot="proof" style="bottom:26.19%;height:9.52%"></i>
+    <i class="g" data-slot="research" style="bottom:40.48%;height:9.52%"></i>
+    <i class="g" data-slot="step" style="bottom:54.76%;height:2.38%"></i>
+    <i style="bottom:88.1%;height:9.52%"></i>
+    <span class="ur-mark"><b id="ucount">U01</b></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <h1>You're building toward 1&nbsp;GW. I'd fill the three empty slots on omen.ai first.</h1>
+      <p class="lede">Press, LinkedIn and your homepage all lead to one exit: the demo call. Buyers who aren't ready to talk have nowhere to go.</p>
+      <ul class="legend">
+        <li><i></i>Live on omen.ai today</li>
+        <li><i class="lg-gap"></i>Empty slot</li>
+        <li><i class="lg-con"></i>Concept device I would install</li>
+      </ul>
+      <div class="tblock" role="group" aria-label="Title block">
+        <div class="tb-c">Omen AI<b>Front elevation</b></div>
+        <div class="tb-c">Drawn by<b>B. Nandoskar</b></div>
+        <a class="tb-reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Omen%20AI%3A%20the%20three%20empty%20slots">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply</a>
+      </div>
+    </div>
+
+    <figure class="hero-fig" aria-label="omen.ai drawn as a rack: three slots are empty">
+      <div class="meter">
+        <div class="m-top"><span>Power drawn by chips Omen monitors</span><a href="https://techcrunch.com/2026/11/02/omen-ai-adds-liquid-know-how-in-16-million-aquatic-labs-acquisition/" rel="noopener">TechCrunch, Nov 2026</a></div>
+        <div class="m-bar">
+          <span class="m-tag now">250 to 300 MW by end of 2026</span>
+          <span class="m-tag goal">1 GW by end of 2027</span>
+          <i class="m-fill"></i><i class="m-hatch"></i>
+        </div>
+        <div class="m-scale">
+          <span class="start">0</span><span style="left:25%">250</span><span class="end">1&nbsp;GW</span>
+          <i class="m-dim"><em>the gap to fill</em></i>
+        </div>
+      </div>
+
+      <div class="elev">
+        <div class="pdu">
+          <b>PDU · live feeds</b>
+          <ul>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>omen.ai</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>@tryomenai</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>hello@omen.ai</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>press@omen.ai</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>TechCrunch</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>SiliconANGLE</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>The Next Web</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>AI Infra Summit</li>
+            <li><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="21" height="13" rx="2"/><path d="M7 4v6M15 4v6"/></svg>Careers, Wellfound</li>
+          </ul>
+        </div>
+
+        <div class="frame" aria-hidden="true">
+          <div class="rail l"></div>
+          <div class="bay"></div>
+          <div class="rail r"></div>
+        </div>
+
+        <!-- devices: grid row = 43 - U -->
+        <div class="dev" style="grid-row:2/6" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="led"></span>Book a demo<span class="vent"></span></div>
+        <div class="dev gap u1" style="grid-row:19/20" aria-hidden="true"><i class="scr a"></i><i class="scr c"></i><span class="dl">Non-call step</span><span class="flag">Empty</span></div>
+        <div class="dev gap" style="grid-row:22/26" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="dl">Research content</span><span class="flag">Empty</span></div>
+        <div class="dev gap" style="grid-row:28/32" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="dl">Customer proof</span><span class="flag">Empty</span></div>
+        <div class="dev" style="grid-row:35/39" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="led"></span>Homepage<span class="vent"></span></div>
+        <div class="dev" style="grid-row:39/43" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="led"></span>Press + LinkedIn<span class="vent"></span></div>
+
+        <div class="flow" aria-hidden="true"></div>
+        <i class="tap in" style="grid-row:4/5" aria-hidden="true"></i>
+        <i class="tap out" style="grid-row:37/38" aria-hidden="true"></i>
+        <i class="tap out" style="grid-row:41/42" aria-hidden="true"></i>
+
+        <div class="co" style="grid-row:2/6"><span class="lead"></span><b><small>U38–41</small>Book a demo</b>The one exit, a Calendly link.</div>
+        <a class="co gap" href="#step" style="grid-row:19/20"><span class="lead"></span><b><small>U24</small><span>Non-call step</span></b>Nothing short of a call.</a>
+        <a class="co gap" href="#research" style="grid-row:22/26"><span class="lead"></span><b><small>U18–21</small><span>Research content</span></b>No blog, guide or docs.</a>
+        <a class="co gap" href="#proof" style="grid-row:28/32"><span class="lead"></span><b><small>U12–15</small><span>Customer proof</span></b>TensorWave is in press, not on the site.</a>
+        <div class="co up" style="grid-row:35/39"><span class="lead"></span><b><small>U5–8</small>Homepage</b><span class="co-x">“Continuous coolant analysis for liquid-cooled data centers.”</span></div>
+        <div class="co dn" style="grid-row:39/43"><span class="lead"></span><b><small>U1–4</small>Press and LinkedIn</b>TechCrunch, SiliconANGLE, The Next Web, @tryomenai</div>
+      </div>
+    </figure>
+  </div>
+</header>
+
 <main>
-<p class="for">For Zach at Omen AI</p>
-<header class="hero"><p class="kicker">Continuous coolant analysis for data centers.</p><p class="label">Omen AI's goal right now</p><h1>Scale coolant monitoring past a dozen customers</h1><div class="ba"><div class="ba-box"><span class="muted small">Now</span><p>Coolant samples mailed to labs</p></div><i class="ti ti-arrow-right accent" aria-hidden="true"></i><div class="ba-box next"><span class="small accent">Next</span><p>Every rack&#39;s coolant watched live</p></div></div></header>
-<section class="sec sec-case-study"><p class="label">A customer story to tell</p><p class="hook">TensorWave</p><ol class="story"><li><span class="num">1</span><b>Who</b><p><span class="nw">AMD-based</span> AI cloud, early Omen customer</p></li><li><span class="num">2</span><b>Stake</b><p>Contamination can idle a rack five or six hours</p></li><li><span class="num">3</span><b>Story</b><p>Live coolant data supports running chips harder</p></li></ol></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. LinkedIn post</span><p class="hook">Contaminated coolant can idle a rack for hours.</p><span class="accent small">Comment FLUID</span></article><article class="card"><span class="muted">2. Demo clip</span><p class="hook">Sentry 1.2 reading pH and glycol live.</p><span class="accent small">Reply DEMO</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">Between lab samples, nobody watches your coolant.</p><span class="accent small">Reply SENTRY</span></article></div></section>
-<section class="sec sec-buyer-map"><p class="label">Who buys, and what each hears</p><div class="cards"><article class="card"><b>Facilities lead</b><p class="muted small">Rack uptime</p><p class="hook">Catch contamination before a <span class="nw">five-hour</span> flush.</p></article><article class="card"><b>Cooling engineer</b><p class="muted small">pH, glycol, conductivity</p><p class="hook">Sentry 1.2 feeds your BMS via Modbus.</p></article><article class="card"><b>Neocloud ops</b><p class="muted small">Running GPUs hotter safely</p><p class="hook">Watch bacterial risk live as mixes change.</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>10+</b><span>product lines launched at Shoppers Stop</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!-- ── U12–15 ───────────────────────────── -->
+<section class="slot-sec" id="proof">
+  <div class="wrap">
+    <div class="slot" data-rack data-slot="proof">
+      <div class="post"><span class="ear-u">U<b class="uc">12</b>–15</span></div>
+      <div class="sbay">
+        <div class="sdev"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="sl">Customer proof</span><span class="sc">Concept: proof one-pager</span><span class="vent"></span></div>
+        <div class="blank" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="bl">Customer proof</span><span class="flag">Empty</span><span class="vent"></span></div>
+      </div>
+      <div class="post r"></div>
+      <div class="dimv" aria-hidden="true"><i></i><span>4U</span></div>
+    </div>
+
+    <div class="pair">
+      <div class="stack">
+        <div class="sec-text">
+          <h2>Show buyers the proof the press already printed</h2>
+          <p>TechCrunch names TensorWave among about a dozen data center customers. omen.ai names none. A one-page proof sheet gives the engineer on your demo call something to forward to whoever signs the pilot.</p>
+        </div>
+        <figure class="today reveal">
+          <figcaption class="today-h">What your buyers see today <span>omen.ai</span></figcaption>
+          <div class="crop crop-site"><img src="assets/site.webp" alt="The omen.ai homepage hero, with no customer names or results." width="1280" height="800" loading="lazy"></div>
+          <p class="cap">No customer logos, case studies or results.<span class="src-l">Source: <a href="https://omen.ai" rel="noopener">omen.ai</a> · <a href="https://techcrunch.com/2026/06/29/omen-ais-plan-to-optimize-data-centers-is-all-wet/" rel="noopener">TechCrunch, Jun 2026</a></span></p>
+        </figure>
+        <p class="moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-6"/><path d="M3 20h18"/></svg>Moves: <b>demo-to-pilot rate</b></p>
+      </div>
+
+      <div class="onep reveal" data-concept>
+        <span class="ctag">Concept</span>
+        <div class="op-head"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy">Omen AI<span>Customer proof</span></div>
+        <h4>How <span class="ph">[Operator]</span> watches its coolant between lab samples</h4>
+        <div class="op-f">
+          <div><span class="k">Site</span><span class="ph">[Region, MW]</span></div>
+          <div><span class="k">Loop</span><span class="ph">[CDU / secondary]</span></div>
+          <div><span class="k">Installed</span><span class="ph">[n]</span> × Sentry 1.2</div>
+        </div>
+        <div class="op-row">
+          <div><span class="k">Before</span>Hand samples, lab reports every <span class="ph">[n days]</span>. Between samples, the loop went unobserved.</div>
+          <div><span class="k">Sentry tracked</span><div class="chips"><span>pH</span><span>Alkalinity</span><span>Glycol</span><span>Conductivity</span><span>Temp</span><span>Pressure</span></div></div>
+        </div>
+        <div class="op-row">
+          <div><span class="k">What it caught</span><span class="ph">[Event, e.g. glycol shift after a top-up, date]</span></div>
+          <div><span class="k">Result</span><span class="ph">[Downtime avoided, samples replaced]</span></div>
+        </div>
+        <p class="op-q">“<span class="ph">[One line from the facility lead, in their words]</span>”<small><span class="ph">[Name]</span>, <span class="ph">[Title]</span>, <span class="ph">[Operator]</span></small></p>
+        <p class="op-foot">Sentry 1.2 · 4U, 19-inch · MQTT to Omen Cloud · Modbus TCP/IP to your BMS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── U18–21 ───────────────────────────── -->
+<section class="slot-sec" id="research">
+  <div class="wrap">
+    <div class="slot" data-rack data-slot="research">
+      <div class="post"><span class="ear-u">U<b class="uc">18</b>–21</span></div>
+      <div class="sbay">
+        <div class="sdev"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="sl">Research content</span><span class="sc">Concept: field guide + LinkedIn</span><span class="vent"></span></div>
+        <div class="blank" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="bl">Research content</span><span class="flag">Empty</span><span class="vent"></span></div>
+      </div>
+      <div class="post r"></div>
+      <div class="dimv" aria-hidden="true"><i></i><span>4U</span></div>
+    </div>
+
+    <div class="trio t3">
+      <div class="stack">
+        <div class="sec-text">
+          <h2>Give researching buyers something to read</h2>
+          <p>The menu has four items and no blog, guide or docs. Your homepage already explains coolant drift well. I'd turn that copy into a guide operators find in search and share on LinkedIn.</p>
+        </div>
+        <figure class="today reveal">
+          <figcaption class="today-h">What your buyers see today <span>omen.ai</span></figcaption>
+          <div class="crop crop-nav"><img src="assets/site.webp" alt="The omen.ai menu: Sentry, Team, Careers, Contact, and a Book a demo button." width="1280" height="800" loading="lazy"></div>
+          <p class="cap">The whole menu: Sentry, Team, Careers, Contact.<span class="src-l">Source: <a href="https://omen.ai" rel="noopener">omen.ai</a></span></p>
+        </figure>
+        <p class="moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-6"/><path d="M3 20h18"/></svg>Moves: <b>organic visits</b></p>
+      </div>
+
+      <div class="guide reveal" data-concept>
+        <span class="ctag">Concept</span>
+        <div class="chrome"><i></i><i></i><i></i><span>omen.ai/guides/coolant-drift</span></div>
+        <div class="g-nav"><b>OMEN</b><span>Book a demo</span></div>
+        <div class="g-body">
+          <h4>The coolant <em>drift</em> field guide</h4>
+          <p class="sub">Three ways a liquid-cooled loop drifts between lab samples, and the readings that catch each one.</p>
+          <ol class="chap">
+            <li><i>01</i><span><b>pH and alkalinity.</b> Out-of-range coolant attacks cold plates and fittings from the inside.</span></li>
+            <li><i>02</i><span><b>Glycol concentration.</b> Top-ups and leaks pull heat transfer and freeze protection off spec.</span></li>
+            <li><i>03</i><span><b>Particulates.</b> They build up where microchannel cold plates tolerate them least.</span></li>
+          </ol>
+          <div class="form"><span>you@facility.com</span><b>Get the guide</b></div>
+        </div>
+      </div>
+
+      <div class="li reveal" data-concept>
+        <span class="ctag">Concept</span>
+        <div class="li-h"><img src="assets/logo.webp" alt="" width="180" height="180" loading="lazy"><div><b>Omen AI</b><span>@tryomenai · LinkedIn</span></div></div>
+        <p>Between hand samples, nobody is watching your coolant loop. Three things drift in that gap:</p>
+        <ul>
+          <li>pH and alkalinity, which attack cold plates from the inside</li>
+          <li>glycol concentration, after every top-up or leak</li>
+          <li>particulates, which microchannels tolerate least</li>
+        </ul>
+        <p>We turned it into a field guide. Link in the first comment.</p>
+        <div class="li-card">
+          <div class="li-cover"><svg viewBox="0 0 54 54" fill="none" stroke="#101828" stroke-width="1.5" aria-hidden="true"><rect x="6" y="3" width="42" height="48"/><path d="M13 36c6-2 9-10 14-10s7 6 14 3M13 14h22M13 20h14"/></svg><b>Coolant drift field guide</b></div>
+          <div class="li-meta"><b>How your loop drifts between lab samples</b>omen.ai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── U24 ──────────────────────────────── -->
+<section class="slot-sec" id="step">
+  <div class="wrap">
+    <div class="slot u1s" data-rack data-slot="step">
+      <div class="post"><span class="ear-u">U<b class="uc">24</b></span></div>
+      <div class="sbay">
+        <div class="sdev"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="sl">Non-call step</span><span class="sc">Concept: integration sheet</span><span class="vent"></span></div>
+        <div class="blank" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="bl">Non-call step</span><span class="flag">Empty</span><span class="vent"></span></div>
+      </div>
+      <div class="post r"></div>
+      <div class="dimv" aria-hidden="true"><i></i><span>1U</span></div>
+    </div>
+
+    <div class="trio">
+      <div class="stack">
+        <div class="sec-text">
+          <h2>Add one step that doesn't need a call</h2>
+          <p>Pyxis launched a competing coolant monitor in June, so buyers are comparing. An integration sheet lets an engineer take Sentry to their BMS team before anyone books a call.</p>
+        </div>
+        <figure class="today reveal">
+          <figcaption class="today-h">What your buyers see today <span>omen.ai</span></figcaption>
+          <div class="crop crop-cta"><img src="assets/site.webp" alt="The Book a demo and Explore Sentry buttons on omen.ai." width="1280" height="800" loading="lazy"></div>
+          <p class="cap">Every path ends in Book a demo, a Calendly link.<span class="src-l">Source: <a href="https://omen.ai/sentry" rel="noopener">omen.ai/sentry</a> · <a href="https://techcrunch.com/2026/06/29/omen-ais-plan-to-optimize-data-centers-is-all-wet/" rel="noopener">TechCrunch on Pyxis</a></span></p>
+        </figure>
+        <p class="moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.5-6"/><path d="M3 20h18"/></svg>Moves: <b>leads not ready for a call</b></p>
+      </div>
+
+      <div class="sheetcap reveal" data-concept>
+        <span class="ctag">Concept</span>
+        <div class="sc-bar">Sentry 1.2 · Integration sheet</div>
+        <h4>Get the Sentry integration sheet (MQTT, Modbus TCP/IP)</h4>
+        <dl class="spec">
+          <div><dt>BMS</dt><dd>Modbus TCP/IP</dd></div>
+          <div><dt>Cloud</dt><dd>MQTT to Omen Cloud</dd></div>
+          <div><dt>Plumbing</dt><dd>Parallel bypass, two 1/2" OCP UQD08 couplings</dd></div>
+          <div><dt>Power</dt><dd>15 W continuous, 100 W peak</dd></div>
+          <div><dt>Mount</dt><dd>4U, 19-inch rack</dd></div>
+        </dl>
+        <div class="form"><span>you@facility.com</span><b>Send the sheet</b></div>
+        <p class="nocall">No call needed. Forward it to your facility team.</p>
+      </div>
+
+      <div class="mail reveal" data-concept>
+        <span class="ctag">Concept</span>
+        <div class="mail-h">
+          <span><b>From</b> Omen AI</span>
+          <span><b>To</b> <span class="ph">[you@facility.com]</span></span>
+          <span class="subj">Your Sentry integration sheet</span>
+        </div>
+        <div class="mail-b">
+          <p>Hi <span class="ph">[First name]</span>,</p>
+          <p>Here is the Sentry 1.2 integration sheet: the Modbus TCP/IP link to your BMS, the MQTT link to Omen Cloud, and the bypass plumbing.</p>
+          <p>Forward it to your facility team as is. When you want to see Sentry on a loop like yours, it's one click.</p>
+          <span class="btn-demo">Book a demo</span>
+          <div class="attach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/></svg>sentry-1.2-integration-sheet.pdf</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── proof ────────────────────────────── -->
+<section class="done" id="done">
+  <div class="wrap">
+    <h2>I have done this before</h2>
+
+    <div class="stories">
+      <article class="story reveal">
+        <h3>One product, three kinds of business buyer</h3>
+        <p class="pr">My Curated Haven sold to employers, brand sponsors and healthcare partners. One pitch didn't fit all three, so I gave each its own story and worked the deals with the team.</p>
+        <div class="vis" aria-hidden="true">
+          <svg viewBox="0 0 300 128">
+            <rect x="4" y="40" width="92" height="48" fill="#fff" stroke="#101828"/>
+            <text x="12" y="60">My Curated</text><text x="12" y="77">Haven</text>
+            <path d="M96 64H112M112 20V108M112 20H128M112 64H128M112 108H128" fill="none" stroke="#101828"/>
+            <rect x="128" y="6" width="168" height="28" fill="#fff" stroke="#101828"/><text x="138" y="25">Employers</text>
+            <rect x="128" y="50" width="168" height="28" fill="#fff" stroke="#101828"/><text x="138" y="69">Sponsors</text>
+            <rect x="128" y="94" width="168" height="28" fill="#fff" stroke="#101828"/><text x="138" y="113">Healthcare partners</text>
+          </svg>
+        </div>
+        <p class="bridge">Omen sells to data center operators, BMS facility teams and fleets like Carolina CAT. I'd give each its own proof.</p>
+      </article>
+
+      <article class="story reveal">
+        <h3>Urbanholds: a funnel that leaked after signup</h3>
+        <p class="pr">As digital marketing analyst, I mapped where each persona dropped off after signup and reworked the onboarding and lifecycle messages at each step.</p>
+        <div class="vis" aria-hidden="true">
+          <svg viewBox="0 0 300 134">
+            <text class="m" x="0" y="13">ADOPTION</text>
+            <text class="m" x="0" y="35">before</text><rect x="84" y="22" width="150" height="17" fill="#fff" stroke="#101828"/>
+            <text class="m" x="0" y="57">after</text><rect x="84" y="44" width="210" height="17" fill="#101828"/>
+            <text class="m" x="0" y="85">CONVERSION</text>
+            <text class="m" x="0" y="107">before</text><rect x="84" y="94" width="150" height="17" fill="#fff" stroke="#101828"/>
+            <text class="m" x="0" y="129">after</text><rect x="84" y="116" width="195" height="17" fill="#101828"/>
+          </svg>
+        </div>
+        <p class="bridge">Omen's funnel has one exit. I'd add the step before the call and measure every stage up to the pilot.</p>
+      </article>
+    </div>
+
+    <div class="plate reveal">
+      <div class="post"><span class="ear-u">U38</span></div>
+      <div class="plate-face">
+        <i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i>
+        <div class="plate-top">
+          <h3>Installed: <span>B. Nandoskar</span></h3>
+          <p>Founder, Nibble &amp; Nurture LLC · Product marketing strategist · Urbanholds · Shoppers Stop</p>
+        </div>
+        <div class="nums">
+          <div><b>~$75K</b><span>brand partnerships in 6 months</span></div>
+          <div><b>+40%</b><span>product adoption at Urbanholds</span></div>
+          <div><b>+30%</b><span>conversion at Urbanholds</span></div>
+          <div><b>0 → 50K</b><span>followers grown</span></div>
+        </div>
+      </div>
+      <div class="post r"></div>
+    </div>
+
+    <div class="plan">
+      <h3>My first 30 days, one line a week</h3>
+      <div class="wk reveal"><div class="post"><span class="ear-u">WK1</span></div><div class="wk-face"><i class="scr a"></i><i class="scr c"></i><b>Audit proof</b><span>Ask <strong>about a dozen</strong> customers which results they'll put their name to.</span></div><div class="post r"></div></div>
+      <div class="wk reveal"><div class="post"><span class="ear-u">WK2</span></div><div class="wk-face"><i class="scr a"></i><i class="scr c"></i><b>Draft the case study</b><span>One operator, one page, sent after every demo.</span></div><div class="post r"></div></div>
+      <div class="wk reveal"><div class="post"><span class="ear-u">WK3</span></div><div class="wk-face"><i class="scr a"></i><i class="scr c"></i><b>Publish the guide</b><span>Three drift chapters on omen.ai, each cut into a post for @tryomenai.</span></div><div class="post r"></div></div>
+      <div class="wk reveal"><div class="post"><span class="ear-u">WK4</span></div><div class="wk-face"><i class="scr a"></i><i class="scr c"></i><b>Ship the non-call step</b><span>The integration sheet and a follow-up email, with leads counted weekly.</span></div><div class="post r"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="reply">
+  <div class="wrap">
+    <div class="close-in">
+      <div>
+        <h2>If the rack looks right, reply</h2>
+        <p>I'd start on U12–15, customer proof, in week one.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Omen%20AI%3A%20the%20three%20empty%20slots">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.3 17 13v4"/></svg>Message on LinkedIn</a>
+        <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Resume (PDF)</a>
+      </div>
+      <div class="sources">
+        <p class="note">Anything marked Concept is a draft I made for this page, not an Omen asset. Screenshots: omen.ai, December 2026. Sources:</p>
+        <ol>
+          <li><a href="https://omen.ai" rel="noopener">omen.ai</a>: tagline, menu, drift copy</li>
+          <li><a href="https://omen.ai/sentry" rel="noopener">omen.ai/sentry</a>: specs, Book a demo</li>
+          <li><a href="https://techcrunch.com/2026/06/29/omen-ais-plan-to-optimize-data-centers-is-all-wet/" rel="noopener">TechCrunch, Jun 2026</a>: customers, Pyxis</li>
+          <li><a href="https://techcrunch.com/2026/11/02/omen-ai-adds-liquid-know-how-in-16-million-aquatic-labs-acquisition/" rel="noopener">TechCrunch, Nov 2026</a>: MW and GW goals</li>
+          <li><a href="https://www.ai-infra-summit.com/press-releases/omen-ai-raises-31m-series-a-to-bring-continuous-fluid-intelligence-to-the-machines-powering-the-ai-economy" rel="noopener">AI Infra Summit</a>: Carolina CAT</li>
+          <li><a href="https://siliconangle.com/2026/06/29/omen-ai-raises-31m-help-data-centers-avoid-costly-downtime-continuous-liquid-coolant-monitoring/" rel="noopener">SiliconANGLE</a>, <a href="https://thenextweb.com/news/omen-ai-raises-31m-to-watch-the-water-inside-ai-data-centres" rel="noopener">The Next Web</a>: press</li>
+          <li><a href="https://www.omen.ai/careers" rel="noopener">omen.ai/careers</a>, <a href="https://wellfound.com/jobs/5034832-gtm-wizard" rel="noopener">Wellfound</a>: careers</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<a class="tb-pin" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Omen%20AI%3A%20the%20three%20empty%20slots" aria-label="Reply to Bhagyashree by email">Reply</a>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap, ST = window.ScrollTrigger;
+  var motion = !reduce && !!G && !!ST;
+  var rail = document.querySelector('.urail');
+  var pin = document.querySelector('.tb-pin'), hero = document.querySelector('.hero'), closeBox = document.querySelector('.close-in');
+
+  function fillSlot(name){
+    var el = rail.querySelector('[data-slot="' + name + '"]');
+    if (el) el.classList.add('on');
+  }
+  if (!motion) rail.querySelectorAll('[data-slot]').forEach(function(el){ el.classList.add('on'); });
+
+  // Left rail: the U counter follows the reading position, U1 at the top of the page, U42 at the end
+  var mark = rail.querySelector('.ur-mark'), readout = document.getElementById('ucount');
+  var stops = [['top',1],['#proof',12],['#research',18],['#step',24],['#done',38],['end',42]], pts = [];
+  function measure(){
+    var vh = window.innerHeight, max = Math.max(1, document.documentElement.scrollHeight - vh);
+    pts = stops.map(function(s){
+      var y = s[0] === 'top' ? 0 : s[0] === 'end' ? max : document.querySelector(s[0]).getBoundingClientRect().top + window.scrollY - vh * .5;
+      return [Math.max(0, Math.min(max, y)), s[1]];
+    });
+  }
+  function update(){
+    var y = window.scrollY, u = 1;
+    for (var i = 0; i < pts.length - 1; i++){
+      var a = pts[i], b = pts[i + 1];
+      if (y >= a[0]) u = b[0] > a[0] ? a[1] + (b[1] - a[1]) * Math.min(1, (y - a[0]) / (b[0] - a[0])) : b[1];
+    }
+    mark.style.bottom = ((u - .5) / 42 * 100) + '%';
+    var n = Math.round(u);
+    readout.textContent = 'U' + (n < 10 ? '0' + n : n);
+    // The pinned Reply only shows between the hero title block and the closing buttons,
+    // and steps aside whenever a rack bar, screenshot or mock-up passes under it
+    var vh = window.innerHeight;
+    pin.classList.toggle('off', hero.getBoundingClientRect().bottom > vh * .35 || closeBox.getBoundingClientRect().top < vh || underPin());
+  }
+  var blocks = [].slice.call(document.querySelectorAll('.slot,.today,[data-concept],.vis,.plate,.wk'));
+  function underPin(){
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var left = vw - 10 - pin.offsetWidth - 10, top = vh - 12 - pin.offsetHeight - 10;
+    return blocks.some(function(el){
+      var r = el.getBoundingClientRect();
+      return r.right > left && r.bottom > top && r.top < vh - 2;
+    });
+  }
+  measure(); update();
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', function(){ measure(); update(); });
+  window.addEventListener('load', function(){ measure(); update(); });
+
+  if (!motion) return;
+
+  G.registerPlugin(ST);
+  if (window.SplitText) G.registerPlugin(SplitText);
+  root.classList.add('motion');
+
+  if (window.Lenis){
+    var lenis = new Lenis({lerp:.12, anchors:true});
+    lenis.on('scroll', ST.update);
+    G.ticker.add(function(t){ lenis.raf(t * 1000); });
+    G.ticker.lagSmoothing(0);
+  }
+
+  // Headline reveal
+  if (window.SplitText){
+    SplitText.create('.hero h1', {type:'lines', mask:'lines', autoSplit:true, onSplit:function(self){
+      return G.from(self.lines, {yPercent:105, duration:.9, stagger:.09, ease:'power3.out'});
+    }});
+  }
+
+  // Quiet reveals: the power meter fills, dimension lines draw in, leader lines reach out
+  G.from('.m-fill', {scaleX:0, transformOrigin:'0 50%', duration:1.2, ease:'power2.out', delay:.4});
+  G.from('.m-hatch', {scaleX:0, transformOrigin:'0 50%', duration:.5, ease:'power2.out', delay:1.5});
+  G.from('.m-tag', {opacity:0, y:6, duration:.6, stagger:.3, delay:1.1, ease:'power2.out'});
+  G.from('.m-dim', {scaleX:0, transformOrigin:'0 50%', duration:.9, delay:1.8, ease:'power2.inOut'});
+  G.from('.co .lead', {scaleX:0, transformOrigin:'100% 50%', duration:.5, stagger:.07, delay:.7, ease:'power2.out'});
+
+  // Signature: racking a device
+  document.querySelectorAll('[data-rack]').forEach(function(slot){
+    var dev = slot.querySelector('.sdev'), blank = slot.querySelector('.blank');
+    var screws = blank.querySelectorAll('.scr');
+    G.set(dev, {xPercent:104});
+    var tl = G.timeline({paused:true});
+    tl.from(slot.querySelector('.dimv i'), {scaleY:0, duration:.6, ease:'power2.out'}, 0)
+      .to(screws, {rotation:-720, scale:1.8, opacity:0, duration:.7, stagger:.1, ease:'power2.in'}, .25)
+      .to(blank, {y:72, rotation:2.5, opacity:0, duration:.55, ease:'power2.in'}, '-=.1')
+      .to(dev, {xPercent:0, duration:1, ease:'power3.out'}, '-=.25')
+      .add(function(){ blank.style.display = 'none'; fillSlot(slot.dataset.slot); });
+    ST.create({trigger:slot, start:'top 72%', once:true, onEnter:function(){ tl.play(); }});
+  });
+
+  G.utils.toArray('.reveal').forEach(function(el){
+    G.from(el, {y:26, opacity:0, duration:.8, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+
+  window.addEventListener('load', function(){ ST.refresh(); measure(); update(); });
+})();
+</script>
 </body>
 </html>

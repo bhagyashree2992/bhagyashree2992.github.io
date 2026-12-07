@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Graphon Labs · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f0eb; --grid:#dcd9d2; --ink:#0b0b0c; --ink-2:#4d4a44; --ent:#111111; --dev:#0bd3d8; --ext:#10b4bb; --board:#000000; --white:#ffffff;
+  --board-dim:#a6dadc;
+  --sign:'Overpass',system-ui,sans-serif; --mono:'Red Hat Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gridbg:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,var(--paper);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sign);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+figure,blockquote{margin:0}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;z-index:9;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+
+/* ── map drawing primitives (shared by every SVG) ── */
+.cas{fill:none;stroke:#fff;stroke-width:15;stroke-linejoin:round}
+.l-e{fill:none;stroke:var(--ent);stroke-width:9;stroke-linejoin:round}
+.l-d{fill:none;stroke:var(--dev);stroke-width:9;stroke-linejoin:round}
+.l-x{fill:none;stroke:var(--ext);stroke-width:5;stroke-dasharray:9 7}
+.tick{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.pill{fill:#fff;stroke:var(--ink);stroke-width:3}
+.cstn{fill:#fff;stroke:var(--ext);stroke-width:3}
+.term-e{fill:var(--ent)}
+.term-d{fill:var(--dev);stroke:var(--ink);stroke-width:1.5}
+.dot-s{fill:#fff;stroke:var(--ink);stroke-width:3}
+.dot-e{fill:var(--ent);stroke:#fff;stroke-width:3}
+.dot-d{fill:var(--dev);stroke:var(--ink);stroke-width:2.5}
+.trk{fill:none;stroke:none}
+.m-nm{font:700 13.5px var(--sign);fill:var(--ink)}
+.m-big{font:800 15px var(--sign);fill:var(--ink)}
+.m-cd{font:600 11px var(--mono);fill:var(--ink-2)}
+.m-pr{font:500 12px var(--mono);fill:var(--ink)}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+
+/* ── first screen ─────────────────────────────── */
+.hero{padding:26px 0 40px}
+.hero-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:40px;align-items:start}
+.hero-l{display:flex;flex-direction:column;gap:20px;padding-top:4px}
+.from{display:flex;align-items:center;gap:10px;margin:0;font:600 14px/1.45 var(--sign);color:var(--ink-2)}
+.from img{display:none;width:26px;height:26px;filter:brightness(0);flex:none}
+h1{font:800 clamp(2rem,3.25vw,2.6rem)/1.06 var(--sign);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--ink-2)}
+.lede b{color:var(--ink)}
+.alerts{background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.alerts-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:8px 14px 7px;font:800 13px/1.2 var(--sign);letter-spacing:.08em;text-transform:uppercase}
+.alerts-h span:last-child{font:500 12px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:#d4eeef}
+.alerts ol{list-style:none;margin:0;padding:0}
+.alerts li{display:grid;grid-template-columns:24px 26px minmax(0,1fr);gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--grid);font:700 16px/1.3 var(--sign)}
+.alerts li:first-child{border-top:0}
+.alerts li svg{width:24px;height:24px}
+.cd{font:600 12px/1 var(--mono);color:var(--ink-2)}
+.mini{display:none}
+.reply-m{display:none}
+
+.mapf{position:relative;border:2px solid var(--ink);border-radius:12px;background:var(--gridbg);overflow:hidden}
+.mapf::after{content:"";position:absolute;inset:6px;border:1px solid #c9c5bc;border-radius:7px;pointer-events:none}
+.map{width:100%;height:auto}
+.tblock{position:absolute;left:18px;top:18px;width:250px;background:#fff;border:2px solid var(--ink);border-radius:6px;z-index:2}
+.tb-top{display:flex;align-items:center;gap:10px;padding:10px 12px 9px;border-bottom:1.5px solid var(--ink)}
+.tb-top img{width:26px;height:26px;filter:brightness(0)}
+.tb-top b{font:900 19px/1 var(--sign);letter-spacing:-.01em}
+.tb-row{margin:0;padding:8px 12px 9px;font:700 13.5px/1.35 var(--sign)}
+.tb-row+.tb-row{border-top:1px solid var(--grid);font:500 12px/1.4 var(--mono);color:var(--ink-2);padding-top:7px}
+.legend{position:absolute;right:18px;bottom:18px;width:min(272px,38%);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:10px 12px 12px;z-index:2}
+.lg-h{display:flex;justify-content:space-between;align-items:baseline;font:900 14px/1 var(--sign);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.lg-h span{font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.lg-k{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+.lg-k li{display:flex;align-items:center;gap:7px;font:700 12.5px/1.15 var(--sign)}
+.lg-k svg{width:28px;height:16px;flex:none}
+.lg-k small{display:block;font:500 11px/1.2 var(--mono);color:var(--ink-2)}
+
+/* station-sign buttons */
+.sign{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px 13px;background:var(--ink);color:#fff;border-radius:6px;text-decoration:none;transition:transform .35s var(--ease)}
+.sign::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--dev);border-radius:0 0 6px 6px}
+.sign:hover{transform:translateY(-2px)}
+.sign b{display:block;font:800 17px/1.1 var(--sign)}
+.sign small{display:block;font:500 11.5px/1.3 var(--mono);color:#d4eeef}
+.sign .arr{width:20px;height:20px;margin-left:auto;flex:none}
+.bul{display:flex;gap:4px;flex:none}
+.bu{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 12px/1 var(--mono);font-style:normal}
+.bu-e{background:var(--ent);color:#fff;box-shadow:0 0 0 2px #fff}
+.bu-d{background:var(--dev);color:var(--ink)}
+
+/* ── stops (screens 2 to 4) ───────────────────── */
+.stop{padding:40px 0;border-top:2px solid var(--ink)}
+.stop-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:44px;align-items:center;margin-bottom:26px}
+h2{font:800 clamp(1.65rem,2.6vw,2.2rem)/1.12 var(--sign);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+.code{display:inline-flex;align-items:center;gap:6px;vertical-align:.18em;margin-right:10px;padding:4px 10px 4px 4px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:600 15px/1 var(--mono);letter-spacing:0}
+.code svg{width:22px;height:22px}
+.stop-head p{margin:0;color:var(--ink-2);max-width:56ch}
+.strip{border:2px solid var(--ink);border-radius:10px;background:var(--gridbg);padding:4px 10px}
+.strip svg{width:100%;height:auto}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.today{background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.today-h{margin:0;padding:10px 16px 9px;border-bottom:2px solid var(--ink);font:800 16px/1.2 var(--sign)}
+.today-b{padding:16px}
+.today-f{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 16px;border-top:1px solid var(--grid);font:500 12.5px/1.4 var(--mono);color:var(--ink-2)}
+.today-f a{text-underline-offset:3px;text-decoration-color:#a8a399}
+.today p{margin:0}
+.ev-k{font:600 12px/1.3 var(--mono)!important;color:var(--ink-2);margin:0 0 8px!important}
+
+.shot{position:relative;aspect-ratio:1280/440;overflow:hidden;border:1.5px solid var(--ink);border-radius:6px}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pin{position:absolute;transform:translate(-50%,-50%)}
+.pin .bu{width:28px;height:28px;font-size:13px;box-shadow:0 0 0 2px var(--ink),0 0 0 4px #fff}
+.pin svg{width:30px;height:30px}
+.shot-c{margin-top:12px!important;font-size:15px;color:var(--ink-2)}
+.shot-c b{color:var(--ink)}
+
+[data-concept]{position:relative;background:#fff;border:2px dashed var(--ext);border-radius:10px;padding:14px}
+.cx-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:12px;font:600 13px/1.3 var(--mono);color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 5px;border-radius:999px;background:var(--ink);color:#fff;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag::before{content:"";width:16px;border-top:3px dashed var(--dev)}
+.move{display:flex;align-items:center;gap:12px;margin:14px 0 0;font:700 16px/1.35 var(--sign)}
+.move i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--dev);flex:none}
+.move i svg{width:18px;height:18px}
+.move>span{font:500 13px var(--mono);color:var(--ink-2);margin-right:2px}
+.move b{font-weight:inherit}
+.nw{white-space:nowrap}
+
+/* concept: homepage hero */
+.browser{border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper)}
+.br-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#fff;border-bottom:1.5px solid var(--ink)}
+.br-bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.br-bar span{margin-left:8px;font:500 12px var(--mono);color:var(--ink-2)}
+.br-body{padding:16px 18px 18px}
+.br-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px;font:600 13px/1 var(--sign);color:var(--ink-2)}
+.br-nav img{width:20px;height:20px;filter:brightness(0)}
+.br-nav b{font:800 16px/1 var(--sign);color:var(--ink);margin-right:auto}
+.br-h{margin:0 0 6px;font:800 23px/1.12 var(--sign);letter-spacing:-.015em}
+.br-s{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pf-d{box-shadow:inset 0 5px 0 var(--dev)}
+.pf-e{box-shadow:inset 0 5px 0 var(--ent)}
+.pf-top{display:flex;align-items:center;gap:8px;margin-top:4px;font:600 12px/1 var(--mono);color:var(--ink-2)}
+.pf b{font:800 16px/1.2 var(--sign)}
+.pf p{margin:0;font-size:13.5px;line-height:1.42;color:var(--ink-2)}
+.pf-btn{display:inline-flex;align-self:flex-start;margin-top:auto;padding:8px 12px 7px;border-radius:5px;background:var(--ink);color:#fff;font:700 13.5px/1 var(--sign)}
+.pf-d .pf-btn{background:var(--dev);color:var(--ink)}
+
+/* evidence: docs outline */
+.docline{list-style:none;margin:0 0 18px;padding:0 0 0 6px;position:relative}
+.docline::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:7px;background:var(--dev);border-radius:2px}
+.docline li{position:relative;display:flex;align-items:center;gap:14px;padding:7px 0;font:700 16px/1.25 var(--sign)}
+.docline li i{position:relative;width:20px;height:20px;flex:none;display:grid;place-items:center}
+.docline li i::before{content:"";width:18px;height:6px;background:#fff;border:1.5px solid var(--ink);border-radius:1px}
+.docline li code{font:600 15px var(--mono)}
+.docline .miss svg{width:24px;height:24px;margin-left:-2px;position:relative}
+.docline .miss span{font:500 12.5px var(--mono);color:var(--ink-2);margin-left:auto;text-align:right}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links span{padding:5px 9px 4px;border-radius:999px;font:600 12.5px/1.2 var(--mono)}
+.links .on{background:var(--ink);color:#fff}
+.links .off{border:1.5px dashed #8d887e;color:var(--ink-2);text-decoration:line-through}
+
+/* concept: quickstart + email */
+.cx-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.doc{border:1.5px solid var(--ink);border-radius:8px;padding:14px;background:var(--paper)}
+.doc-h{margin:0 0 10px;font:800 18px/1.1 var(--sign)}
+.qs{list-style:none;margin:0;padding:0;position:relative}
+.qs::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:5px;background:var(--dev)}
+.qs li{position:relative;display:grid;grid-template-columns:31px minmax(0,1fr);gap:10px;padding:5px 0}
+.qs .qn{position:relative;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);font:700 13px/1 var(--mono);font-style:normal;color:var(--ink);text-align:center}
+.qs0 .qn{border:2.5px dashed var(--ext);box-shadow:0 0 0 3px #fff}
+.qs b{display:block;font:800 14.5px/1.25 var(--sign);padding-top:5px}
+.qs span{display:block;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.key{display:flex!important;align-items:center;gap:6px;margin-top:6px;padding:5px 6px 5px 9px;border:1.5px solid var(--ink);border-radius:5px;background:#fff}
+.key code{font:600 12px var(--mono);color:var(--ink);letter-spacing:.06em}
+.key em{margin-left:auto;font:700 13px/1 var(--sign);font-style:normal;background:var(--ink);color:#fff;padding:5px 7px 4px;border-radius:4px}
+.mail{border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.mail-meta{padding:10px 12px;border-bottom:1.5px solid var(--ink);background:var(--paper);font-size:13px;line-height:1.45}
+.mail-meta div{display:grid;grid-template-columns:58px 1fr}
+.mail-meta span{font:500 12px/1.6 var(--mono);color:var(--ink-2)}
+.mail-body{padding:12px;font-size:14px;line-height:1.5}
+.mail-body p{margin:0 0 10px}
+.mail-body h4{margin:0 0 8px;font:800 17px/1.2 var(--sign)}
+.mail-cta{display:inline-flex;padding:8px 12px 7px;border-radius:5px;background:var(--dev);color:var(--ink);font:800 13.5px/1 var(--sign);margin-bottom:12px}
+.mail-links{display:flex;gap:8px;flex-wrap:wrap}
+.mail-links span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px 5px;border:1.5px solid var(--ink);border-radius:5px;font:700 13px/1 var(--sign)}
+.mail-links svg{width:15px;height:15px}
+.cx-note{margin:12px 0 0;font-size:13.5px;color:var(--ink-2)}
+
+/* evidence: quotes */
+.q{position:relative;padding:12px 14px;border:1.5px solid var(--grid);border-radius:8px;margin-bottom:10px}
+.q p{font:600 16px/1.4 var(--sign)}
+.q footer{margin-top:6px;padding:0;font-size:13.5px;color:var(--ink-2)}
+.flag{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 12px/1.2 var(--mono);color:var(--ink)}
+.flag svg{width:18px;height:18px;flex:none}
+.ex{padding:12px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper)}
+.ex p{font:600 15.5px/1.4 var(--sign)}
+.ex-n{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font:600 14px/1.3 var(--mono)}
+.ex-n span{color:var(--ink-2);font-weight:500}
+
+/* concept: one-pager */
+.sheet{border:1.5px solid var(--ink);border-radius:8px;background:#fff;padding:16px 18px}
+.sh-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.sh-top img{width:22px;height:22px;filter:brightness(0)}
+.sh-top b{font:800 19px/1.1 var(--sign);margin-right:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px 4px;border-radius:999px;border:1.5px solid var(--ink);font:600 11.5px/1.2 var(--mono)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--dev);border:1.5px solid var(--ink)}
+.fields{margin:0}
+.fields div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--grid)}
+.fields dt{font:800 14px/1.35 var(--sign)}
+.fields dd{margin:0;font:500 13.5px/1.45 var(--mono);color:var(--ink-2)}
+.fields .res dd{font:600 15px/1.4 var(--mono);color:var(--ink);background:var(--paper);border:1.5px dashed var(--ext);border-radius:5px;padding:6px 9px}
+.sh-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px}
+.lbls{font-size:13.5px;line-height:1.4;color:var(--ink-2);max-width:40ch}
+.lbls i{font-style:normal;font:600 12px var(--mono);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:1px 5px;white-space:nowrap}
+
+/* ── screen 5 ─────────────────────────────────── */
+.done{padding:40px 0 28px;border-top:2px solid var(--ink)}
+.done>.wrap>p{margin:0 0 26px;color:var(--ink-2);max-width:60ch}
+.stories{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px;align-items:stretch}
+.story{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.story h3{margin:0;font:800 21px/1.2 var(--sign);letter-spacing:-.01em}
+.story dl{margin:0;display:grid;gap:8px}
+.story dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.story dt{font:600 12px/1.6 var(--mono);color:var(--ink-2);padding-top:1px}
+.story dd{margin:0;font-size:15.5px;line-height:1.45}
+.story p{margin:0}
+.bridge{margin:auto 0 0!important;padding-top:12px;border-top:1px solid var(--grid);font:700 15.5px/1.4 var(--sign)}
+.board{background:var(--board);color:#fff;border-radius:8px;overflow:hidden}
+.b-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #1f2b2c;font:800 14px/1.2 var(--sign);letter-spacing:.08em;text-transform:uppercase;color:var(--dev)}
+.b-head span:last-child{font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--board-dim)}
+.b-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:center;padding:8px 14px;border-bottom:1px solid #141c1d}
+.b-num{font:600 24px/1 var(--mono);color:var(--dev);text-align:right;font-variant-numeric:tabular-nums}
+.b-what{font:700 15px/1.25 var(--sign)}
+.b-bar{grid-column:2;height:6px;background:#11191a;border-radius:3px;overflow:hidden}
+.b-bar i{display:block;height:100%;width:calc(var(--w) * 100%);background:var(--dev);border-radius:3px}
+.b-foot{padding:10px 14px;font:500 12.5px/1.45 var(--mono);color:var(--board-dim)}
+.b-foot b{color:#fff;font-weight:600}
+.big{font:600 30px/1 var(--mono);letter-spacing:-.01em}
+.big span{font:600 15px var(--sign);color:var(--ink-2);letter-spacing:0}
+.ix{width:100%;max-width:330px;height:auto}
+.stories{margin-bottom:28px}
+.proof{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.proof li{display:flex;flex-direction:column;gap:6px;padding:14px 18px;border-left:1px solid var(--grid)}
+.proof li:first-child{border-left:0}
+.proof b{font:600 28px/1 var(--mono);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.proof span{font:600 14.5px/1.35 var(--sign);color:var(--ink-2)}
+
+.endgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:stretch}
+.plan h3{margin:0 0 14px;font:800 21px/1.2 var(--sign)}
+.plan ol{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.plan ol::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;border-left:5px dashed var(--ext)}
+.plan li{position:relative;display:grid;grid-template-columns:24px 50px minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;font-size:16px;line-height:1.4}
+.plan li i{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ext);align-self:center}
+.plan li .cd{font-size:13px}
+.plan li b{font-weight:800}
+.close{background:var(--board);color:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.close h2{color:#fff;margin:0;font-size:clamp(1.6rem,2.4vw,2rem)}
+.close p{margin:0;color:var(--board-dim)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:6px;text-decoration:none;font:800 16px/1.1 var(--sign);transition:transform .35s var(--ease),background-color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-dev{background:var(--dev);color:var(--ink)}
+.btn-line{border:2px solid #fff;color:#fff}
+.btn-line:hover{background:#fff;color:var(--ink)}
+
+footer{padding:24px 0 40px}
+.me{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-bottom:12px;border-bottom:1px solid var(--grid);font-size:14px;color:var(--ink-2)}
+.me b{color:var(--ink)}
+.src{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 28px;font:500 12.5px/1.5 var(--mono);color:var(--ink-2)}
+.src li:first-child{grid-column:1/-1}
+.src a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#a8a399}
+
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-r{max-width:760px}
+  .stop-head{grid-template-columns:1fr;gap:20px}
+  .strip{max-width:560px}
+  .pair,.stories,.endgrid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:14px 0 32px}
+  .hero-l{gap:12px}
+  .from{order:1;font-size:13px}
+  .from img{display:block}
+  h1{order:2;font-size:29px;line-height:1.08}
+  .mini{order:3;display:block;width:100%;height:auto;max-height:210px}
+  .alerts{order:4}
+  .reply-m{order:5;display:flex}
+  .lede{order:6;margin-top:8px}
+  .alerts-h{padding:6px 12px 5px}
+  .alerts li{padding:7px 12px;font-size:15px;gap:8px;grid-template-columns:22px 24px minmax(0,1fr)}
+  .alerts li svg{width:22px;height:22px}
+  .hero-r{display:none}
+  .stop,.done{padding:36px 0}
+  .code{font-size:13px}
+  .mini .m-cd{font-size:12px}
+  .strip .m-nm,.strip .m-cd,.strip .m-big{font-size:15.5px}
+  .strip .m-pr{display:none}
+  .sign small,.chip{font-size:12px}
+  .pin .bu{width:22px;height:22px;font-size:12px}
+  .pin svg{width:26px;height:26px}
+  .move{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+  .move i{grid-row:1/3}
+  .move>span{white-space:nowrap;margin:0}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof li:nth-child(odd){border-left:0}
+  .proof li:nth-child(n+3){border-top:1px solid var(--grid)}
+  .proof li{padding:12px 14px}
+  .proof b{font-size:24px}
+  .acts{flex-direction:column}
+  .cx-two,.plat{grid-template-columns:1fr}
+  .fields div{grid-template-columns:1fr;gap:4px}
+  .story{padding:16px}
+  .story dl div{grid-template-columns:1fr;gap:2px}
+  .plan li{grid-template-columns:24px 44px minmax(0,1fr);gap:10px}
+  .src{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Graphon's funnel as a transit map. An Enterprise line and a Developer line share one homepage interchange; service alerts mark where riders stall; my fixes are dashed planned extensions. Refuses hero + three cards + testimonials + footer.
+OWN-WORLD: printed map paper with a grid, heavy black Enterprise line with white casing, cyan Developer line, dashed teal Concept extensions, hollow alert rings with a black bar, white station ticks, interchange pills, a station-code legend, a black departure board. Overpass for signage, Red Hat Mono for codes and prices.
+STORY: founders see one homepage serving two buyers, walk three alerts with real evidence beside concept fixes, see a funnel I measured stop by stop, reply.
+MOTION: train dot rides each line, splits at the interchange, pauses at stations; strips scrub with scroll; dashed extensions draw after the real track; board numbers tick once. Reduced motion shows the final drawn state.
+-->
+<a class="skip" href="#s2">Skip to the first stop</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="alert" viewBox="-12 -12 24 24">
+      <circle r="9" fill="#f2f0eb" stroke="#0b0b0c" stroke-width="3"/>
+      <rect x="-1.6" y="-5.6" width="3.2" height="6.6" rx=".8" fill="#0b0b0c"/>
+      <rect x="-1.6" y="2.4" width="3.2" height="3.2" rx=".8" fill="#0b0b0c"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-l">
+      <p class="from"><img src="assets/logo.webp" alt="" width="32" height="32">For Arbaaz, Clark and Deepak at Graphon Labs. From Bhagyashree Nandoskar, growth and product marketer in San Francisco.</p>
+      <h1>Two lines, one station. I'd give enterprise buyers and developers each a clear route to their stop.</h1>
+
+      <svg class="mini" viewBox="0 0 350 190" data-split="62" data-mid="94" role="img" aria-label="Simplified map: the graphon.ai homepage interchange splits into an Enterprise line and a Developer line, with three service alerts.">
+        <path class="cas ln" data-l="e" d="M0 86 H80 L130 36 H335"/>
+        <path class="cas ln" data-l="d" d="M0 102 H80 L126 148 H335"/>
+        <path class="l-e ln" data-l="e" data-stops="165,36 285,36 335,36" d="M0 86 H80 L130 36 H335"/>
+        <path class="l-d ln" data-l="d" data-stops="165,148 285,148 335,148" d="M0 102 H80 L126 148 H335"/>
+        <rect class="pill" x="53" y="74" width="18" height="40" rx="9"/>
+        <rect class="tick" x="162.5" y="28" width="5" height="16" rx="1"/>
+        <rect class="tick" x="282.5" y="28" width="5" height="16" rx="1"/>
+        <rect class="term-e" x="332" y="23" width="6" height="26"/>
+        <rect class="tick" x="162.5" y="140" width="5" height="16" rx="1"/>
+        <rect class="tick" x="282.5" y="140" width="5" height="16" rx="1"/>
+        <rect class="term-d" x="332" y="135" width="6" height="26"/>
+        <use class="ring" href="#alert" x="50" y="44" width="24" height="24"/>
+        <use class="ring" href="#alert" x="213" y="24" width="24" height="24"/>
+        <use class="ring" href="#alert" x="213" y="136" width="24" height="24"/>
+        <text class="m-cd" x="78" y="60">A1</text>
+        <text class="m-nm halo" x="50" y="136" text-anchor="middle" style="font-size:12.5px">graphon.ai</text>
+        <text class="m-nm halo" x="50" y="151" text-anchor="middle" style="font-size:12.5px">homepage</text>
+        <text class="m-nm halo" x="165" y="18" text-anchor="middle" style="font-size:12px">industry page</text>
+        <text class="m-nm halo" x="285" y="18" text-anchor="middle" style="font-size:12px">Book a demo</text>
+        <text class="m-nm halo" x="225" y="64" text-anchor="middle" style="font-size:12px"><tspan class="m-cd">A3 </tspan>case studies</text>
+        <text class="m-nm halo" x="340" y="64" text-anchor="end" style="font-size:12px">Contact</text>
+        <text class="m-nm halo" x="165" y="130" text-anchor="middle" style="font-size:12px">Free</text>
+        <text class="m-nm halo" x="285" y="130" text-anchor="middle" style="font-size:12px">docs</text>
+        <text class="m-nm halo" x="215" y="176" text-anchor="middle" style="font-size:12px"><tspan class="m-cd">A2 </tspan>sign-up and key</text>
+        <text class="m-nm halo" x="342" y="176" text-anchor="end" style="font-size:12px">paid plans</text>
+        <circle class="dot-s" cx="62" cy="94" r="7" opacity="0"/>
+        <circle class="dot-e" cx="335" cy="36" r="6.5"/>
+        <circle class="dot-d" cx="335" cy="148" r="6.5"/>
+      </svg>
+
+      <p class="lede">Your $35M Series A is for <b>scaling enterprise deployments</b> and <b>opening Graphon to developers</b>. Both riders board at one homepage, and three alerts slow them down.</p>
+
+      <div class="alerts">
+        <div class="alerts-h"><span>Service alerts</span><span>graphon.ai, Dec 2026</span></div>
+        <ol>
+          <li><svg aria-hidden="true"><use href="#alert"/></svg><span class="cd">A1</span>Shared interchange: two buyers, one headline.</li>
+          <li><svg aria-hidden="true"><use href="#alert"/></svg><span class="cd">A2</span>Missing station: sign-up and key.</li>
+          <li><svg aria-hidden="true"><use href="#alert"/></svg><span class="cd">A3</span>Closed station: case studies.</li>
+        </ol>
+      </div>
+
+      <a class="sign reply-m" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Graphon%20Labs%3A%20two%20lines%2C%20one%20station">
+        <span class="bul" aria-hidden="true"><i class="bu bu-e">E</i><i class="bu bu-d">D</i></span>
+        <span><b>Reply by email</b><small>Subject: Graphon Labs</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-r">
+      <div class="mapf">
+        <div class="tblock">
+          <div class="tb-top"><img src="assets/logo.webp" alt="Graphon Labs logo" width="32" height="32"><b>Graphon Labs</b></div>
+          <p class="tb-row">Network map of graphon.ai</p>
+        </div>
+
+        <svg class="map" viewBox="0 0 720 600" data-split="120" data-mid="258" role="img" aria-labelledby="mapT mapD">
+          <title id="mapT">Graphon's funnel drawn as a transit map</title>
+          <desc id="mapD">Visitors arrive at the graphon.ai homepage interchange. The Enterprise line runs to industry page, a closed case studies station, Book a demo, SOC 2 Type II and SSO, and Enterprise contact. The Developer line runs to Try it for free, Free $0/month, a missing sign-up and key station, docs, MCP and plugins, Personal $25/month, Team $100/month and Business $500/month. Dashed planned extensions add customer stories, a key station and GitHub and Discord links.</desc>
+          <defs>
+            <mask id="mk-h3" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="600"><path class="mk" d="M342 186 V124" fill="none" stroke="#fff" stroke-width="14"/></mask>
+            <mask id="mk-h2" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="600"><circle class="mk" cx="392" cy="346" r="17" fill="none" stroke="#fff" stroke-width="12" transform="rotate(-90 392 346)"/></mask>
+            <mask id="mk-h4" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="600"><path class="mk" d="M454 346 V366 L394 426" fill="none" stroke="#fff" stroke-width="14"/></mask>
+          </defs>
+
+          <text class="m-cd halo" x="8" y="208">visitors</text>
+          <g transform="translate(-16 -28)">
+          <!-- planned extensions (Concept), drawn under the real track -->
+          <path class="l-x" mask="url(#mk-h3)" d="M342 186 V124"/>
+          <circle class="l-x" mask="url(#mk-h2)" cx="392" cy="346" r="17"/>
+          <path class="l-x" mask="url(#mk-h4)" d="M454 346 V366 L394 426"/>
+
+          <!-- real track -->
+          <path class="cas ln" data-l="e" d="M0 250 H150 L214 186 H500 L540 146 V60"/>
+          <path class="cas ln" data-l="d" d="M0 266 H130 L210 346 H702"/>
+          <path class="l-e ln" data-l="e" data-stops="262,186 422,186 540,110 540,60" d="M0 250 H150 L214 186 H500 L540 146 V60"/>
+          <path class="l-d ln" data-l="d" data-stops="268,346 330,346 454,346 516,346 578,346 640,346 702,346" d="M0 266 H130 L210 346 H702"/>
+
+          <!-- stations -->
+          <rect class="pill" x="110" y="238" width="20" height="40" rx="10"/>
+          <rect class="tick" x="259.5" y="178" width="5" height="16" rx="1"/>
+          <rect class="tick" x="419.5" y="178" width="5" height="16" rx="1"/>
+          <rect class="tick" x="532" y="107.5" width="16" height="5" rx="1"/>
+          <rect class="term-e" x="527" y="57" width="26" height="6"/>
+          <rect class="tick" x="265.5" y="338" width="5" height="16" rx="1"/>
+          <rect class="tick" x="327.5" y="338" width="5" height="16" rx="1"/>
+          <rect class="tick" x="451.5" y="338" width="5" height="16" rx="1"/>
+          <rect class="tick" x="513.5" y="338" width="5" height="16" rx="1"/>
+          <rect class="tick" x="575.5" y="338" width="5" height="16" rx="1"/>
+          <rect class="tick" x="637.5" y="338" width="5" height="16" rx="1"/>
+          <rect class="term-d" x="699" y="333" width="6" height="26"/>
+          <circle class="cstn xst" cx="342" cy="124" r="6.5"/>
+          <circle class="cstn xst" cx="394" cy="426" r="6.5"/>
+          <use class="ring" href="#alert" x="108" y="290" width="24" height="24"/>
+          <use class="ring" href="#alert" x="330" y="174" width="24" height="24"/>
+          <use class="ring" href="#alert" x="380" y="334" width="24" height="24"/>
+
+          <!-- labels -->
+          <text class="m-big halo" x="120" y="212" text-anchor="middle">graphon.ai</text>
+          <text class="m-big halo" x="120" y="228" text-anchor="middle">homepage</text>
+          <text class="m-cd halo" x="102" y="307" text-anchor="end">A1</text>
+
+          <text class="m-nm halo" x="262" y="168" text-anchor="middle"><tspan class="m-cd">E1 </tspan>industry page</text>
+          <text class="m-nm halo" x="342" y="216" text-anchor="middle">case studies</text>
+          <text class="m-cd halo" x="342" y="231" text-anchor="middle">A3 · closed</text>
+          <text class="m-nm halo" x="422" y="168" text-anchor="middle"><tspan class="m-cd">E3 </tspan>Book a demo</text>
+          <text class="m-nm halo" x="556" y="107"><tspan class="m-cd">E4 </tspan>SOC 2 Type II</text>
+          <text class="m-nm halo" x="556" y="123">and SSO</text>
+          <text class="m-nm halo" x="556" y="57"><tspan class="m-cd">E5 </tspan>Enterprise</text>
+          <text class="m-nm halo" x="556" y="73">contact</text>
+          <text class="m-nm halo" x="354" y="128">customer stories</text>
+
+          <text class="m-nm halo" x="268" y="328" text-anchor="middle"><tspan class="m-cd">D1 </tspan>Try it for free</text>
+          <text class="m-nm halo" x="330" y="374" text-anchor="middle"><tspan class="m-cd">D2 </tspan>Free</text>
+          <text class="m-pr halo" x="330" y="390" text-anchor="middle">$0/month</text>
+          <text class="m-cd halo" x="392" y="306" text-anchor="middle">A2 · missing</text>
+          <text class="m-nm halo" x="392" y="322" text-anchor="middle">sign-up and key</text>
+          <text class="m-nm halo" x="462" y="374"><tspan class="m-cd">D4 </tspan>docs</text>
+          <text class="m-nm halo" x="516" y="328" text-anchor="middle"><tspan class="m-cd">D5 </tspan>MCP and plugins</text>
+          <text class="m-nm halo" x="578" y="374" text-anchor="middle"><tspan class="m-cd">D6 </tspan>Personal</text>
+          <text class="m-pr halo" x="578" y="390" text-anchor="middle">$25/month</text>
+          <text class="m-nm halo" x="640" y="312" text-anchor="middle"><tspan class="m-cd">D7 </tspan>Team</text>
+          <text class="m-pr halo" x="640" y="328" text-anchor="middle">$100/month</text>
+          <text class="m-nm halo" x="714" y="374" text-anchor="end"><tspan class="m-cd">D8 </tspan>Business</text>
+          <text class="m-pr halo" x="714" y="390" text-anchor="end">$500/month</text>
+          <text class="m-nm halo" x="380" y="431" text-anchor="end">GitHub · Discord</text>
+
+          <!-- trains: the final resting state is drawn here -->
+          <circle class="dot-s" cx="120" cy="258" r="8" opacity="0"/>
+          <circle class="dot-e" cx="540" cy="60" r="7"/>
+          <circle class="dot-d" cx="702" cy="346" r="7"/>
+          </g>
+
+          <text class="m-cd halo" x="18" y="584">Stops and prices: graphon.ai, graphon.ai/pricing</text>
+        </svg>
+
+        <div class="legend">
+          <p class="lg-h">Key<span>station codes</span></p>
+          <ul class="lg-k">
+            <li><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 8h28" stroke="#fff" stroke-width="12"/><path d="M0 8h28" stroke="#111" stroke-width="7"/></svg><span>Enterprise<small>E1 to E5</small></span></li>
+            <li><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 8h28" stroke="#0bd3d8" stroke-width="7"/></svg><span>Developer<small>D1 to D8</small></span></li>
+            <li><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 8h28" stroke="#10b4bb" stroke-width="4" stroke-dasharray="7 5"/></svg><span>My plan<small>Concept</small></span></li>
+            <li><svg viewBox="0 0 28 16" aria-hidden="true"><use href="#alert" x="6" y="0" width="16" height="16"/></svg><span>Alert<small>A1 to A3</small></span></li>
+          </ul>
+          <a class="sign" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Graphon%20Labs%3A%20two%20lines%2C%20one%20station">
+            <span class="bul" aria-hidden="true"><i class="bu bu-e">E</i><i class="bu bu-d">D</i></span>
+            <span><b>Reply by email</b><small>Subject: Graphon Labs</small></span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ── A1 · positioning ── -->
+<section class="stop" id="s2" aria-labelledby="h-s2">
+  <div class="wrap">
+    <div class="stop-head">
+      <div>
+        <h2 id="h-s2"><span class="code"><svg aria-hidden="true"><use href="#alert"/></svg>A1</span>Give each buyer a platform on the homepage</h2>
+        <p>The hero says "Persistent Intelligence." and offers "Try it for free" and "Book a demo" to everyone. A developer looking for agent memory has to guess which one is theirs.</p>
+      </div>
+      <div class="strip">
+        <svg class="strip-svg" viewBox="0 0 420 150" data-stops="1" role="img" aria-label="Both lines reach the homepage interchange; my planned extension splits it into Platform E for demos and Platform D for free sign-ups.">
+          <defs><mask id="mk-s2" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="150"><path class="mk" d="M120 66 H140 L176 30 H404" fill="none" stroke="#fff" stroke-width="12"/><path class="mk" d="M120 82 H140 L176 118 H404" fill="none" stroke="#fff" stroke-width="12"/></mask></defs>
+          <g mask="url(#mk-s2)"><path class="l-x" d="M120 66 H140 L176 30 H404"/><path class="l-x" d="M120 82 H140 L176 118 H404"/></g>
+          <path class="cas ln" d="M0 66 H110"/><path class="cas ln" d="M0 82 H110"/>
+          <path class="l-e ln" d="M0 66 H110"/><path class="l-d ln" d="M0 82 H110"/>
+          <path class="trk" d="M0 74 H110"/>
+          <rect class="pill" x="100" y="54" width="20" height="40" rx="10"/>
+          <circle class="cstn xst" cx="380" cy="30" r="6.5"/><circle class="cstn xst" cx="380" cy="118" r="6.5"/>
+          <use class="ring" href="#alert" x="98" y="104" width="24" height="24"/>
+          <text class="m-cd halo" x="92" y="121" text-anchor="end">A1</text>
+          <text class="m-big halo" x="110" y="28" text-anchor="middle">graphon.ai</text>
+          <text class="m-big halo" x="110" y="44" text-anchor="middle">homepage</text>
+          <text class="m-nm halo" x="392" y="56" text-anchor="end"><tspan class="m-cd">Platform E </tspan>book a demo</text>
+          <text class="m-nm halo" x="392" y="102" text-anchor="end"><tspan class="m-cd">Platform D </tspan>start free</text>
+          <circle class="dot dot-s" cx="110" cy="74" r="7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="today rv">
+        <p class="today-h">What buyers see today</p>
+        <div class="today-b">
+          <div class="shot">
+            <img src="assets/site.webp" width="1280" height="800" loading="lazy" alt="Screenshot of the graphon.ai homepage: the headline Persistent Intelligence., a Try it for free box and a Book a demo button in the top navigation.">
+            <span class="pin" style="left:5%;top:42%"><svg aria-hidden="true"><use href="#alert"/></svg></span>
+            <span class="pin" style="left:50%;top:81%"><i class="bu bu-d">D</i></span>
+            <span class="pin" style="left:92.2%;top:25%"><i class="bu bu-e">E</i></span>
+          </div>
+          <p class="shot-c"><b>D</b> "Try it for free" sits mid-page, <b>E</b> "Book a demo" in the corner.</p>
+        </div>
+        <div class="today-f"><a href="https://graphon.ai" rel="noopener">Source: graphon.ai, homepage</a><a href="https://docs.graphon.ai/" rel="noopener">"agent memory": docs.graphon.ai</a></div>
+      </div>
+
+      <div class="rv">
+        <figure class="cx" data-concept>
+          <figcaption class="cx-top"><span class="tag">Concept</span>graphon.ai hero with two marked platforms</figcaption>
+          <div class="browser">
+            <div class="br-bar" aria-hidden="true"><i></i><i></i><i></i><span>graphon.ai</span></div>
+            <div class="br-body">
+              <div class="br-nav"><img src="assets/logo.webp" alt="" width="32" height="32"><b>graphon</b><span>Industries</span><span>Pricing</span><span>Docs</span></div>
+              <p class="br-h">Persistent Intelligence for your teams and your agents.</p>
+              <p class="br-s">One memory for video, audio, documents and logs, with sources on every answer.</p>
+              <div class="plat">
+                <div class="pf pf-e">
+                  <div class="pf-top"><i class="bu bu-e">E</i>Platform E</div>
+                  <b>Enterprise teams</b>
+                  <p>Governed memory for manufacturing, CPG, finance, sports and media. SOC 2 Type II, SSO and SCIM. Graphon Cloud, private VPC or on-device.</p>
+                  <span class="pf-btn">Book a demo</span>
+                </div>
+                <div class="pf pf-d">
+                  <div class="pf-top"><i class="bu bu-d">D</i>Platform D</div>
+                  <b>Developers</b>
+                  <p>Agent memory, a company brain or support desk search on one S3-compatible API. Free plan: 100 GB and 100 queries a month.</p>
+                  <span class="pf-btn">Start free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <p class="move"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></i><span>Number to move:</span><b><span class="nw">homepage-to-free-sign-up</span> rate</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── A2 · conversion ── -->
+<section class="stop" id="s3" aria-labelledby="h-s3">
+  <div class="wrap">
+    <div class="stop-head">
+      <div>
+        <h2 id="h-s3"><span class="code"><svg aria-hidden="true"><use href="#alert"/></svg>A2</span>Open the missing station: sign-up and key</h2>
+        <p>The docs teach store, search and ask, but never say where to get an API key. The site links only to LinkedIn and X.</p>
+      </div>
+      <div class="strip">
+        <svg class="strip-svg" viewBox="0 0 420 150" data-stops="0.1485,0.693,1" role="img" aria-label="The Developer line runs from Free to docs to Personal, passing a missing sign-up and key station. My planned extension adds Station 0 for the key and a spur to GitHub and Discord.">
+          <defs><mask id="mk-s3" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="150"><circle class="mk" cx="170" cy="75" r="17" fill="none" stroke="#fff" stroke-width="12" transform="rotate(-90 170 75)"/><path class="mk" d="M280 75 V95 L305 120" fill="none" stroke="#fff" stroke-width="12"/></mask></defs>
+          <g mask="url(#mk-s3)"><circle class="l-x" cx="170" cy="75" r="17"/><path class="l-x" d="M280 75 V95 L305 120"/></g>
+          <path class="cas ln" d="M0 75 H404"/><path class="l-d ln trk" style="stroke:var(--dev)" d="M0 75 H404"/>
+          <rect class="tick" x="57.5" y="67" width="5" height="16" rx="1"/>
+          <rect class="tick" x="277.5" y="67" width="5" height="16" rx="1"/>
+          <rect class="term-d" x="401" y="62" width="6" height="26"/>
+          <circle class="cstn xst" cx="305" cy="120" r="6.5"/>
+          <use class="ring" href="#alert" x="158" y="63" width="24" height="24"/>
+          <text class="m-nm halo" x="60" y="102" text-anchor="middle">Free</text>
+          <text class="m-pr halo" x="60" y="118" text-anchor="middle">$0/month</text>
+          <text class="m-cd halo" x="170" y="34" text-anchor="middle">A2 · missing</text>
+          <text class="m-nm halo" x="170" y="50" text-anchor="middle">sign-up and key</text>
+          <text class="m-nm halo" x="170" y="110" text-anchor="middle">Station 0: your key</text>
+          <text class="m-nm halo" x="280" y="50" text-anchor="middle">docs</text>
+          <text class="m-nm halo" x="404" y="102" text-anchor="end">Personal</text>
+          <text class="m-pr halo" x="404" y="118" text-anchor="end">$25/month</text>
+          <text class="m-nm halo" x="305" y="143" text-anchor="middle">GitHub · Discord</text>
+          <circle class="dot dot-d" cx="404" cy="75" r="7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="today rv">
+        <p class="today-h">What buyers see today</p>
+        <div class="today-b">
+          <p class="ev-k">docs.graphon.ai overview, in order</p>
+          <ol class="docline">
+            <li class="miss"><svg aria-hidden="true"><use href="#alert"/></svg>Sign up, get a key<span>not in the overview</span></li>
+            <li><i aria-hidden="true"></i><code>store</code></li>
+            <li><i aria-hidden="true"></i><code>search</code></li>
+            <li><i aria-hidden="true"></i><code>ask</code></li>
+          </ol>
+          <p class="ev-k">Links on graphon.ai</p>
+          <div class="links"><span class="on">LinkedIn</span><span class="on">X</span><span class="off">GitHub</span><span class="off">Discord</span><span class="off">YouTube</span><span class="off">Newsletter</span></div>
+        </div>
+        <div class="today-f"><a href="https://docs.graphon.ai/" rel="noopener">Source: docs.graphon.ai</a><a href="https://graphon.ai" rel="noopener">graphon.ai</a></div>
+      </div>
+
+      <div class="rv">
+        <div class="cx-two">
+          <figure class="cx" data-concept>
+            <figcaption class="cx-top"><span class="tag">Concept</span>docs quickstart</figcaption>
+            <div class="doc">
+              <p class="doc-h">Quickstart</p>
+              <ol class="qs">
+                <li class="qs0"><span class="qn">0</span><div><b>Station 0: get your key</b><span>Sign up free at app.graphon.ai. 100 GB included.</span><span class="key"><code>••••••••••••</code><em>Copy key</em></span></div></li>
+                <li><span class="qn">1</span><div><b>Store</b><span>Add your first file.</span></div></li>
+                <li><span class="qn">2</span><div><b>Search</b><span>Find it across video, audio and text.</span></div></li>
+                <li><span class="qn">3</span><div><b>Ask</b><span>Get an answer with its sources.</span></div></li>
+              </ol>
+            </div>
+          </figure>
+          <figure class="cx" data-concept>
+            <figcaption class="cx-top"><span class="tag">Concept</span>welcome email</figcaption>
+            <div class="mail">
+              <div class="mail-meta">
+                <div><span>From</span>Graphon</div>
+                <div><span>Subject</span>Your key works. Ask your first question.</div>
+              </div>
+              <div class="mail-body">
+                <h4>You're at Station 0.</h4>
+                <p>Your free plan is live with 100 GB. Next stop: store one file, then ask it a question.</p>
+                <span class="mail-cta">Run your first query</span>
+                <div class="mail-links">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-12 8"/></svg>GitHub</span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M9 10h.01M15 10h.01"/></svg>Discord</span>
+                </div>
+              </div>
+            </div>
+            <p class="cx-note">GitHub and Discord are links I'd propose. The site has neither today.</p>
+          </figure>
+        </div>
+        <p class="move"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></i><span>Number to move:</span><b>share of new <span class="nw">sign-ups</span> making a first query within a day</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── A3 · proof ── -->
+<section class="stop" id="s4" aria-labelledby="h-s4">
+  <div class="wrap">
+    <div class="stop-head">
+      <div>
+        <h2 id="h-s4"><span class="code"><svg aria-hidden="true"><use href="#alert"/></svg>A3</span>Reopen case studies, with the customer's own result</h2>
+        <p>Proof today is five logos and two quotes that name no result. The sports page never says if its stadium example is real.</p>
+      </div>
+      <div class="strip">
+        <svg class="strip-svg" viewBox="0 0 420 150" data-stops="0.1485,0.705,1" role="img" aria-label="The Enterprise line runs from industry page past a closed case studies station to Book a demo and Enterprise contact. My planned extension reopens it as customer stories.">
+          <defs><mask id="mk-s4" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="150"><circle class="mk" cx="175" cy="75" r="17" fill="none" stroke="#fff" stroke-width="12" transform="rotate(-90 175 75)"/><path class="mk" d="M175 58 V30" fill="none" stroke="#fff" stroke-width="12"/></mask></defs>
+          <g mask="url(#mk-s4)"><circle class="l-x" cx="175" cy="75" r="17"/><path class="l-x" d="M175 58 V30"/></g>
+          <path class="cas ln" d="M0 75 H404"/><path class="l-e ln trk" style="stroke:var(--ent)" d="M0 75 H404"/>
+          <rect class="tick" x="57.5" y="67" width="5" height="16" rx="1"/>
+          <rect class="tick" x="282.5" y="67" width="5" height="16" rx="1"/>
+          <rect class="term-e" x="401" y="62" width="6" height="26"/>
+          <circle class="cstn xst" cx="175" cy="30" r="6.5"/>
+          <use class="ring" href="#alert" x="163" y="63" width="24" height="24"/>
+          <text class="m-nm halo" x="60" y="52" text-anchor="middle">industry page</text>
+          <text class="m-nm halo" x="175" y="110" text-anchor="middle">case studies</text>
+          <text class="m-cd halo" x="175" y="126" text-anchor="middle">A3 · closed</text>
+          <text class="m-nm halo" x="189" y="35">customer stories</text>
+          <text class="m-nm halo" x="285" y="56" text-anchor="middle">Book a demo</text>
+          <text class="m-nm halo" x="404" y="110" text-anchor="end">Enterprise</text>
+          <text class="m-nm halo" x="404" y="126" text-anchor="end">contact</text>
+          <circle class="dot dot-e" cx="404" cy="75" r="7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div class="today rv">
+        <p class="today-h">What buyers see today</p>
+        <div class="today-b">
+          <blockquote class="q">
+            <p>"…always looking for innovative ways…"</p>
+            <footer>Costa Kladianos, EVP of Technology, San Francisco 49ers</footer>
+            <span class="flag"><svg aria-hidden="true"><use href="#alert"/></svg>No result named</span>
+          </blockquote>
+          <blockquote class="q">
+            <p>"…Graphon Labs' innovative technologies shows promise…"</p>
+            <footer>Amaury Jourdan, Deputy Manager and CTO, Hitachi Rail</footer>
+            <span class="flag"><svg aria-hidden="true"><use href="#alert"/></svg>Describes an evaluation</span>
+          </blockquote>
+          <div class="ex">
+            <p>Where to build a new stadium sign, and will it pay for itself?</p>
+            <div class="ex-n">$345,000 <span>per season</span> $150,000 <span>build cost</span></div>
+            <span class="flag"><svg aria-hidden="true"><use href="#alert"/></svg>Real or illustration? Not stated.</span>
+          </div>
+        </div>
+        <div class="today-f"><a href="https://graphon.ai" rel="noopener">Source: graphon.ai</a><a href="https://graphon.ai/industries/sports" rel="noopener">graphon.ai/industries/sports</a></div>
+      </div>
+
+      <div class="rv">
+        <figure class="cx" data-concept>
+          <figcaption class="cx-top"><span class="tag">Concept</span>one-page customer story for sales and industry pages</figcaption>
+          <div class="sheet">
+            <div class="sh-top"><img src="assets/logo.webp" alt="" width="32" height="32"><b>Customer story</b><span class="chip"><i></i>Result approved by the customer</span></div>
+            <dl class="fields">
+              <div><dt>Customer</dt><dd>[Team or company] · [industry]</dd></div>
+              <div><dt>Before</dt><dd>[The question that took days, in their words]</dd></div>
+              <div><dt>What Graphon did</dt><dd>[Sources connected] · [Cloud, private VPC or on-device]</dd></div>
+              <div class="res"><dt>Their result</dt><dd>[One number the customer signed off]</dd></div>
+              <div><dt>In their words</dt><dd>"[What changed, said by the person who saw it]" [Name, title]</dd></div>
+            </dl>
+            <div class="sh-foot"><span class="lbls">Every industry-page example gets one label: <i>Customer result</i> or <i>Illustration</i></span><span class="pf-btn">Book a demo</span></div>
+          </div>
+        </figure>
+        <p class="move"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></i><span>Number to move:</span><b>demo requests from industry pages</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── proof, plan, close ── -->
+<section class="done" id="s5" aria-labelledby="h-s5">
+  <div class="wrap">
+    <h2 id="h-s5">I have done this before</h2>
+    <p>I read a funnel the way you read a graph: stops and connections, each one counted.</p>
+
+    <div class="stories">
+      <article class="story rv">
+        <h3>Comment-for-a-guide: every stop counted</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Posts drew views, but viewers left without following.</dd></div>
+          <div><dt>What I did</dt><dd>A keyword ask, a DM with the guide, then a follow step. I counted every stop.</dd></div>
+        </dl>
+        <div class="board" role="table" aria-label="Ridership board, comment-for-a-guide, 30 days">
+          <div class="b-head" role="row"><span role="columnheader">Ridership</span><span role="columnheader">in 30 days</span></div>
+          <div class="b-row" role="row"><span class="b-num" role="cell"><span aria-hidden="true" data-v="9453">9,453</span><span class="sr">9,453</span></span><span class="b-what" role="cell">parents asked for a guide</span><span class="b-bar" aria-hidden="true"><i style="--w:1"></i></span></div>
+          <div class="b-row" role="row"><span class="b-num" role="cell"><span aria-hidden="true" data-v="4847">4,847</span><span class="sr">4,847</span></span><span class="b-what" role="cell">said yes</span><span class="b-bar" aria-hidden="true"><i style="--w:.5128"></i></span></div>
+          <div class="b-row" role="row"><span class="b-num" role="cell"><span aria-hidden="true" data-v="3296">3,296</span><span class="sr">3,296</span></span><span class="b-what" role="cell">received it</span><span class="b-bar" aria-hidden="true"><i style="--w:.3487"></i></span></div>
+          <div class="b-row" role="row"><span class="b-num" role="cell"><span aria-hidden="true" data-v="1187">1,187</span><span class="sr">1,187</span></span><span class="b-what" role="cell">became new followers</span><span class="b-bar" aria-hidden="true"><i style="--w:.1256"></i></span></div>
+          <div class="b-foot"><b>46 of 50</b> sampled new followers still following after 21 days</div>
+        </div>
+        <p class="bridge">Your free plan needs this board: sign-up, key, first query, paid plan.</p>
+      </article>
+
+      <article class="story rv">
+        <h3>One product, three buyers, three stories</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>One parenting app had to sell to employers, sponsors and healthcare partners.</dd></div>
+          <div><dt>What I did</dt><dd>I wrote a pitch for each buyer and worked the deals with the team.</dd></div>
+        </dl>
+        <svg class="ix draw-once" viewBox="-28 0 338 150" role="img" aria-label="My Curated Haven as an interchange with three lines: employers, sponsors and healthcare partners.">
+          <path class="cas ln" d="M90 67 H104 L138 33 H180"/><path class="cas ln" d="M90 75 H180"/><path class="cas ln" d="M90 83 H104 L138 117 H180"/>
+          <path class="ln" d="M90 67 H104 L138 33 H180" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+          <path class="ln" d="M90 75 H180" fill="none" stroke="#0bd3d8" stroke-width="7"/>
+          <path class="ln" d="M90 83 H104 L138 117 H180" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round"/>
+          <path class="ln" d="M90 83 H104 L138 117 H180" fill="none" stroke="#0bd3d8" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect class="pill" x="80" y="57" width="20" height="36" rx="10"/>
+          <rect class="term-e" x="178" y="22" width="5" height="22"/><rect class="term-d" x="178" y="64" width="5" height="22"/><rect class="term-e" x="178" y="106" width="5" height="22"/>
+          <text class="m-big" x="70" y="72" text-anchor="end">My Curated</text>
+          <text class="m-big" x="70" y="88" text-anchor="end">Haven</text>
+          <text class="m-nm" x="192" y="38">Employers</text>
+          <text class="m-nm" x="192" y="80">Sponsors</text>
+          <text class="m-nm" x="192" y="122">Healthcare</text>
+          <text class="m-nm" x="192" y="138">partners</text>
+        </svg>
+        <p class="big">~$75K <span>brand partnerships in 6 months</span></p>
+        <p class="bridge">Graphon sells one memory layer to rail, food, finance, sports, media and developers. Each buyer needs its own route.</p>
+      </article>
+    </div>
+
+    <ul class="proof rv" aria-label="More results">
+      <li><b>~$75K</b><span>brand partnerships in 6 months</span></li>
+      <li><b>+40%</b><span>product adoption at Urbanholds</span></li>
+      <li><b>+30%</b><span>conversion at Urbanholds</span></li>
+      <li><b>70,000+</b><span>downloads of My Curated Haven</span></li>
+    </ul>
+
+    <div class="endgrid">
+      <div class="plan rv">
+        <h3>My first 30 days, one line a week</h3>
+        <ol>
+          <li><i aria-hidden="true"></i><span class="cd">WK 1</span><span>Audit both lines stop by stop; run <b>10</b> interviews.</span></li>
+          <li><i aria-hidden="true"></i><span class="cd">WK 2</span><span>Split the hero into <b>2</b> platforms; baseline sign-ups.</span></li>
+          <li><i aria-hidden="true"></i><span class="cd">WK 3</span><span>Build the key station; add GitHub and Discord links.</span></li>
+          <li><i aria-hidden="true"></i><span class="cd">WK 4</span><span>Publish <b>1</b> customer story and a Series A post.</span></li>
+        </ol>
+      </div>
+      <div class="close rv">
+        <h2>Next stop: your reply</h2>
+        <p>If this map matches what you see, tell me which stop to start with.</p>
+        <div class="acts">
+          <a class="btn btn-dev" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Graphon%20Labs%3A%20two%20lines%2C%20one%20station">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            Reply by email
+          </a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.7 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3"/></svg>
+            Message on LinkedIn
+          </a>
+          <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+            Resume (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="me"><span><b>Bhagyashree Nandoskar</b> · Founder, Nibble &amp; Nurture LLC · San Francisco</span><span>Anything marked Concept is my draft, not a Graphon asset.</span></div>
+    <ul class="src">
+      <li>Sources, read December 2026:</li>
+      <li><a href="https://graphon.ai" rel="noopener">graphon.ai</a></li>
+      <li><a href="https://graphon.ai/pricing" rel="noopener">graphon.ai/pricing</a></li>
+      <li><a href="https://docs.graphon.ai/" rel="noopener">docs.graphon.ai</a></li>
+      <li><a href="https://graphon.ai/industries/sports" rel="noopener">graphon.ai/industries/sports</a></li>
+      <li><a href="https://graphon.ai/about" rel="noopener">graphon.ai/about</a></li>
+      <li><a href="https://graphon.ai/blog" rel="noopener">graphon.ai/blog</a></li>
+      <li><a href="https://www.blocksandfiles.com/ai-ml/2026/11/13/graphon-labs-raises-35m-for-persistent-graphon-intelligence-memory-it-hopes-will-accelerate-progress-towards-agi/5309682" rel="noopener">blocksandfiles.com</a>: $35M Series A</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  function visible(el){ return el.getBoundingClientRect().width > 0; }
+  function nearestLen(p, x, y){
+    var L = p.getTotalLength(), best = 0, bd = Infinity;
+    for (var l = 0; l <= L; l += 2){ var q = p.getPointAtLength(l), d = (q.x-x)*(q.x-x) + (q.y-y)*(q.y-y); if (d < bd){ bd = d; best = l; } }
+    return best;
+  }
+  function put(dot, q){ dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y); }
+  function primeMasks(root){
+    var m = root.querySelectorAll('.mk');
+    each(m, function(el){ var l = el.getTotalLength(); el.style.strokeDasharray = l + ' ' + l; el.style.strokeDashoffset = l; });
+    return m;
+  }
+
+  // First screen: one train reaches the interchange, splits in two, and rides each line, pausing at stations.
+  function runMap(svg){
+    var split = +svg.dataset.split, midY = +svg.dataset.mid;
+    var main = { e: svg.querySelector('.l-e'), d: svg.querySelector('.l-d') };
+    var lines = { e: svg.querySelectorAll('.ln[data-l="e"]'), d: svg.querySelectorAll('.ln[data-l="d"]') };
+    var L = { e: main.e.getTotalLength(), d: main.d.getTotalLength() };
+    var dots = { s: svg.querySelector('.dot-s'), e: svg.querySelector('.dot-e'), d: svg.querySelector('.dot-d') };
+    var xst = svg.querySelectorAll('.xst'), rings = svg.querySelectorAll('.ring');
+    function draw(k, len){ each(lines[k], function(p){ p.style.strokeDasharray = L[k] + ' ' + L[k]; p.style.strokeDashoffset = L[k] - len; }); }
+    draw('e', 0); draw('d', 0);
+    var masks = primeMasks(svg);
+    gsap.set(xst, { opacity: 0 });
+    gsap.set([dots.e, dots.d], { opacity: 0 });
+    gsap.set(dots.s, { opacity: 1 }); put(dots.s, { x: 0, y: midY });
+
+    var tl = gsap.timeline({ delay: .35 }), st = { x: 0 };
+    tl.to(st, { x: split, duration: .8, ease: 'power2.in', onUpdate: function(){ draw('e', st.x); draw('d', st.x); put(dots.s, { x: st.x, y: midY }); } });
+    tl.set(dots.s, { opacity: 0 }).set([dots.e, dots.d], { opacity: 1 });
+    tl.addLabel('split');
+    ['e', 'd'].forEach(function(k){
+      var stops = (main[k].dataset.stops || '').trim().split(/\s+/).map(function(s){ var a = s.split(','); return nearestLen(main[k], +a[0], +a[1]); });
+      stops.push(L[k]);
+      var sub = gsap.timeline(), cur = { l: split }, prev = split;
+      put(dots[k], main[k].getPointAtLength(split));
+      stops.forEach(function(s){
+        if (s <= prev + 1) return;
+        sub.to(cur, { l: s, duration: Math.max(.22, (s - prev) / 330), ease: 'power1.inOut', onUpdate: function(){ draw(k, cur.l); put(dots[k], main[k].getPointAtLength(cur.l)); } });
+        sub.to({}, { duration: .16 });
+        prev = s;
+      });
+      tl.add(sub, 'split');
+    });
+    tl.to(masks, { strokeDashoffset: 0, duration: .7, ease: 'power1.inOut', stagger: .18 });
+    tl.to(xst, { opacity: 1, duration: .3, stagger: .18 }, '<.35');
+    tl.to(rings, { scale: 1.35, transformOrigin: '50% 50%', duration: .22, yoyo: true, repeat: 1, ease: 'power2.out', stagger: .14 }, '<');
+  }
+  each(document.querySelectorAll('.map, .mini'), function(svg){ if (visible(svg)) runMap(svg); });
+
+  // Screens 2 to 4: each strip draws as you scroll; the train pauses at stations, then the dashed plan draws.
+  each(document.querySelectorAll('.strip-svg'), function(svg){
+    var lines = svg.querySelectorAll('.ln'), trk = svg.querySelector('.trk'), dot = svg.querySelector('.dot'), xst = svg.querySelectorAll('.xst');
+    var Ls = Array.prototype.map.call(lines, function(p){ return p.getTotalLength(); }), Lt = trk.getTotalLength();
+    var masks = primeMasks(svg), st = { f: 0 };
+    function render(){
+      each(lines, function(p, i){ p.style.strokeDasharray = Ls[i] + ' ' + Ls[i]; p.style.strokeDashoffset = Ls[i] * (1 - st.f); });
+      put(dot, trk.getPointAtLength(Lt * st.f));
+    }
+    gsap.set(xst, { opacity: 0 });
+    render();
+    var tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top bottom', end: 'bottom 96%', scrub: true } }), prev = 0;
+    svg.dataset.stops.split(',').map(Number).forEach(function(s){
+      tl.to(st, { f: s, duration: Math.max(.25, (s - prev) * 3), ease: 'none', onUpdate: render });
+      tl.to({}, { duration: .45 });
+      prev = s;
+    });
+    tl.to(masks, { strokeDashoffset: 0, duration: 1.2, ease: 'none' });
+    tl.to(xst, { opacity: 1, duration: .4 }, '<.6');
+  });
+
+  // Small interchange in screen 5 draws once.
+  each(document.querySelectorAll('.draw-once'), function(svg){
+    var ps = svg.querySelectorAll('.ln');
+    each(ps, function(p){ var l = p.getTotalLength(); p.style.strokeDasharray = l + ' ' + l; p.style.strokeDashoffset = l; });
+    ScrollTrigger.create({ trigger: svg, start: 'top 85%', once: true, onEnter: function(){ gsap.to(ps, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: .1 }); } });
+  });
+
+  // Departure board ticks up once.
+  var board = document.querySelector('.board');
+  if (board){
+    var nums = board.querySelectorAll('[data-v]'), bars = board.querySelectorAll('.b-bar i');
+    each(nums, function(n){ n.textContent = '0'; });
+    gsap.set(bars, { scaleX: 0, transformOrigin: 'left center' });
+    ScrollTrigger.create({ trigger: board, start: 'top 82%', once: true, onEnter: function(){
+      each(nums, function(n, i){
+        var o = { v: 0 }, v = +n.dataset.v;
+        gsap.to(o, { v: v, duration: 1.5, delay: i * .15, ease: 'power2.out', onUpdate: function(){ n.textContent = Math.round(o.v).toLocaleString('en-US'); } });
+      });
+      gsap.to(bars, { scaleX: 1, duration: 1.3, ease: 'power3.out', stagger: .15 });
+    } });
+  }
+
+  // Quiet fades.
+  gsap.utils.toArray('.rv').forEach(function(el){
+    gsap.from(el, { opacity: 0, y: 18, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>

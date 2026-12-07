@@ -5,89 +5,789 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Prana · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..800&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<script>
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('motion-pending');
+  setTimeout(function(){document.documentElement.classList.remove('motion-pending')},3500);
+}
+</script>
 <style>
-:root{--bg:#ffffff;--ink:#111827;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --paper:#fafaf9; --paper-2:#f8f7f4; --rule:#e7e5e4; --print:#000; --hi:#e8f4f8;
+  --pen:#5a9ab8; --pen-text:#34708f; --fill:#7db8d4; --stamp:#4a6741;
+  --gray:#57534e; --gray-2:#44403c; --edge:#d6d3d1; --board:#2f2d2b;
+  --pf:'Public Sans',system-ui,sans-serif; --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#efedeb,#e7e5e4 60%) fixed,#e7e5e4;color:var(--print);font:17px/1.55 var(--pf);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-underline-offset:3px}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:#000;color:#fff;padding:10px 14px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--pen-text);outline-offset:3px}
+
+/* clipboard */
+.board{position:relative;width:min(1180px,100% - 24px);margin:14px auto 44px;padding:50px 24px 24px;background:var(--board);border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 2px 0 rgba(255,255,255,.06),0 30px 60px -32px rgba(0,0,0,.6)}
+.clip{position:absolute;top:-8px;left:50%;width:320px;height:auto;transform:translateX(-50%);z-index:6;filter:drop-shadow(0 7px 6px rgba(0,0,0,.35))}
+
+/* sheets */
+.sheet{position:relative;background:var(--grain),linear-gradient(90deg,rgba(87,83,78,.07),transparent 5%,transparent 95%,rgba(87,83,78,.05)),var(--paper);padding:36px 44px 34px 68px;border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.25),0 18px 30px -22px rgba(0,0,0,.7)}
+.sheet.first{padding-top:42px}
+main .sheet{margin-top:22px}
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.16));opacity:var(--lift,0);border-radius:3px}
+.margin-no{position:absolute;left:22px;top:44px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 12px/1 var(--pf);letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.margin-no::before{content:attr(data-no)}
+
+/* printed labels and fields */
+.lbl{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:700 13px/1.2 var(--pf);letter-spacing:.1em;text-transform:uppercase}
+.lbl .n{display:inline-grid;place-items:center;min-width:23px;height:23px;border:1.5px solid #000;font-size:13px;letter-spacing:0}
+.hw{font:600 25px/1.25 var(--hand);color:var(--pen-text)}
+.hw-line{width:fit-content}
+.src-l{display:block;margin-top:6px;font-size:14px;color:var(--gray-2)}
+.cb-box{position:relative;flex:none;display:inline-block;width:19px;height:19px;border:1.5px solid #000;background:#fff;vertical-align:-3px}
+.on > .cb-box,.cb-box.on{background:#d3e8f1}
+.tick{position:absolute;left:-1px;top:-10px;width:27px;height:27px;overflow:visible}
+.tick path,.ink-draw{fill:none;stroke:var(--pen);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* sheet 1 */
+.s1-head{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-bottom:16px}
+.ident{display:flex;gap:14px;align-items:center;max-width:540px}
+.ident img{flex:none;width:48px;height:48px;border-radius:11px}
+.ident .t{font:800 19px/1.2 var(--pf);letter-spacing:-.01em}
+.ident .s{margin-top:3px;font-size:15px;line-height:1.4;color:var(--gray-2)}
+.office{display:flex;align-items:center;gap:16px;border:1.5px solid #000;padding:9px 14px 9px 12px;background:#fff}
+.office .lbl{margin:0;width:66px;font-size:12.5px;line-height:1.3}
+.reply{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;background:var(--fill);color:#000;text-decoration:none;font:800 17px/1 var(--pf);letter-spacing:.14em;text-transform:uppercase;border:2px solid #000;box-shadow:inset 0 0 0 3px var(--fill),inset 0 0 0 4.5px #000;transform:rotate(-3deg);transition:transform .25s ease}
+.reply svg{width:20px;height:20px}
+.reply:hover{transform:rotate(-1deg) translateY(-1px)}
+.s1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 34px}
+.f-reason{grid-column:1/-1;display:grid;grid-template-columns:138px minmax(0,1fr);gap:16px;align-items:start}
+.f-reason .lbl{margin-top:14px;align-items:flex-start}
+.typed{background:var(--hi);border-bottom:1.5px solid #000;padding:11px 16px 13px}
+h1{margin:0;font:750 clamp(1.5rem,2.6vw,2.05rem)/1.18 var(--pf);letter-spacing:-.02em;text-wrap:pretty}
+.topics{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.cb{display:flex;align-items:center;gap:11px;min-height:31px;padding:2px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.25}
+.note{margin-top:6px}
+.f-col{display:flex;flex-direction:column;gap:18px}
+.ins{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.ins-opts{display:flex;flex-direction:column;gap:8px;font-weight:600;padding-top:4px}
+.ins-opts span{display:flex;align-items:center;gap:9px}
+.said{font:600 18px/1.4 var(--pf);border-left:1.5px solid #000;padding-left:14px}
+.said .src-l{font-weight:400}
+.typed-sm{background:var(--hi);border-bottom:1.5px solid #000;padding:9px 14px 10px;font:600 19px/1.35 var(--pf)}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.step{position:relative;border:1.5px solid #000;background:#fff;padding:10px 12px 10px;font-size:14.5px;line-height:1.38}
+.step b{display:flex;align-items:center;gap:9px;font-size:15.5px;line-height:1.25;margin-bottom:5px}
+.step + .step::before{content:"";position:absolute;left:-23px;top:50%;width:18px;height:1.5px;background:#000}
+.step + .step::after{content:"";position:absolute;left:-9px;top:calc(50% - 4px);border:4.5px solid transparent;border-left:6px solid #000;border-right:0}
+.step .hw{display:block;margin-top:2px;font-size:23px}
+.ring-host{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;left:-13px;top:-12px;width:calc(100% + 26px);height:calc(100% + 22px);overflow:visible}
+.ring .ink-draw{stroke-width:2.4}
+.history{list-style:none;margin:0;padding:0 16px 4px;border:1.5px solid #000;background:#fff repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px)}
+.history li{font:600 24px/36px var(--hand);color:var(--pen-text)}
+
+/* boxed sections */
+.box{border:1.5px solid #000;background:rgba(255,255,255,.55)}
+.box-h{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1.5px solid #000;background:var(--paper-2)}
+.sec{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid #000;background:#fff;font:800 19px/1 var(--pf)}
+h2{margin:0;font:750 clamp(1.4rem,2.5vw,1.95rem)/1.16 var(--pf);letter-spacing:-.015em;text-wrap:balance}
+.box-b{padding:20px 24px 22px}
+.lead{max-width:70ch;margin-bottom:18px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.pair.wide-r{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+h3.lbl{margin-bottom:14px}
+
+.exhibit{position:relative;margin:0 0 18px;background:#fff;border:1px solid var(--edge);padding:8px;box-shadow:0 14px 26px -20px rgba(0,0,0,.55)}
+.exhibit img{width:100%;height:auto}
+.exhibit figcaption{padding:10px 4px 2px;font-size:15px;line-height:1.45}
+.staple{position:absolute;top:-2px;left:12px;width:34px;height:7px;border-radius:2px;background:linear-gradient(#78716c,#e7e5e4 45%,#a8a29e);box-shadow:0 1px 1px rgba(0,0,0,.35);transform:rotate(-28deg);z-index:3}
+.staple.r{left:auto;right:12px;transform:rotate(28deg)}
+.card{position:relative;background:#fff;border:1px solid var(--edge);padding:16px 18px 14px;margin-bottom:14px}
+.card .who{font:700 13px/1.2 var(--pf);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-2);margin-bottom:8px}
+.card q{display:block;font:650 19px/1.35 var(--pf);margin-bottom:8px}
+/* crops of the homepage screenshot (1280 x 800), cut at word gaps and wrapped to the column; --x --y --w --ch are source pixels */
+.shot{display:flex;flex-wrap:wrap;padding:14px 12px 10px;background:#fcfcfb}
+.shot-head{--h:min(30px,calc((100vw - 132px) * .101));filter:url(#ink-sub)}
+.shot-trust{--h:min(38px,calc((100vw - 132px) * .2));filter:url(#ink-trust)}
+.cp{position:relative;flex:none;overflow:hidden;height:var(--h);width:calc(var(--w) * var(--h) / var(--ch))}
+.exhibit .cp img{position:absolute;max-width:none;width:auto;height:calc(800 * var(--h) / var(--ch));left:calc(var(--x) * var(--h) / var(--ch) * -1);top:calc(var(--y) * var(--h) / var(--ch) * -1)}
+.move{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-top:18px}
+.move-l{font:700 13px/1.6 var(--pf);letter-spacing:.1em;text-transform:uppercase}
+.blank{flex:1;min-width:230px;border-bottom:1.5px solid #000;padding:0 8px 1px}
+.blank .hw{display:inline-block}
+
+/* Concept stamp */
+[data-concept]{position:relative}
+.stamp{position:absolute;top:-15px;right:16px;z-index:5;padding:6px 13px 5px;font:800 15px/1 var(--pf);letter-spacing:.24em;text-transform:uppercase;color:var(--stamp);background:rgba(250,250,249,.94);border:2.5px solid var(--stamp);box-shadow:inset 0 0 0 2px rgba(250,250,249,.94),inset 0 0 0 3.5px var(--stamp);border-radius:3px;transform:rotate(-6deg)}
+.mock-h{margin:0 0 8px;font:750 28px/1.12 var(--pf);letter-spacing:-.02em}
+
+/* concept: employer one-pager */
+.onepager{background:#fff;border:1px solid var(--edge);padding:26px 26px 22px;box-shadow:0 22px 36px -26px rgba(0,0,0,.55);font-size:15.5px;line-height:1.45}
+.op-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2px solid #000;margin-bottom:18px}
+.op-top img{width:30px;height:30px;border-radius:7px}
+.op-top b{font-size:15px}
+.op-top span{margin-left:auto;margin-right:110px;font:600 13px/1.2 var(--pf);letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+.op-sub{color:var(--gray-2);margin-bottom:14px}
+.op-rows{margin:0}
+.op-rows div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.op-rows dt{font-weight:700}
+.op-rows dd{margin:0}
+.op-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:14px;background:var(--hi)}
+.op-btn{background:#000;color:#fff;padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px}
+.op-foot span:last-child{font-size:14.5px}
+
+/* concept: visit landing */
+.browser{background:#fff;border:1px solid var(--edge);border-radius:10px;overflow:hidden;box-shadow:0 22px 36px -26px rgba(0,0,0,.55)}
+.browser .stamp{top:4px;right:12px;padding:4px 10px 3px;font-size:14px;letter-spacing:.16em}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 140px 9px 12px;background:#f5f5f4;border-bottom:1px solid var(--rule);font-size:13px;color:var(--gray)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--edge)}
+.bar span{margin-left:8px;flex:1;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{padding:22px 24px 22px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hi);font-size:14px}
+.steps strong{display:block}
+.notify{margin-top:14px;padding:16px;border:1px solid var(--fill);border-radius:14px;background:#f6fafc}
+.notify p{font-weight:600;margin-bottom:10px}
+.nf-row{display:flex;flex-wrap:wrap;gap:8px}
+.sel,.inp{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--edge);border-radius:10px;padding:9px 12px;background:#fff;font-size:14.5px}
+.sel svg{width:14px;height:14px}
+.inp{flex:1;min-width:150px;color:var(--gray)}
+.btn-n{background:var(--fill);color:#000;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px}
+.notify small{display:block;margin-top:10px;font-size:14px;color:var(--gray-2)}
+
+/* blog timeline */
+.timeline{position:relative;background:#fff;border:1px solid var(--edge);padding:18px 18px 16px;margin:0}
+.tl-head{font:700 13px/1.2 var(--pf);letter-spacing:.08em;text-transform:uppercase;color:var(--gray-2)}
+.tl-track{position:relative;height:118px;margin:14px 4px 0;border-bottom:2px solid #000}
+.tl-posts{position:absolute;left:3%;bottom:0;display:flex;gap:2px;align-items:flex-end}
+.tl-posts i{display:block;width:5px;height:40px;background:#000}
+.tl-label{position:absolute;left:0;top:0;font:700 15px/1.3 var(--pf)}
+.tl-label span{display:block;font-weight:400;font-size:14px;color:var(--gray-2)}
+.tl-gap{position:absolute;left:12%;right:0;bottom:14px}
+.tl-gap .hw{display:block;text-align:center;font-size:23px}
+.tl-gap .hw-line{margin-inline:auto}
+.tl-gap svg{width:100%;height:16px;overflow:visible}
+.tl-axis{position:relative;height:26px;margin:0 4px;font-size:13px;color:var(--gray-2)}
+.tl-axis span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.tl-axis span:first-child{transform:none}
+.tl-axis span:last-child{transform:translateX(-100%)}
+
+/* concept: instagram carousel */
+.ig{background:#fff;border:1px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:0 22px 36px -26px rgba(0,0,0,.55)}
+.ig .stamp{top:10px}
+.ig-top{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:14.5px}
+.ig-top img{width:32px;height:32px;border-radius:50%}
+.ig-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.slide{aspect-ratio:1;padding:16px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;line-height:1.35}
+.slide .big{font:750 24px/1.12 var(--pf);letter-spacing:-.02em}
+.slide small{font-size:13px;font-weight:600}
+.sl1{background:var(--hi)}
+.sl2{background:var(--paper-2)}
+.sl2 ul{margin:6px 0 0;padding:0;list-style:none}
+.sl2 li{padding:4px 0;border-bottom:1px solid var(--rule)}
+.sl3{background:var(--fill)}
+.sl3 .kw{font:800 25px/1 var(--pf);letter-spacing:.04em}
+.ig-acts{position:relative;display:flex;align-items:center;gap:14px;padding:10px 14px 4px}
+.ig-acts svg{width:23px;height:23px;fill:none;stroke:#000;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ig-dots{position:absolute;left:50%;top:19px;display:flex;gap:4px;transform:translateX(-50%)}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:var(--edge)}
+.ig-dots i:first-child{background:var(--pen)}
+.ig-cap{padding:4px 14px 10px;font-size:14.5px;line-height:1.45}
+.ig-thread{padding:10px 14px 14px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.4}
+.ig-c{display:flex;align-items:center;gap:8px}
+.ig-c i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--rule)}
+.ig-dm{align-self:flex-start;max-width:88%;background:#f0efed;border-radius:16px 16px 16px 4px;padding:9px 12px}
+
+/* referral letter */
+.letter-wrap{position:relative}
+.carbon{position:absolute;inset:16px -6px -12px 10px;background:var(--hi) repeating-linear-gradient(transparent 0 27px,rgba(90,154,184,.18) 27px 28px);border:1px solid #c9dfe8;transform:rotate(1.1deg);border-radius:2px}
+.letter{position:relative;background:#fff;border:1px solid var(--edge);padding:28px 36px 28px;box-shadow:0 22px 36px -28px rgba(0,0,0,.55)}
+.letter-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:15px;line-height:1.4;border-bottom:1.5px solid #000;padding-bottom:12px;margin-bottom:18px}
+.letter-h b{font:700 13px/1.4 var(--pf);letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.letter h2{margin-bottom:6px}
+.letter .intro{color:var(--gray-2);margin-bottom:20px}
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+.story h3{margin:0 0 10px;font:750 19px/1.3 var(--pf)}
+.story dl{margin:0 0 14px}
+.story dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.45}
+.story dt{font:700 12.5px/1.9 var(--pf);letter-spacing:.08em;text-transform:uppercase}
+.story dd{margin:0}
+.story dd b{font-size:17px}
+.story .hw{margin-top:12px;font-size:24px}
+.funnel{display:flex;flex-direction:column;gap:7px}
+.fn{display:grid;gap:3px;font-size:14px;line-height:1.3}
+.fn i{display:block;height:12px;background:var(--fill);border:1px solid #000;width:var(--w)}
+.fn b{font-size:16px}
+
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid #000;background:#fff;margin-top:24px}
+.proof div{padding:14px 16px 16px}
+.proof div + div{border-left:1px solid #000}
+.proof b{display:block;font:800 clamp(1.5rem,2.4vw,1.85rem)/1 var(--pf);letter-spacing:-.01em;margin-bottom:8px}
+.proof span{display:block;font-size:14.5px;line-height:1.4}
+
+.closing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+.closing h2{font-size:clamp(1.25rem,2vw,1.5rem)}
+.wk{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:10px 18px;border-top:1px solid var(--rule)}
+.box-h + .wk{border-top:0}
+.wk b{font:700 13px/1.9 var(--pf);letter-spacing:.08em;text-transform:uppercase}
+.wk p{font-weight:600;line-height:1.4}
+.sign{border:1.5px solid #000;background:#fff;padding:14px 20px 18px}
+.sig-row{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:18px;align-items:end}
+.sig-line{border-bottom:2px dotted #000;min-height:50px;display:flex;align-items:flex-end;padding:0 4px 2px}
+.sig-line .hw{font-size:40px;line-height:1;font-weight:700}
+.sig-date .hw{font-size:26px}
+.sig-l{display:block;margin-top:6px;font:700 12.5px/1 var(--pf);letter-spacing:.1em;text-transform:uppercase}
+.sign .ask{margin:16px 0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 18px;font:700 15.5px/1 var(--pf);text-decoration:none;border:1.5px solid #000;transition:transform .2s ease,background-color .2s ease}
+.btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-fill{background:var(--fill);color:#000}
+.btn-line{background:#fff;color:#000}
+.btn:hover{transform:translateY(-2px)}
+.btn-line:hover{background:var(--hi)}
+.sources{margin-top:24px;padding-top:12px;border-top:1.5px solid #000;font-size:13px;line-height:1.55;color:var(--gray-2)}
+.sources p{margin-bottom:4px}
+.sources ol{margin:0;padding-left:18px;columns:3;column-gap:28px}
+.sources li{break-inside:avoid}
+.sources a{overflow-wrap:anywhere}
+
+/* pen (added by script) */
+.pen{position:absolute;left:0;top:0;width:64px;height:64px;margin:-61px 0 0 -3px;pointer-events:none;z-index:8;opacity:0;visibility:hidden;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.25))}
+.pen svg{width:64px;height:64px}
+
+/* start state while the pen script loads (the script removes it) */
+.motion-pending [data-write],.motion-pending [data-tick],.motion-pending [data-draw],.motion-pending .reply{opacity:0}
+
+@media (max-width:960px){
+  .s1,.pair,.pair.wide-r,.stories,.closing{grid-template-columns:minmax(0,1fr)}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div:nth-child(3){border-left:0}
+  .proof div:nth-child(n+3){border-top:1px solid #000}
+  .sources ol{columns:2}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .board{width:calc(100% - 12px);margin:12px auto 28px;padding:40px 6px 6px;border-radius:16px}
+  .clip{width:190px;top:-4px}
+  .sheet{padding:26px 16px 22px}
+  main .sheet{margin-top:14px}
+  .sheet.first{padding-top:30px}
+  .margin-no{display:none}
+  .s1-head{margin-bottom:12px}
+  .ident .s{font-size:14px}
+  .office{padding:6px 12px 6px 10px}
+  .s1{gap:14px}
+  .f-reason{grid-template-columns:minmax(0,1fr);gap:0}
+  .f-reason .lbl{margin-top:0}
+  .box-h{padding:12px 14px;gap:12px;align-items:flex-start}
+  .sec{width:34px;height:34px;font-size:16px}
+  .box-b{padding:18px 14px 20px}
+  .topics{column-gap:14px}
+  .topics .cb:not(.on){display:none}
+  .cb{font-size:15px}
+  .path{grid-template-columns:minmax(0,1fr);gap:14px}
+  .step{padding:8px 12px}
+  .step b{margin:0}
+  .step .d{display:none}
+  .step .hw{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0}
+  .step + .step::before{left:50%;top:-12px;width:1.5px;height:9px}
+  .step + .step::after{left:calc(50% - 4px);top:-5px;border:4.5px solid transparent;border-top:5px solid #000;border-bottom:0}
+  .ring{left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 15px)}
+  .history li{font-size:22px}
+  .onepager,.page{padding:20px 16px}
+  .op-top span{display:none}
+  .op-rows div{grid-template-columns:92px minmax(0,1fr);gap:10px}
+  .mock-h{font-size:25px}
+  .ig-track{grid-auto-flow:row;grid-auto-columns:auto}
+  .slide{aspect-ratio:auto;gap:10px;padding:14px}
+  .ig-dots{display:none}
+  .letter{padding:22px 16px}
+  .carbon{inset:12px -4px -8px 6px}
+  .story dl div{grid-template-columns:84px minmax(0,1fr)}
+  .proof b{font-size:1.45rem}
+  .proof div{padding:12px}
+  .wk{grid-template-columns:62px minmax(0,1fr);padding:9px 14px}
+  .sign{padding:12px 14px 16px}
+  .sig-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sig-line{min-height:46px}
+  .sources ol{columns:1}
+  .tl-track{height:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Meer, Vishvam and Sanjit at Prana</p>
-<header class="hero"><p class="kicker">Private AI doctor, free. A real one for a flat $39 visit.</p><p class="label">Prana's goal right now</p><h1>Turn free AI doctor chats into paid $39 visits</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Free AI chat</div><div class="vf-stage" style="width:83%">Pick an intent</div><div class="vf-stage" style="width:67%">$39 doctor visit</div><div class="vf-stage" style="width:50%">Refill and return</div></div></header>
-<section class="sec sec-loop"><p class="label">The loop I&#39;d build in week 1</p><ol class="loop" style="--n:5"><li class="step"><i class="ti ti-brand-tiktok" aria-hidden="true"></i><span>Short clip answers a refill question</span></li><li class="step"><i class="ti ti-message-circle" aria-hidden="true"></i><span>Viewer comments REFILL</span></li><li class="step"><i class="ti ti-send" aria-hidden="true"></i><span>DM opens free AI chat</span></li><li class="step"><i class="ti ti-mail" aria-hidden="true"></i><span>Email nudges before refill runs out</span></li><li class="step last"><i class="ti ti-stethoscope" aria-hidden="true"></i><span>Books a flat $39 visit</span></li></ol></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. Reel</span><p class="hook">Out of refills on a Sunday? Ask the AI doctor free.</p><span class="accent small">Comment REFILL</span></article><article class="card"><span class="muted">2. TikTok</span><p class="hook">Acne flare? Free AI doctor, real one for $39.</p><span class="accent small">Comment SKIN</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">Weight loss questions answered free, no subscription, no account needed.</p><span class="accent small">Reply WEIGHT</span></article></div></section>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">Free chat</div><p>Show the $39 visit button when care is needed</p></div><div class="ff-row"><div class="ff-bar" style="width:78%">Checkout</div><p>Restate flat $39 and no subscription at checkout</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">After visit</div><p>Refill reminder email with <span class="nw">one-tap</span> rebook</p></div></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
-</main>
+<!--
+THESIS: Bhagyashree fills out Prana's own intake form, page by page on one clipboard: reason for visit, history, plan, signature.
+OWN-WORLD: photocopied form on a black clip; Public Sans printed labels, Caveat ballpoint in Prana's blue; green rubber Concept stamp.
+MOTION: the pen ticks boxes and circles the stuck step on load, then writes as you scroll (ScrollTrigger scrub); each sheet flips down onto the clip; stamps press, staples snap. Reduced motion shows the finished form.
+-->
+<a class="skip" href="#reply">Skip to reply</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink-sub" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="1.8"/><feFuncG type="gamma" exponent="1.8"/><feFuncB type="gamma" exponent="1.8"/></feComponentTransfer></filter>
+  <filter id="ink-trust" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="3.2"/><feFuncG type="gamma" exponent="3.2"/><feFuncB type="gamma" exponent="3.2"/></feComponentTransfer></filter>
+</svg>
+
+<div class="board">
+  <svg class="clip" viewBox="0 0 320 96" aria-hidden="true">
+    <path d="M108 24V13c0-7 4-11 11-11h82c7 0 11 4 11 11v11" fill="none" stroke="#0d0d0d" stroke-width="10"/>
+    <path d="M22 36c0-9 6-15 15-15h246c9 0 15 6 15 15v34c0 11-8 19-19 19H41c-11 0-19-8-19-19z" fill="#0d0d0d"/>
+    <path d="M40 31h240" stroke="#fff" stroke-opacity=".2" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="52" cy="60" r="6" fill="#2b2b2b"/><circle cx="268" cy="60" r="6" fill="#2b2b2b"/>
+    <path d="M70 76h180" stroke="#fff" stroke-opacity=".07" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- PAGE 1 · intake -->
+  <header class="sheet first" id="intake">
+    <span class="margin-no" data-no="PR-01" aria-hidden="true"></span>
+    <div class="s1-head">
+      <div class="ident">
+        <img src="assets/logo.webp" alt="Prana Health logo" width="48" height="48">
+        <div>
+          <p class="t">Prana Health · New patient intake</p>
+          <p class="s">From Bhagyashree Nandoskar, growth and product marketer</p>
+        </div>
+      </div>
+      <div class="office">
+        <p class="lbl">Office use only</p>
+        <a class="reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Prana%20%C2%B7%20your%20intake%20page" aria-label="Reply to Bhagyashree by email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          Reply
+        </a>
+      </div>
+    </div>
+
+    <div class="s1">
+      <div class="f-reason">
+        <p class="lbl"><span class="n">1</span>Reason for visit</p>
+        <div class="typed"><h1>I filled out Prana's intake. People can start a free chat, but the $39 visit they came for has nowhere to go yet.</h1></div>
+      </div>
+
+      <div>
+        <p class="lbl"><span class="n">2</span>Care path</p>
+        <ol class="path">
+          <li class="step"><b><span class="cb-box on" aria-hidden="true"><svg class="tick" data-tick viewBox="0 0 24 24"><path pathLength="1" d="M4 13.5l5 5L21 3.5"/></svg></span><span class="sr">Done: </span>Free AI chat</b><span class="d">It works in every state, with no account needed to start.</span></li>
+          <li class="step"><span class="ring-host" aria-hidden="true"><svg class="ring" data-draw viewBox="0 0 200 120" preserveAspectRatio="none"><path class="ink-draw" pathLength="1" d="M30 10C90-2 180 4 194 40c10 34-30 72-104 76C30 119 2 96 6 60 9 34 40 14 92 9"/></svg></span><b><span class="cb-box" aria-hidden="true"></span><span class="sr">Not done: </span>$39 visit</b><span class="d">The state pages say it is “not yet available in any state.”</span><span class="hw">stuck here</span></li>
+          <li class="step"><b><span class="cb-box" aria-hidden="true"></span><span class="sr">Not done: </span>Employer pilot</b><span class="d">Launch YC asks for intros to self-insured employers.</span></li>
+        </ol>
+      </div>
+
+      <div>
+        <p class="lbl"><span class="n">3</span>History</p>
+        <ol class="history">
+          <li>1. Two stories: YC vs. homepage</li>
+          <li>2. $39 visit: open in no state</li>
+          <li>3. Blog: last post Dec 2024</li>
+        </ol>
+      </div>
+
+      <div>
+        <p class="lbl"><span class="n">4</span>Starting points on your homepage</p>
+        <ul class="topics">
+          <li class="cb on"><span class="cb-box" aria-hidden="true"><svg class="tick" data-tick viewBox="0 0 24 24"><path pathLength="1" d="M4 13.5l5 5L21 3.5"/></svg></span><span class="sr">Ticked: </span>Refill a medication</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Cold, flu &amp; infections</li>
+          <li class="cb on"><span class="cb-box" aria-hidden="true"><svg class="tick" data-tick viewBox="0 0 24 24"><path pathLength="1" d="M4 13.5l5 5L21 3.5"/></svg></span><span class="sr">Ticked: </span>Birth control</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Anxiety or depression</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Skin, acne &amp; rashes</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Weight loss</li>
+          <li class="cb on"><span class="cb-box" aria-hidden="true"><svg class="tick" data-tick viewBox="0 0 24 24"><path pathLength="1" d="M4 13.5l5 5L21 3.5"/></svg></span><span class="sr">Ticked: </span>UTI symptoms</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Men's health</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Blood pressure &amp; diabetes</li>
+          <li class="cb"><span class="cb-box" aria-hidden="true"></span>Order lab tests</li>
+        </ul>
+        <p class="hw note" data-write>Ticked: these often need a prescription, so the $39 visit.</p>
+      </div>
+
+      <div class="f-col">
+        <div class="f-ins">
+          <p class="lbl"><span class="n">5</span>Insurance</p>
+          <div class="ins">
+            <div class="ins-opts">
+              <span><span class="cb-box" aria-hidden="true"></span>Yes</span>
+              <span><span class="cb-box on" aria-hidden="true"><svg class="tick" data-tick viewBox="0 0 24 24"><path pathLength="1" d="M4 13.5l5 5L21 3.5"/></svg></span><span class="sr">Ticked: </span>None</span>
+            </div>
+            <p class="said">“Don't let lack of insurance stop you from getting care.”<a class="src-l" href="https://pranadoc.com/services/doctor-without-insurance" rel="noopener">pranadoc.com/services/doctor-without-insurance</a></p>
+          </div>
+        </div>
+        <div>
+          <p class="lbl"><span class="n">6</span>Symptoms, in your own words</p>
+          <p class="typed-sm">“I've had a headache for 3 days.”</p>
+          <a class="src-l" href="https://pranadoc.com/ai-doctor" rel="noopener">Sample message on pranadoc.com/ai-doctor</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- PAGE 2 · two stories -->
+  <section class="sheet" id="stories" aria-labelledby="h-stories">
+    <span class="margin-no" data-no="PR-02" aria-hidden="true"></span>
+    <div class="box">
+      <div class="box-h"><span class="sec" aria-hidden="true">A</span><h2 id="h-stories">Your YC profile and your homepage tell two different stories</h2></div>
+      <div class="box-b">
+        <div class="pair">
+          <div>
+            <p class="lead">YC readers hear about records, wearables and employer pilots. Homepage visitors hear about a free chat and a $39 visit. I would join them into one path, with a page made for employers.</p>
+            <h3 class="lbl">What your buyers see today</h3>
+            <figure class="exhibit">
+              <span class="staple" aria-hidden="true"></span><span class="staple r" aria-hidden="true"></span>
+              <div class="shot shot-head" role="img" aria-label="Screenshot of the line under the Prana homepage headline: Chat with your private AI doctor, free. See a real one for a flat $39 visit whenever you need.">
+                <span class="cp" style="--x:360;--y:141;--w:275;--ch:29"><img src="assets/site.webp" alt="" width="1280" height="800" loading="lazy"></span>
+                <span class="cp" style="--x:635;--y:141;--w:287;--ch:29"><img src="assets/site.webp" alt="" width="1280" height="800" loading="lazy"></span>
+                <span class="cp" style="--x:530;--y:170;--w:222;--ch:29"><img src="assets/site.webp" alt="" width="1280" height="800" loading="lazy"></span>
+              </div>
+              <figcaption>The line under the homepage headline, contrast raised <a class="src-l" href="https://pranadoc.com" rel="noopener">pranadoc.com</a></figcaption>
+            </figure>
+            <div class="card">
+              <p class="who">Y Combinator profile</p>
+              <q>An AI primary care doctor in your pocket.</q>
+              <p>Medical records and wearable data, watched for “clinical drift.” Launch YC asks for employer intros.</p>
+              <a class="src-l" href="https://www.ycombinator.com/companies/prana-health" rel="noopener">ycombinator.com/companies/prana-health</a>
+            </div>
+            <p class="hw" data-write>Login page: no records, no wearables.</p>
+            <p class="move"><span class="move-l">Number this should move</span><span class="blank"><span class="hw" data-write>employer pilot intros</span></span></p>
+          </div>
+          <div>
+            <h3 class="lbl">What I would make</h3>
+            <div class="onepager" data-concept>
+              <span class="stamp">Concept</span>
+              <div class="op-top"><img src="assets/logo.webp" alt="" width="30" height="30" loading="lazy"><b>Prana Health</b><span>Employer pilot</span></div>
+              <p class="mock-h">An AI primary care doctor for your team, with physicians behind it</p>
+              <p class="op-sub">For self-insured employers and benefits leads working on metabolic risk.</p>
+              <dl class="op-rows">
+                <div><dt>Day one</dt><dd>A free AI doctor chat on the web. No account, no subscription.</dd></div>
+                <div><dt>When needed</dt><dd>A licensed physician visit for a flat $39, as states open.</dd></div>
+                <div><dt>In the pilot</dt><dd>Medical records and wearable data watched for early clinical drift, with physician oversight.</dd></div>
+              </dl>
+              <div class="op-foot"><span class="op-btn">Ask for a pilot intro</span><span>Try it first: a free chat at <u>pranadoc.com</u></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 · visits -->
+  <section class="sheet" id="visits" aria-labelledby="h-visits">
+    <span class="margin-no" data-no="PR-03" aria-hidden="true"></span>
+    <div class="box">
+      <div class="box-h"><span class="sec" aria-hidden="true">B</span><h2 id="h-visits">The $39 visit leads the homepage, but no state can book it yet</h2></div>
+      <div class="box-b">
+        <div class="pair">
+          <div>
+            <p class="lead">Someone who wants a refill hits a dead end. A visit explainer and a waitlist per state would keep that person, and show you which state to open first.</p>
+            <h3 class="lbl">What your buyers see today</h3>
+            <figure class="exhibit">
+              <span class="staple" aria-hidden="true"></span>
+              <div class="shot shot-trust" role="img" aria-label="Screenshot of the strip under the homepage chat box: HIPAA secure, No subscription, $39 per doctor visit.">
+                <span class="cp" style="--x:466;--y:638;--w:113;--ch:26"><img src="assets/site.webp" alt="" width="1280" height="800" loading="lazy"></span>
+                <span class="cp" style="--x:579;--y:638;--w:109;--ch:26"><img src="assets/site.webp" alt="" width="1280" height="800" loading="lazy"></span>
+                <span class="cp" style="--x:688;--y:638;--w:126;--ch:26"><img src="assets/site.webp" alt="" width="1280" height="800" loading="lazy"></span>
+              </div>
+              <figcaption>Under the homepage chat box, contrast raised <a class="src-l" href="https://pranadoc.com" rel="noopener">pranadoc.com</a></figcaption>
+            </figure>
+            <div class="card">
+              <p class="who">Telehealth by State</p>
+              <q>Physician visits are not yet available in any state.</q>
+              <a class="src-l" href="https://pranadoc.com/telehealth" rel="noopener">pranadoc.com/telehealth</a>
+            </div>
+            <p class="hw" data-write>No waitlist or “notify me” option.</p>
+            <p class="move"><span class="move-l">Number this should move</span><span class="blank"><span class="hw" data-write>waitlist signups per state</span></span></p>
+          </div>
+          <div>
+            <h3 class="lbl">What I would make</h3>
+            <div class="browser" data-concept>
+              <span class="stamp">Concept</span>
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>pranadoc.com/visit</span></div>
+              <div class="page">
+                <p class="mock-h">How a $39 visit works</p>
+                <ol class="steps">
+                  <li><b>1</b><span><strong>Intake</strong>Complete an online intake from your couch.</span></li>
+                  <li><b>2</b><span><strong>Physician reply</strong>A licensed physician replies by secure message, generally within 24–48 hours.</span></li>
+                  <li><b>3</b><span><strong>Prescription</strong>Given when clinically appropriate.</span></li>
+                </ol>
+                <div class="notify">
+                  <p>Get a note when visits open in your state.</p>
+                  <div class="nf-row">
+                    <span class="sel">California <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                    <span class="inp">you@email.com</span>
+                    <span class="btn-n">Notify me when my state opens</span>
+                  </div>
+                  <small>Until then, the free AI chat works nationwide.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 · blog -->
+  <section class="sheet" id="blog" aria-labelledby="h-blog">
+    <span class="margin-no" data-no="PR-04" aria-hidden="true"></span>
+    <div class="box">
+      <div class="box-h"><span class="sec" aria-hidden="true">C</span><h2 id="h-blog">The blog has 6 posts, and the last dated one is two years old</h2></div>
+      <div class="box-b">
+        <div class="pair wide-r">
+          <div>
+            <p class="lead">Prana already has 51 state pages, condition pages and compare pages for search, but the blog stopped. I would post one symptom at a time, each with a comment keyword that opens a free chat.</p>
+            <h3 class="lbl">What your buyers see today</h3>
+            <figure class="timeline" aria-label="Blog timeline: 6 posts, dated 2024-11-28 to 2024-12-05, then none through December 2026">
+              <span class="staple r" aria-hidden="true"></span>
+              <p class="tl-head">pranadoc.com/blog · dated posts</p>
+              <div class="tl-track">
+                <p class="tl-label">6 posts<span>2024-11-28 to 2024-12-05</span></p>
+                <div class="tl-posts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="tl-gap">
+                  <span class="hw" data-write>two years, no new dates</span>
+                  <svg data-draw viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="ink-draw" pathLength="1" d="M2 8c30-6 50 6 80 0s50-6 80 0 50 6 80 0 40-5 56 0"/></svg>
+                </div>
+              </div>
+              <div class="tl-axis" aria-hidden="true"><span style="left:0">Dec 2024</span><span style="left:52%">Dec 2025</span><span style="left:100%">Dec 2026</span></div>
+              <figcaption><a class="src-l" href="https://pranadoc.com/blog" rel="noopener">pranadoc.com/blog</a></figcaption>
+            </figure>
+            <p class="move"><span class="move-l">Number this should move</span><span class="blank"><span class="hw" data-write>free chats started from social</span></span></p>
+          </div>
+          <div>
+            <h3 class="lbl">What I would make</h3>
+            <div class="ig" data-concept>
+              <span class="stamp">Concept</span>
+              <div class="ig-top"><img src="assets/logo.webp" alt="" width="32" height="32" loading="lazy"><b>Prana Health</b></div>
+              <div class="ig-track">
+                <div class="slide sl1"><small>1/3</small><p class="big">Headache for 3 days?</p><small>What to tell a doctor, in your own words</small></div>
+                <div class="slide sl2"><small>2/3</small><div><b>Write down:</b><ul><li>When it started</li><li>Where it hurts</li></ul></div><small>Then tell Prana's free AI doctor.</small></div>
+                <div class="slide sl3"><small>3/3</small><div><small>Comment</small><p class="kw">HEADACHE</p></div><small>We'll DM you a free AI doctor chat. No account needed.</small></div>
+              </div>
+              <div class="ig-acts" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-8.8-8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.8 5C19 15.7 12 20 12 20Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12Zm0 0v7l-3-2"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M21 4 10 14M21 4l-7 17-4-7-7-4 18-6Z"/></svg>
+                <span class="ig-dots"><i></i><i></i><i></i></span>
+              </div>
+              <p class="ig-cap"><b>Prana Health</b> Three days of headache is worth a conversation. Comment HEADACHE and we'll send you a free chat.</p>
+              <div class="ig-thread">
+                <div class="ig-c"><i aria-hidden="true"></i><b>HEADACHE</b></div>
+                <div class="ig-dm">Here's your free chat: pranadoc.com/ai-doctor. Start with “I've had a headache for 3 days.”</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5 · referral letter, plan, signature -->
+  <section class="sheet" id="referral" aria-labelledby="h-done">
+    <span class="margin-no" data-no="PR-05" aria-hidden="true"></span>
+    <div class="letter-wrap">
+      <div class="carbon" aria-hidden="true"></div>
+      <article class="letter">
+        <span class="staple" aria-hidden="true"></span>
+        <div class="letter-h"><span><b>From</b>Bhagyashree Nandoskar</span><span><b>To</b>Meer, Vishvam and Sanjit</span><span><b>Re</b>Chat, visit and pilot as one path</span></div>
+        <h2 id="h-done">I have done this before</h2>
+        <p class="intro">Two launches from My Curated Haven, the AI parenting app I took to market as founder of Nibble &amp; Nurture LLC.</p>
+        <div class="stories">
+          <div class="story">
+            <h3>AI chat answers that also earned revenue</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Helpful AI answers earned nothing.</dd></div>
+              <div><dt>What I did</dt><dd>The assistant answers for the child's age, then shows product picks as tappable cards.</dd></div>
+              <div><dt>Result</dt><dd><b>~$250K in Amazon affiliate commissions from product picks inside the AI chat</b></dd></div>
+            </dl>
+            <p class="hw">For Prana: the $39 visit as the next step in a chat answer.</p>
+          </div>
+          <div class="story">
+            <h3>A comment keyword that grew followers</h3>
+            <dl>
+              <div><dt>What I did</dt><dd>A keyword comment opened a DM with a guide.</dd></div>
+            </dl>
+            <div class="funnel">
+              <div class="fn" style="--w:100%"><i></i><span><b>9,453</b> parents asked for a guide in 30 days</span></div>
+              <div class="fn" style="--w:51.3%"><i></i><span><b>4,847</b> said yes</span></div>
+              <div class="fn" style="--w:34.9%"><i></i><span><b>3,296</b> received it</span></div>
+              <div class="fn" style="--w:12.6%"><i></i><span><b>1,187</b> became new followers</span></div>
+            </div>
+            <p class="hw">For Prana: the same loop, ending in a free chat.</p>
+          </div>
+        </div>
+
+        <div class="proof">
+          <div><b>70,000+</b><span>downloads of My Curated Haven</span></div>
+          <div><b>0 → 50K</b><span>followers grown</span></div>
+          <div><b>2.39M</b><span>accounts reached in 30 days</span></div>
+          <div><b>~$75K</b><span>brand partnerships in 6 months</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="closing">
+      <div class="box">
+        <div class="box-h"><span class="sec" aria-hidden="true">D</span><h2>Plan: my first 30 days</h2></div>
+        <div class="wk"><b>Week 1</b><p>Visit explainer and a waitlist per state</p></div>
+        <div class="wk"><b>Week 2</b><p>One story across the homepage and login page</p></div>
+        <div class="wk"><b>Week 3</b><p>Keyword posts and condition pages</p></div>
+        <div class="wk"><b>Week 4</b><p>Employer one-pager and a funnel readout</p></div>
+      </div>
+
+      <div class="sign" id="reply">
+        <div class="sig-row">
+          <div><div class="sig-line"><span class="hw">Bhagyashree Nandoskar</span></div><span class="sig-l">Signature</span></div>
+          <div class="sig-date"><div class="sig-line"><span class="hw">Dec 5, 2026</span></div><span class="sig-l">Date</span></div>
+        </div>
+        <p class="ask">If this reads right, reply and I will start on week 1.</p>
+        <div class="acts">
+          <a class="btn btn-fill" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Prana%20%C2%B7%20your%20intake%20page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.5v4"/></svg>Message on LinkedIn</a>
+          <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <p>Prana facts from public pages, read 5 December 2026. Anything stamped Concept is my draft, not a Prana asset.</p>
+      <ol>
+        <li>Headline, topics, $39 visit: <a href="https://pranadoc.com" rel="noopener">pranadoc.com</a></li>
+        <li>Insurance: <a href="https://pranadoc.com/services/doctor-without-insurance" rel="noopener">pranadoc.com/services/doctor-without-insurance</a></li>
+        <li>Headache sample: <a href="https://pranadoc.com/ai-doctor" rel="noopener">pranadoc.com/ai-doctor</a></li>
+        <li>Visits in no state: <a href="https://pranadoc.com/telehealth" rel="noopener">pranadoc.com/telehealth</a></li>
+        <li>Chat nationwide: <a href="https://pranadoc.com/telehealth/california" rel="noopener">pranadoc.com/telehealth/california</a></li>
+        <li>Visit steps: <a href="https://pranadoc.com/services/online-doctor-visit" rel="noopener">pranadoc.com/services/online-doctor-visit</a></li>
+        <li>Blog: <a href="https://pranadoc.com/blog" rel="noopener">pranadoc.com/blog</a></li>
+        <li>Search pages: <a href="https://pranadoc.com/compare" rel="noopener">pranadoc.com/compare</a></li>
+        <li>Login: <a href="https://pranadoc.com/login" rel="noopener">pranadoc.com/login</a></li>
+        <li>YC profile: <a href="https://www.ycombinator.com/companies/prana-health" rel="noopener">ycombinator.com/companies/prana-health</a></li>
+        <li>Employer intros: <a href="https://www.ycombinator.com/launches/PPg-prana-an-ai-doctor-that-monitors-you-24-7" rel="noopener">Launch YC post</a></li>
+      </ol>
+    </div>
+  </section>
+  </main>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function done(){ root.classList.remove('motion-pending'); }
+  if (reduce || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof SplitText === 'undefined') { done(); return; }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  if (typeof Lenis !== 'undefined') {
+    var lenis = new Lenis({ lerp: 0.12 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -12 }); }
+      });
+    });
+  }
+
+  var PEN = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M3 61 9 48l7 7Z" fill="#1c1917"/><path d="M12 52 56 8" stroke="#000" stroke-width="10" stroke-linecap="round"/><path d="M12 52 56 8" stroke="#5a9ab8" stroke-width="7" stroke-linecap="round"/><path d="M41 15l8 8" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M20 44 50 14" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+  function rel(el, sheet){
+    var x = 0, y = 0, n = el;
+    while (n && n !== sheet) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return { x: x, y: y };
+  }
+
+  // The pen writes every handwritten line, tick and ring on a sheet.
+  // byPos: each mark sits on the timeline at its own height on the sheet (1 unit = 1000px of scroll),
+  // so a scrubbed timeline writes each line as it crosses the same line of the viewport.
+  function write(sheet, tl, byPos){
+    var pen = document.createElement('div');
+    pen.className = 'pen';
+    pen.innerHTML = PEN;
+    sheet.appendChild(pen);
+    var cursor = 0;
+    function slot(y){ return byPos ? Math.max(cursor, y / 1000) : (cursor ? cursor + 0.08 : 0); }
+
+    sheet.querySelectorAll('[data-write],[data-tick],[data-draw]').forEach(function(it){
+      if (!it.getClientRects().length) return;
+      if (it.hasAttribute('data-write')) {
+        var split = SplitText.create(it, { type: 'lines', linesClass: 'hw-line' });
+        split.lines.forEach(function(line, i){
+          var p = rel(line, sheet), w = line.offsetWidth, h = line.offsetHeight * 0.78;
+          var d = byPos ? Math.max(0.03, w / 6000) : Math.min(1, Math.max(0.2, w / 560));
+          var t = i ? cursor : slot(p.y);
+          tl.set(pen, { autoAlpha: 1, x: p.x, y: p.y + h }, t);
+          tl.fromTo(line, { clipPath: 'inset(-40% 100% -40% -6%)' }, { clipPath: 'inset(-40% -6% -40% -6%)', duration: d, ease: 'none' }, t);
+          tl.to(pen, { x: p.x + w, duration: d, ease: 'none' }, t);
+          cursor = t + d;
+        });
+      } else {
+        var host = it.parentNode, hp = rel(host, sheet);
+        var dd = it.hasAttribute('data-draw') ? (byPos ? 0.06 : 0.55) : (byPos ? 0.025 : 0.22);
+        var tt = slot(hp.y);
+        tl.set(pen, { autoAlpha: 1, x: hp.x, y: hp.y + host.offsetHeight * 0.75 }, tt);
+        tl.fromTo(it.querySelectorAll('path'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: dd, ease: 'none' }, tt);
+        tl.to(pen, { x: hp.x + host.offsetWidth, y: hp.y, duration: dd, ease: 'none' }, tt);
+        cursor = tt + dd;
+      }
+      if (byPos) { tl.to(pen, { autoAlpha: 0, duration: 0.012 }, cursor + 0.004); cursor += 0.02; }
+    });
+
+    if (byPos) tl.to({}, { duration: 0.001 }, Math.max(cursor, sheet.offsetHeight / 1000));
+    else tl.to(pen, { autoAlpha: 0, duration: 0.3 }, cursor + 0.1);
+  }
+
+  function init(){
+    var sheets = gsap.utils.toArray('.sheet');
+
+    // Page 1 fills in on load: the Reply stamp presses, then the pen ticks the boxes and circles the stuck step.
+    // History and "stuck here" are already written, so the first view reads complete.
+    gsap.fromTo('.reply', { scale: 1.7, autoAlpha: 0, rotation: -14 }, { scale: 1, autoAlpha: 1, rotation: -3, duration: 0.38, ease: 'power4.in', delay: 0.2 });
+    var first = gsap.timeline({ delay: 0.3 });
+    write(sheets[0], first, false);
+    first.timeScale(1.8);
+
+    sheets.slice(1).forEach(function(sheet, i, rest){
+      // The next sheet flips down onto the clip.
+      gsap.fromTo(sheet, { rotationX: 22, transformPerspective: 1600, transformOrigin: '50% 0%', '--lift': 1 },
+        { rotationX: 0, '--lift': 0, ease: 'power1.out', scrollTrigger: { trigger: sheet, start: 'top bottom', end: 'top 50%', scrub: 0.5, once: true } });
+      // Scroll scrubs the pen: each mark is written as it passes 78% of the viewport height.
+      // The last sheet ends at the page bottom, which can never reach 78%, so it ends at the bottom of the viewport.
+      var last = i === rest.length - 1;
+      var tl = gsap.timeline({ scrollTrigger: { trigger: sheet, start: 'top 78%', end: last ? 'bottom bottom' : 'bottom 78%', scrub: 0.5, once: true } });
+      write(sheet, tl, true);
+    });
+
+    gsap.utils.toArray('[data-concept] .stamp').forEach(function(s){
+      gsap.fromTo(s, { scale: 1.9, autoAlpha: 0, rotation: -16 }, { scale: 1, autoAlpha: 1, rotation: -6, duration: 0.4, ease: 'power4.in', scrollTrigger: { trigger: s.parentNode, start: 'top 72%', once: true } });
+    });
+
+    gsap.utils.toArray('main .exhibit, .timeline, .letter').forEach(function(el){
+      var st = el.querySelectorAll(':scope > .staple');
+      if (!st.length) return;
+      gsap.fromTo(st, { y: -10, scaleX: 1.35, autoAlpha: 0 }, { y: 0, scaleX: 1, autoAlpha: 1, duration: 0.22, ease: 'back.out(4)', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 78%', once: true } });
+    });
+
+    gsap.fromTo('.fn i', { scaleX: 0 }, { scaleX: 1, transformOrigin: '0 50%', duration: 0.7, ease: 'power2.out', stagger: 0.14, scrollTrigger: { trigger: '.funnel', start: 'top 82%', once: true } });
+
+    done();
+    ScrollTrigger.refresh();
+  }
+
+  var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.race([fonts, new Promise(function(r){ setTimeout(r, 2500); })]).then(init);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leadbay · Bhagyashree Nandoskar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --white:#fff; --rule:#c4c4c4; --rule-2:#e3e3e3; --mark:#a3a3a3;
+  --label:#5c5c5c; --text-2:#3d3d3d;
+  --yellow:#F6EFB8; --pink:#F4D3D6; --carbon:#23305E;
+  --y-ink:#57512c; --p-ink:#6a3f46;
+  --counter:#e3e3e3;
+  --print:'Archivo',system-ui,-apple-system,sans-serif; --hand:'Kalam','Comic Sans MS',cursive;
+  --o:6px; --fx:40px;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --speckle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--counter) var(--noise);color:var(--black);font:17px/1.55 var(--print);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0}
+.wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:50;background:#000;color:#fff;padding:10px 14px}
+:focus-visible{outline:2.5px solid var(--carbon);outline-offset:3px;border-radius:3px}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* printed form type */
+.lb{font:650 13px/1.2 var(--print);font-stretch:72%;letter-spacing:.11em;text-transform:uppercase;color:var(--label)}
+.ono{display:flex;align-items:baseline;gap:8px;flex:none}
+.ono b{font:750 clamp(1.9rem,3.2vw,2.6rem)/1 var(--print);font-stretch:68%;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ballpoint, with its carbon echo on the copies beneath */
+.hw{position:relative;isolation:isolate;display:inline-block;font:400 21px/1.15 var(--hand);color:var(--carbon);white-space:nowrap}
+.hw::before,.hw::after{content:attr(data-g);content:attr(data-g) / "";position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;z-index:-1;color:var(--carbon)}
+.hw::before{transform:translate(3px,4px);filter:blur(1.1px);opacity:.15}
+.hw::after{transform:translate(6px,8px);filter:blur(1.9px);opacity:.08}
+.ink{fill:none;stroke:var(--carbon);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+/* rubber stamp */
+.stamp{display:inline-block;font:800 13px/1 var(--print);font-stretch:70%;letter-spacing:.12em;text-transform:uppercase;color:#111;border:2px solid #111;border-radius:3px;padding:4px 6px 3px;opacity:.86;-webkit-mask:var(--speckle);mask:var(--speckle);white-space:nowrap}
+
+/* ── the pad ───────────────────────────────────── */
+.pad{position:relative;--py:0px;--pp:0px;padding-right:calc(var(--py) + var(--pp));margin-bottom:calc(var(--o) * 2)}
+.stack{position:absolute;inset:0;filter:drop-shadow(0 1px 0 rgba(0,0,0,.07)) drop-shadow(0 18px 26px rgba(0,0,0,.10))}
+.sh{position:absolute;background-image:var(--noise);
+  -webkit-mask:radial-gradient(circle at 5px 0,#0000 2.6px,#000 3.1px) 0 0/10px 100% repeat-x;
+  mask:radial-gradient(circle at 5px 0,#0000 2.6px,#000 3.1px) 0 0/10px 100% repeat-x}
+.sh.w{top:0;left:0;bottom:0;right:calc(var(--py) + var(--pp));background-color:var(--white)}
+.sh.y{top:var(--o);left:var(--o);bottom:calc(var(--o) * -1);right:var(--pp);background-color:var(--yellow)}
+.sh.p{top:calc(var(--o) * 2);left:calc(var(--o) * 2);bottom:calc(var(--o) * -2);right:0;background-color:var(--pink)}
+.form{position:relative;z-index:1;padding:32px var(--fx) 32px}
+.tear{position:absolute;left:0;right:calc(var(--py) + var(--pp));top:-74px;height:80px;z-index:6;pointer-events:none;background-color:var(--white);
+  background-image:var(--noise),repeating-linear-gradient(transparent 0 25px,var(--rule-2) 25px 26px)}
+.tear::after{content:attr(data-n);position:absolute;right:var(--fx);top:18px;font:750 26px/1 var(--print);font-stretch:68%;color:var(--mark)}
+
+/* ── screen 1 ──────────────────────────────────── */
+.first{min-height:min(100vh,860px);padding:24px 0 28px;display:flex;align-items:center}
+.first .wrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto 1fr;grid-template-areas:"say pad" "read pad";column-gap:48px;align-items:start}
+.say{grid-area:say;padding-top:22px}
+.read{grid-area:read}
+.hero-pad{grid-area:pad}
+h1{font:800 clamp(2.2rem,4vw,3.25rem)/1.04 var(--print);letter-spacing:-.025em;text-wrap:balance}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible}
+.read p{margin-top:26px;color:var(--text-2);max-width:40ch}
+.key{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:9px}
+.key li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text-2)}
+.key i{flex:none;width:30px;height:20px;border:1px solid var(--rule);background-image:var(--noise)}
+
+.hero-pad{--py:96px;--pp:34px}
+.f-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--black)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px}
+.brand b{display:block;font:800 19px/1 var(--print);letter-spacing:.04em;text-transform:uppercase}
+.brand .lb{display:block;margin-top:4px}
+.fields{display:grid;grid-template-columns:1fr 1.35fr .85fr;border-bottom:1px solid var(--rule)}
+.fld{display:flex;flex-direction:column;gap:3px;padding:10px 12px 9px 0;min-width:0}
+.fld+.fld{border-left:1px solid var(--rule-2);padding-left:12px}
+.fld .val{font-size:16px;font-weight:550;line-height:1.25}
+.fld .hw{font-size:19px}
+
+.lines{margin-top:12px}
+.ln{display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.05fr) calc(var(--fx) + var(--py));margin-right:calc(-1 * (var(--fx) + var(--py)))}
+.ln>span{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule-2);min-width:0}
+.ln>.yc{border-bottom:0;padding-left:calc(var(--fx) + 14px);padding-right:6px;background:linear-gradient(rgba(87,81,44,.22),rgba(87,81,44,.22)) no-repeat var(--fx) 100%/100% 1px}
+.lh>span{padding-block:6px;border-bottom:1.5px solid var(--black)}
+.lh>span.yc{background-size:100% 1.5px;background-image:linear-gradient(var(--y-ink),var(--y-ink))}
+.lh .yc{font:650 13px/1.2 var(--print);font-stretch:72%;letter-spacing:.06em;color:var(--y-ink)}
+.ln .item{font-weight:650;font-size:17px;display:flex;align-items:center}
+.ln .qty{display:flex;align-items:center}
+.ln .qty .hw{font-size:20px}
+.price b{display:block;font:700 20px/1.15 var(--print);font-variant-numeric:tabular-nums}
+.price small{display:block;font-size:14px;line-height:1.3;color:var(--label)}
+.amount{display:flex;flex-direction:column;justify-content:center;font-size:15px;color:var(--text-2)}
+.amount .hw{font-size:17px;margin-top:2px}
+.yc{display:flex;align-items:center;font:700 19px/1 var(--print);font-variant-numeric:tabular-nums;color:#2b2814}
+.circ{position:relative;display:inline-block;padding:4px 2px}
+.circ svg{position:absolute;left:-12px;top:-5px;width:calc(100% + 22px);height:calc(100% + 10px);max-width:none;overflow:visible}
+.lf>span{border-bottom:0;padding-top:7px}
+.lf .src-n{grid-column:1/5;font-size:14px;color:var(--label)}
+.lf .yc{font:600 14px/1.25 var(--print);color:var(--y-ink);background:none}
+
+.notes{margin-top:16px}
+.notes ol{list-style:none;margin:4px 0 0;padding:0}
+.notes li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0 7px;border-bottom:1px solid var(--rule)}
+.notes li .hw{font-size:20px;font-weight:700}
+.notes p{font-size:16.5px;line-height:1.4}
+
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-top:18px}
+.init{display:flex;align-items:center;gap:10px}
+.ibox{display:grid;place-items:center;width:58px;height:44px;border:1.5px solid var(--black);flex:none}
+.ibox .hw{font-size:22px;font-weight:700}
+.sigline{flex:1;max-width:400px}
+.on-line{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding-bottom:8px;border-bottom:1.5px solid var(--black)}
+.sigline>.lb{display:block;text-align:right;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--black);color:var(--white);font:650 16px/1 var(--print);text-decoration:none;white-space:nowrap;transition:transform .25s ease,background-color .2s}
+.btn:hover{transform:translateY(-1px);background:#262626}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-line{background:transparent;color:var(--black);border:1.5px solid var(--black)}
+.btn-line:hover{background:var(--black);color:var(--white)}
+.small-link{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;text-underline-offset:3px;min-height:44px}
+.small-link svg{width:18px;height:18px}
+.edge{position:absolute;right:-12px;bottom:170px;z-index:2;transform:rotate(-14deg);pointer-events:none}
+.edge .stamp{font-size:18px;padding:7px 9px 6px;border-width:2.5px;text-align:center}
+.edge .stamp small{display:block;margin-top:4px;font:700 12px/1 var(--print);font-stretch:80%;letter-spacing:.08em}
+.mm{display:none}
+
+/* ── screens 2 to 5 ────────────────────────────── */
+.screen{padding:64px 0 8px}
+.s-head{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding-bottom:20px;border-bottom:2px solid var(--black)}
+h2{font:800 clamp(1.75rem,3vw,2.5rem)/1.06 var(--print);letter-spacing:-.02em;max-width:30ch;text-wrap:balance}
+.intro{margin-top:12px;max-width:80ch;color:var(--text-2)}
+.s-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;padding:18px 0}
+.col-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.col-h .lb{color:var(--black)}
+.src-l{font-size:14px;color:var(--label);text-underline-offset:3px}
+.src-l:hover{color:var(--black)}
+.total{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;padding:16px 0 0;border-top:2px solid var(--black)}
+.total b{font:700 clamp(1.1rem,1.7vw,1.35rem)/1.25 var(--print)}
+
+/* evidence: quoted plans */
+.qt{width:100%;border-collapse:collapse;font-size:15px}
+.qt th{font:650 13px/1.2 var(--print);font-stretch:72%;letter-spacing:.1em;text-transform:uppercase;color:var(--label);text-align:left;padding:0 10px 8px 0;border-bottom:1.5px solid var(--black)}
+.qt td{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;line-height:1.38}
+.qt td:first-child{font-weight:650;width:30%}
+.qt td:first-child a{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:3px}
+.after-note{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text-2)}
+
+/* concept frame */
+[data-concept]{position:relative;border:1px solid var(--rule);border-radius:14px;background:var(--white);overflow:hidden}
+.ctag{display:inline-flex;align-items:center;padding:5px 10px 4px;border-radius:999px;background:var(--black);color:var(--white);font:650 12.5px/1 var(--print);font-stretch:80%;letter-spacing:.1em;text-transform:uppercase}
+.c-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule-2);background:#fafafa}
+.c-bar .url{font-size:13px;color:var(--label)}
+.c-bar .dots{display:flex;gap:5px}
+.c-bar .dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--rule)}
+
+/* concept 1: pricing */
+.pr{padding:20px 20px 18px}
+.pr-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.pr-top b{font:750 20px/1.2 var(--print);letter-spacing:-.01em}
+.tog{display:inline-flex;padding:3px;border-radius:999px;background:#f0f0f0;border:1px solid var(--rule-2)}
+.tog button{appearance:none;border:0;background:none;font:600 14px/1 var(--print);padding:9px 14px;border-radius:999px;color:var(--label);cursor:pointer;min-height:34px}
+.tog button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.pr-rows{margin-top:14px;border-top:1.5px solid var(--black)}
+.pr-row{display:grid;grid-template-columns:5.6rem 7.4rem minmax(0,1fr);gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--rule-2)}
+.pr-row .nm{font-weight:700;font-size:15.5px;line-height:1.3}
+.pr-row .pp b{display:block;font:750 21px/1.05 var(--print);font-variant-numeric:tabular-nums}
+.pr-row .pp small{display:block;font-size:14px;line-height:1.3;color:var(--label);margin-top:3px}
+.pr-row .dt{font-size:15px;line-height:1.45;color:var(--text-2)}
+.pr-row s{color:var(--text-2);text-decoration-color:var(--carbon);text-decoration-thickness:1.5px;margin-right:6px;white-space:nowrap}
+.blank{white-space:nowrap;font-weight:650;color:var(--black)}
+.blank i{display:inline-block;width:34px;border-bottom:1.5px solid var(--black);transform:translateY(-3px)}
+.pr-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.pr-foot .ibox{width:48px;height:36px}
+.pr-foot .ibox .hw{font-size:19px}
+.pr-foot .init>.hw{font-size:18px}
+.mini-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--black);color:var(--white);font:650 14px/1 var(--print)}
+
+/* evidence: site shot */
+.shot{margin:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{width:100%;height:auto}
+/* crop to the centre hero and search box: source 1280x800, window 688x370 at 296,140 */
+.shot.crop{position:relative;aspect-ratio:688/370}
+.shot.crop img{position:absolute;max-width:none;width:186.05%;left:-43.02%;top:-37.84%}
+.by{display:none}
+/* phones: the same capture sliced into readable strips (source px in --x --y --w --h) */
+.strips{display:none}
+.strips i{display:block;width:calc(var(--w) / 392 * 100cqw);aspect-ratio:var(--w) / var(--h);background:url(assets/site.webp) no-repeat;background-size:calc(1280 / var(--w) * 100%) auto;background-position:calc(var(--x) / (1280 - var(--w)) * 100%) calc(var(--y) / (800 - var(--h)) * 100%)}
+.strips .hl{width:100%}
+.strips .box{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding:8px 10px;border:1px solid #e3e3e3;border-radius:12px}
+/* small phones: the hero redrawn in HTML so every word stays at 14px or more */
+.redraw{display:none}
+.rd-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--rule-2);background:#fafafa}
+.rd-bar .dots{display:flex;gap:5px;flex:none}
+.rd-bar .dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--rule)}
+.rd-url{flex:1;min-width:0;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--rule-2);font-size:14px;color:var(--label)}
+.rd-body{display:block;padding:18px 14px 16px}
+.rd-h{display:block;font:700 26px/1.12 var(--print);letter-spacing:-.02em;text-align:center;text-wrap:balance;color:#1a1a1a}
+.rd-ask{display:block;margin-top:16px;padding:12px 12px 11px;border:1px solid #e3e3e3;border-radius:14px;box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+.rd-q{display:block;font-size:15px;line-height:1.35;color:#8a8a8a}
+.rd-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rd-pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#f2f2f2;font-size:14px;line-height:1.2;color:#333;max-width:100%}
+.rd-site{flex-basis:100%;background:#fff;border:1px solid #e3e3e3;color:#8a8a8a}
+.rd-pill.on{background:#1a1a1a;color:#fff}
+.shot-cap{display:flex;align-items:flex-start;gap:12px;margin-top:14px;font-size:15px;color:var(--text-2)}
+.shot-cap .hw{font-size:19px;flex:none}
+
+/* concept 2: hero */
+.hx{padding:20px 22px 22px}
+.hx-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hx-logo{display:flex;align-items:center;gap:7px;font:850 14px/1 var(--print);letter-spacing:.03em}
+.hx-logo img{width:22px;height:22px}
+.pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);font-size:13px;font-weight:600}
+.hx h4{margin:20px 0 8px;font:750 clamp(1.35rem,2.1vw,1.65rem)/1.12 var(--print);letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.hx-sub{text-align:center;font-size:14.5px;color:var(--text-2)}
+.ask{margin:14px auto 0;max-width:430px;border:1px solid var(--rule);border-radius:14px;padding:11px 12px 10px;box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+.ask p{font-size:14px;line-height:1.35}
+.cbox{margin:18px 0 0;border:1.5px solid var(--black)}
+.cbox-h{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid var(--black)}
+.cbox-h .lb:first-child{color:var(--black)}
+.cbox blockquote{margin:0;padding:12px 14px 6px;font:700 clamp(1.05rem,1.6vw,1.2rem)/1.32 var(--print);letter-spacing:-.005em}
+.cbox figcaption{padding:0 14px 12px;font-size:13.5px;color:var(--text-2)}
+.cbox .teams{border-top:1px solid var(--rule-2);padding:9px 14px;font-size:13.5px;color:var(--text-2)}
+
+/* evidence: connections */
+.cx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cx span{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:1px solid var(--rule-2);border-radius:9px;font-size:14.5px;font-weight:650;line-height:1.25;background:#fff}
+.cx small{font-size:12.5px;font-weight:500;color:var(--label)}
+.cx .ok{border-color:var(--black)}
+.cx .ok small{color:var(--black);display:flex;align-items:center;gap:4px}
+.cx .ok svg{width:13px;height:13px}
+
+/* concept 3: email */
+.mail-h{padding:12px 18px;border-bottom:1px solid var(--rule-2);display:grid;gap:4px;font-size:14px}
+.mail-h div{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:8px}
+.mail-h span{color:var(--label)}
+.mail-h b{font-weight:650}
+.mail-b{padding:16px 18px 18px}
+.mail-b h4{font:800 clamp(1.4rem,2.2vw,1.75rem)/1.08 var(--print);letter-spacing:-.02em}
+.mail-b>p{margin-top:8px;font-size:14.5px;color:var(--text-2);line-height:1.45}
+.mail-b .ask{margin:8px 0 0;max-width:none}
+.mail-cta{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.mail-cta small{font-size:13px;color:var(--label)}
+.bo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding:12px 14px;border:1px dashed var(--rule);border-radius:7px;background:#fcfcfc;font-size:15px;line-height:1.3}
+.bo b{font-weight:650}
+.bo .stamp{font-size:19px;padding:6px 10px 5px;border-width:2.5px;letter-spacing:.1em;color:#000;border-color:#000;opacity:1;-webkit-mask:none;mask:none;transform:rotate(-3deg)}
+.bo a{font-size:15px;font-weight:650;color:var(--carbon);text-underline-offset:3px;white-space:nowrap}
+
+/* ── screen 5 ──────────────────────────────────── */
+.proof{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.proof li{display:flex;flex-direction:column;gap:3px;padding:10px 14px 11px}
+.proof li:first-child{padding-left:0}
+.proof li+li{border-left:1px solid var(--rule-2)}
+.proof b{font:800 24px/1 var(--print);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.proof span{font-size:14px;line-height:1.3;color:var(--text-2)}
+.slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding:20px 0 8px}
+.slip{position:relative;padding:22px 22px 20px;background-image:var(--noise);
+  -webkit-mask:radial-gradient(circle at 5px 0,#0000 2.6px,#000 3.1px) 0 0/10px 100% repeat-x;mask:radial-gradient(circle at 5px 0,#0000 2.6px,#000 3.1px) 0 0/10px 100% repeat-x}
+.slip.y{background-color:var(--yellow);--ink:var(--y-ink)}
+.slip.p{background-color:var(--pink);--ink:var(--p-ink)}
+.slip-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1.5px solid #111}
+.slip h3{font:750 19px/1.2 var(--print)}
+.slip .lb{color:var(--ink)}
+.slip .what{margin-top:10px;font-size:15.5px;line-height:1.45}
+.tie{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.28);font-size:15.5px;line-height:1.45}
+.tie b{font-weight:700}
+
+.endgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:22px}
+.plan h3{font:750 clamp(1.2rem,1.9vw,1.45rem)/1.2 var(--print)}
+.wk{display:grid;grid-template-columns:4rem minmax(0,1fr) 7.4rem;border-bottom:1px solid var(--rule-2)}
+.wk>span{padding:9px 10px 9px 0}
+.wk.lh>span{padding:12px 10px 6px 0;border-bottom:1.5px solid var(--black)}
+.wk .w{font:750 15px/1.4 var(--print);font-stretch:72%;letter-spacing:.08em;text-transform:uppercase}
+.wk .d{font-size:15.5px;line-height:1.4}
+.wk .n{text-align:right;padding-right:0;font:750 16px/1.4 var(--print);font-variant-numeric:tabular-nums}
+.wk.lh .n{font:650 13px/1.2 var(--print);font-stretch:72%;letter-spacing:.11em}
+.close h3{font:800 clamp(1.5rem,2.5vw,2rem)/1.08 var(--print);letter-spacing:-.02em}
+.close>p{margin-top:8px;color:var(--text-2);max-width:44ch}
+.close .sigline{max-width:none;margin-top:18px}
+.close .on-line{flex-wrap:wrap;justify-content:flex-start;gap:10px}
+.printer{margin-top:22px;padding-top:12px;border-top:1px dashed var(--mark);font-size:13px;line-height:1.55;color:var(--label)}
+.printer p+p{margin-top:6px}
+.printer a{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:2px}
+.printer a:hover{color:var(--black)}
+.foot-gap{height:28px}
+
+/* ── responsive ────────────────────────────────── */
+@media (max-width:1080px){
+  .first{min-height:0}
+  .first .wrap{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"say" "read" "pad";row-gap:28px}
+  .say{padding-top:0}
+  h1{max-width:20ch}
+  .read p{max-width:60ch;margin-top:0}
+  .s-body{grid-template-columns:minmax(0,1fr);gap:28px}
+  .s-body>*{min-width:0}
+  .endgrid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{--fx:16px}
+  body{font-size:16px}
+  .wrap{width:calc(100% - 28px)}
+  .first{padding:22px 0 26px}
+  .first .wrap{grid-template-areas:"say" "pad" "read";row-gap:20px}
+  .by{display:block;margin-top:12px}
+  .key{display:none}
+  h1{font-size:clamp(1.85rem,8.4vw,2.3rem)}
+  .hero-pad{--py:14px;--pp:10px}
+  .form{padding:22px var(--fx) 24px}
+  /* phones: Sold to / Date, a three-plan mismatch strip in place of the full table, Notes, then the signature */
+  .hero-pad .lines{display:none}
+  .brand img{width:30px;height:30px}
+  .brand b{font-size:16px}
+  .ono b{font-size:1.7rem}
+  .fields{grid-template-columns:1fr 1fr}
+  .fld:nth-child(2){display:none}
+  .fld:nth-child(3){border-left:1px solid var(--rule-2);padding-left:12px}
+  .mm{display:block;margin-top:12px}
+  .mm-r{display:grid;grid-template-columns:4.9rem repeat(3,minmax(0,1fr));align-items:center}
+  .mm-r>span{padding:6px 6px 6px 8px;min-width:0}
+  .mm-h>span{padding-block:0 5px;border-bottom:1.5px solid var(--black)}
+  .mm-h .lb{font-size:12px;letter-spacing:.06em}
+  .mm-w{background:var(--white);border-bottom:1px solid var(--rule)}
+  .mm-w>span:not(.lb){font:700 17px/1.2 var(--print);font-variant-numeric:tabular-nums}
+  .mm-y{background:var(--yellow) var(--noise)}
+  .mm-y .lb{color:var(--y-ink)}
+  .mm-y .circ{margin-left:6px;font:700 17px/1 var(--print);font-variant-numeric:tabular-nums;color:#2b2814}
+  .ln{grid-template-columns:5.5rem minmax(0,1fr) 5rem;margin-right:0}
+  .ln>span{padding-right:8px}
+  .ln>.qty,.ln>.yc{display:none}
+  .ln .item{font-size:15.5px}
+  .price b{font-size:18px}
+  .price small{font-size:12.5px}
+  .amount{font-size:13.5px}
+  .amount .hw{font-size:15px}
+  .lf .src-n{grid-column:1/-1;font-size:13px}
+  .edge{top:auto;bottom:28px;right:calc(var(--py) + var(--pp) + 4px);transform:rotate(-5deg)}
+  .edge .stamp small{display:none}
+  .hero-pad .notes{margin-top:12px}
+  .notes p{font-size:15.5px}
+  .notes li{grid-template-columns:24px minmax(0,1fr)}
+  .sign{flex-direction:column;align-items:stretch;gap:12px;margin-top:14px}
+  .init{order:2}
+  .sigline{max-width:none}
+  .sign .on-line{justify-content:flex-start;gap:16px;padding-bottom:6px}
+  .sign .on-line .small-link{order:2}
+  .sigline>.lb{text-align:left}
+  /* phones: headline, subline and search box shown as readable strips; the full image stays for screen readers */
+  .shot.crop{aspect-ratio:auto;padding:10px 8px}
+  .shot.crop img{width:1px;height:1px;left:0;top:0;clip-path:inset(50%)}
+  .strips{display:flex;flex-direction:column;gap:6px;container-type:inline-size}
+  .screen{padding:76px 0 8px}
+  .s-head{flex-direction:column-reverse;gap:10px}
+  .total{grid-template-columns:1fr;gap:4px}
+  .qt{font-size:14px}
+  .qt td:first-child{width:34%}
+  .pr{padding:16px 14px}
+  .pr-row{grid-template-columns:5.4rem minmax(0,1fr);gap:4px 10px}
+  .pr-row .dt{grid-column:2}
+  .cx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slips{grid-template-columns:1fr;gap:20px}
+  .slip{padding:20px 16px 18px}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof li:nth-child(3){border-left:0;padding-left:0}
+  .proof li:nth-child(n+3){border-top:1px solid var(--rule-2)}
+  .wk{grid-template-columns:3.4rem minmax(0,1fr) 5.8rem}
+  .wk .d{font-size:15px}
+  .wk .n{font-size:14.5px}
+  .close .btn{flex:1 1 100%;justify-content:center}
+  .tear{top:-64px;height:70px}
+}
+@media (max-width:599px){
+  .shot.crop{padding:0}
+  .shot.crop .strips{display:none}
+  .redraw{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<!--
+THESIS: Leadbay's buyers sell to wholesalers who write orders on numbered carbon pads where all three copies match. The free plan and the upgrade are an order; the page shows where Leadbay's copies don't match.
+OWN-WORLD: Leadbay black and white printed form, #c4c4c4/#e3e3e3 rules, yellow (#F6EFB8) and pink (#F4D3D6) carbon copies, carbon-blue ballpoint (#23305E). Archivo printed (condensed labels, tabular prices), Kalam for fills of six words or fewer.
+MOTION: GSAP + ScrollTrigger. A ballpoint writes each fill; the carbon echo lands blurred and offset beneath. At each screen change the previous top sheet tears along the perforation and falls. Reduced motion: every sheet filled and stacked.
+-->
+<a class="sr skip" href="#o2">Skip to the first problem</a>
+
+<header class="first">
+  <div class="wrap">
+    <div class="say">
+      <h1>I want SMB sales teams to sign Leadbay's order. Right now the copies <span class="u">don't match.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M3 9 C 60 4, 140 3, 210 6 S 280 10, 297 5"/></svg></span></h1>
+      <p class="by lb" aria-hidden="true">From Bhagyashree Nandoskar, San Francisco</p>
+    </div>
+
+    <div class="pad hero-pad" id="o1">
+      <div class="stack" aria-hidden="true"><i class="sh p"></i><i class="sh y"></i><i class="sh w"></i></div>
+      <div class="form">
+        <div class="f-head">
+          <div class="brand"><img src="assets/logo.webp" width="180" height="180" alt="Leadbay logo"><div><b>Leadbay</b><span class="lb">Order form · free to paid</span></div></div>
+          <div class="ono"><span class="lb">No.</span><b>0001</b></div>
+        </div>
+        <div class="fields">
+          <div class="fld"><span class="lb">Sold to</span><span class="hw">Ludovic &amp; Milan</span></div>
+          <div class="fld"><span class="lb">From</span><span class="val">Bhagyashree Nandoskar, San&nbsp;Francisco</span></div>
+          <div class="fld"><span class="lb">Date</span><span class="hw">Dec 5, 2026</span></div>
+        </div>
+
+        <div class="lines" role="table" aria-label="Leadbay plans: homepage prices on the white copy, pricing page prices on the yellow copy">
+          <div class="ln lh" role="row"><span class="lb qty" role="columnheader">Qty</span><span class="lb" role="columnheader">Plan</span><span class="lb" role="columnheader">Unit price</span><span class="lb" role="columnheader">Amount</span><span class="yc" role="columnheader">/pricing</span></div>
+          <div class="ln" role="row"><span class="qty" role="cell"><span class="hw">1</span></span><span class="item" role="cell">Free</span><span class="price" role="cell"><b>$10</b><small>renewed every month</small></span><span class="amount" role="cell"></span><span class="yc" role="cell"></span></div>
+          <div class="ln" role="row"><span class="qty" role="cell"><span class="hw">1</span></span><span class="item" role="cell">More</span><span class="price" role="cell"><b>$20</b><small>+ $10 included</small></span><span class="amount" role="cell"><span>about 600</span><span class="hw">or about 80?</span></span><span class="yc" role="cell"><span class="circ">$16<svg viewBox="0 0 60 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M10 20 C 4 8, 46 0, 55 13 C 61 25, 24 34, 9 26 C 3 22, 8 11, 24 7"/></svg></span></span></div>
+          <div class="ln" role="row"><span class="qty" role="cell"><span class="hw">1</span></span><span class="item" role="cell">Much More</span><span class="price" role="cell"><b>$100</b><small>+ $10 included</small></span><span class="amount" role="cell"></span><span class="yc" role="cell"><span class="circ">$80<svg viewBox="0 0 60 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M8 17 C 6 5, 50 2, 56 15 C 60 27, 20 33, 9 24 C 5 19, 12 9, 26 7"/></svg></span></span></div>
+          <div class="ln" role="row"><span class="qty" role="cell"><span class="hw">1</span></span><span class="item" role="cell">Mad Max</span><span class="price" role="cell"><b>$200</b><small>+ $10 included</small></span><span class="amount" role="cell"></span><span class="yc" role="cell"><span class="circ">$160<svg viewBox="0 0 60 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M11 21 C 3 9, 47 1, 56 14 C 61 26, 22 34, 8 25 C 3 20, 10 10, 25 8"/></svg></span></span></div>
+          <div class="ln lf" role="row"><span class="src-n" role="cell">White copy: as printed on <a href="https://leadbay.ai/">leadbay.ai</a></span><span class="yc" role="cell">billed yearly</span></div>
+        </div>
+        <div class="mm" role="table" aria-label="Monthly plan prices: homepage on the white copy, pricing page on the yellow copy">
+          <div class="mm-r mm-h" role="row"><span class="lb" role="columnheader">Plan</span><span class="lb" role="columnheader">More</span><span class="lb" role="columnheader">Much More</span><span class="lb" role="columnheader">Mad Max</span></div>
+          <div class="mm-r mm-w" role="row"><span class="lb" role="rowheader">Homepage</span><span role="cell">$20</span><span role="cell">$100</span><span role="cell">$200</span></div>
+          <div class="mm-r mm-y" role="row"><span class="lb" role="rowheader">/pricing</span><span role="cell"><span class="circ">$16<svg viewBox="0 0 60 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M10 20 C 4 8, 46 0, 55 13 C 61 25, 24 34, 9 26 C 3 22, 8 11, 24 7"/></svg></span></span><span role="cell"><span class="circ">$80<svg viewBox="0 0 60 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M8 17 C 6 5, 50 2, 56 15 C 60 27, 20 33, 9 24 C 5 19, 12 9, 26 7"/></svg></span></span><span role="cell"><span class="circ">$160<svg viewBox="0 0 60 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink draw" d="M11 21 C 3 9, 47 1, 56 14 C 61 26, 22 34, 8 25 C 3 20, 10 10, 25 8"/></svg></span></span></div>
+        </div>
+
+        <div class="notes">
+          <span class="lb">Notes</span>
+          <ol>
+            <li><span class="hw">1</span><p>Prices and amounts change by page: $20 or $16, about 80 or about 600.</p></li>
+            <li><span class="hw">2</span><p>The homepage shows no customer. The quote only appears on the YC page.</p></li>
+            <li><span class="hw">3</span><p>Eleven connections say "Coming soon". Excel, Claude and ChatGPT work today.</p></li>
+          </ol>
+        </div>
+
+        <div class="sign">
+          <div class="init"><span class="ibox"><span class="hw">BN</span></span><span class="lb">Checked by</span></div>
+          <div class="sigline">
+            <div class="on-line">
+              <a class="small-link" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">LinkedIn</a>
+              <a class="btn" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Leadbay%20order%20No.%200001"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+            </div>
+            <span class="lb">Signed for Leadbay</span>
+          </div>
+        </div>
+      </div>
+      <div class="edge" aria-hidden="true"><span class="stamp">Back-ordered<small>11 connections</small></span></div>
+    </div>
+
+    <div class="read">
+      <p>I'm Bhagyashree Nandoskar, a growth and product marketer in San Francisco. I read your homepage, pricing page, Clay comparison and YC page the way a sales manager would. Each one hands over a different copy of the order.</p>
+      <ul class="key">
+        <li><i style="background-color:#fff"></i>White copy: the homepage</li>
+        <li><i style="background-color:var(--yellow)"></i>Yellow copy: the pricing page</li>
+        <li><i style="background-color:var(--pink)"></i>Pink copy: what is on back order</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 2 · mismatched plans -->
+<section class="screen" id="o2" aria-labelledby="h2a">
+  <div class="wrap">
+    <div class="pad" data-tear="0001">
+      <div class="stack" aria-hidden="true"><i class="sh p"></i><i class="sh y"></i><i class="sh w"></i></div>
+      <div class="form">
+        <div class="s-head">
+          <div>
+            <h2 id="h2a">Three pages print three different price lists</h2>
+            <p class="intro">A buyer who checks the homepage, then pricing, then the Clay comparison reads three versions of one plan. When the numbers move, a careful buyer stays on Free.</p>
+          </div>
+          <div class="ono"><span class="lb">No.</span><b>0002</b></div>
+        </div>
+        <div class="s-body">
+          <div class="today" data-fade>
+            <div class="col-h"><h3 class="lb">What your buyers see today</h3></div>
+            <table class="qt">
+              <thead><tr><th scope="col">Page</th><th scope="col">More</th><th scope="col">Free</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://leadbay.ai/">leadbay.ai</a></td><td>$20 a month, "about 600"</td><td>"$10 renewed every month"</td></tr>
+                <tr><td><a href="https://leadbay.ai/pricing">leadbay.ai/<wbr>pricing</a></td><td>$16 a month, billed yearly</td><td>"About 30"</td></tr>
+                <tr><td><a href="https://leadbay.ai/compare/leadbay-vs-clay">/compare/ leadbay-vs-clay</a></td><td>"about 80 companies and 80 decision makers a month"</td><td>"about 4 companies and 4 decision makers"</td></tr>
+              </tbody>
+            </table>
+            <p class="after-note"><span class="hw">same plan?</span> Quoted from each page as published.</p>
+          </div>
+
+          <div data-concept data-fade>
+            <div class="c-bar"><span class="ctag">Concept</span><span class="url">Landing page pricing block</span></div>
+            <div class="pr">
+              <div class="pr-top">
+                <b>Start free. Upgrade when it pays.</b>
+                <div class="tog" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-bill="m">Monthly</button><button type="button" aria-pressed="false" data-bill="y">Yearly</button></div>
+              </div>
+              <div class="pr-rows">
+                <div class="pr-row"><span class="nm">Free</span><span class="pp"><b>$0</b><small>$10 renewed every month, no card</small></span><span class="dt"><s>about 4</s> <s>About 30</s> <span class="blank">about <i></i></span> companies a month</span></div>
+                <div class="pr-row"><span class="nm">More</span><span class="pp"><b data-m="$20" data-y="$16">$20</b><small data-m="a month" data-y="a month, billed yearly">a month</small></span><span class="dt">+ $10 included<br><s>about 80</s> <s>about 600</s> <span class="blank">about <i></i></span></span></div>
+                <div class="pr-row"><span class="nm">Much More</span><span class="pp"><b data-m="$100" data-y="$80">$100</b><small data-m="a month" data-y="a month, billed yearly">a month</small></span><span class="dt">+ $10 included<br><span class="blank">about <i></i></span></span></div>
+                <div class="pr-row"><span class="nm">Mad Max</span><span class="pp"><b data-m="$200" data-y="$160">$200</b><small data-m="a month" data-y="a month, billed yearly">a month</small></span><span class="dt">+ $10 included<br><span class="blank">about <i></i></span></span></div>
+              </div>
+              <div class="pr-foot">
+                <div class="init"><span class="ibox"><span class="hw">BN</span></span><span class="hw">amounts for you to confirm</span></div>
+                <span class="mini-cta">Start free, no card</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="total"><span class="lb">Number to move</span><b>Free-to-paid upgrades from the pricing page</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · no proof -->
+<section class="screen" id="o3" aria-labelledby="h2b">
+  <div class="wrap">
+    <div class="pad" data-tear="0002">
+      <div class="stack" aria-hidden="true"><i class="sh p"></i><i class="sh y"></i><i class="sh w"></i></div>
+      <div class="form">
+        <div class="s-head">
+          <div>
+            <h2 id="h2b">The homepage leaves the Customer box empty</h2>
+            <p class="intro">Your strongest line comes from a customer who tried Clay and an agency first. It lives on the YC page. The homepage shows a search box and nobody who has used it.</p>
+          </div>
+          <div class="ono"><span class="lb">No.</span><b>0003</b></div>
+        </div>
+        <div class="s-body">
+          <div class="today" data-fade>
+            <div class="col-h"><h3 class="lb">What your buyers see today</h3><a class="src-l" href="https://leadbay.ai/">leadbay.ai</a></div>
+            <figure class="shot crop"><img src="assets/site.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Leadbay homepage hero: the headline 'The world's information on companies and people.', the line 'Now qualified, enriched, and free with Leadbay in your Claude or ChatGPT.', and a search box reading 'Ask anything about companies and people' with Claude, ChatGPT and Preview options. Empty space below. No customer logos or quotes."><span class="strips" aria-hidden="true"><i class="hl" style="--x:336;--y:152;--w:610;--h:122"></i><i style="--x:322;--y:286;--w:388;--h:32"></i><i style="--x:710;--y:286;--w:250;--h:32"></i><span class="box"><i style="--x:314;--y:364;--w:326;--h:36"></i><i style="--x:312;--y:408;--w:214;--h:42"></i><i style="--x:630;--y:408;--w:264;--h:42"></i></span></span><span class="redraw" aria-hidden="true"><span class="rd-bar"><span class="dots"><i></i><i></i><i></i></span><span class="rd-url">leadbay.ai</span></span><span class="rd-body"><b class="rd-h">The world’s information on companies and people.</b><span class="rd-ask"><span class="rd-q">Ask anything about companies and people</span><span class="rd-row"><span class="rd-pill rd-site">yourcompany.com</span><span class="rd-pill">Claude</span><span class="rd-pill">ChatGPT</span><span class="rd-pill on">Preview</span></span></span></span></span></figure>
+            <p class="shot-cap"><span class="hw">Customer: blank</span><span>Homepage hero as captured December 5, 2026, cropped to the centre. No logo, quote or customer count anywhere on the page.</span></p>
+          </div>
+
+          <div data-concept data-fade>
+            <div class="c-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">leadbay.ai</span><span class="ctag">Concept</span></div>
+            <div class="hx">
+              <div class="hx-nav"><span class="hx-logo"><img src="assets/logo.webp" width="180" height="180" alt="" loading="lazy">LEADBAY</span><span class="pill">$10 free</span></div>
+              <h4>Describe the businesses you sell to. Get them qualified, with who to contact.</h4>
+              <p class="hx-sub">In Claude, ChatGPT or an Excel file.</p>
+              <figure class="cbox">
+                <div class="cbox-h"><span class="lb">Customer</span><span class="lb">Signed</span></div>
+                <blockquote>"10 minutes on Leadbay beats 6 months with Clay and a GTM agency."</blockquote>
+                <figcaption>A Leadbay customer, as quoted on our Y Combinator page</figcaption>
+                <p class="teams">Teams at L'Oréal, Saint-Gobain, Gerflor USA, Corgi and Nespresso B2B prospect SMBs with Leadbay.</p>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="total"><span class="lb">Number to move</span><b>Homepage visit to sign-up</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · back-ordered connections -->
+<section class="screen" id="o4" aria-labelledby="h2c">
+  <div class="wrap">
+    <div class="pad" data-tear="0003">
+      <div class="stack" aria-hidden="true"><i class="sh p"></i><i class="sh y"></i><i class="sh w"></i></div>
+      <div class="form">
+        <div class="s-head">
+          <div>
+            <h2 id="h2c">Eleven connections are back-ordered. Sell the three that ship.</h2>
+            <p class="intro">The homepage lists 14 places your leads can go, and 11 say Coming soon. A field sales manager sees mostly waiting, though Claude, ChatGPT and Excel are enough to start tomorrow.</p>
+          </div>
+          <div class="ono"><span class="lb">No.</span><b>0004</b></div>
+        </div>
+        <div class="s-body">
+          <div class="today" data-fade>
+            <div class="col-h"><h3 class="lb">What your buyers see today</h3><a class="src-l" href="https://leadbay.ai/">leadbay.ai</a></div>
+            <div class="cx">
+              <span class="ok">Claude<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>works</small></span>
+              <span class="ok">ChatGPT<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>works</small></span>
+              <span class="ok">Excel<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>works</small></span>
+              <span>Leadbay app<small>Coming soon</small></span>
+              <span>CSV<small>Coming soon</small></span>
+              <span>Google Sheets<small>Coming soon</small></span>
+              <span>Slack<small>Coming soon</small></span>
+              <span>API<small>Coming soon</small></span>
+              <span>HubSpot<small>Coming soon</small></span>
+              <span>Salesforce<small>Coming soon</small></span>
+              <span>Pipedrive<small>Coming soon</small></span>
+              <span>lemlist<small>Coming soon</small></span>
+              <span>Instantly<small>Coming soon</small></span>
+              <span>Ad platforms<small>Coming soon</small></span>
+            </div>
+            <p class="shot-cap"><span>Retyped from the homepage connection list, December 5, 2026.</span></p>
+          </div>
+
+          <div data-concept data-fade>
+            <div class="c-bar"><span class="url">Email to a field sales manager</span><span class="ctag">Concept</span></div>
+            <div class="mail-h">
+              <div><span>From</span><b>Leadbay</b></div>
+              <div><span>Subject</span><b>Works today in Claude, ChatGPT and Excel</b></div>
+            </div>
+            <div class="mail-b">
+              <h4>10 qualified leads every morning, before your first visit.</h4>
+              <p>Describe who you sell to in one sentence:</p>
+              <div class="ask"><p>Hotels and restaurants within 30 miles of San Diego, contact the owner</p></div>
+              <div class="mail-cta"><span class="mini-cta">Set up my morning 10 in Claude</span><small>Or in ChatGPT, or as an Excel file</small></div>
+              <p class="bo"><b>Slack, HubSpot, Salesforce +8</b> <span class="stamp">Back-ordered</span> <a href="#o4">Notify me</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="total"><span class="lb">Number to move</span><b>Sign-ups that start in Claude or ChatGPT</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · previous orders, plan, sign -->
+<section class="screen" id="o5" aria-labelledby="h2d">
+  <div class="wrap">
+    <div class="pad" data-tear="0004">
+      <div class="stack" aria-hidden="true"><i class="sh p"></i><i class="sh y"></i><i class="sh w"></i></div>
+      <div class="form">
+        <div class="s-head">
+          <div>
+            <h2 id="h2d">I have filled this order before</h2>
+          </div>
+          <div class="ono"><span class="lb">No.</span><b>0005</b></div>
+        </div>
+
+        <ul class="proof" aria-label="Previous results" data-fade>
+          <li><b>+30%</b><span>conversion at Urbanholds</span></li>
+          <li><b>+40%</b><span>product adoption at Urbanholds</span></li>
+          <li><b>~$75K</b><span>brand partnerships in 6 months</span></li>
+          <li><b>70,000+</b><span>downloads of My Curated Haven</span></li>
+        </ul>
+
+        <div class="slips">
+          <article class="slip y" data-fade>
+            <div class="slip-h"><h3>One product, three buyers</h3><span class="lb">Nibble &amp; Nurture</span></div>
+            <p class="what">My Curated Haven had three business buyers: employers, sponsors and healthcare partners. I wrote a separate story for each and worked the deals with the team.</p>
+            <p class="tie"><b>For Leadbay:</b> SMB teams, enterprise teams and field sales each need their own copy of the order.</p>
+          </article>
+
+          <article class="slip p" data-fade>
+            <div class="slip-h"><h3>Sign-ups that stopped at sign-up</h3><span class="lb">Urbanholds</span></div>
+            <p class="what">I found the step where new accounts dropped off before using the product, then rewrote onboarding and follow-up messages for each type of user.</p>
+            <p class="tie"><b>For Leadbay:</b> the same step sits between a free $10 allowance and the first paid plan.</p>
+          </article>
+        </div>
+
+        <div class="endgrid">
+          <div class="plan" data-fade>
+            <h3>My first 30 days, one number a week</h3>
+            <div class="wk lh"><span class="lb">Week</span><span class="lb">Work</span><span class="lb n">Count</span></div>
+            <div class="wk"><span class="w">Wk 1</span><span class="d">Audit every price and amount on one sheet</span><span class="n">3 pages</span></div>
+            <div class="wk"><span class="w">Wk 2</span><span class="d">Ship matching pricing and the customer quote</span><span class="n">1 price list</span></div>
+            <div class="wk"><span class="w">Wk 3</span><span class="d">A "works today" page and connection waitlists</span><span class="n">11 waitlists</span></div>
+            <div class="wk"><span class="w">Wk 4</span><span class="d">An email and a LinkedIn post for field sales leaders, then measure upgrades</span><span class="n">2 sends</span></div>
+          </div>
+
+          <div class="close">
+            <h3>Sign here and I'll start on the week 1 sheet</h3>
+            <p>If this order reads right, reply to my email or message me on LinkedIn.</p>
+            <div class="sigline">
+              <div class="on-line">
+                <a class="btn" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Leadbay%20order%20No.%200001"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+                <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.5-2.6S17 11.4 17 13v3"/></svg>LinkedIn</a>
+                <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)</a>
+              </div>
+              <span class="lb">Signed for Leadbay</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="printer">
+          <p>Printed by Bhagyashree Nandoskar from Leadbay's public pages, read December 5, 2026. Everything marked Concept is my draft, not a Leadbay page.</p>
+          <p>Sources:
+            <a href="https://leadbay.ai/">leadbay.ai: plans, prices, connections</a> ·
+            <a href="https://leadbay.ai/pricing">leadbay.ai/pricing: yearly prices, Free amount</a> ·
+            <a href="https://leadbay.ai/compare/leadbay-vs-clay">Leadbay vs Clay: monthly amounts</a> ·
+            <a href="https://www.ycombinator.com/companies/leadbay">Y Combinator: customer quote, named teams</a> ·
+            <a href="https://leadbay.ai/blog">Leadbay blog: 10 leads every morning</a> ·
+            <a href="https://leadbay.ai/blog/manifesto-ai-made-for-b2b-sales-reps">Founders' manifesto: field sales</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="foot-gap"></div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  // carbon echo: each ballpoint fill repeats, blurred and offset, on the copies beneath
+  document.querySelectorAll('.hw').forEach(function(el){ el.dataset.g = el.textContent; });
+
+  // monthly / yearly toggle on the pricing concept
+  var tog = document.querySelectorAll('[data-bill]');
+  tog.forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.bill;
+      tog.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.pr [data-' + k + ']').forEach(function(el){ el.textContent = el.dataset[k]; });
+    });
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  var SHUT = 'inset(-14px 100% -14px -14px)', OPEN = 'inset(-14px -10% -14px -14px)';
+  function pen(el){
+    var n = Math.max(2, el.textContent.length);
+    return gsap.fromTo(el, {clipPath:SHUT}, {clipPath:OPEN, duration:Math.min(.7, .12 + n * .03), ease:'power1.inOut', clearProps:'clipPath'});
+  }
+  function line(path){
+    return gsap.to(path, {strokeDashoffset:0, duration:.35, ease:'power1.inOut', clearProps:'strokeDasharray,strokeDashoffset'});
+  }
+  // only what this layout shows (phones swap the yellow column for a strip under the table)
+  function all(root, sel){
+    return Array.prototype.filter.call(root.querySelectorAll(sel), function(el){ return el.getClientRects().length > 0; });
+  }
+  function hide(root){
+    all(root, '.hw').forEach(function(el){ el.style.clipPath = SHUT; });
+    all(root, 'path.draw').forEach(function(p){ var L = p.getTotalLength() + 2; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+    all(root, '.stamp').forEach(function(s){ s.style.opacity = 0; });
+  }
+  function write(root, delay){
+    var tl = gsap.timeline({delay:delay || 0});
+    all(root, '.hw, path.draw').forEach(function(el){
+      tl.add(el.tagName.toLowerCase() === 'path' ? line(el) : pen(el), '>-0.12');
+    });
+    all(root, '.stamp').forEach(function(s, i){
+      tl.fromTo(s, {scale:1.5, opacity:0}, {scale:1, opacity:.86, duration:.2, ease:'power3.in', clearProps:'transform,opacity'}, i ? '<0.04' : '>-0.1');
+    });
+    return tl;
+  }
+
+  // screen 1: the pen fills in Order No. 0001
+  var hero = document.querySelector('.first');
+  hide(hero);
+  write(hero, .3);
+
+  // screens 2 to 5: the previous top sheet tears at the perforation and falls, then the pen writes
+  document.querySelectorAll('.pad[data-tear]').forEach(function(pad, i){
+    var tear = document.createElement('div');
+    tear.className = 'tear';
+    tear.setAttribute('aria-hidden', 'true');
+    tear.dataset.n = 'No. ' + pad.dataset.tear;
+    var pts = ['0 0', '100% 0'], steps = 46;
+    for (var k = steps; k >= 0; k--) {
+      var y = (k % 2 ? 0 : 6) + ((k * 7) % 4);
+      pts.push((k / steps * 100).toFixed(2) + '% calc(100% - ' + y + 'px)');
+    }
+    tear.style.clipPath = 'polygon(' + pts.join(',') + ')';
+    pad.appendChild(tear);
+    hide(pad);
+
+    var dir = i % 2 ? 1 : -1;
+    ScrollTrigger.create({
+      trigger: pad, start: 'top 82%', once: true,
+      onEnter: function(){
+        gsap.timeline()
+          .to(tear, {rotation:dir * 1.2, duration:.14, ease:'power1.out', transformOrigin:(dir < 0 ? '100% 0%' : '0% 0%')})
+          .to(tear, {y:300, x:dir * 50, rotation:dir * 9, opacity:0, duration:.95, ease:'power2.in', onComplete:function(){ tear.remove(); }});
+        write(pad, .45);
+      }
+    });
+  });
+
+  // quiet fades for the evidence and the concepts
+  document.querySelectorAll('[data-fade]').forEach(function(el){
+    gsap.from(el, {opacity:0, y:16, duration:.8, ease:'power2.out', clearProps:'opacity,transform',
+      scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+})();
+</script>
+</body>
+</html>
