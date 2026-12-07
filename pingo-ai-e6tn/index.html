@@ -5,89 +5,815 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Pingo AI · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#1b1b2f;--accent:#2c64ef;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --blue:#006aff; --blue-2:#005ce0; --blue-3:#0050c2;
+  --gray:#e5e7eb; --ink:#111827; --ink-2:#374151; --mute:#9ca3af; --tick:#6b7280;
+  --page:#ffffff; --bezel:#000000; --red:#ff3b30;
+  --sans:'Lexend','Lexend Fallback',system-ui,sans-serif;
+  --mono:'JetBrains Mono',SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ── conversation header ─────────────────────── */
+.top{border-bottom:1px solid var(--gray)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-block:9px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font:600 15px/1 var(--sans);letter-spacing:.02em}
+.who b{display:block;font-weight:600;font-size:16px;line-height:1.25}
+.who span.mono{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.35}
+.who span.tom{display:none}
+.to{display:flex;align-items:center;gap:10px;font-size:15px;text-align:right}
+.to .mono{font-size:12.5px;color:var(--ink-2)}
+.to img{width:34px;height:34px;border-radius:9px;border:1px solid var(--gray)}
+
+/* ── bubbles ─────────────────────────────────── */
+.msgs{display:flex;flex-direction:column;gap:8px}
+.msg{display:flex;flex-direction:column;max-width:100%}
+.b{position:relative;border-radius:20px;padding:10px 14px;font-size:15.5px;line-height:1.42;max-width:100%}
+.b.in{background:var(--gray);color:var(--ink);align-self:flex-start}
+.b.out{background:var(--blue);color:#fff;align-self:flex-end}
+.b > *{position:relative;z-index:2}
+.b.tail::before,.b.tail::after{content:"";position:absolute;bottom:0;height:20px;z-index:0}
+.b.in.tail::before{left:-7px;width:20px;background:var(--gray);border-bottom-right-radius:15px}
+.b.in.tail::after{left:-10px;width:10px;background:var(--page);border-bottom-right-radius:10px;z-index:1}
+.b.out.tail::before{right:-7px;width:20px;background:var(--blue);border-bottom-left-radius:15px}
+.b.out.tail::after{right:-10px;width:10px;background:var(--page);border-bottom-left-radius:10px;z-index:1}
+.src{display:flex;align-items:center;gap:6px;margin-top:5px;font:500 12.5px/1.35 var(--mono);color:var(--ink-2);text-decoration:none;overflow-wrap:anywhere}
+a.src:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.src .ic{width:14px;height:14px}
+.pill{display:inline-block;align-self:center;padding:4px 11px;border-radius:999px;background:var(--gray);font:500 12px/1.3 var(--mono);color:var(--ink);white-space:nowrap}
+
+/* link preview inside a gray bubble */
+.lp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:7px;padding:8px 11px;border-radius:14px;background:var(--page);text-decoration:none;color:var(--ink)}
+.lp:first-child{margin-top:0}
+.lp img{width:42px;height:42px;border-radius:10px;border:1px solid var(--gray)}
+.lp span{display:block;font-size:14px;line-height:1.38}
+.lp b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.lp .src{display:flex;margin-top:2px;font-size:12.5px}
+.lp:hover b{text-decoration:underline;text-underline-offset:3px}
+.lp.solo{grid-template-columns:minmax(0,1fr)}
+
+/* receipts */
+.rc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 0 4px;font:500 12.5px/1.4 var(--mono);color:var(--ink);transform-origin:50% 50%}
+.rc .ic{width:16px;height:16px}
+.rc .tick2{width:22px}
+.tick2{color:var(--tick)}
+.tick2.read{color:var(--blue)}
+.rc-was,.rc-now{display:inline-flex;align-items:center;gap:6px}
+.rc-was s{color:var(--ink-2)}
+.rc-was svg{display:none}
+.rc-now{color:var(--ink)}
+.motion .rc.pending .rc-now{display:none}
+.motion .rc.pending .rc-was{color:var(--ink)}
+.motion .rc.pending .rc-was svg{display:block}
+.motion .rc.pending s{text-decoration:none;color:var(--ink)}
+
+/* ticks under sent bubbles */
+.tk{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:4px 4px 0 0;font:500 12.5px/1 var(--mono);color:var(--ink-2)}
+.tk .tick2{width:22px;height:16px;color:var(--tick)}
+.tk[data-state="Sent"] .t2{opacity:0}
+.tk[data-state="Read"] .tick2{color:var(--blue)}
+.tk[data-state="Read"] .tk-l{color:var(--blue-3)}
+
+/* concept tag */
+.ctag{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#fff;color:var(--blue-3);font:600 12px/1 var(--mono);letter-spacing:.03em}
+.att-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 6px 10px;font-size:14.5px;line-height:1.35;color:#fff}
+.b.out.att{padding:8px;border-radius:24px}
+
+/* ── voice notes ─────────────────────────────── */
+.vn{display:flex;align-items:center;gap:10px;min-width:0}
+.play{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff}
+.play .ic{width:16px;height:16px;fill:currentColor;stroke-width:1.6;margin-left:2px}
+.b.out .play{background:#fff;color:var(--blue)}
+.wv{position:relative;flex:1;display:flex;align-items:center;justify-content:space-between;gap:2px;height:30px;min-width:0;--p:1}
+.wv i{--h:.5;display:block;flex:0 1 3px;width:3px;min-width:2px;height:calc(var(--h) * 100%);border-radius:3px;background:var(--blue);transform-origin:50% 50%}
+.b.out .wv i{background:#fff}
+.wv.live i:not(.on){background:var(--mute)}
+.b.out .wv.live i:not(.on){background:rgba(255,255,255,.4)}
+.wv .ph{position:absolute;top:50%;left:calc(var(--p) * 100%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--gray)}
+.b.out .wv .ph{background:#fff;box-shadow:0 0 0 2px var(--blue)}
+.dur{flex:none;font:500 12.5px/1 var(--mono)}
+.b.in .dur{color:var(--ink-2)}
+.tx{margin-top:9px;padding-top:9px;border-top:1px solid rgba(17,24,39,.14)}
+.b.out .tx{border-top-color:rgba(255,255,255,.4)}
+.wv i:nth-child(1){--h:.3}.wv i:nth-child(2){--h:.5}.wv i:nth-child(3){--h:.78}.wv i:nth-child(4){--h:.42}.wv i:nth-child(5){--h:.28}.wv i:nth-child(6){--h:.62}.wv i:nth-child(7){--h:.92}.wv i:nth-child(8){--h:.7}.wv i:nth-child(9){--h:.38}.wv i:nth-child(10){--h:.24}.wv i:nth-child(11){--h:.52}.wv i:nth-child(12){--h:.8}.wv i:nth-child(13){--h:1}.wv i:nth-child(14){--h:.64}.wv i:nth-child(15){--h:.4}.wv i:nth-child(16){--h:.3}.wv i:nth-child(17){--h:.56}.wv i:nth-child(18){--h:.86}.wv i:nth-child(19){--h:.6}.wv i:nth-child(20){--h:.34}.wv i:nth-child(21){--h:.48}.wv i:nth-child(22){--h:.72}.wv i:nth-child(23){--h:.44}.wv i:nth-child(24){--h:.28}.wv i:nth-child(25){--h:.58}.wv i:nth-child(26){--h:.4}.wv i:nth-child(27){--h:.26}.wv i:nth-child(28){--h:.34}
+.wv.v2 i:nth-child(1){--h:.26}.wv.v2 i:nth-child(2){--h:.4}.wv.v2 i:nth-child(3){--h:.62}.wv.v2 i:nth-child(4){--h:.88}.wv.v2 i:nth-child(5){--h:.54}.wv.v2 i:nth-child(6){--h:.32}.wv.v2 i:nth-child(7){--h:.46}.wv.v2 i:nth-child(8){--h:.74}.wv.v2 i:nth-child(9){--h:.96}.wv.v2 i:nth-child(10){--h:.66}.wv.v2 i:nth-child(11){--h:.36}.wv.v2 i:nth-child(12){--h:.28}.wv.v2 i:nth-child(13){--h:.5}.wv.v2 i:nth-child(14){--h:.82}.wv.v2 i:nth-child(15){--h:.58}.wv.v2 i:nth-child(16){--h:.38}.wv.v2 i:nth-child(17){--h:.7}.wv.v2 i:nth-child(18){--h:.9}.wv.v2 i:nth-child(19){--h:.52}.wv.v2 i:nth-child(20){--h:.3}.wv.v2 i:nth-child(21){--h:.44}.wv.v2 i:nth-child(22){--h:.68}.wv.v2 i:nth-child(23){--h:.84}.wv.v2 i:nth-child(24){--h:.48}.wv.v2 i:nth-child(25){--h:.32}.wv.v2 i:nth-child(26){--h:.56}.wv.v2 i:nth-child(27){--h:.36}.wv.v2 i:nth-child(28){--h:.24}
+
+/* typing dots */
+.typing{display:flex;gap:4px;align-items:center}
+.typing i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.45;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* ── first screen ────────────────────────────── */
+.hero{padding:20px 0 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:center}
+.hero h1{margin:0 0 20px;font:600 clamp(2.15rem,4.3vw,3.5rem)/1.08 var(--sans);letter-spacing:-.025em;text-wrap:balance;max-width:17ch}
+.hero h1 .n{color:var(--blue)}
+.lede{max-width:48ch;font-size:18px;color:var(--ink-2);margin-bottom:24px}
+.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--gray)}
+.rlist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--gray);font-size:16px;line-height:1.4}
+.rlist b{font-weight:600}
+.rlist .tick2{width:24px;height:18px}
+.rlist .dot{width:20px;height:20px;margin-left:2px}
+.rlist .sh{display:none}
+
+.phone{width:372px;height:700px;padding:12px;border-radius:56px;background:var(--bezel);box-shadow:0 50px 80px -50px rgba(17,24,39,.55)}
+.scr{position:relative;height:100%;border-radius:44px;background:var(--page);overflow:hidden;display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;width:100px;height:29px;margin-left:-50px;border-radius:20px;background:var(--bezel);z-index:3}
+.thread{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:46px 16px 12px 18px;overflow:hidden}
+.thread .b{font-size:13.5px;line-height:1.36;padding:8px 12px;max-width:92%}
+.thread .src{font-size:12px;margin-top:3px;color:var(--ink-2)}
+.thread .rc{font-size:12.5px;margin:-1px 0 2px 6px;color:var(--ink)}
+.thread .rc .dot{width:14px;height:14px}
+.thread .lp{padding:0;background:none;margin:0;gap:10px}
+.thread .lp img{width:38px;height:38px;border-radius:9px}
+.thread .lp b{font-size:13.5px}
+.thread .lp .src{font-size:12px}
+.thread .vn .play{width:30px;height:30px}
+.thread .wv{height:24px}
+.thread .tx{margin-top:6px;padding-top:6px}
+.thread .typing{padding:11px 14px}
+.vid{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center}
+.vid svg{width:38px;height:56px}
+
+.composer{display:flex;align-items:center;gap:10px;margin-top:22px}
+.mic{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--gray);color:var(--ink)}
+.mic .ic{width:22px;height:22px}
+.field{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 7px 0 22px;border:1.5px solid var(--mute);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16.5px;transition:border-color .2s}
+.fl{flex:1;min-width:0;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.field .addr{margin-left:auto;min-width:0;font-size:13px;font-weight:400;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
+.send{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;transition:background-color .15s}
+.send .ic{stroke-width:2.2}
+.field:hover{border-color:var(--blue)}
+.field:hover .send{background:var(--blue-2)}
+.field:active .send{background:var(--blue-3)}
+.li-btn{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:0 20px;border:1.5px solid var(--mute);border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;transition:border-color .2s,color .2s}
+.li-btn:hover{border-color:var(--blue);color:var(--blue-3)}
+
+/* ── pinned banner ───────────────────────────── */
+.pins{background:var(--page);border-block:1px solid var(--gray)}
+.pins .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;padding-block:9px}
+.pin{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;text-decoration:none;font-size:14px;line-height:1.42;padding-left:12px;border-left:2px solid var(--blue)}
+.pin .ic{width:18px;height:18px;margin-top:1px;color:var(--blue)}
+.pin b{font:600 12.5px/1 var(--mono);color:var(--blue-3);margin-right:6px}
+.pin:hover span{text-decoration:underline;text-underline-offset:3px}
+
+/* ── problem screens ─────────────────────────── */
+.sec{padding:44px 0 24px;scroll-margin-top:72px}
+.sec h2{margin:0 0 26px;font:600 clamp(1.6rem,2.7vw,2.15rem)/1.15 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.cols{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:60px;align-items:start}
+.colh{margin:0 0 12px;font:500 16px/1.3 var(--sans);color:var(--ink-2)}
+.see .b{max-width:470px}
+.see .b.shotb{padding:6px}
+.reply .msgs{align-items:flex-end}
+.reply .msg{align-items:flex-end;width:100%}
+.b.vnb{width:min(100%,480px)}
+.b.att.fit{width:min-content}
+.move{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px;font:500 13.5px/1.4 var(--mono);color:var(--ink);text-align:right}
+.move b{color:var(--ink);font-weight:600}
+.move .ic{width:28px;height:28px;padding:5px;border-radius:50%;background:var(--blue);color:#fff;stroke-width:2.2}
+
+/* screenshot crop: the area around the homepage rating line */
+.shot{position:relative;display:block;aspect-ratio:340/104;border-radius:14px;overflow:hidden;background:#fff}
+.shot img{position:absolute;width:376.47%;max-width:none;height:auto;left:-138.24%;top:-592.31%}
+.ring{position:absolute;left:18%;top:68%;width:64%;height:29%;border:2px solid var(--blue);border-radius:9px}
+.shot-cap{padding:7px 8px 0}
+.shotb .src{padding:0 8px 4px}
+
+/* concept: landing hero */
+.web{background:#fff;border-radius:16px;overflow:hidden;color:var(--ink)}
+.web-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--gray)}
+.web-bar i{width:9px;height:9px;border-radius:50%;background:var(--gray)}
+.web-bar span{margin-left:8px;flex:1;padding:4px 10px;border-radius:999px;background:var(--gray);font:500 12px/1.2 var(--mono);color:var(--ink-2)}
+.web-body{padding:20px 20px 20px;text-align:center}
+.web-body img{width:44px;height:44px;margin:0 auto 6px}
+.web-h{font:600 clamp(1.4rem,2.4vw,1.8rem)/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:12px}
+.rate{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:7px 14px;border-radius:999px;border:1px solid var(--gray);font-size:14.5px}
+.stars{display:flex;gap:2px}
+.stars svg{width:16px;height:16px}
+.web-users{margin:8px 0 14px;font-size:14.5px;color:var(--ink-2)}
+.web-users b{color:var(--ink);font-weight:600}
+.get{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:15px}
+
+/* concept: paywall + email */
+.atts{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.mini{flex:none;width:224px;padding:8px;border-radius:32px;background:var(--bezel)}
+.mini-scr{border-radius:25px;background:#fff;color:var(--ink);padding:20px 13px 14px}
+.mini-h{font:600 16.5px/1.2 var(--sans);margin-bottom:12px}
+.steps{list-style:none;margin:0 0 12px 4px;padding:0 0 0 14px;border-left:2px solid var(--gray)}
+.steps li{position:relative;font-size:12.5px;line-height:1.35;padding-bottom:7px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-21px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--gray);border:2px solid #fff}
+.steps li:first-child::before{background:var(--blue)}
+.steps b{display:block;font:600 12px/1.3 var(--mono)}
+.plan-opt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;border:1.5px solid var(--gray);font-size:12.5px;margin-bottom:6px}
+.plan-opt.sel{border-color:var(--blue)}
+.plan-opt b{font-weight:600}
+.cta{display:block;margin-top:8px;padding:9px;border-radius:999px;background:var(--blue);color:#fff;text-align:center;font-weight:500;font-size:13.5px}
+.fine{margin-top:7px;font-size:12px;line-height:1.35;color:var(--ink-2);text-align:center}
+.mail{flex:1;min-width:220px;background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
+.mail-top{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--gray)}
+.mail-top img{width:32px;height:32px;border-radius:8px;border:1px solid var(--gray)}
+.mail-top b{display:block;font-weight:600;font-size:14px;line-height:1.2}
+.mail-top span{font:500 12px/1.3 var(--mono);color:var(--ink-2)}
+.mail-body{padding:14px;font-size:14px;line-height:1.5}
+.mail-body .subj{font-weight:600;font-size:16px;line-height:1.3;margin-bottom:8px}
+.mail-body p + p{margin-top:8px}
+.mail-body .get{margin-top:12px;font-size:14px;padding:9px 18px}
+
+/* concept: creator video */
+.tt{position:relative;display:flex;flex-direction:column;width:250px;padding:16px 12px 12px;border:7px solid var(--bezel);border-radius:26px;overflow:hidden;background:var(--ink);color:#fff}
+.tt > *{position:relative;z-index:1}
+.tt-cap{margin-right:34px;font:600 15px/1.42 var(--sans)}
+.tt-cap span{background:#fff;color:var(--ink);padding:2px 7px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tt-chat{margin:12px 38px 0 0;padding:9px;border-radius:15px;background:#fff;color:var(--ink)}
+.tt-chat .mono{display:block;font-size:12.5px;color:var(--ink);margin-bottom:7px}
+.tt-chat .msgs{gap:5px}
+.tt-chat .b{font-size:12.5px;line-height:1.35;padding:6px 10px;border-radius:14px}
+.tt-chat .wv{height:16px;flex:0 0 60px}
+.tt-chat .vn{margin-bottom:2px}
+.fix{display:flex;gap:6px;align-items:flex-start;margin-top:6px;padding:6px 8px;border-radius:10px;border:1px solid var(--gray);font-size:12px;line-height:1.35}
+.fix .ic{width:14px;height:14px;color:var(--blue);margin-top:1px}
+.fix b{font-weight:600}
+.rail{position:absolute;z-index:1;right:9px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;color:#fff}
+.rail .ic{width:23px;height:23px}
+.ask{margin-top:12px;display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:14px;background:#fff;color:var(--ink);font-size:12.5px;line-height:1.3}
+.ask b{font-weight:600}
+.ask .ic{width:18px;height:18px;color:var(--blue)}
+
+/* ── screen 5 ────────────────────────────────── */
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end}
+.story.b{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:12px 18px 14px 12px;border-radius:24px;font-size:inherit;line-height:inherit}
+.story h3{margin:0 0 8px;font:600 19px/1.22 var(--sans);letter-spacing:-.01em;color:#fff}
+.story p{font-size:14.5px;line-height:1.48;color:#fff}
+.story p + p{margin-top:6px}
+.story p b{font-weight:600}
+.story .for{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.4)}
+.vis{border-radius:16px;background:#fff;color:var(--ink);padding:10px;display:flex;flex-direction:column;gap:6px;align-self:start}
+.vis .b{font-size:12.5px;line-height:1.35;padding:7px 10px;border-radius:14px}
+.vis .q{align-self:flex-end;background:var(--ink);color:#fff}
+.vis .a{align-self:flex-start;background:var(--gray)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pick{background:var(--gray);border-radius:12px;padding:7px 9px;font-size:12.5px;line-height:1.3}
+.pick .mono{display:block;font-size:12.5px;color:var(--ink)}
+.vis-cap{font:500 12.5px/1.3 var(--mono);color:var(--ink);margin-top:2px;padding-top:6px;border-top:1px solid var(--gray)}
+.fun{display:flex;flex-direction:column;gap:9px;padding:2px 2px 4px}
+.fun div{font-size:12.5px;line-height:1.25}
+.fun b{display:block;font:600 15px/1.2 var(--mono);margin-bottom:3px}
+.fun i{display:block;height:9px;margin-top:4px;border-radius:9px;background:var(--blue);width:calc(var(--w) * 100%);transform-origin:left center}
+
+.pin.proof{margin-top:22px;padding-block:4px;font-size:16px;line-height:1.55}
+.pin.proof b{font-size:12.5px}
+.pin.proof strong{font-weight:600;color:var(--blue-3)}
+.pin.proof .roles{display:block;margin-top:4px;font-size:14.5px;color:var(--ink-2)}
+.pin.proof:hover span{text-decoration:none}
+
+.end{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;margin-top:32px;align-items:start}
+.end h3{margin:0 0 14px;font:600 clamp(1.4rem,2.2vw,1.75rem)/1.15 var(--sans);letter-spacing:-.02em}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plan li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.plan .pill{justify-self:start}
+.plan .b{border:1.5px solid var(--gray);background:#fff;border-radius:18px;font-size:15.5px;padding:9px 14px}
+.plan .b b{color:var(--blue-3);font-weight:600}
+.close p{color:var(--ink-2);margin-bottom:16px;max-width:42ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;border:1.5px solid var(--mute);transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{border-color:var(--blue);color:var(--blue-3)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-2);border-color:var(--blue-2);color:#fff}
+.btn.pri:active{background:var(--blue-3)}
+
+.sources{margin-top:30px;padding:18px 0 34px;border-top:1px solid var(--gray)}
+.sources p{font-size:14px;color:var(--ink-2);margin-bottom:10px}
+.sources ol{margin:0;padding:0 0 0 24px;columns:3;column-gap:36px;font:400 12.5px/1.5 var(--mono);color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:4px}
+.sources a{color:var(--ink-2);text-underline-offset:3px;overflow-wrap:anywhere}
+.sources a:hover{color:var(--ink)}
+
+/* ── small screens ───────────────────────────── */
+@media (max-width:1180px) and (min-width:981px){
+  .mic{display:none}
+}
+@media (min-width:981px){
+  /* evidence stays beside the tall Concept mock-up while it scrolls */
+  .cols .see{position:sticky;top:24px}
+}
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:28px}
+  .hero .phone{margin-inline:auto}
+  .cols{grid-template-columns:1fr;gap:30px}
+  .stories{grid-template-columns:1fr}
+  .end{grid-template-columns:1fr;gap:36px}
+  .sources ol{columns:2}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .to > span{display:none}
+  .who span.mono{font-size:12px}
+  .who span.sub{display:none}
+  .who span.tom{display:block}
+  .hero{padding-top:16px}
+  .hero-in{gap:22px}
+  .hero-copy{display:contents}
+  .hero h1{font-size:2.05rem;max-width:none;margin:0;order:1}
+  .hero .phone{order:2}
+  .rlist{order:3}
+  .composer{order:4}
+  .lede{order:5;margin:0}
+  .rlist .lg{display:none}
+  .rlist .sh{display:inline}
+  /* compact, cropped path: video, store link, trial and the three receipts */
+  .phone{width:100%;height:auto;border-radius:30px 30px 0 0;padding:8px 8px 0;box-shadow:none}
+  .scr{border-radius:23px 23px 0 0}
+  .island,.thread > .m-hide,.thread > .b > .src,.thread .vid .src{display:none}
+  .thread{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-content:start;gap:4px 12px;padding:8px 12px 6px 16px}
+  .thread > *{grid-column:1/-1}
+  .thread > .rc.pair{grid-column:auto}
+  .thread .b{padding:7px 11px}
+  .thread .lp img{width:30px;height:30px}
+  .vid{grid-template-columns:20px minmax(0,1fr)}
+  .vid svg{width:20px;height:28px}
+  .composer{flex-wrap:wrap;gap:8px;margin-top:0}
+  .mic{display:none}
+  .field{flex:1 1 100%;gap:10px;padding-left:20px;font-size:15.5px;min-height:56px}
+  .fl{flex-direction:column;align-items:flex-start;gap:1px}
+  .field .addr{margin-left:0;font-size:12.5px;max-width:100%}
+  .li-btn{flex:1 1 100%;min-height:50px;justify-content:center}
+  .pins{position:static}
+  .pins .wrap{grid-template-columns:1fr}
+  .sec{padding:48px 0 30px}
+  .story.b{grid-template-columns:1fr;padding:12px 16px 16px 12px}
+  .vis{max-width:300px}
+  .mini{width:100%;max-width:250px}
+  .b.att.fit{width:100%}
+  .tt{width:100%;padding:20px 14px 14px}
+  .move{justify-content:flex-start;text-align:left}
+  .tt-cap{font-size:17px;margin-right:40px}
+  .tt-chat{margin-top:16px}
+  .tt-chat .mono{font-size:13.5px}
+  .tt-chat .b{font-size:15px;padding:8px 12px}
+  .tt-chat .wv{height:20px}
+  .fix{font-size:14px}
+  .ask{padding:12px 13px;font-size:15px}
+  /* crop tight to the rating line so the evidence reads on a phone */
+  .shot{aspect-ratio:220/38}
+  .shot img{width:581.82%;left:-240.91%;top:-1800%}
+  .ring{left:2%;top:8%;width:96%;height:84%}
+  .plan li{grid-template-columns:1fr;gap:6px}
+  .sources ol{columns:1}
+  .btn{flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: one voice-note thread to Michael and Morrie. Gray bubbles quote what Pingo's learners see, each linked to its
+source; blue bubbles are my Concept replies; problems arrive as message receipts.
+SOURCE NOTE: research said the homepage shows no rating, but the live homepage screenshot (assets/site.webp) shows
+"4.8" and "Loved by 8M+ learners". The proof problem is stated only as far as the screenshot supports it: the homepage's
+4.8 names no store and no rating count, while the App Store shows 4.6 from 16K ratings and the language pages say 900,000+.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-t2" viewBox="0 0 28 20"><path d="M2 10.5l4.5 4.5L16 5.5"/><path d="M11.5 13.5l1.5 1.5L22.5 5.5"/></symbol>
+  <symbol id="i-red" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ff3b30" stroke="none"/><path d="M12 7.2v6M12 16.6v.01" stroke="#fff" stroke-width="2.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.4v.01M12 17v-6.5M12 13.6c0-1.9 1.2-3.1 2.8-3.1s2.2 1.1 2.2 3V17"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3.2V14H6v-1.8L10 9 9 3Z"/><path d="M12 14v7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-6"/><path d="M15 9h5v5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.7C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l7 6.5-7 6.5v-4c-5 0-8 1.5-10 5 .8-5.3 4-9.6 10-10.4Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.7L16 9.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="who">
+      <span class="av" aria-hidden="true">BN</span>
+      <div><b>Bhagyashree Nandoskar</b><span class="mono sub">growth and product marketer · San Francisco</span><span class="mono tom">to Michael and Morrie, Pingo AI</span></div>
+    </div>
+    <div class="to">
+      <span><span class="mono">to </span>Michael and Morrie, Pingo AI</span>
+      <img src="assets/logo.webp" alt="Pingo AI logo" width="34" height="34">
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 id="h1"><span class="n">8,000,000+</span> people pressed play on Pingo. I want more of them to answer with a subscription.</h1>
+      <p class="lede">I followed a learner from a creator video to Pingo Pro, using only your public pages, ads and reviews. The path breaks at three bubbles.</p>
+      <ol class="rlist">
+        <li><svg class="ic tick2" aria-hidden="true"><use href="#i-t2"/></svg><span><span class="lg"><b>Delivered, no proof:</b> the homepage's 4.8 names no store and no rating count.</span><span class="sh"><b>No proof:</b> 4.8, no store named</span></span></li>
+        <li><svg class="ic dot" aria-hidden="true"><use href="#i-red"/></svg><span><span class="lg"><b>Not delivered:</b> a refund bounced between Link and Pingo.</span><span class="sh"><b>Not delivered:</b> refund bounced</span></span></li>
+        <li><svg class="ic tick2 read" aria-hidden="true"><use href="#i-t2"/></svg><span><span class="lg"><b>Read, no reply:</b> Free Chat ran in 4 ChatGPT ads, all now inactive.</span><span class="sh"><b>No reply:</b> Free Chat ads inactive</span></span></li>
+      </ol>
+      <div class="composer">
+        <span class="mic" aria-hidden="true"><svg class="ic"><use href="#i-mic"/></svg></span>
+        <a class="field" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Re%3A%20Pingo%20AI">
+          <span class="fl"><span>Reply</span><span class="addr mono">bhagyashreebhagat21.bb@gmail.com</span></span>
+          <span class="send" aria-hidden="true"><svg class="ic"><use href="#i-send"/></svg></span>
+        </a>
+        <a class="li-btn" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg><span>LinkedIn</span></a>
+      </div>
+    </div>
+
+    <div class="phone" role="group" aria-label="A learner's path from a creator video to Pingo Pro">
+      <div class="scr">
+        <span class="island" aria-hidden="true"></span>
+        <div class="thread">
+          <span class="pill m-hide">Today</span>
+          <div class="b in">
+            <div class="vid">
+              <svg viewBox="0 0 38 56" aria-hidden="true"><rect width="38" height="56" rx="7" fill="#111827"/><circle cx="19" cy="27" r="10" fill="#fff"/><path d="M16.5 22.5v9l7.5-4.5Z" fill="#111827"/><rect x="6" y="46" width="18" height="3" rx="1.5" fill="#9ca3af"/></svg>
+              <div>Creator video on TikTok and Instagram<a class="src" href="https://eu.36kr.com/de/p/3954984408120451" target="_blank" rel="noopener">36kr: over 1 billion views</a></div>
+            </div>
+          </div>
+          <div class="b in">
+            <a class="lp" href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620?see-all=reviews" target="_blank" rel="noopener">
+              <img src="assets/app-icon.webp" alt="" width="38" height="38">
+              <span><b>Pingo AI · 4.6 out of 5</b><span class="src">16K ratings · App Store</span></span>
+            </a>
+          </div>
+          <div class="b in m-hide">Join 900,000+ Spanish learners.<a class="src" href="https://pingo.ai/learn-spanish" target="_blank" rel="noopener">pingo.ai/learn-spanish</a></div>
+          <p class="rc"><svg class="ic tick2" aria-hidden="true"><use href="#i-t2"/></svg>Delivered, no proof</p>
+          <div class="msg m-hide" data-vn>
+            <div class="b in">
+              <div class="vn"><span class="play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="ph"></b></span><span class="dur">0:04</span></div>
+              <p class="tx">Want to practice ordering at a café in Paris?</p>
+              <a class="src" href="https://apps.apple.com/us/app/learn-a-language-pingo-ai/id6738882620?uo=4" target="_blank" rel="noopener">App Store description</a>
+            </div>
+          </div>
+          <div class="b in">7-day free trial, then Pingo Pro at $14.99 to $99.99<a class="src" href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620" target="_blank" rel="noopener">US App Store · Trustpilot</a></div>
+          <p class="rc pair"><svg class="ic dot" aria-hidden="true"><use href="#i-red"/></svg>Not delivered</p>
+          <div class="b in m-hide">Speak Off the Cuff: Use Free Chat for unscripted practice aloud.<a class="src" href="https://www.airops.com/ads-library/pingo.ai" target="_blank" rel="noopener">ChatGPT ad · airops.com</a></div>
+          <p class="rc pair"><svg class="ic tick2 read" aria-hidden="true"><use href="#i-t2"/></svg>Read, no reply</p>
+          <div class="b out tail typing m-hide" role="img" aria-label="Bhagyashree is typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <main>
-<p class="for">For Michael and Morrie at Pingo AI</p>
-<header class="hero"><p class="kicker">Learn by talking: Pingo listens and corrects you</p><p class="label">Pingo AI's goal right now</p><h1>Turn TikTok installs into paying Pro learners</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">TikTok ad</div><div class="vf-stage" style="width:88%">Download</div><div class="vf-stage" style="width:75%">Free trial</div><div class="vf-stage" style="width:63%">First conversation</div><div class="vf-stage" style="width:50%">Pingo Pro</div></div></header>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">TikTok ad</div><p>Show trial terms up front</p></div><div class="ff-row"><div class="ff-bar" style="width:85%">Download</div><p>Speak first, paywall second</p></div><div class="ff-row"><div class="ff-bar" style="width:70%">Free trial</div><p>Day 2 email recaps corrections</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">Cancel</div><p>Clear cancel path protects ratings</p></div></div></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. TikTok</span><p class="hook">I froze ordering tacos in Spanish. Then I practiced out loud.</p><span class="accent small">Comment TACO</span></article><article class="card"><span class="muted">2. Reel</span><p class="hook">Three Korean phrases to say out loud before your trip</p><span class="accent small">Comment SPEAK</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">Yesterday&#39;s corrections, ready for round two</p><span class="accent small">Tap Practice</span></article></div></section>
-<section class="sec sec-thirty-days"><p class="label">My first 30 days</p><div class="weeks"><article class="week"><span class="accent small"><b>Week 1</b></span><p>Audit ad claims against trial terms</p></article><article class="week"><span class="accent small"><b>Week 2</b></span><p>Ship three scenario clips with triggers</p></article><article class="week"><span class="accent small"><b>Week 3</b></span><p>Launch trial emails from first conversation</p></article><article class="week"><span class="accent small"><b>Week 4</b></span><p>Report trial to Pro rate</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+  <div class="pins" role="region" aria-label="Pinned messages">
+    <div class="wrap">
+      <a class="pin" href="#done"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Pinned</b>A keyword ask turned 1.4% of a reel's reach into comments, vs under 0.05% without one.</span></a>
+      <a class="pin" href="#done"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Pinned</b>How I turned creator views into measured steps, from comment to follower: see below.</span></a>
+    </div>
+  </div>
+
+  <!-- Screen 2: proof -->
+  <section class="sec" id="proof-gap" aria-labelledby="s2">
+    <div class="wrap">
+      <h2 id="s2">Proof: one rating and one user count, on every page</h2>
+      <div class="cols">
+        <div class="see">
+          <h3 class="colh">What your buyers see today</h3>
+          <div class="msgs">
+            <div class="b in shotb">
+              <a class="shot" href="https://pingo.ai/" target="_blank" rel="noopener" aria-label="pingo.ai homepage">
+                <img src="assets/site.webp" alt="pingo.ai homepage: Finally. Someone to speak with. Under the store buttons, a 4.8 star rating and Loved by 8M+ learners." width="1280" height="800" loading="lazy" decoding="async">
+                <span class="ring" aria-hidden="true"></span>
+              </a>
+              <p class="shot-cap">The homepage shows 4.8 and “Loved by 8M+ learners”, with no store and no rating count.</p>
+              <a class="src" href="https://pingo.ai/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>pingo.ai</a>
+            </div>
+            <div class="b in tail">
+              <a class="lp" href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620" target="_blank" rel="noopener">
+                <img src="assets/app-icon.webp" alt="" width="42" height="42" loading="lazy">
+                <span><b>Loved by 8,000,000+ users</b>4.6 out of 5 · 16K ratings<span class="src">apps.apple.com</span></span>
+              </a>
+              <a class="lp solo" href="https://pingo.ai/learn-spanish" target="_blank" rel="noopener"><span><b>“Join 900,000+ Spanish learners.”</b><span class="src">pingo.ai/learn-spanish</span></span></a>
+              <a class="lp solo" href="https://pingo.ai/learn-korean" target="_blank" rel="noopener"><span><b>“Join 900,000+ Korean learners”</b><span class="src">pingo.ai/learn-korean</span></span></a>
+            </div>
+            <p class="rc" data-rc><span class="rc-was"><svg class="ic tick2" aria-hidden="true"><use href="#i-t2"/></svg><s><span class="sr">Was: </span>Delivered, no proof</s></span><span class="rc-now"><svg class="ic tick2 read" aria-hidden="true"><use href="#i-t2"/></svg>Delivered, with proof</span></p>
+          </div>
+        </div>
+
+        <div class="reply">
+          <div class="msgs">
+            <div class="msg" data-vn>
+              <div class="b out vnb" data-concept>
+                <span class="ctag">Concept</span>
+                <div class="vn" style="margin-top:10px"><span class="play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="ph"></b></span><span class="dur">0:09</span></div>
+                <p class="tx">I'd show the App Store's 4.6 and one user count, worded the same everywhere.</p>
+              </div>
+              <p class="tk" data-state="Read"><svg class="ic tick2" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10.5l4.5 4.5L16 5.5"/><path class="t2" d="M11.5 13.5l1.5 1.5L22.5 5.5"/></svg><span class="tk-l">Read</span></p>
+            </div>
+            <div class="b out att tail" data-concept>
+              <div class="att-head"><span class="ctag">Concept</span>Landing hero for the homepage and all 15 language pages</div>
+              <div class="web">
+                <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span>pingo.ai/learn-spanish</span></div>
+                <div class="web-body">
+                  <img src="assets/logo.webp" alt="" width="44" height="44" loading="lazy">
+                  <p class="web-h">Learn Spanish by talking.</p>
+                  <p class="rate"><span class="stars" aria-hidden="true"><svg fill="#006aff"><use href="#i-star"/></svg><svg fill="#006aff"><use href="#i-star"/></svg><svg fill="#006aff"><use href="#i-star"/></svg><svg fill="#006aff"><use href="#i-star"/></svg><svg fill="#006aff"><use href="#i-star"/></svg></span><span><b>4.6 out of 5</b> from 16K App Store ratings</span></p>
+                  <p class="web-users"><b>8,000,000+ learners</b> in 25+ languages</p>
+                  <span class="get">Get the app</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="move"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Number to move: <b>homepage-to-store taps</b></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: paywall and trust -->
+  <section class="sec" id="paywall" aria-labelledby="s3">
+    <div class="wrap">
+      <h2 id="s3">Paywall: show the price and the 7 days before the card</h2>
+      <div class="cols">
+        <div class="see">
+          <h3 class="colh">What your buyers see today</h3>
+          <div class="msgs">
+            <div class="b in">“you only get one free lesson before you're hit with a paywall”<a class="src" href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620?see-all=reviews" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>App Store review</a></div>
+            <div class="b in">“you can only do one lesson with this app”<a class="src" href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620?see-all=reviews" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>App Store review</a></div>
+            <div class="b in tail">
+              <a class="lp solo" href="https://www.trustpilot.com/review/pingo.ai" target="_blank" rel="noopener"><span><b>Trustpilot: 2.3 from 6 reviews</b><span class="src">trustpilot.com/review/pingo.ai</span></span></a>
+              <p style="margin-top:8px">“deceptive 7-day free trial”. One reviewer was charged $99.99, then a refund bounced between Link and Pingo.</p>
+            </div>
+            <p class="rc" data-rc><span class="rc-was"><svg class="ic dot" aria-hidden="true"><use href="#i-red"/></svg><s><span class="sr">Was: </span>Not delivered</s></span><span class="rc-now"><svg class="ic tick2 read" aria-hidden="true"><use href="#i-t2"/></svg>Delivered</span></p>
+          </div>
+        </div>
+
+        <div class="reply">
+          <div class="msgs">
+            <div class="msg" data-vn>
+              <div class="b out vnb" data-concept>
+                <span class="ctag">Concept</span>
+                <div class="vn" style="margin-top:10px"><span class="play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span><span class="wv v2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="ph"></b></span><span class="dur">0:08</span></div>
+                <p class="tx">A surprise charge becomes a refund fight. I'd put the price and the 7 days on the paywall, then send a reminder on day 5.</p>
+              </div>
+              <p class="tk" data-state="Read"><svg class="ic tick2" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10.5l4.5 4.5L16 5.5"/><path class="t2" d="M11.5 13.5l1.5 1.5L22.5 5.5"/></svg><span class="tk-l">Read</span></p>
+            </div>
+            <div class="b out att tail" data-concept>
+              <div class="att-head"><span class="ctag">Concept</span>Paywall and day-5 reminder email</div>
+              <div class="atts">
+                <div class="mini">
+                  <div class="mini-scr">
+                    <p class="mini-h">Keep talking with Pingo Pro</p>
+                    <ol class="steps">
+                      <li><b>Today</b>Unlimited conversations</li>
+                      <li><b>Day 5</b>Reminder email</li>
+                      <li><b>Day 7</b>Pro starts, unless you cancel</li>
+                    </ol>
+                    <div class="plan-opt sel"><span><b>Yearly</b> · 7 days free</span><b>$99.99</b></div>
+                    <div class="plan-opt"><span><b>Monthly</b></span><b>$14.99</b></div>
+                    <span class="cta">Start 7 free days</span>
+                    <p class="fine">Cancel in the app before day 7.</p>
+                  </div>
+                </div>
+                <div class="mail">
+                  <div class="mail-top"><img src="assets/app-icon.webp" alt="" width="32" height="32" loading="lazy"><div><b>Pingo</b><span>Day 5 of 7</span></div></div>
+                  <div class="mail-body">
+                    <p class="subj">Your free week ends in 2 days</p>
+                    <p>After day 7, Pingo Pro is $99.99 a year.</p>
+                    <p>Not for you? Cancel in the app before then and you won't be charged.</p>
+                    <span class="get">Keep practicing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="move"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Number to move: <b>trial-to-paid conversion</b></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4: Free Chat vs a free chatbot -->
+  <section class="sec" id="free-chat" aria-labelledby="s4">
+    <div class="wrap">
+      <h2 id="s4">Free Chat: tell learners why Pingo, not a free chatbot</h2>
+      <div class="cols">
+        <div class="see">
+          <h3 class="colh">What your buyers see today</h3>
+          <div class="msgs">
+            <div class="b in">
+              <a class="lp solo" href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620" target="_blank" rel="noopener"><span><b>What's New · Version 5.4.10</b>“Fixed bugs and improved overall app and conversation experience.”<span class="src">App Store</span></span></a>
+            </div>
+            <div class="b in">
+              <a class="lp solo" href="https://www.airops.com/ads-library/pingo.ai" target="_blank" rel="noopener"><span><b>Speak Off the Cuff</b>“Use Free Chat for unscripted practice aloud.”<span class="src">ChatGPT ad · 4 ads, 23 days, 0 active</span></span></a>
+            </div>
+            <div class="b in tail">“ChatGPT is free and can do all of the exact same things”<a class="src" href="https://apps.apple.com/CA/app/id6738882620" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>App Store review, Canada</a></div>
+            <p class="rc" data-rc><span class="rc-was"><svg class="ic tick2 read" aria-hidden="true"><use href="#i-t2"/></svg><s><span class="sr">Was: </span>Read, no reply</s></span><span class="rc-now"><svg class="ic tick2 read" aria-hidden="true"><use href="#i-t2"/></svg>Read, replied</span></p>
+          </div>
+        </div>
+
+        <div class="reply">
+          <div class="msgs">
+            <div class="msg" data-vn>
+              <div class="b out vnb" data-concept>
+                <span class="ctag">Concept</span>
+                <div class="vn" style="margin-top:10px"><span class="play" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="ph"></b></span><span class="dur">0:10</span></div>
+                <p class="tx">A chatbot answers. Pingo listens to you speak and corrects you as you go. I'd show that in creator videos, each ending in a comment keyword.</p>
+              </div>
+              <p class="tk" data-state="Read"><svg class="ic tick2" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10.5l4.5 4.5L16 5.5"/><path class="t2" d="M11.5 13.5l1.5 1.5L22.5 5.5"/></svg><span class="tk-l">Read</span></p>
+            </div>
+            <div class="b out att fit tail" data-concept>
+              <div class="att-head"><span class="ctag">Concept</span>Creator video, from a moment on your Spanish page</div>
+              <div class="tt">
+                <p class="tt-cap"><span>Practice with the abuela</span><br><span>before you meet her</span></p>
+                <div class="tt-chat">
+                  <span class="mono">Free Chat · Spanish</span>
+                  <div class="msgs">
+                    <div class="b in">¿Y a qué te dedicas?</div>
+                    <div class="b out"><div class="vn"><span class="wv v2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>Soy enfermera. Mucho gusto.</div>
+                  </div>
+                  <p class="fix"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Warmer: <b>Encantada de conocerla.</b></span></p>
+                </div>
+                <div class="rail" aria-hidden="true"><svg class="ic"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-chat"/></svg><svg class="ic"><use href="#i-share"/></svg></div>
+                <p class="ask"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Comment <b>ABUELA</b> and I'll send you the 5 lines I practiced</span></p>
+              </div>
+            </div>
+          </div>
+          <p class="move"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>Number to move: <b>week-1 Free Chat sessions</b></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 5: proof, plan, reply -->
+  <section class="sec" id="done" aria-labelledby="s5">
+    <div class="wrap">
+      <h2 id="s5">I have done this before</h2>
+      <div class="stories">
+        <article class="story b out">
+          <div class="vis" aria-hidden="true">
+            <div class="b q">my baby has a headache</div>
+            <div class="b a">What helps at this age, and when to call a doctor. A few picks:</div>
+            <div class="picks">
+              <div class="pick">Product pick<span class="mono">Amazon</span></div>
+              <div class="pick">Product pick<span class="mono">Amazon</span></div>
+            </div>
+            <span class="vis-cap">My Curated Haven · AI chat</span>
+          </div>
+          <div>
+            <h3>The AI answer became the revenue moment</h3>
+            <p><b>Problem.</b> Parents came to my app's AI chat for advice, not shopping.</p>
+            <p><b>What I did.</b> Each answer gave help for the child's age first, then tappable product picks linking to Amazon.</p>
+            <p class="for">For Pingo: your tutor's correction is that moment. Pro should feel like the next helpful step.</p>
+          </div>
+        </article>
+        <article class="story b out tail">
+          <div class="vis" aria-hidden="true">
+            <div class="fun">
+              <div style="--w:1"><b>9,453</b>asked for a guide<i></i></div>
+              <div style="--w:.513"><b>4,847</b>said yes<i></i></div>
+              <div style="--w:.349"><b>3,296</b>received it<i></i></div>
+              <div style="--w:.126"><b>1,187</b>new followers<i></i></div>
+            </div>
+            <span class="vis-cap">Instagram · 30 days</span>
+          </div>
+          <div>
+            <h3>Creator views turned into measured steps</h3>
+            <p><b>Problem.</b> My posts got views, but viewers left without a next step.</p>
+            <p><b>What I did.</b> Each post asked for a comment keyword. A DM sent the guide and asked non-followers to follow first.</p>
+            <p class="for">For Pingo: each creator video can end in one keyword, one DM and one trial, each counted.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="pin proof"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Pinned</b><strong>70,000+</strong> downloads of My Curated Haven · <strong>~$250K</strong> in Amazon affiliate commissions from product picks inside the AI chat · <strong>1.41M views</strong> and 36,722 shares on one reel · <strong>0 → 50K</strong> followers grown<span class="roles">Also: founder of Nibble &amp; Nurture LLC; +40% product adoption and +30% conversion at Urbanholds; 10+ product lines launched at Shoppers Stop.</span></span></p>
+
+      <div class="end">
+        <div>
+          <h3>My first 30 days</h3>
+          <ol class="plan">
+            <li><span class="pill">Week 1</span><p class="b">Map <b>video-to-paid</b> steps; tag recent reviews by reason.</p></li>
+            <li><span class="pill">Week 2</span><p class="b">One rating, one count on the homepage and <b>15</b> language pages.</p></li>
+            <li><span class="pill">Week 3</span><p class="b">Paywall copy with price and trial, plus the <b>day-5</b> reminder.</p></li>
+            <li><span class="pill">Week 4</span><p class="b">Relaunch Free Chat in <b>creator videos</b>, each with a keyword.</p></li>
+          </ol>
+        </div>
+        <div class="close">
+          <h3>Reply to this thread</h3>
+          <p>If this reads right, write back. I'd start week 1 on day one.</p>
+          <div class="btns">
+            <a class="btn pri" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Re%3A%20Pingo%20AI"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Reply by email</a>
+            <a class="btn" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>Message on LinkedIn</a>
+            <a class="btn" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Resume (PDF)</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sources">
+        <p>Gray bubbles quote Pingo's public pages, ads and reviews. Blue bubbles marked Concept are drafts I made for this page.</p>
+        <ol>
+          <li><a href="https://pingo.ai/">pingo.ai homepage</a></li>
+          <li><a href="https://pingo.ai/learn-spanish">pingo.ai/learn-spanish</a></li>
+          <li><a href="https://pingo.ai/learn-korean">pingo.ai/learn-korean</a></li>
+          <li><a href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620">App Store listing (US)</a></li>
+          <li><a href="https://apps.apple.com/us/app/language-learning-pingo-ai/id6738882620?see-all=reviews">App Store ratings and reviews</a></li>
+          <li><a href="https://apps.apple.com/us/app/learn-a-language-pingo-ai/id6738882620?uo=4">App Store description</a></li>
+          <li><a href="https://apps.apple.com/CA/app/id6738882620">App Store review (Canada)</a></li>
+          <li><a href="https://www.trustpilot.com/review/pingo.ai">Trustpilot: pingo.ai</a></li>
+          <li><a href="https://www.airops.com/ads-library/pingo.ai">AirOps ChatGPT ads library</a></li>
+          <li><a href="https://eu.36kr.com/de/p/3954984408120451">36Kr report, German edition</a></li>
+          <li><a href="https://languatalk.com/blog/pingo-ai-review/">LanguaTalk review, Feb 2026</a></li>
+          <li><a href="https://www.ycombinator.com/companies/pingo">Y Combinator: Pingo</a></li>
+        </ol>
+      </footer>
+    </div>
+  </section>
 </main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  document.documentElement.classList.add('motion');
+
+  // A voice note plays: bars rise, the playhead moves, the transcript types, ticks go Sent > Delivered > Read
+  function voiceNote(vn){
+    var wv = vn.querySelector('.wv'), bars = wv.querySelectorAll('i'), tx = vn.querySelector('.tx'), tk = vn.querySelector('.tk');
+    var split = new SplitText(tx, {type:'words,chars'});
+    var st = {p:0};
+    wv.classList.add('live');
+    function draw(){
+      var n = bars.length;
+      for (var i = 0; i < n; i++) bars[i].classList.toggle('on', (i + .5) / n <= st.p);
+      wv.style.setProperty('--p', st.p);
+      if (tk){
+        var s = st.p < .5 ? 'Sent' : st.p < .98 ? 'Delivered' : 'Read';
+        if (tk.dataset.state !== s){ tk.dataset.state = s; tk.querySelector('.tk-l').textContent = s; }
+      }
+    }
+    draw();
+    return gsap.timeline({paused:true})
+      .fromTo(bars, {scaleY:.12}, {scaleY:1, duration:.35, stagger:.012, ease:'power2.out'}, 0)
+      .to(st, {p:1, duration:1, ease:'none', onUpdate:draw}, .15)
+      .fromTo(split.chars, {opacity:0}, {opacity:1, duration:.01, stagger:{amount:.95}, ease:'none'}, .15);
+  }
+
+  // First screen: the headline, then the learner's path arrives bubble by bubble
+  var head = new SplitText('#h1', {type:'words'});
+  gsap.from(head.words, {y:18, opacity:0, duration:.7, stagger:.03, ease:'power3.out'});
+  gsap.from(gsap.utils.toArray('.thread > *'), {y:12, opacity:0, duration:.4, stagger:.14, delay:.3, ease:'power2.out'});
+  var heroNote = voiceNote(document.querySelector('.thread [data-vn]'));
+  heroNote.timeScale(.6);
+  gsap.delayedCall(1.15, function(){ heroNote.play(); });
+
+  // Each reply voice note plays with the scroll
+  gsap.utils.toArray('.sec [data-vn]').forEach(function(vn){
+    var tl = voiceNote(vn);
+    ScrollTrigger.create({
+      trigger:vn, start:'top 85%', end:'bottom 45%', scrub:.6, animation:tl,
+      onLeave:function(self){ self.kill(false); tl.progress(1); }
+    });
+  });
+
+  // Bubbles slide up quietly
+  gsap.utils.toArray('.sec .msgs > *, .sec .move, .story, .pin.proof, .plan li, .close').forEach(function(el){
+    gsap.from(el, {y:16, opacity:0, duration:.6, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 92%', once:true}});
+  });
+
+  // When the Concept reply arrives, the receipt above it flips
+  document.querySelectorAll('[data-rc]').forEach(function(rc){
+    var att = rc.closest('.sec').querySelector('.att');
+    rc.classList.add('pending');
+    ScrollTrigger.create({trigger:att, start:'top 72%', once:true, onEnter:function(){
+      gsap.timeline({delay:.25})
+        .to(rc, {rotateX:90, duration:.18, ease:'power1.in'})
+        .call(function(){ rc.classList.remove('pending'); })
+        .to(rc, {rotateX:0, duration:.3, ease:'power2.out'});
+    }});
+  });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>

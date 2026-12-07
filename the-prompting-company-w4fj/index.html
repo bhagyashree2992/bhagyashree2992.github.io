@@ -5,89 +5,678 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>The Prompting Company · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&family=Libre+Bodoni:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --body:#181d27; --bar:#000; --line:#2e2e2e; --cm:#a3a3a3; --out:#cfcfcf; --paper:#fafafa; --hi:#fff; --ink:#0a0a0a; --ink-2:#525252; --soft:#f5f5f5;
+  --mono:'Fragment Mono',Menlo,Consolas,monospace; --serif:'Libre Bodoni',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --bar-h:56px;
+  /* type scale: 14 / 16 / 20 / 24 / 28 / 40 / 60 */
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-padding-top:calc(var(--bar-h) + 12px)}
+body{margin:0;background:var(--body);color:var(--out);font-family:var(--mono);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.concept :focus-visible{outline-color:var(--ink)}
+.m-only{display:none}
+
+/* ── prompt bar: the reply key lives here on every screen ── */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar-h);background:var(--bar);border-bottom:1px solid var(--line)}
+.bar .wrap{height:100%;display:flex;align-items:center;gap:16px}
+.dots{display:flex;gap:7px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--cm)}
+.who{display:flex;align-items:center;gap:10px;min-width:0;color:var(--cm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who img{width:22px;height:22px;border-radius:50%;flex:none}
+.who b{font-weight:400;color:var(--out)}
+.reply{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;background:var(--paper);color:#000;text-decoration:none;font-family:var(--mono);line-height:1;border-radius:3px;transition:background-color .2s}
+.reply:hover{background:var(--hi)}
+.reply::after{content:"";width:.55em;height:1.05em;background:#000;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ── terminal pieces ─────────────────────────── */
+.ln{white-space:pre-wrap;overflow-wrap:anywhere}
+.ln.o{padding-left:2ch}
+.ps,.cmd{color:var(--hi)}
+.cm,.dim{color:var(--cm)}
+.cm a{color:var(--cm);text-decoration:underline;text-decoration-color:#4a4a4a;text-underline-offset:3px}
+.cm a:hover{color:var(--out);text-decoration-color:var(--cm)}
+.typing::after{content:"";display:inline-block;width:.6em;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--hi)}
+.cursor{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:var(--hi);animation:blink 1.1s steps(1) infinite}
+.exit{float:right;margin-left:12px;color:var(--cm);white-space:nowrap}
+.exit.bad{background:var(--paper);color:#000;padding:0 6px}
+.rule{color:var(--line);overflow:hidden;white-space:nowrap;user-select:none;margin:6px 0 4px}
+.rule::before{content:"────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"}
+.spin::before{content:"|";display:inline-block;width:1ch;animation:spin .6s steps(1) infinite}
+@keyframes spin{0%{content:"|"}25%{content:"/"}50%{content:"-"}75%{content:"\\"}}
+
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--body);box-shadow:0 40px 80px -40px rgba(0,0,0,.85)}
+.win-top{display:flex;align-items:center;gap:14px;padding:11px 16px;background:var(--bar);border-bottom:1px solid var(--line);color:var(--cm)}
+.win-top .dots i{width:11px;height:11px}
+.win-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:4px}
+
+/* reverse-video warning bar */
+.warn{display:block;width:fit-content;max-width:100%;background:var(--paper);color:#000;padding:1px 10px;text-decoration:none;white-space:pre-wrap;overflow-wrap:anywhere;transition:background-color .12s,color .12s}
+.warn.is-plain{background:transparent;color:var(--out)}
+a.warn:hover{background:var(--hi)}
+a.warn .go{margin-left:14px}
+
+/* her annotations */
+.note{font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.5;color:var(--paper);max-width:40ch;text-wrap:pretty}
+.note::before{content:"";display:block;width:36px;height:1px;background:var(--cm);margin-bottom:10px}
+
+/* diff gutter */
+.diff{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.d{display:grid;grid-template-columns:2.4ch minmax(0,1fr)}
+.d + .d{border-top:1px solid var(--line)}
+.d .g{display:grid;place-items:start center;padding-top:5px}
+.d .t{padding:5px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.d.del .g{color:var(--out)}
+.d.del .t{color:var(--out);background:linear-gradient(#000,#000) no-repeat 0 0/calc(var(--wipe,1) * 100%) 100%}
+.d.add .g{background:var(--paper);color:#000}
+.d.add .t{color:var(--paper)}
+
+/* ── screens ─────────────────────────────────── */
+main{padding-top:var(--bar-h)}
+.screen{padding:48px 0 52px;border-top:1px solid var(--line);background:var(--body)}
+.screen h2{font-family:var(--serif);font-weight:400;font-size:2.5rem;line-height:1.1;letter-spacing:-.015em;color:var(--paper);margin:0 0 26px;text-wrap:balance}
+.screen h2 i{font-style:italic}
+.cols{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px}
+.moves{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.moves b{font-weight:400;background:var(--paper);color:#000;padding:0 8px}
+
+/* first screen */
+.hero{border-top:0;padding:48px 0 56px;min-height:calc(100svh - var(--bar-h));display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:3.75rem;line-height:1.06;letter-spacing:-.02em;color:var(--paper);margin:0 0 28px;text-wrap:balance}
+.hero h1 i{font-style:italic}
+.hero .note{max-width:36ch;margin-top:20px}
+.who-line{margin-top:22px;color:var(--cm)}
+.warns{display:flex;flex-direction:column;gap:8px}
+.hero .m-only{display:none}
+
+/* clippings from their pages */
+.clip{background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 14px 14px;font-family:var(--sans);font-weight:500;line-height:1.45;
+  -webkit-mask:linear-gradient(135deg,#0000 6px,#000 0) top left,linear-gradient(-135deg,#0000 6px,#000 0) top right;-webkit-mask-size:51% 100%;-webkit-mask-repeat:no-repeat;
+  mask:linear-gradient(135deg,#0000 6px,#000 0) top left,linear-gradient(-135deg,#0000 6px,#000 0) top right;mask-size:51% 100%;mask-repeat:no-repeat}
+.clip .u{display:block;font-family:var(--mono);font-weight:400;color:var(--ink-2);margin-bottom:4px;overflow-wrap:anywhere}
+.clip mark{background:#000;color:var(--paper);padding:0 4px}
+.clip .h{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.25;margin-bottom:8px}
+.clip .tabs{display:flex;flex-wrap:wrap;gap:6px}
+
+.tt{width:100%;border-collapse:collapse}
+.tt th,.tt td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.tt th{color:var(--cm)}
+.tt td:first-child{color:var(--hi)}
+.tt .x{background:var(--paper);color:#000;padding:0 6px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.kv > span:nth-child(even){color:var(--hi);text-align:right}
+
+/* ── Concept frames: real web artifacts on paper ── */
+.concept{position:relative;background:var(--paper);color:var(--ink);border-radius:8px;padding:14px;font-family:var(--sans);line-height:1.5}
+.ctag{display:inline-block;font-family:var(--mono);font-size:14px;line-height:1;background:#000;color:var(--paper);padding:6px 9px;border-radius:2px}
+.concept-head{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;margin-bottom:12px;flex-wrap:wrap}
+.kind{font-family:var(--mono);font-size:14px;line-height:1.2;color:var(--ink-2)}
+.pane{background:#fff;border:1px solid #e5e5e5;border-radius:10px}
+
+/* positioning: hero with a --for switch (works without JS) */
+.for-in{position:absolute;opacity:0;pointer-events:none}
+.switch{display:flex;align-items:center;font-family:var(--mono);line-height:1;flex-wrap:wrap;row-gap:6px}
+.switch .flag{color:var(--ink-2);margin-right:10px}
+.switch .opts{display:flex;flex-wrap:nowrap}
+.switch label{white-space:nowrap}
+.switch label{cursor:pointer;padding:8px 10px;border:1px solid #cfcfcf;margin-left:-1px;background:#fff;color:var(--ink)}
+.switch label:first-of-type{border-radius:3px 0 0 3px;margin-left:0}
+.switch label:last-of-type{border-radius:0 3px 3px 0}
+#for-dev:checked ~ .concept-head label[for=for-dev],
+#for-sw:checked ~ .concept-head label[for=for-sw],
+#for-st:checked ~ .concept-head label[for=for-st]{background:#000;color:var(--paper);border-color:#000}
+#for-dev:focus-visible ~ .concept-head label[for=for-dev],
+#for-sw:focus-visible ~ .concept-head label[for=for-sw],
+#for-st:focus-visible ~ .concept-head label[for=for-st]{outline:2px solid var(--ink);outline-offset:2px}
+.lp{display:none;padding:20px 22px}
+#for-dev:checked ~ .lps .lp-dev,#for-sw:checked ~ .lps .lp-sw,#for-st:checked ~ .lps .lp-st{display:block}
+.lp-nav{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-family:var(--serif);font-weight:500;font-size:14px;line-height:1;letter-spacing:.08em;text-transform:uppercase}
+.lp-nav img{width:22px;height:22px;border-radius:50%}
+.lp-nav span{margin-left:auto;font-family:var(--sans);font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:14px;line-height:1;border:1px solid #e5e5e5;border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.pill i{width:7px;height:7px;border-radius:50%;background:#000}
+.lp h3{font-weight:600;font-size:1.5rem;line-height:1.18;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lp p{color:var(--ink-2);max-width:46ch}
+.lp .btn{display:inline-flex;margin-top:16px;background:#000;color:#fff;border-radius:999px;padding:11px 20px;font-weight:500;line-height:1}
+.lp .proof{margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-family:var(--mono);font-size:14px;line-height:1.4;color:var(--ink)}
+
+/* launch: pricing row */
+.price{display:grid;grid-template-columns:7.5rem repeat(4,minmax(0,1fr));font-size:14px;line-height:1.4}
+.price > div{border-left:1px solid #eee}
+.price > div:first-child{border-left:0}
+.price .h{display:block;min-height:54px;padding:9px 10px;border-bottom:1px solid #eee;font-weight:600}
+.price .h small{display:block;font-weight:400;color:var(--ink-2);font-size:14px}
+.price .v{display:block;padding:9px 10px}
+.price .lab .v{font-weight:600}
+.price u{display:inline-block;margin-top:4px;font-weight:600;text-underline-offset:3px}
+
+/* proof: case study + LinkedIn ad */
+.proofs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:start}
+.one{padding:16px}
+.one .k{font-family:var(--mono);font-size:14px;line-height:1.2;color:var(--ink-2);margin-bottom:8px}
+.one h4{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.22;margin:0 0 12px}
+.one .nums{display:grid;gap:4px;margin-bottom:10px}
+.one .nums div{background:var(--soft);border-radius:6px;padding:6px 8px;font-size:14px;color:var(--ink-2)}
+.one .nums b{font-weight:600;color:var(--ink);margin-right:6px}
+.one q{display:block;font-family:var(--serif);font-style:italic;line-height:1.4}
+.li{font-size:14px;line-height:1.4;overflow:hidden}
+.li-top{display:flex;gap:10px;align-items:center;padding:12px 12px 8px}
+.li-top img{width:34px;height:34px;border-radius:50%}
+.li-top b{display:block;font-weight:600}
+.li-top span{color:var(--ink-2)}
+.li p{padding:0 12px 10px}
+.li-img{background:var(--body);color:var(--paper);padding:18px 14px}
+.li-img b{display:block;font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1;margin-bottom:6px}
+.li-img span{color:var(--out);font-family:var(--mono);line-height:1.3}
+.li-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--soft)}
+.li-foot b{font-weight:600}
+.li-foot span{flex:none;border:1px solid #000;border-radius:999px;padding:6px 12px;font-weight:600}
+
+/* ── history ─────────────────────────────────── */
+.who-am{max-width:92ch;margin-bottom:24px}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:28px}
+.story{border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.story h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.15;color:var(--paper);margin:0}
+.kv2{display:grid;grid-template-columns:7ch minmax(0,1fr);gap:6px 14px}
+.kv2 > span:nth-child(odd){color:var(--cm)}
+.res{background:var(--paper);color:#000;padding:0 6px}
+.tree{border-top:1px solid var(--line);padding-top:12px}
+.tree b{font-weight:400;color:var(--hi)}
+.tree p{display:grid;grid-template-columns:15ch minmax(0,1fr);white-space:pre}
+.tree p span:last-child{white-space:normal}
+.funnel{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.funnel div{display:grid;gap:2px}
+.funnel i{display:block;height:10px;background:var(--out);width:var(--w)}
+.funnel div:last-child i{background:var(--paper)}
+.funnel b{font-weight:400;color:var(--hi)}
+.story .note{max-width:none}
+.story .note::before{display:none}
+.results{margin-bottom:28px}
+.strip{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.strip li{background:var(--body);padding:10px 14px}
+.strip b{font-weight:400;color:var(--hi)}
+
+.end{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:start}
+.plan div{display:grid;grid-template-columns:5ch minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.plan div > span:first-child{color:var(--cm)}
+.plan em{display:block;font-style:normal;color:var(--cm)}
+.close h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.15;color:var(--paper);margin:0 0 18px;text-wrap:balance}
+.acts{display:flex;flex-direction:column;gap:10px}
+.key{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--paper);transition:background-color .2s,border-color .2s}
+.key svg{width:20px;height:20px;flex:none}
+.key small{margin-left:auto;color:var(--cm);font-size:14px;overflow-wrap:anywhere;text-align:right}
+.key:hover{border-color:var(--cm)}
+.key.primary{background:var(--paper);color:#000;border-color:var(--paper)}
+.key.primary small{color:#3d3d3d}
+.key.primary:hover{background:var(--hi)}
+.key .cursor{background:#000}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--cm)}
+footer p{margin-bottom:10px}
+.src{display:flex;flex-wrap:wrap;gap:4px 18px}
+.src a{color:var(--cm);text-decoration:underline;text-decoration-color:#4a4a4a;text-underline-offset:3px;overflow-wrap:anywhere}
+.src a:hover{color:var(--out)}
+
+@media (max-width:980px){
+  .hero-grid,.cols,.end{grid-template-columns:1fr;gap:34px}
+  .hero h1{font-size:2.5rem}
+  .hero .m-only{display:flex;margin:0 0 24px}
+  .hero .d-only{display:none}
+  .stories{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root{--bar-h:52px}
+  .wrap{width:min(1200px,100% - 32px)}
+  .bar .dots,.who .path{display:none}
+  .hero{padding:32px 0 44px;min-height:0}
+  .hero h1{font-size:2.25rem;margin-bottom:22px}
+  .hero-grid{gap:28px}
+  .hero .m-only{margin-bottom:22px}
+  a.warn .go{display:none}
+  .screen{padding:40px 0 44px}
+  .screen h2{font-size:2rem}
+  .win-body{padding:16px 14px}
+  .m-hide{display:none}
+  .exit{float:none;display:inline-block;margin-left:0}
+  .lp h3{font-size:1.25rem}
+  .proofs .li-c{display:none}
+  .price{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .price > div{border-left:0;border-top:1px solid #eee}
+  .price .lab{grid-column:1/-1;border-top:0}
+  .price .lab .h{display:none}
+  .price > div:nth-child(2),.price > div:nth-child(4){border-right:1px solid #eee}
+  .price .h{min-height:0;border-bottom:0;padding-bottom:0}
+  .proofs{grid-template-columns:1fr}
+  .lp{padding:18px 16px}
+  .lp-nav span,.lp .proof,.li,.li-top span,.one .k{font-size:1rem}
+  .story{padding:18px 16px}
+  .kv2 .rk{grid-column:1/-1;margin-bottom:-4px}
+  .kv2 .rv{grid-column:1/-1}
+  .kv2 .rv .res{display:block}
+  .tree p{display:block;white-space:normal}
+  .tree p span:first-child{display:block;white-space:pre}
+  .tree p span:last-child{display:block;padding-left:4ch}
+  .key small{display:none}
+  .strip{grid-template-columns:1fr}
+  .switch .flag{flex-basis:100%;margin-right:0}
+  .switch .opts{max-width:100%;overflow-x:auto;padding:3px;margin:-3px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: one terminal session Bhagyashree runs against The Prompting Company's funnel. Each sourced problem returns as a warning with its URL as a comment; each fix prints Concept work. No hero + three cards + testimonial.
+OWN-WORLD: brand palette only (#181d27 body, #000 bar, #2e2e2e rules, #a3a3a3 comments, #cfcfcf output, #fafafa paper). No green, no red: warnings in reverse video. Fragment Mono for logs, Libre Bodoni italic for her annotations, Hanken Grotesk inside the Concept mock-ups.
+SIGNATURE: ScrollTrigger types each command as its screen arrives, streams output, flips each warning to reverse video, wipes the "-" diff lines and prints the "+" lines into the Concept frame.
+-->
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="who"><img src="assets/logo.webp" alt="The Prompting Company logo" width="64" height="64"><span><b>bhagyashree</b><span class="path">@sf:~/the-prompting-company</span></span></span>
+    <a class="reply" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=The%20Prompting%20Company%3A%20from%20free%20audit%20to%20Pro">$ reply</a>
+  </div>
+</header>
+
 <main>
-<p class="for">For Kevin, Michelle and Albert at The Prompting Company</p>
-<header class="hero"><p class="kicker">Get discovered &amp; bought by AI agents.</p><p class="label">The Prompting Company's goal right now</p><h1>Free AI visibility audits turning into paid plans</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Weekly category teardown</div><div class="vf-stage" style="width:83%">Free visibility audit</div><div class="vf-stage" style="width:67%">Basic or Pro</div><div class="vf-stage" style="width:50%"><span class="nw">White-Glove</span> upgrade</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. LinkedIn carousel</span><p class="hook">Which design tools ChatGPT and Claude recommend, and why</p><span class="accent small">Comment AUDIT</span></article><article class="card"><span class="muted">2. X thread</span><p class="hook">Magic Patterns went from 17.3% to 46% of AI answers</p><span class="accent small">Reply AUDIT</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">One dev tool category weekly, ranked by AI answers</p><span class="accent small">Run free audit</span></article></div></section>
-<section class="sec sec-benchmark"><p class="label">Magic Patterns share of AI answers</p><div class="bench"><div class="bench-row"><span>Unbranded, before</span><div class="bench-track"><div class="bench-bar" style="width:34%"></div></div><b>17.3 %</b></div><div class="bench-row"><span>Unbranded, after</span><div class="bench-track"><div class="bench-bar" style="width:92%"></div></div><b>46 %</b></div><div class="bench-row"><span>PM questions, before</span><div class="bench-track"><div class="bench-bar" style="width:13%"></div></div><b>6.4 %</b></div><div class="bench-row"><span>PM questions, after</span><div class="bench-track"><div class="bench-bar" style="width:100%"></div></div><b>50.2 %</b></div></div><p class="muted small bench-source">Source: promptingcompany.com</p></section>
-<section class="sec sec-thirty-days"><p class="label">My first 30 days</p><div class="weeks"><article class="week"><span class="accent small"><b>Week 1</b></span><p>Pick five dev tool categories</p></article><article class="week"><span class="accent small"><b>Week 2</b></span><p>Publish first weekly AI recommendation teardown</p></article><article class="week"><span class="accent small"><b>Week 3</b></span><p>Turn Magic Patterns results into posts</p></article><article class="week"><span class="accent small"><b>Week 4</b></span><p>Report audit signups and Pro upgrades per post</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!-- ═════ 1 · the funnel trace ═════ -->
+<section class="screen hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">I'd move more brands from a free audit to Pro by telling each buyer the product is <i>for them.</i></h1>
+      <div class="warns m-only">
+        <a class="warn" href="#positioning" data-a="flip">warn: homepage speaks to 3 buyers<span class="go" aria-hidden="true">↓</span></a>
+        <a class="warn" href="#launch" data-a="flip">warn: launch post ≠ pricing<span class="go" aria-hidden="true">↓</span></a>
+        <a class="warn" href="#proof" data-a="flip">warn: 17 logos, 3 stories<span class="go" aria-hidden="true">↓</span></a>
+      </div>
+      <p class="note" data-note>Kevin, Michelle and Albert: starting your free audit is easy. The step to $99 is where it stalls, and your own pages show three reasons.</p>
+      <p class="who-line">Bhagyashree Nandoskar · growth and product marketer · San Francisco</p>
+    </div>
+
+    <div class="win" role="region" aria-label="Funnel trace from free audit to White-glove">
+      <div class="win-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>tpc funnel --trace</span></div>
+      <div class="win-body" id="trace">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">audit --free</span></p>
+        <p class="ln o m-hide" data-a="line">started: email, product name, URL <span class="exit">exit 0</span></p>
+        <p class="ln o cm m-hide" data-a="line"># "Free, no credit card required"</p>
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">plan --basic ($99)</span></p>
+        <p class="ln o" data-a="line"><span class="spin" aria-hidden="true"></span> waiting: no free plan or trial in between <span class="exit bad">exit 1</span></p>
+        <p class="ln dim" data-a="line">$ plan --pro ($299)<span class="m-hide">  # not reached</span></p>
+        <p class="ln dim" data-a="line">$ upgrade --white-glove ($3,499)<span class="m-hide">  # not reached</span></p>
+        <p class="ln cm" data-a="line"># <a href="https://promptingcompany.com/pricing" rel="noopener">promptingcompany.com/pricing</a></p>
+        <p class="rule d-only" aria-hidden="true"></p>
+        <div class="warns d-only">
+          <a class="warn" href="#positioning" data-a="flip">warn: homepage speaks to 3 buyers<span class="go" aria-hidden="true">↓</span></a>
+          <a class="warn" href="#launch" data-a="flip">warn: launch post ≠ pricing<span class="go" aria-hidden="true">↓</span></a>
+          <a class="warn" href="#proof" data-a="flip">warn: 17 logos, 3 stories<span class="go" aria-hidden="true">↓</span></a>
+        </div>
+        <p class="ln d-only" style="margin-top:10px"><span class="ps">$ </span><span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 2 · positioning ═════ -->
+<section class="screen" id="positioning" data-screen>
+  <div class="wrap">
+    <h2>One homepage is talking to <i>three different buyers.</i></h2>
+    <div class="cols">
+      <div class="col">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">tpc check positioning</span><span class="cm">  # what your buyers see today</span></p>
+        <p class="clip" data-a="line"><span class="u">promptingcompany.com</span><span class="h">"Get discovered &amp; bought by AI agents."</span><span class="tabs"><mark>AI search</mark><mark>Coding agents</mark><mark>Personal agents</mark></span></p>
+        <p class="clip" data-a="line"><span class="u">/discovery</span><mark>Best fit:</mark> software, services, marketplaces and consumer brands whose buyers ask AI before they buy.</p>
+        <p class="clip" data-a="line"><span class="u">/blog · $6.5M funding post</span>… <mark>devtools</mark>, infrastructure companies, and software products with MCP servers, CLIs, APIs, SDKs, or technical docs that agents need to use.</p>
+        <span class="warn" data-a="warn">warn: homepage speaks to 3 buyers</span>
+        <p class="ln cm" data-a="line"># devtools <a href="https://promptingcompany.com/usability" rel="noopener">/usability</a> · software <a href="https://promptingcompany.com/discovery" rel="noopener">/discovery</a> · stores <a href="https://promptingcompany.com/personal-agents" rel="noopener">/personal-agents</a></p>
+        <p class="note" data-note>A CLI maker and a shoe store read the same headline. I'd give each buyer a page that opens with their own question.</p>
+      </div>
+
+      <div class="col">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">tpc fix positioning</span></p>
+        <div class="diff">
+          <div class="d del" data-a="del"><span class="g">-</span><span class="t">one hero for every buyer</span></div>
+          <div class="d add" data-a="line"><span class="g">+</span><span class="t" data-a="type">one hero per buyer, the same free audit behind each</span></div>
+        </div>
+        <div class="concept" data-concept data-a="frame">
+          <input class="for-in" type="radio" name="for" id="for-dev" checked>
+          <input class="for-in" type="radio" name="for" id="for-sw">
+          <input class="for-in" type="radio" name="for" id="for-st">
+          <div class="concept-head">
+            <span class="ctag">Concept</span>
+            <div class="switch" role="group" aria-label="Show the landing hero for">
+              <span class="flag">--for</span><span class="opts"><label for="for-dev">devtools</label><label for="for-sw">software</label><label for="for-st">stores</label></span>
+            </div>
+          </div>
+          <div class="lps pane">
+            <div class="lp lp-dev">
+              <div class="lp-nav"><img src="assets/logo.webp" alt="" width="64" height="64" loading="lazy">The Prompting Company<span>For devtools</span></div>
+              <span class="pill"><i></i>Usability</span>
+              <h3>When Codex follows your docs, does the command work?</h3>
+              <p>See where coding agents like Codex and Claude Code get stuck on your docs, CLI and SDK, before your users do.</p>
+              <span class="btn">Get a free agent experience audit</span>
+              <p class="proof">Hyperbrowser: share of voice 3% to 58%</p>
+            </div>
+            <div class="lp lp-sw">
+              <div class="lp-nav"><img src="assets/logo.webp" alt="" width="64" height="64" loading="lazy">The Prompting Company<span>For software</span></div>
+              <span class="pill"><i></i>Discovery</span>
+              <h3>Be the answer to "What's the best AI CRM for a small sales team?"</h3>
+              <p>See the questions your buyers ask ChatGPT, Claude, Gemini and Perplexity, and whether you're in the answer.</p>
+              <span class="btn">Get a free AI visibility audit</span>
+              <p class="proof">Magic Patterns: share of voice 17.3% → 46.0% on unbranded design questions</p>
+            </div>
+            <div class="lp lp-st">
+              <div class="lp-nav"><img src="assets/logo.webp" alt="" width="64" height="64" loading="lazy">The Prompting Company<span>For stores</span></div>
+              <span class="pill"><i></i>Personal agents</span>
+              <h3>Shoppers send agents to buy for them. Make sure the agent picks you.</h3>
+              <p>See which product Grok Bot, Muse, Instinct and Dots pick when they shop for your customers.</p>
+              <span class="btn">Get a free site readiness audit</span>
+              <p class="proof">Built on 11,200 runs across 1,255 prompts</p>
+            </div>
+          </div>
+        </div>
+        <p class="moves" data-a="line"><b>moves</b> audit starts from each buyer path</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 3 · launch vs pricing ═════ -->
+<section class="screen" id="launch" data-screen>
+  <div class="wrap">
+    <h2>The launch post and the pricing page <i>sell different plans.</i></h2>
+    <div class="cols">
+      <div class="col">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">diff /blog/personal-agents /pricing</span><span class="cm">  # what your buyers see today</span></p>
+        <table class="tt" data-a="line">
+          <caption class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Personal agents included in each plan</caption>
+          <thead><tr><th scope="col">plan</th><th scope="col">launch post</th><th scope="col">pricing page</th></tr></thead>
+          <tbody>
+            <tr><td>Basic</td><td>Grok Bot</td><td><span class="x">No</span></td></tr>
+            <tr><td>Pro</td><td>adds Muse</td><td>Grok Bot</td></tr>
+            <tr><td>White-glove</td><td>adds Dots and Instinct</td><td>Grok Bot and Muse</td></tr>
+            <tr><td>Enterprise</td><td class="dim">not listed</td><td>all four</td></tr>
+          </tbody>
+        </table>
+        <span class="warn" data-a="warn">warn: pricing.basic.personal_agents = "No" but launch post says Grok Bot</span>
+        <p class="ln cm" data-a="line"># <a href="https://promptingcompany.com/blog/personal-agents" rel="noopener">/blog/personal-agents</a> · <a href="https://promptingcompany.com/pricing" rel="noopener">/pricing</a></p>
+      </div>
+
+      <div class="col">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">tpc fix launch --source pricing</span></p>
+        <div class="diff">
+          <div class="d del" data-a="del"><span class="g">-</span><span class="t">Basic includes Grok Bot, Pro adds Muse</span></div>
+          <div class="d add" data-a="line"><span class="g">+</span><span class="t" data-a="type">Grok Bot from Pro. Muse from White-glove. All four on Enterprise.</span></div>
+        </div>
+        <div class="concept" data-concept data-a="frame">
+          <div class="concept-head"><span class="ctag">Concept</span><span class="kind">pricing row, same on the launch post</span></div>
+          <div class="pane price">
+            <div class="lab"><span class="h"></span><span class="v">Personal agents</span></div>
+            <div><span class="h">Basic<small>$99/mo</small></span><span class="v">Not included<br><u>Grok Bot starts on Pro</u></span></div>
+            <div><span class="h">Pro<small>$299/mo</small></span><span class="v">Grok Bot</span></div>
+            <div><span class="h">White-glove<small>$3,499/mo</small></span><span class="v">Grok Bot and Muse</span></div>
+            <div><span class="h">Enterprise<small>Custom</small></span><span class="v">Grok Bot, Muse, Instinct and Dots</span></div>
+          </div>
+        </div>
+        <p class="note" data-note>A buyer who picks Basic for Grok Bot finds "No" on pricing. I'd use one table everywhere and make Grok Bot the reason to move up to Pro.</p>
+        <p class="moves" data-a="line"><b>moves</b> Basic to Pro upgrades</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 4 · proof ═════ -->
+<section class="screen" id="proof" data-screen>
+  <div class="wrap">
+    <h2>17 logos on the homepage, <i>3 stories behind them.</i></h2>
+    <div class="cols">
+      <div class="col">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">tpc check proof</span><span class="cm">  # what your buyers see today</span></p>
+        <div class="kv" data-a="line"><span>logos on the homepage</span><span>17</span><span>published case studies</span><span>3</span></div>
+        <p class="ln cm" data-a="line"># Magic Patterns, NVIDIA, Hyperbrowser · <a href="https://promptingcompany.com/case-studies" rel="noopener">/case-studies</a></p>
+        <p class="clip" data-a="line"><span class="u">/discovery · /usability</span>Demo brands "Northwind CRM" and "Lumen Pay SDK", results like 40% to 85%+ success. <mark>Example label: none.</mark></p>
+        <p class="clip" data-a="line"><span class="u">/enterprise</span>"10M+ Companies optimizing for agent experience" <mark>Source: none.</mark></p>
+        <span class="warn" data-a="warn">warn: 17 logos, 3 stories</span>
+        <p class="ln cm" data-a="line"># <a href="https://promptingcompany.com/usability" rel="noopener">/usability</a> · <a href="https://promptingcompany.com/enterprise" rel="noopener">/enterprise</a></p>
+        <p class="note" data-note>Your real results are strong: Hyperbrowser went from 3% to 58% share of voice. Unlabeled demos and an unsourced 10M+ make careful buyers doubt them too.</p>
+      </div>
+
+      <div class="col">
+        <p class="ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">tpc fix proof</span></p>
+        <div class="diff">
+          <div class="d del" data-a="del"><span class="g">-</span><span class="t">"Northwind CRM" shown like a customer; 10M+ with no source</span></div>
+          <div class="d add" data-a="line"><span class="g">+</span><span class="t" data-a="type">"Example brand" on every demo, and one new customer story a month</span></div>
+        </div>
+        <div class="proofs">
+          <div class="concept" data-concept data-a="frame">
+            <div class="concept-head"><span class="ctag">Concept</span><span class="kind">case study</span></div>
+            <div class="pane one">
+              <p class="k">Case study · [customer]</p>
+              <h4>How [customer] became the answer AI gives for [category]</h4>
+              <div class="nums"><div><b>[x]% → [y]%</b>share of voice</div><div><b>[n]</b>pages published</div><div><b>[n]</b>buyer questions tracked</div></div>
+              <q>[one line from the customer's growth lead]</q>
+            </div>
+          </div>
+          <div class="concept li-c" data-concept data-a="frame">
+            <div class="concept-head"><span class="ctag">Concept</span><span class="kind">LinkedIn ad</span></div>
+            <div class="pane li">
+              <div class="li-top"><img src="assets/logo.webp" alt="" width="64" height="64" loading="lazy"><div><b>The Prompting Company</b><span>Promoted</span></div></div>
+              <p>Buyers asked ChatGPT about [category]. [customer] wasn't in the answer. Here's what changed.</p>
+              <div class="li-img"><b>[x]% → [y]%</b><span>share of voice in AI answers</span></div>
+              <div class="li-foot"><b>How [customer] got cited</b><span>Learn more</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="moves" data-a="line"><b>moves</b> audit-to-paid rate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 5 · history ═════ -->
+<section class="screen" id="history" data-screen>
+  <div class="wrap">
+    <h2>I have done this before.</h2>
+    <p class="who-am ln" data-a="line"><span class="ps">$ </span><span class="cmd" data-a="type">bhagyashree --history</span><br>Founder, Nibble &amp; Nurture LLC (product marketing and go-to-market). Before: independent product marketing strategist; digital marketing analyst at Urbanholds; product development and launch at Shoppers Stop.</p>
+
+    <div class="stories">
+      <article class="story" data-a="line">
+        <h3>One product, three buyers, three stories</h3>
+        <div class="kv2">
+          <span>problem</span><span>My Curated Haven, an AI parenting app, sold to three kinds of business buyer.</span>
+          <span>did</span><span>I gave each buyer its own pitch and worked the deals with the team.</span>
+          <span class="rk">result</span><span class="rv"><span class="res">~$75K brand partnerships in 6 months</span></span>
+        </div>
+        <div class="tree"><b>My Curated Haven</b>
+          <p><span>├── employers</span><span>a benefit for working parents</span></p>
+          <p><span>├── sponsors</span><span>trusted reach to mothers</span></p>
+          <p><span>└── healthcare</span><span>the answer in a parent's day</span></p>
+        </div>
+        <p class="note" data-note>Your devtools, software and store buyers need the same: one product, three stories.</p>
+      </article>
+
+      <article class="story" data-a="line">
+        <h3>A free ask that turns into a follow</h3>
+        <div class="kv2">
+          <span>problem</span><span>Posts got views, then viewers left with no next step.</span>
+          <span>did</span><span>A keyword comment opened a DM with a free guide. I measured every step.</span>
+          <span class="rk">result</span><span class="rv"><span class="res">1,187 became new followers</span></span>
+        </div>
+        <div class="funnel" role="img" aria-label="9,453 parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers">
+          <div style="--w:100%"><i></i><span><b>9,453</b> parents asked for a guide in 30 days</span></div>
+          <div style="--w:51.3%"><i></i><span><b>4,847</b> said yes</span></div>
+          <div style="--w:34.9%"><i></i><span><b>3,296</b> received it</span></div>
+          <div style="--w:12.6%"><i></i><span><b>1,187</b> became new followers</span></div>
+        </div>
+        <p class="note" data-note>Your free audit has the same shape. I'd measure each step from audit to $99 this way.</p>
+      </article>
+    </div>
+
+    <div class="results" data-a="line">
+      <p class="ln"><span class="ps">$ </span><span class="cmd" data-a="type">bhagyashree --results</span></p>
+      <ul class="strip">
+        <li><b>~$75K</b> brand partnerships in 6 months</li>
+        <li><b>9,453</b> parents asked for a guide in 30 days</li>
+        <li><b>+30%</b> conversion at Urbanholds</li>
+        <li>final recipe list to live sale in <b>under 24 hours</b></li>
+      </ul>
+    </div>
+
+    <div class="end">
+      <div>
+        <p class="ln" style="margin-bottom:6px"><span class="ps">$ </span><span class="cmd">cat first-30-days.txt</span></p>
+        <div class="plan">
+          <div><span>wk 1</span><span>Audit the funnel.<em>1 baseline: audit-to-paid rate per buyer</em></span></div>
+          <div><span>wk 2</span><span>Write the three buyer pages.<em>3 pages: devtools, software, stores</em></span></div>
+          <div><span>wk 3</span><span>Fix pricing and the launch messaging.<em>1 personal-agents table, used everywhere</em></span></div>
+          <div><span>wk 4</span><span>Publish two case studies.<em>2 new stories from the 17 logos</em></span></div>
+        </div>
+      </div>
+      <div class="close">
+        <h3>If this reads right, reply and I'll start with week 1.</h3>
+        <div class="acts">
+          <a class="key primary" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=The%20Prompting%20Company%3A%20from%20free%20audit%20to%20Pro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+            Reply by email <span class="cursor" aria-hidden="true"></span><small>bhagyashreebhagat21.bb@gmail.com</small>
+          </a>
+          <a class="key" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-1.7 1.1-3 2.5-3s2.5 1 2.5 3V17"/></svg>
+            Message on LinkedIn<small>in/bhagyashree-nandoskar</small>
+          </a>
+          <a class="key" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+            Resume (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>Concept frames are drafts I made for this page. Bracketed fields are placeholders, not results. Sources, checked December 2026:</p>
+    <div class="src">
+      <a href="https://promptingcompany.com" rel="noopener">homepage</a>
+      <a href="https://promptingcompany.com/discovery" rel="noopener">/discovery</a>
+      <a href="https://promptingcompany.com/usability" rel="noopener">/usability</a>
+      <a href="https://promptingcompany.com/personal-agents" rel="noopener">/personal-agents</a>
+      <a href="https://promptingcompany.com/pricing" rel="noopener">/pricing</a>
+      <a href="https://promptingcompany.com/enterprise" rel="noopener">/enterprise</a>
+      <a href="https://promptingcompany.com/case-studies" rel="noopener">/case-studies</a>
+      <a href="https://app.promptingco.com/ai-visibility-audit" rel="noopener">AI visibility audit</a>
+      <a href="https://promptingcompany.com/blog/personal-agents" rel="noopener">personal agents launch post</a>
+      <a href="https://promptingcompany.com/blog/the-prompting-company-raises-6.5m-to-make-products-discoverable-and-usable-by-ai-agents" rel="noopener">funding post</a>
+      <a href="https://promptingcompany.com/case-studies/how-hyperbrowser-became-a-default-answer-for-ai-era-browser-automation" rel="noopener">Hyperbrowser case study</a>
+      <a href="https://promptingcompany.com/case-studies/how-magic-patterns-overtook-figma-as-the-top-answer-for-ai-design-tools" rel="noopener">Magic Patterns case study</a>
+      <a href="https://www.ycombinator.com/companies/the-prompting-company" rel="noopener">Y Combinator</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return; // the full output is already printed in the HTML
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // One session timeline per root, built from its data-a steps in DOM order.
+  function session(root){
+    var tl = gsap.timeline({paused:true});
+    var flips = 0;
+    root.querySelectorAll('[data-a]').forEach(function(el){
+      var k = el.getAttribute('data-a');
+      if (k === 'line'){
+        gsap.set(el,{autoAlpha:0});
+        tl.set(el,{autoAlpha:1},'+=0.07');
+      } else if (k === 'type'){
+        var full = el.textContent, o = {n:0};
+        el.textContent = '';
+        tl.to(o,{n:full.length,duration:Math.min(1.2,Math.max(.25,full.length*.03)),ease:'none',
+          onStart:function(){ el.classList.add('typing'); },
+          onUpdate:function(){ el.textContent = full.slice(0, Math.round(o.n)); },
+          onComplete:function(){ el.classList.remove('typing'); el.textContent = full; }
+        },'+=0.12');
+      } else if (k === 'warn'){
+        el.classList.add('is-plain');
+        gsap.set(el,{autoAlpha:0});
+        tl.set(el,{autoAlpha:1},'+=0.1')
+          .call(function(){ el.classList.remove('is-plain'); },null,'+=0.3')
+          .call(function(){ el.classList.add('is-plain'); },null,'+=0.08')
+          .call(function(){ el.classList.remove('is-plain'); },null,'+=0.08');
+      } else if (k === 'flip'){
+        // First-screen warnings stay visible from the start; they only flip to reverse video.
+        var at = 0.15 + (flips++ % 3) * 0.15;
+        el.classList.add('is-plain');
+        tl.call(function(){ el.classList.remove('is-plain'); },null,at);
+      } else if (k === 'del'){
+        el.style.setProperty('--wipe','0');
+        gsap.set(el,{autoAlpha:0});
+        tl.set(el,{autoAlpha:1},'+=0.08')
+          .to(el,{'--wipe':1,duration:.45,ease:'power2.inOut'},'+=0.25');
+      } else if (k === 'frame'){
+        tl.fromTo(el,{clipPath:'inset(0% 0% 100% 0% round 8px)'},{clipPath:'inset(0% 0% 0% 0% round 8px)',duration:.7,ease:'power3.out',clearProps:'clipPath'},'+=0.1');
+      }
+    });
+    return tl;
+  }
+
+  // Fire once on arrival; if the reader is already past, show the end state.
+  var arrivals = [];
+  function onArrive(trigger, start, play, finish){
+    var a = {fired:false};
+    a.st = ScrollTrigger.create({trigger:trigger,start:start,end:'bottom top',once:true,
+      onEnter:function(){ a.fired = true; play(); },
+      onLeave:function(){ a.fired = true; finish(); }});
+    a.finish = finish;
+    arrivals.push(a);
+  }
+
+  var trace = session(document.getElementById('top'));
+  var screens = [].slice.call(document.querySelectorAll('[data-screen]'));
+  var timelines = screens.map(session);
+  var notes = [].slice.call(document.querySelectorAll('[data-note]'));
+  notes.forEach(function(n){ gsap.set(n,{autoAlpha:0,y:8}); });
+
+  document.fonts.ready.then(function(){
+    // Headline lines rise once while the funnel trace runs.
+    var split = SplitText.create(document.getElementById('h1'),{type:'lines',mask:'lines'});
+    gsap.from(split.lines,{yPercent:105,duration:.9,stagger:.08,ease:'power3.out',onComplete:function(){ split.revert(); }});
+    trace.play(0);
+
+    // Each problem screen types its session as it scrolls in. No pinning, so no empty scroll space.
+    screens.forEach(function(sec, i){
+      onArrive(sec,'top 62%',function(){ timelines[i].play(); },function(){ timelines[i].progress(1); });
+    });
+
+    // Her serif notes: a quiet 8px fade.
+    notes.forEach(function(n){
+      var show = function(){ gsap.to(n,{autoAlpha:1,y:0,duration:.8,ease:'power2.out'}); };
+      onArrive(n,'top 90%',show,show);
+    });
+
+    ScrollTrigger.refresh();
+    arrivals.forEach(function(a){ if (!a.fired && a.st.progress >= 1){ a.fired = true; a.finish(); } });
+  });
+})();
+</script>
 </body>
 </html>

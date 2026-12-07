@@ -5,89 +5,808 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>AnswerThis · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#0f172a;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --board:#42526d; --board-ink:#ffffff; --board-dim:#d3dbe7;
+  --paper:#ffffff; --ink:#000000; --panel:#f2f2f2;
+  --blue:#0099ff; --blue-text:#0071bc; --blue-fig:#0080d6;
+  --rose:#a53e5a; --cap:#637381; --cap-panel:#56626e; --rule:#999999;
+  --head:'Archivo','Arial Narrow',sans-serif; --serif:'Source Serif 4',Georgia,serif;
+  --ui:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--board);color:var(--ink);font:17px/1.55 var(--serif);-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+img,svg{display:block}
+a{color:var(--blue-text);text-underline-offset:3px}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+h1,h2,h3,h4{margin:0;font-family:var(--head);font-stretch:87.5%;font-weight:800;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;clip:auto;z-index:9;background:#fff;color:#000;padding:10px 14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ── tackboard ───────────────────────────── */
+.board{overflow-x:hidden;overflow-x:clip;padding:0 0 64px;
+  background-color:var(--board);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px)}
+.easel-top{width:min(1240px,100% - 40px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:14px 0 10px;color:var(--board-dim);font-size:15px}
+.easel-top p b{color:var(--board-ink);font-weight:600}
+.board-no{position:relative;display:inline-flex;align-items:baseline;gap:10px;background:#fff;color:#000;padding:8px 16px 7px;transform:rotate(-1.5deg);box-shadow:0 1px 1px rgba(0,0,0,.2),0 8px 16px -8px rgba(0,0,0,.6);font:800 22px/1 var(--head);font-stretch:87.5%;letter-spacing:.02em}
+.board-no small{font:600 13px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--cap)}
+.board-no .pin{top:-8px}
+
+/* push pins */
+.pin{position:absolute;top:-10px;left:50%;width:20px;height:20px;margin-left:-10px;z-index:4;pointer-events:none}
+.pin-shadow{position:absolute;left:3px;top:5px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.42);filter:blur(2.5px)}
+.pin-head{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9) 0 1.5px,rgba(255,255,255,0) 6px),var(--pc,#0099ff);box-shadow:inset 0 -2px 3px rgba(0,0,0,.32),inset 0 0 0 1px rgba(0,0,0,.15)}
+.pin.rose{--pc:#a53e5a}.pin.ink{--pc:#1a1a1a}.pin.blue{--pc:#0099ff}.pin.paper{--pc:#f2f2f2}
+
+/* ── poster ──────────────────────────────── */
+.poster{position:relative;width:min(1240px,100% - 40px);margin:0 auto;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.3),0 22px 44px -18px rgba(8,14,28,.7)}
+.poster > .pin{top:10px}
+.poster > .pin.tl{left:14px;margin:0}.poster > .pin.tr{left:auto;right:14px;margin:0}
+
+.banner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 36px;align-items:end;background:var(--ink);color:#fff;padding:22px 34px 18px}
+.banner h1{font-size:clamp(1.6rem,2.85vw,2.35rem);line-height:1.08;letter-spacing:-.005em;max-width:30em}
+.banner h1 em{font-style:normal;color:var(--blue)}
+.authors{margin-top:12px;font-size:17px;color:#c9ccd1}
+.authors b{color:#fff;font-weight:600}
+.for{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35;color:#c9ccd1;text-align:right}
+.for img{width:52px;height:52px;border-radius:6px}
+.for b{display:block;color:#fff;font-weight:600}
+
+/* numbered column headers */
+.col-h{display:flex;align-items:center;gap:10px;padding-bottom:9px;margin-bottom:14px;border-bottom:2px solid var(--ink)}
+.col-h i{display:grid;place-items:center;width:28px;height:28px;background:var(--ink);color:#fff;font:800 16px/1 var(--head);font-style:normal}
+.col-h h2{font-size:20px;line-height:1.1;text-transform:uppercase;letter-spacing:.05em}
+
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) minmax(0,1fr);gap:18px;padding:18px 24px 20px}
+.panel{background:var(--panel);padding:18px 20px 20px}
+.cols3 .panel{display:flex;flex-direction:column}
+
+sup{line-height:0;font-size:.68em}
+sup a.ref{color:var(--rose);text-decoration:none;font-weight:700;padding:0 1px}
+sup a.ref:hover{text-decoration:underline}
+
+.bg-list{list-style:none;margin:0;padding:0;font-size:16.5px;line-height:1.48}
+.bg-list li{padding:9px 0;border-bottom:1px solid #c9c9c9}
+.bg-list li:first-child{padding-top:0}
+.bg-list li:last-child{border-bottom:0}
+.bg-list b{font-weight:700}
+.bg-list li.goal,.bg-list li.goal:last-child{margin-top:4px;padding:12px 14px;background:#fff;border:1.5px solid var(--ink)}
+.goal-m{display:none}
+
+/* methods flow chart */
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:10px;align-items:center}
+.box{background:#fff;border:1.5px solid var(--ink);padding:6px 12px 7px;font:700 16px/1.2 var(--head);font-stretch:87.5%}
+.box small{display:block;margin-top:2px;font:400 14px/1.3 var(--serif);color:var(--cap-panel)}
+.arrow-row .arrow{width:20px;height:22px;margin:0 auto;stroke:var(--blue);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mark{display:flex;align-items:center;gap:7px;color:var(--rose);font:600 14px/1.25 var(--serif)}
+.mark b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--rose);font:800 13px/1 var(--head)}
+.fig-cap{margin-top:14px;font-size:15px;line-height:1.45;color:var(--cap-panel)}
+.fig-cap b,.cap b{font:800 15px/1 var(--head);font-stretch:87.5%;color:var(--ink);letter-spacing:.01em}
+
+/* limitations */
+.lim{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lim li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:16.5px;line-height:1.45}
+.lim .n{font:800 34px/.9 var(--head);color:var(--rose)}
+.lim a{color:var(--ink);font-weight:700;text-decoration-color:var(--rule)}
+.lim a:hover{text-decoration-color:var(--ink)}
+.qr-block{margin-top:auto;padding-top:18px;display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--rule)}
+.qr{margin:0}
+.qr svg{width:112px;height:112px;background:#fff}
+.qr figcaption{margin-top:6px;font-size:13.5px;line-height:1.3;color:var(--cap-panel);text-align:center}
+.acts{display:flex;flex-direction:column;gap:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;font:700 16px/1 var(--head);font-stretch:87.5%;letter-spacing:.02em;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s,color .2s}
+.btn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(0,0,0,.7)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* ── poster sections ─────────────────────── */
+.sec{padding:36px 34px 34px;border-top:1px solid var(--rule)}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.sec-h .num{flex:none;background:var(--ink);color:#fff;font:800 20px/1 var(--head);font-stretch:87.5%;padding:7px 10px 6px}
+.sec-h h2{font-size:clamp(1.55rem,2.7vw,2.15rem);line-height:1.1;letter-spacing:-.005em}
+.lead{max-width:66ch;margin:0 0 18px 0;font-size:18px;line-height:1.55}
+.sec-h + .lead{padding-left:0}
+
+.pair{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}
+.pair h3{font-size:18px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px}
+.cap{margin-top:10px;font-size:15px;line-height:1.45;color:var(--cap-panel)}
+.src-link{color:var(--blue-text)}
+.moves{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:17px}
+.moves svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.moves b{font-family:var(--head);font-stretch:87.5%;font-weight:800}
+
+/* exhibit: screenshot */
+.shot{position:relative;margin:0;background:#fff;border:1px solid var(--rule)}
+.shot .crop{position:relative;aspect-ratio:1280/640;overflow:hidden}
+.shot img{width:100%;height:auto}
+.ring{position:absolute;border:2.5px solid var(--rose);border-radius:50%}
+.ring.r1{left:33.3%;top:84.6%;width:33.6%;height:10%}
+.ring.r2{left:52.6%;top:55.4%;width:12%;height:7.4%}
+/* phones: tight zooms on the two ringed lines, each ring drawn around a padded frame so it never crosses the words */
+.zooms{display:none}
+.zoom{position:relative;padding:14px}
+.zoom.f2{padding:10px 24px}
+.zoom .ring{inset:2px;border-radius:999px}
+.zc{background:url(assets/site.webp) no-repeat}
+.zc.z1{aspect-ratio:450/40;background-size:284.44% auto;background-position:59.76% 47.11%}
+.zc.z2{aspect-ratio:236/44;background-size:542.37% auto;background-position:58.05% 73.15%}
+
+/* exhibit: ledger */
+.ledger{margin-top:14px;display:grid;gap:10px}
+.led-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}
+.led-row > span{font:800 14px/1.1 var(--head);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{background:#fff;border:1px solid var(--rule);padding:6px 10px 5px;line-height:1.15}
+.chip b{display:block;font:800 19px/1.1 var(--head);font-stretch:87.5%;color:var(--rose)}
+.chip small{font-size:13.5px;color:var(--cap-panel)}
+.neq{font:800 20px/1 var(--head);color:var(--ink)}
+
+/* exhibit: enterprise clipping */
+.clip{background:#fff;border:1px solid var(--rule)}
+.clip-url{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--cap)}
+.clip-url svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clip-body{padding:18px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.claim b{display:block;font:800 44px/1 var(--head);font-stretch:87.5%;letter-spacing:-.01em}
+.claim span{display:block;margin-top:6px;font-size:15.5px;line-height:1.35}
+.empty-logos{grid-column:1/-1;border-top:1px solid #dedede;padding-top:14px}
+.empty-logos .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.empty-logos .slots i{height:34px;border:1.5px dashed var(--rose);opacity:.75}
+.empty-logos p{font-size:15px;color:var(--rose);font-weight:600}
+
+/* exhibit: plan cards */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{position:relative;background:#fff;border:1px solid var(--rule);padding:16px 16px 14px}
+.plan h4{font-size:18px;margin-bottom:4px}
+.plan .price{font:800 34px/1 var(--head);font-stretch:87.5%;margin:6px 0 10px}
+.plan .price small{font:400 15px var(--serif);color:var(--cap)}
+.plan ul{margin:0;padding:0 0 0 18px;font-size:15px;line-height:1.4}
+.plan li+li{margin-top:5px}
+.plan .hl{background:rgba(165,62,90,.1);box-shadow:inset 0 -2px 0 var(--rose);font-weight:600}
+.plan .badge{position:absolute;top:-11px;right:12px;background:var(--ink);color:#fff;font:800 12px/1 var(--head);letter-spacing:.1em;padding:6px 8px}
+.note-rose{margin-top:12px;display:flex;gap:10px;align-items:flex-start;color:var(--rose);font-weight:600;font-size:16px;line-height:1.4}
+.note-rose b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--rose);font:800 13px/1 var(--head)}
+
+/* ── handouts (Concept) ──────────────────── */
+.spot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px 18px}
+.handout{position:relative;width:100%;background:#fff;transform:rotate(var(--r,0deg));transform-origin:50% 0;box-shadow:0 1px 1px rgba(0,0,0,.14),0 3px 6px -2px rgba(0,0,0,.12),0 18px 30px -14px rgba(20,28,44,.45)}
+.tag{position:absolute;top:12px;right:12px;z-index:2;background:var(--rose);color:#fff;font:800 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px 5px}
+.slot{display:inline-block;border:1.5px dashed var(--rose);color:var(--rose);background:rgba(165,62,90,.05);padding:1px 6px;font-family:var(--serif);font-weight:600;font-style:italic}
+
+/* A: homepage proof bar */
+.ha{max-width:440px;padding:20px 20px 16px;font-family:var(--ui);color:#0f1d3a}
+.ha-top{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-right:84px}
+.ha-top img{width:22px;height:22px;border-radius:4px}
+.ha-top span{font-size:13px;letter-spacing:.32em;color:#6b5a7a}
+.ha h4{font:700 22px/1.15 var(--ui);letter-spacing:-.01em;color:#0f1d3a;text-wrap:balance}
+.ha-cta{display:inline-block;margin:12px 0 16px;background:var(--rose);color:#fff;font:600 14px/1 var(--ui);padding:10px 16px;border-radius:5px}
+.proofbar{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid #0f1d3a;border-bottom:1px solid #d9d9d9}
+.proofbar div{padding:12px 8px 10px;border-left:1px solid #e3e3e3}
+.proofbar div:first-child{border-left:0;padding-left:0}
+.proofbar b{display:block;font:800 22px/1 var(--head);font-stretch:87.5%;color:#0f1d3a;min-height:24px}
+.proofbar .slot{font-size:13px;padding:2px 5px}
+.proofbar span{display:block;margin-top:5px;font-size:13px;line-height:1.25;color:#33415c}
+.proofbar em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;color:#56626e}
+.proofbar sup{color:var(--rose);font-weight:700}
+.fn{list-style:none;margin:10px 0 0;padding:0;font:13px/1.4 var(--serif);color:#46525e}
+.fn sup{color:var(--rose);font-weight:700;margin-right:3px}
+
+/* B: case-study page */
+.hb{max-width:480px;padding:22px 22px 18px}
+.hb-kicker{font:800 13px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--cap)}
+.hb h4{margin:10px 0 14px;font-size:22px;line-height:1.2;padding-right:4px}
+.hb h4 .slot{font-size:18px;font-style:normal}
+.hb-sec{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #d6d6d6;font-size:14.5px;line-height:1.45}
+.hb-sec i{display:grid;place-items:center;width:22px;height:22px;background:var(--ink);color:#fff;font:800 12px/1 var(--head);font-style:normal}
+.hb-sec h5{margin:0 0 3px;font:800 14px/1.2 var(--head);text-transform:uppercase;letter-spacing:.06em}
+.hb-res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.hb-res .slot{display:block;font-size:13px;padding:8px;text-align:center}
+.hb-res .wide{grid-column:1/-1}
+.hb-cta{display:inline-block;margin-top:12px;background:var(--rose);color:#fff;font:600 14px/1 var(--ui);padding:10px 16px;border-radius:5px}
+
+/* C: 4:5 Instagram ad */
+.hc{max-width:300px;font-family:var(--ui);color:#111;border-radius:6px}
+.ig-top{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.ig-top img{width:30px;height:30px;border-radius:50%;border:1px solid #ddd}
+.ig-top b{font-size:13.5px;display:block;line-height:1.2}
+.ig-top small{font-size:12px;color:#555}
+.ig-top .tag{position:static;margin-left:auto}
+.creative{position:relative;aspect-ratio:4/5;background:var(--panel);padding:22px 20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.creative h4{font-size:34px;line-height:.98;letter-spacing:-.01em;color:#000}
+.creative h4 span{color:var(--blue-text)}
+.pdf{position:relative;margin:16px 0 0;background:#fff;padding:14px 14px 12px;box-shadow:0 1px 2px rgba(0,0,0,.15);flex:1;min-height:0;overflow:hidden}
+.pdf i{display:block;height:6px;background:#dcdfe3;margin-bottom:8px;border-radius:1px}
+.pdf i.short{width:62%}
+.pdf .hit{height:auto;background:rgba(0,153,255,.16);box-shadow:inset 0 -2px 0 var(--blue);font:600 12.5px/1.35 var(--serif);font-style:normal;color:#0b2a44;padding:3px 5px;border-radius:0}
+.cite{position:absolute;right:10px;top:10px;z-index:1;background:#000;color:#fff;font:700 12px/1 var(--ui);padding:6px 9px;border-radius:12px;box-shadow:0 0 0 3px #fff}
+.cite-line{position:absolute;right:34px;top:36px;width:22px;height:22px;fill:none;stroke:#000;stroke-width:1.5;stroke-dasharray:3 3}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:14px}
+.price-row b{font:800 17px/1 var(--head);font-stretch:87.5%}
+.price-row .slot{font-size:15px;font-style:normal}
+.ig-cta{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #eee;font-size:14px;font-weight:600;color:var(--blue-text)}
+.ig-cta svg,.ig-icons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ig-icons{display:flex;gap:14px;padding:10px 12px 4px;color:#111}
+.ig-icons svg:last-child{margin-left:auto}
+.ig-cap{padding:4px 12px 14px;font-size:13.5px;line-height:1.4}
+
+/* ── results ─────────────────────────────── */
+.stories{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+.story h3{font-size:24px;line-height:1.15;margin-bottom:12px}
+.story dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px;font-size:16.5px;line-height:1.48}
+.story dt{font:800 13.5px/1.6 var(--head);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.07em;padding-top:2px}
+.story dd{margin:0}
+.result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
+.result b{font:800 44px/1 var(--head);font-stretch:87.5%;color:var(--blue-fig);letter-spacing:-.01em}
+.result span{font-size:16.5px}
+.bridge{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:16.5px;line-height:1.5}
+.bridge strong{font-family:var(--head);font-stretch:87.5%;font-weight:800}
+
+.scheme{margin:16px 0 0;background:#fff;border:1px solid var(--rule);padding:16px 14px 12px}
+.hub{width:max-content;max-width:100%;margin:0 auto;border:2px solid var(--blue);padding:8px 16px;text-align:center;font:800 17px/1.2 var(--head);font-stretch:87.5%}
+.hub small{display:block;font:400 13.5px/1.3 var(--serif);color:var(--cap)}
+.links{width:100%;height:26px;fill:none;stroke:var(--blue);stroke-width:1.6}
+.buyers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.buyers div{border:1px solid var(--ink);padding:8px 9px;font-size:14px;line-height:1.35}
+.buyers b{display:block;font:800 14.5px/1.2 var(--head);font-stretch:87.5%;margin-bottom:3px}
+
+.funnel{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.funnel li{position:relative;background:#fff;border:1px solid var(--rule);padding:8px 9px;font-size:13.5px;line-height:1.3}
+.funnel b{display:block;font:800 20px/1.1 var(--head);font-stretch:87.5%;color:var(--ink)}
+.funnel li:last-child{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.fig2{margin:14px 0 0;background:#fff;border:1px solid var(--rule);padding:14px 14px 12px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 94px;gap:10px;align-items:center;font-size:14.5px;line-height:1.25}
+.bar+.bar{margin-top:10px}
+.track{height:20px;background:var(--panel);position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;width:var(--w);min-width:3px;background:var(--blue);transform-origin:0 50%}
+.bar.off .track i{background:var(--cap)}
+.bar b{font:800 17px/1.1 var(--head);font-stretch:87.5%}
+.fig2 figcaption{margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--cap)}
+
+.proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.proof div{padding:16px 16px 14px;border-left:1px solid var(--rule)}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font:800 clamp(1.8rem,3vw,2.4rem)/1 var(--head);font-stretch:87.5%;color:var(--blue-fig);letter-spacing:-.01em}
+.proof span{display:block;margin-top:6px;font-size:15.5px;line-height:1.35}
+
+/* ── conclusions ─────────────────────────── */
+.concl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1fr);gap:18px}
+.concl h3{font-size:18px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.plan30{list-style:none;margin:0;padding:0}
+.plan30 li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid #cfcfcf;font-size:16.5px;line-height:1.45}
+.plan30 li:first-child{border-top:0;padding-top:0}
+.plan30 i{display:grid;place-items:center;height:28px;background:var(--ink);color:#fff;font:800 15px/1 var(--head);font-style:normal}
+.plan30 strong{color:var(--blue-text);font-weight:700}
+.reply p{font-size:16.5px;line-height:1.5;margin-bottom:16px}
+.reply .acts .btn{justify-content:flex-start}
+.refs ol{margin:0;padding:0 0 0 22px;font-size:14px;line-height:1.45;color:var(--cap)}
+.refs li{padding-left:2px}
+.refs li::marker{color:var(--rose);font-weight:700}
+.refs li+li{margin-top:5px}
+.refs a{color:var(--blue-text);word-break:break-word}
+.fine{padding:16px 34px 22px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--cap)}
+
+@media (max-width:1000px){
+  .cols3{grid-template-columns:1fr 1fr}
+  .cols3 .lim-col{grid-column:1/-1}
+  .pair,.stories{grid-template-columns:1fr}
+  .concl{grid-template-columns:1fr 1fr}
+  .concl .refs{grid-column:1/-1}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .poster,.easel-top{width:calc(100% - 20px)}
+  /* phones: Goal, then Limitations with the reply buttons, then Methods, then Background */
+  .easel-top{padding-top:12px}
+  .board-no{display:none}
+  .banner{grid-template-columns:1fr;padding:22px 18px 18px}
+  .for{display:none}
+  .cols3{grid-template-columns:1fr;padding:14px 12px 16px;gap:12px}
+  .cols3 .lim-col{order:-2}
+  .cols3 .me-col{order:-1}
+  .col-h i{display:none}
+  .lim-col .col-h{margin-bottom:10px}
+  .goal-m{display:block;margin:14px 12px 0;padding:10px 12px;background:#fff;border:1.5px solid var(--ink);font-size:16px;line-height:1.45}
+  .bg-list li.goal{display:none}
+  .bg-list li:nth-last-child(2){border-bottom:0}
+  .qr-block{grid-template-columns:1fr;padding-top:14px}
+  .qr{display:none}
+  .qr-block .acts{flex-direction:row;flex-wrap:wrap}
+  .qr-block .btn{flex:1 1 auto;padding:0 14px}
+  .flow li{grid-template-columns:minmax(0,1fr) 128px}
+  .me-col .col-h{margin-bottom:10px}
+  .flow .box{padding:4px 10px 5px}
+  .arrow-row .arrow{height:14px}
+  .fig-cap{margin-top:10px}
+  .panel{padding:16px}
+  .sec{padding:30px 16px 28px}
+  .sec-h{gap:10px}
+  .lead{font-size:17px}
+  .shot .crop{display:none}
+  .zooms{display:grid;gap:4px}
+  .zoom + .zoom{border-top:1px solid #e3e3e3}
+  .story dl{display:block}
+  .story dt{display:inline;margin-right:6px}
+  .story dd{display:inline}
+  .story dd::after{content:"";display:block;height:8px}
+  .clip-body,.plans{grid-template-columns:1fr}
+  .claim b{font-size:38px}
+  .spot{padding:26px 6px 14px}
+  .funnel{grid-template-columns:1fr 1fr}
+  .bar{grid-template-columns:1fr auto;gap:4px 10px}
+  .bar .track{grid-column:1/-1;grid-row:2}
+  .buyers{grid-template-columns:1fr}
+  .links{display:none}
+  .hub{margin-bottom:10px}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof div:nth-child(3){border-left:0;padding-left:0}
+  .proof div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .concl{grid-template-columns:1fr}
+  .fine{padding:14px 16px 18px}
+  .led-row{grid-template-columns:1fr;gap:6px}
+  .poster > .pin.tl{left:8px}.poster > .pin.tr{right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Ayush and Ryan at AnswerThis</p>
-<header class="hero"><p class="kicker">Literature reviews, every citation checked against the source</p><p class="label">AnswerThis's goal right now</p><h1>Turn 1M+ free researchers into paid Pro seats</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Free signup</div><div class="vf-stage" style="width:83%">First cited answer</div><div class="vf-stage" style="width:67%">10 questions used</div><div class="vf-stage" style="width:50%">Pro at $35/mo</div></div></header>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">Signup</div><p>Ask field, tailor first query</p></div><div class="ff-row"><div class="ff-bar" style="width:85%">First answer</div><p>Show the PDF opening at the cited sentence</p></div><div class="ff-row"><div class="ff-bar" style="width:70%">Question limit</div><p>Preview a systematic review before question ten</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">Upgrade</div><p>Annual Pro offer timed to thesis deadlines</p></div></div></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. Demo clip</span><p class="hook">Click a citation, PDF opens at that sentence</p><span class="accent small">Comment CITE</span></article><article class="card"><span class="muted">2. LinkedIn carousel</span><p class="hook">A PRISMA systematic review in hours, step by step</p><span class="accent small">Comment PRISMA</span></article><article class="card"><span class="muted">3. Email</span><p class="hook">Lit review due? Draft it with <span class="nw">line-by-line</span> citations</p><span class="accent small">Reply DRAFT</span></article></div></section>
-<section class="sec sec-positioning"><p class="label">Where AnswerThis wins</p><table class="pos"><thead><tr><th></th><th scope="col">AnswerThis</th><th scope="col">vs Consensus, Elicit</th></tr></thead><tbody><tr><th scope="row">Systematic review workflow</th><td class="win"><span class="nw">Agent-led,</span> <span class="nw">PRISMA-aligned</span></td><td>Not <span class="nw">built-in</span></td></tr><tr><th scope="row">Clicking a citation</th><td class="win">Opens PDF at highlighted sentence</td><td>Links to source paper</td></tr><tr><th scope="row">Citation styles</th><td class="win">2,000+ styles, Zotero, Mendeley</td><td>Common styles only</td></tr></tbody></table></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
-</main>
+<!--
+THESIS: AnswerThis's marketing presented as one research poster: background, methods, sourced limitations, results, conclusions. Every company claim carries a superscript that links to its source.
+OWN-WORLD: fabric tackboard #42526d, white poster paper, black ink, #f2f2f2 column panels, #0099ff figures and QR, #a53e5a limitation numbers and citations. Archivo semi-condensed 800 for banner and labels, Source Serif 4 for body.
+MOTION: pin and settle on each Concept handout; Methods arrows draw; Fig. 2 bars grow. Reduced motion shows the final, pinned state.
+-->
+<a class="sr" href="#l1">Skip to the limitations</a>
+
+<div class="board">
+  <div class="easel-top">
+    <span class="board-no"><span class="pin blue" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-head"></i></span><small>Board</small>A</span>
+    <p>A poster for <b>Ayush and Ryan</b> at AnswerThis · San Francisco</p>
+  </div>
+
+  <article class="poster">
+    <span class="pin rose tl" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-head"></i></span>
+    <span class="pin rose tr" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-head"></i></span>
+
+    <header class="banner">
+      <div>
+        <h1>I'd make AnswerThis's marketing <em>as checkable as its answers</em>, so free researchers upgrade and pharma teams book the demo.</h1>
+        <p class="authors"><b>Bhagyashree Nandoskar</b>, Nibble &amp; Nurture LLC · growth and product marketer, San Francisco</p>
+      </div>
+      <div class="for">
+        <span>Prepared for<b>AnswerThis</b></span>
+        <img src="assets/logo.webp" alt="AnswerThis logo" width="1000" height="1000">
+      </div>
+    </header>
+
+    <p class="goal-m"><b>Goal.</b> More free researchers on paid plans, more pharma teams booking the demo.</p>
+
+    <div class="cols3">
+      <!-- 1 Background -->
+      <section class="panel" aria-labelledby="h-bg">
+        <div class="col-h"><i>1</i><h2 id="h-bg">Background</h2></div>
+        <ul class="bg-list">
+          <li><b>What it sells.</b> An AI research assistant that searches 300M+ papers and checks each citation against its source.<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a></sup></li>
+          <li><b>Who buys.</b> Students and labs on self-serve plans; pharma, HEOR and CRO teams through demos.<sup><a class="ref" href="https://answerthis.io/pricing" target="_blank" rel="noopener" aria-label="Source 7">7</a>,<a class="ref" href="https://answerthis.io/enterprise" target="_blank" rel="noopener" aria-label="Source 6">6</a></sup></li>
+          <li><b>Stage.</b> Y Combinator Fall 2025, a team of 6 in San Francisco.<sup><a class="ref" href="https://www.ycombinator.com/companies/answerthis" target="_blank" rel="noopener" aria-label="Source 3">3</a></sup></li>
+          <li><b>Hiring.</b> A Growth Lead (paid, SEO/AEO) and a Founding BDR.<sup><a class="ref" href="https://www.ycombinator.com/companies/answerthis/jobs" target="_blank" rel="noopener" aria-label="Source 4">4</a></sup></li>
+          <li class="goal"><b>Goal.</b> More free researchers on paid plans, more pharma teams booking the demo.<sup><a class="ref" href="https://www.ycombinator.com/companies/answerthis/jobs" target="_blank" rel="noopener" aria-label="Source 4">4</a>,<a class="ref" href="https://answerthis.io/enterprise" target="_blank" rel="noopener" aria-label="Source 6">6</a></sup></li>
+        </ul>
+      </section>
+
+      <!-- 2 Methods -->
+      <section class="panel me-col" aria-labelledby="h-me">
+        <div class="col-h"><i>2</i><h2 id="h-me">Methods</h2></div>
+        <figure style="margin:0">
+          <ol class="flow">
+            <li><span class="box">Blog post<small>daily how-to articles<sup><a class="ref" href="https://answerthis.io/blog" target="_blank" rel="noopener" aria-label="Source 9">9</a></sup></small></span><span></span></li>
+            <li class="arrow-row" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 24"><path d="M10 2v19"/><path d="M4.5 15.5 10 21l5.5-5.5"/></svg><span></span></li>
+            <li><span class="box">Free tool<small>citation generator<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a></sup></small></span><span></span></li>
+            <li class="arrow-row" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 24"><path d="M10 2v19"/><path d="M4.5 15.5 10 21l5.5-5.5"/></svg><span></span></li>
+            <li><span class="box">Start For Free<small>the homepage button<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a></sup></small></span><span class="mark"><b>1</b>proof numbers disagree</span></li>
+            <li class="arrow-row"><svg class="arrow" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 2v19"/><path d="M4.5 15.5 10 21l5.5-5.5"/></svg><span class="mark"><b>3</b>10 questions, then $35</span></li>
+            <li><span class="box">Pro<small>$35/month<sup><a class="ref" href="https://answerthis.io/pricing" target="_blank" rel="noopener" aria-label="Source 7">7</a></sup></small></span><span></span></li>
+            <li class="arrow-row" aria-hidden="true"><svg class="arrow" viewBox="0 0 20 24"><path d="M10 2v19"/><path d="M4.5 15.5 10 21l5.5-5.5"/></svg><span></span></li>
+            <li><span class="box">Book a demo<small>the enterprise page<sup><a class="ref" href="https://answerthis.io/enterprise" target="_blank" rel="noopener" aria-label="Source 6">6</a></sup></small></span><span class="mark"><b>2</b>no named customers</span></li>
+          </ol>
+          <figcaption class="fig-cap"><b>Fig. 1.</b> Reader to revenue. Marks show where it stalls.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 3 Limitations -->
+      <section class="panel lim-col" aria-labelledby="h-li">
+        <div class="col-h"><i>3</i><h2 id="h-li">Limitations</h2></div>
+        <ol class="lim">
+          <li><span class="n" aria-hidden="true">1</span><span><a href="#l1">Proof numbers disagree.</a> The user count changes from page to page.<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a>,<a class="ref" href="https://careers.answerthis.io/" target="_blank" rel="noopener" aria-label="Source 2">2</a></sup></span></li>
+          <li><span class="n" aria-hidden="true">2</span><span><a href="#l2">Enterprise names no customers.</a> "50+ enterprise teams", none named.<sup><a class="ref" href="https://answerthis.io/enterprise" target="_blank" rel="noopener" aria-label="Source 6">6</a></sup></span></li>
+          <li><span class="n" aria-hidden="true">3</span><span><a href="#l3">Free-to-Pro jump.</a> 10 lifetime basic questions, then $35/month.<sup><a class="ref" href="https://answerthis.io/pricing" target="_blank" rel="noopener" aria-label="Source 7">7</a></sup></span></li>
+        </ol>
+        <div class="qr-block">
+          <figure class="qr">
+            <svg id="qr" viewBox="0 0 37 37" role="img" aria-label="QR code that opens Bhagyashree's LinkedIn profile"><rect width="37" height="37" fill="#fff"/></svg>
+            <figcaption>Scan for LinkedIn</figcaption>
+          </figure>
+          <div class="acts">
+            <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=AnswerThis%20marketing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V17M8 7.3v.1M12 17v-6.5M12 13.6c0-1.9 1.2-3.1 2.7-3.1s2.3 1.1 2.3 3.1V17"/></svg>LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3.1 -->
+    <section class="sec" id="l1" aria-labelledby="h-l1">
+      <div class="sec-h"><span class="num">3.1</span><h2 id="h-l1">Limitation 1. The proof numbers change from page to page</h2></div>
+      <p class="lead">Your buyers check numbers for a living. When a product sold on verified claims shows counts that disagree, it loses a Start For Free click today and a pharma demo later.</p>
+      <div class="pair">
+        <div class="ev">
+        <div class="panel">
+          <h3>What your buyers see today</h3>
+          <figure class="shot">
+            <div class="crop">
+              <img src="assets/site.webp" alt="AnswerThis homepage hero: Scientific AI For All Verified Research Workflows, with 300M+ papers in the subhead and Trusted by 1 Million+ researchers under the Start For Free button" width="1280" height="800" loading="lazy">
+              <span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
+            </div>
+            <div class="zooms">
+              <div class="zoom" role="img" aria-label="Homepage subhead: Check citations against 300M+ papers, trials, and PDFs"><div class="zc z1"></div><span class="ring" aria-hidden="true"></span></div>
+              <div class="zoom f2" role="img" aria-label="Under the Start For Free button: Trusted by 1 Million+ researchers"><div class="zc z2"></div><span class="ring" aria-hidden="true"></span></div>
+            </div>
+          </figure>
+          <p class="cap">Homepage, read 4 Dec 2026, with the user and paper counts ringed.<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a></sup></p>
+          <div class="ledger">
+            <div class="led-row"><span>Researchers</span>
+              <div class="chips">
+                <span class="chip"><b>1 Million+</b><small>Homepage<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a></sup></small></span><span class="neq" aria-label="does not match">≠</span>
+                <span class="chip"><b>200K+</b><small>Careers<sup><a class="ref" href="https://careers.answerthis.io/" target="_blank" rel="noopener" aria-label="Source 2">2</a></sup></small></span>
+              </div>
+            </div>
+            <div class="led-row"><span>Papers</span>
+              <div class="chips">
+                <span class="chip"><b>300M+</b><small>Homepage<sup><a class="ref" href="https://answerthis.io" target="_blank" rel="noopener" aria-label="Source 1">1</a></sup></small></span><span class="neq" aria-label="does not match">≠</span>
+                <span class="chip"><b>125M+</b><small>AnswerThis Medical<sup><a class="ref" href="https://clinical.answerthis.io/" target="_blank" rel="noopener" aria-label="Source 5">5</a></sup></small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2.5 20.5h19"/></svg><span><b>Number it should move:</b> Start For Free click rate.</span></p>
+        </div>
+
+        <div class="panel spot">
+          <div class="handout ha" data-concept style="--r:-1.6deg" data-rot="-1.6">
+            <span class="pin blue" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-head"></i></span>
+            <span class="tag">Concept</span>
+            <div class="ha-top"><img src="assets/logo.webp" alt="" width="1000" height="1000" loading="lazy"><span>ANSWERTHIS</span></div>
+            <h4>Scientific AI For All Verified Research Workflows</h4>
+            <span class="ha-cta">Start For Free</span>
+            <div class="proofbar">
+              <div><b><span class="slot">one count</span></b><span>researchers</span><em>as of [date]<sup>1</sup></em></div>
+              <div><b><span class="slot">one count</span></b><span>papers indexed</span><em>as of [date]<sup>2</sup></em></div>
+              <div><b>2000+</b><span>citation styles</span><em>as of [date]<sup>3</sup></em></div>
+            </div>
+            <ol class="fn">
+              <li><sup>1</sup>Accounts created, counted once and used on every page.</li>
+              <li><sup>2</sup>Index size on the same date, Medical included.</li>
+              <li><sup>3</sup>Styles supported on the same date.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.2 -->
+    <section class="sec" id="l2" aria-labelledby="h-l2">
+      <div class="sec-h"><span class="num">3.2</span><h2 id="h-l2">Limitation 2. "50+ enterprise teams", and not one of them named</h2></div>
+      <p class="lead">A pharma reviewer has to defend a vendor in writing. Neither the enterprise page nor the pharma page names a customer to cite.<sup><a class="ref" href="https://answerthis.io/pharma-medical-sciences" target="_blank" rel="noopener" aria-label="Source 8">8</a></sup></p>
+      <div class="pair">
+        <div class="ev">
+        <div class="panel">
+          <h3>What your buyers see today</h3>
+          <div class="clip">
+            <div class="clip-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><a class="src-link" href="https://answerthis.io/enterprise" target="_blank" rel="noopener">answerthis.io/enterprise</a></div>
+            <div class="clip-body">
+              <div class="claim"><b>50+</b><span>"enterprise teams trust AnswerThis globally"</span></div>
+              <div class="claim"><b>$2.4M</b><span>"average annual cost savings per enterprise"</span></div>
+              <div class="empty-logos">
+                <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <p>Customer names or case studies on the page: none.</p>
+              </div>
+            </div>
+          </div>
+          <p class="cap">Quoted from the enterprise page, read 4 Dec 2026.<sup><a class="ref" href="https://answerthis.io/enterprise" target="_blank" rel="noopener" aria-label="Source 6">6</a></sup></p>
+        </div>
+        <p class="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2.5 20.5h19"/></svg><span><b>Number it should move:</b> Book a demo requests.</span></p>
+        </div>
+
+        <div class="panel spot">
+          <div class="handout hb" data-concept style="--r:1.4deg" data-rot="1.4">
+            <span class="pin rose" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-head"></i></span>
+            <span class="tag">Concept</span>
+            <p class="hb-kicker">Case study · Pharma</p>
+            <h4><span class="slot">Customer name</span> ran a systematic review with every claim traced to its passage</h4>
+            <div class="hb-sec"><i>1</i><div><h5>Background</h5>Their HEOR team needed a PRISMA-compliant review across PubMed and Embase. By hand, a review like this takes 6–18 months.</div></div>
+            <div class="hb-sec"><i>2</i><div><h5>Methods</h5>AnswerThis searched, screened and extracted under SSO and 21 CFR Part 11 controls, each claim linked to its source.</div></div>
+            <div class="hb-sec"><i>3</i><div><h5>Results</h5>
+              <div class="hb-res"><span class="slot">weeks to final review</span><span class="slot">papers screened</span><span class="slot wide">named reviewer quote, with title</span></div>
+            </div></div>
+            <span class="hb-cta">Book a demo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.3 -->
+    <section class="sec" id="l3" aria-labelledby="h-l3">
+      <div class="sec-h"><span class="num">3.3</span><h2 id="h-l3">Limitation 3. 10 free questions, then $35 a month</h2></div>
+      <p class="lead">The Free plan is written for students, and the step after it is the full Pro price.</p>
+      <div class="pair">
+        <div class="ev">
+        <div class="panel">
+          <h3>What your buyers see today</h3>
+          <div class="plans">
+            <div class="plan">
+              <h4>Free</h4>
+              <p class="price">$0<small>/month</small></p>
+              <ul><li class="hl">10 lifetime basic questions</li><li>"For students getting started with grounded, cited literature search"</li></ul>
+            </div>
+            <div class="plan">
+              <span class="badge">MOST POPULAR</span>
+              <h4>Pro</h4>
+              <p class="price">$35<small>/month</small></p>
+              <ul><li>2 systematic reviews/month</li><li>Zotero and Mendeley integration</li></ul>
+            </div>
+          </div>
+          <p class="note-rose"><b aria-hidden="true">3</b>Not on the page: a student price, or what a basic question is.</p>
+          <p class="cap">Quoted from the pricing page, read 4 Dec 2026.<sup><a class="ref" href="https://answerthis.io/pricing" target="_blank" rel="noopener" aria-label="Source 7">7</a></sup></p>
+        </div>
+        <p class="moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2.5 20.5h19"/></svg><span><b>Number it should move:</b> Free-to-Pro upgrade rate.</span></p>
+        </div>
+
+        <div class="panel spot">
+          <div class="handout hc" data-concept style="--r:-1.2deg" data-rot="-1.2">
+            <span class="pin ink" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-head"></i></span>
+            <div class="ig-top"><img src="assets/logo.webp" alt="" width="1000" height="1000" loading="lazy"><div><b>answerthis</b><small>Sponsored</small></div><span class="tag">Concept</span></div>
+            <div class="creative">
+              <h4>Your thesis, <span>cited to the sentence.</span></h4>
+              <div class="pdf" aria-hidden="true">
+                <svg class="cite-line" viewBox="0 0 40 44"><path d="M38 2C30 10 20 22 4 42"/></svg>
+                <span class="cite">Source</span>
+                <i></i><i></i><i class="short"></i>
+                <i class="hit">Click a citation and the PDF opens at this sentence.</i>
+                <i></i><i></i><i class="short"></i><i></i><i></i><i></i><i class="short"></i><i></i><i></i><i></i><i class="short"></i>
+              </div>
+              <div class="price-row"><b>Student plan</b><span class="slot">$ __ /month</span></div>
+            </div>
+            <div class="ig-cta">Sign up <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></div>
+            <div class="ig-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.8-8.6A5 5 0 0 1 12 6.6a5 5 0 0 1 8.8 4.8C19 15.6 12 20 12 20Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M21 4 10 14M21 4l-7 17-4-7-7-4Z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21Z"/></svg>
+            </div>
+            <p class="ig-cap"><b>answerthis</b> Every citation opens the PDF at the exact sentence. Built for theses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Results -->
+    <section class="sec" id="results" aria-labelledby="h-re">
+      <div class="sec-h"><span class="num">4</span><h2 id="h-re">Results: I have done this before</h2></div>
+      <div class="stories">
+        <article class="panel story">
+          <h3>One product, three buyers</h3>
+          <dl>
+            <dt>Problem</dt><dd>My Curated Haven, a parenting app, had three kinds of business buyer.</dd>
+            <dt>What I did</dt><dd>I wrote one pitch per buyer and worked the deals.</dd>
+          </dl>
+          <div class="scheme">
+            <div class="hub">My Curated Haven<small>one app</small></div>
+            <svg class="links" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v12M50 12h200M50 12v14M150 12v14M250 12v14"/></svg>
+            <div class="buyers">
+              <div><b>Employers</b>A benefit for working parents.</div>
+              <div><b>Sponsors</b>Trusted reach to mothers.</div>
+              <div><b>Healthcare partners</b>The helpful answer in a parent's day.</div>
+            </div>
+          </div>
+          <p class="result"><b>~$75K</b><span>brand partnerships in 6 months</span></p>
+          <p class="bridge"><strong>For AnswerThis:</strong> the pricing page speaks "From a single grad student to a global biopharma team".<sup><a class="ref" href="https://answerthis.io/pricing" target="_blank" rel="noopener" aria-label="Source 7">7</a></sup> I'd give each buyer its own page and proof.</p>
+        </article>
+
+        <article class="panel story">
+          <h3>A measured funnel</h3>
+          <dl>
+            <dt>Problem</dt><dd>Posts reached parents, but few became followers.</dd>
+            <dt>What I did</dt><dd>Each post asked for a comment keyword, a DM sent the guide, and I counted every step.</dd>
+          </dl>
+          <ol class="funnel">
+            <li><b>9,453</b>parents asked for a guide in 30 days</li>
+            <li><b>4,847</b>said yes</li>
+            <li><b>3,296</b>received it</li>
+            <li><b>1,187</b>became new followers</li>
+          </ol>
+          <figure class="fig2" id="fig2">
+            <div class="bar"><span>With a keyword ask</span><span class="track"><i style="--w:100%"></i></span><b>1.4%</b></div>
+            <div class="bar off"><span>Without one</span><span class="track"><i style="--w:3.6%"></i></span><b>under 0.05%</b></div>
+            <figcaption><b style="font:800 14.5px/1 var(--head);color:#000">Fig. 2.</b> Share of a reel's reach that turned into comments.</figcaption>
+          </figure>
+          <p class="bridge"><strong>For AnswerThis:</strong> the daily blog already brings readers in.<sup><a class="ref" href="https://answerthis.io/blog" target="_blank" rel="noopener" aria-label="Source 9">9</a></sup> I'd give each post one clear ask and count every step to Pro.</p>
+        </article>
+      </div>
+
+      <div class="proof" aria-label="More results">
+        <div><b>+40%</b><span>product adoption at Urbanholds</span></div>
+        <div><b>70,000+</b><span>downloads of My Curated Haven</span></div>
+        <div><b>+30%</b><span>conversion at Urbanholds</span></div>
+        <div><b>0 → 50K</b><span>followers grown</span></div>
+      </div>
+    </section>
+
+    <!-- 5 Conclusions -->
+    <section class="sec" id="conclusions" aria-labelledby="h-co">
+      <div class="sec-h"><span class="num">5</span><h2 id="h-co">Conclusions: my first 30 days</h2></div>
+      <div class="concl">
+        <div>
+          <h3>Plan</h3>
+          <ol class="plan30">
+            <li><i>W1</i><span>Count and date every proof number.</span></li>
+            <li><i>W2</i><span>Test the student ad; explain a basic question.</span></li>
+            <li><i>W3</i><span>A pharma case study and a BDR one-pager.</span></li>
+            <li><i>W4</i><span>Keep what worked; set the paid and SEO/AEO cadence.</span></li>
+          </ol>
+        </div>
+        <div class="reply">
+          <h3>Reply</h3>
+          <p>If this reads like a fair review, reply to my email. I'd start with Limitation 1 in week one.</p>
+          <div class="acts">
+            <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=AnswerThis%20marketing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Reply by email</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 10.5V17M8 7.3v.1M12 17v-6.5M12 13.6c0-1.9 1.2-3.1 2.7-3.1s2.3 1.1 2.3 3.1V17"/></svg>Message on LinkedIn</a>
+            <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h8l4 4v14h-12Z"/><path d="M14.5 3v4h4M9.5 12.5h6M9.5 16.5h6"/></svg>Resume (PDF)</a>
+          </div>
+        </div>
+        <div class="refs">
+          <h3>References</h3>
+          <ol>
+            <li><a href="https://answerthis.io" target="_blank" rel="noopener">answerthis.io</a></li>
+            <li><a href="https://careers.answerthis.io/" target="_blank" rel="noopener">careers.answerthis.io</a></li>
+            <li><a href="https://www.ycombinator.com/companies/answerthis" target="_blank" rel="noopener">ycombinator.com/companies/answerthis</a></li>
+            <li><a href="https://www.ycombinator.com/companies/answerthis/jobs" target="_blank" rel="noopener">YC jobs page</a></li>
+            <li><a href="https://clinical.answerthis.io/" target="_blank" rel="noopener">clinical.answerthis.io</a> (Medical)</li>
+            <li><a href="https://answerthis.io/enterprise" target="_blank" rel="noopener">answerthis.io/enterprise</a></li>
+            <li><a href="https://answerthis.io/pricing" target="_blank" rel="noopener">answerthis.io/pricing</a></li>
+            <li><a href="https://answerthis.io/pharma-medical-sciences" target="_blank" rel="noopener">answerthis.io/pharma-medical-sciences</a></li>
+            <li><a href="https://answerthis.io/blog" target="_blank" rel="noopener">answerthis.io/blog</a></li>
+            <li><a href="https://answerthis.io/blog/answerthis-vs-consensus-ai-research-assistant" target="_blank" rel="noopener">AnswerThis vs Consensus</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <p class="fine">Everything marked Concept is a draft I made for this page. None of it is an AnswerThis asset, customer or price. Pages read 4 December 2026.</p>
+  </article>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  // QR code (version 3-L, byte mode, mask 0) for the LinkedIn profile
+  function qr(text){
+    var size=29,m=[],f=[],i,j,x,y;
+    for(y=0;y<size;y++){m.push(new Array(size).fill(false));f.push(new Array(size).fill(false));}
+    function set(x,y,d){m[y][x]=d;f[y][x]=true;}
+    function bit(v,k){return ((v>>>k)&1)!==0;}
+    for(i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+    [[3,3],[size-4,3],[3,size-4]].forEach(function(c){
+      for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+        var px=c[0]+dx,py=c[1]+dy;if(px<0||py<0||px>=size||py>=size)continue;
+        var d=Math.max(Math.abs(dx),Math.abs(dy));set(px,py,d!==2&&d!==4);
+      }
+    });
+    for(var ay=-2;ay<=2;ay++)for(var ax=-2;ax<=2;ax++)set(22+ax,22+ay,Math.max(Math.abs(ax),Math.abs(ay))!==1);
+    var fmt=(1<<3)|0,rem=fmt;
+    for(i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+    var bits=((fmt<<10)|rem)^0x5412;
+    for(i=0;i<=5;i++)set(8,i,bit(bits,i));
+    set(8,7,bit(bits,6));set(8,8,bit(bits,7));set(7,8,bit(bits,8));
+    for(i=9;i<15;i++)set(14-i,8,bit(bits,i));
+    for(i=0;i<8;i++)set(size-1-i,8,bit(bits,i));
+    for(i=8;i<15;i++)set(8,size-15+i,bit(bits,i));
+    set(8,size-8,true);
+    var bb=[];function push(v,n){for(var k=n-1;k>=0;k--)bb.push((v>>>k)&1);}
+    push(4,4);push(text.length,8);
+    for(i=0;i<text.length;i++)push(text.charCodeAt(i),8);
+    push(0,Math.min(4,55*8-bb.length));
+    while(bb.length%8)bb.push(0);
+    var cw=[];
+    for(i=0;i<bb.length;i+=8){var v=0;for(j=0;j<8;j++)v=(v<<1)|bb[i+j];cw.push(v);}
+    for(var p=0xEC;cw.length<55;p^=0xEC^0x11)cw.push(p);
+    function mul(a,b){var z=0;for(var k=7;k>=0;k--){z=(z<<1)^((z>>>7)*0x11D);z^=((b>>>k)&1)*a;}return z;}
+    var deg=15,div=new Array(deg).fill(0),root=1;div[deg-1]=1;
+    for(i=0;i<deg;i++){for(j=0;j<deg;j++){div[j]=mul(div[j],root);if(j+1<deg)div[j]^=div[j+1];}root=mul(root,2);}
+    var res=new Array(deg).fill(0);
+    cw.forEach(function(b){var fc=b^res.shift();res.push(0);div.forEach(function(c,k){res[k]^=mul(c,fc);});});
+    var all=cw.concat(res),idx=0;
+    for(var right=size-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(var vert=0;vert<size;vert++)for(j=0;j<2;j++){
+        x=right-j;var up=((right+1)&2)===0;y=up?size-1-vert:vert;
+        if(!f[y][x]&&idx<all.length*8){m[y][x]=bit(all[idx>>>3],7-(idx&7));idx++;}
+      }
+    }
+    for(y=0;y<size;y++)for(x=0;x<size;x++)if(!f[y][x]&&(x+y)%2===0)m[y][x]=!m[y][x];
+    return m;
+  }
+  var svg=document.getElementById('qr');
+  if(svg){
+    var mtx=qr('https://www.linkedin.com/in/bhagyashree-nandoskar/'),d='';
+    for(var y=0;y<29;y++)for(var x=0;x<29;x++)if(mtx[y][x])d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);path.setAttribute('fill','#0099ff');path.setAttribute('shape-rendering','crispEdges');
+    svg.appendChild(path);
+  }
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+
+  // Methods: boxes and marks are printed from the start; arrows draw box to box in under a second
+  var arrows=gsap.utils.toArray('.flow .arrow path');
+  arrows.forEach(function(p){
+    var len=p.getTotalLength();
+    gsap.set(p,{strokeDasharray:len,strokeDashoffset:len});
+  });
+  gsap.to(arrows,{strokeDashoffset:0,duration:.22,ease:'power1.inOut',stagger:.07,delay:.05});
+
+  // Signature: pin and settle
+  gsap.utils.toArray('.handout').forEach(function(h){
+    var base=parseFloat(h.getAttribute('data-rot'))||0;
+    var head=h.querySelector('.pin-head'),sh=h.querySelector('.pin-shadow');
+    gsap.set(h,{rotation:base,transformOrigin:'50% 0%'});
+    var t=gsap.timeline({scrollTrigger:{trigger:h.parentNode,start:'top 78%',once:true}});
+    t.from(h,{y:-80,autoAlpha:0,rotation:base-6,duration:.6,ease:'power3.out'})
+     .from(head,{scale:1.2,duration:.32,ease:'power2.out'},'-=.12')
+     .from(sh,{x:7,y:9,scale:1.4,opacity:.12,duration:.32,ease:'power2.out'},'<')
+     .to(h,{keyframes:[
+        {rotation:base+3,duration:.2,ease:'sine.out'},
+        {rotation:base-1.5,duration:.28,ease:'sine.inOut'},
+        {rotation:base+.6,duration:.26,ease:'sine.inOut'},
+        {rotation:base,duration:.3,ease:'sine.out'}
+      ]},'<');
+  });
+
+  // Fig. 2: bars grow from zero
+  gsap.from('#fig2 .track i',{scaleX:0,duration:1.1,ease:'power3.out',stagger:.25,
+    scrollTrigger:{trigger:'#fig2',start:'top 85%',once:true}});
+
+  // Scheme 1 links draw
+  gsap.utils.toArray('.links path').forEach(function(p){
+    var len=p.getTotalLength();
+    gsap.fromTo(p,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,duration:1,ease:'power2.inOut',
+      scrollTrigger:{trigger:p.closest('.scheme'),start:'top 85%',once:true}});
+  });
+
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ScrollTrigger.refresh();});
+})();
+</script>
 </body>
 </html>

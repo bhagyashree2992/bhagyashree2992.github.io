@@ -5,89 +5,800 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SellRaze · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111827;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --ink:#080c10; --lid:#10161d; --lid-edge:#1d2631; --paper:#fafafa; --paper-2:#f7f7f8; --tissue:#ffffff;
+  --w:#2d69ff; --l:#9c40ff; --link:#076aff;
+  --on-ink:#eef2f6; --on-ink-dim:#a3b2c3; --on-paper-dim:#4a5563; --rule:#e1e4e9; --perf:#d2d7de;
+  --anton:'Anton',Impact,'Arial Narrow',sans-serif;
+  --mono:'JetBrains Mono',SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace;
+  --sans:'Archivo',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  /* type scale: 13 · 16 · 20 · 24 · 32 · 44 · 58 */
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
-p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--on-ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* tissue paper, 4% */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .045' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E")}
+img,svg{display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+:focus-visible{outline:3px solid var(--w);outline-offset:3px;border-radius:4px}
+section{scroll-margin-top:72px}
+.ico{width:20px;height:20px;flex:none}
+
+/* ── shoebox lid ─────────────────────────────── */
+.lid{position:sticky;top:0;z-index:60;background:var(--lid);border-bottom:1px solid var(--lid-edge);box-shadow:0 14px 22px -16px #000}
+.lid::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#18212b}
+.lid .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.sticker{display:flex;align-items:center;background:var(--tissue);padding:7px 10px;border-radius:5px;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.logo-crop{position:relative;width:112px;aspect-ratio:672/174;overflow:hidden}
+.logo-crop img{position:absolute;max-width:none;width:357.14%;height:auto;left:-26.79%;top:-455.5%}
+.lid .icon{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px #26303c}
+.lid-note{font:500 13px/1.4 var(--mono);color:var(--on-ink-dim);letter-spacing:.02em}
+.lid-note b{color:var(--on-ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:10px;font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-w{background:var(--w);color:#fff}
+.btn-w:hover{background:#1d58ec}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.lid .btn{margin-left:auto}
+.btn .sm{display:none}
+
+/* ── round stamps ────────────────────────────── */
+.stamp{width:100%;height:100%;color:var(--l);transform:rotate(-12deg);overflow:visible}
+.stamp.w{color:var(--w)}
+
+/* ── raffle ticket ───────────────────────────── */
+.tk{--stub:128px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 26px 40px -30px #000}
+.tk::before,.tk::after{content:"";position:absolute;right:var(--stub);width:22px;height:22px;margin-right:-11px;border-radius:50%;background:var(--ink)}
+.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk-main{padding:22px 24px;min-width:0}
+.tk-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:22px 10px 18px;background:var(--paper-2);border-radius:0 14px 14px 0}
+.tk-stub::before{content:"";position:absolute;left:-3px;top:18px;bottom:18px;width:6px;background:radial-gradient(circle,var(--ink) 2.2px,transparent 2.7px) center top/6px 12px repeat-y}
+.stub-k{font:700 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-paper-dim)}
+.sku{font:500 13px/1 var(--mono);color:var(--on-paper-dim);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em}
+.size-tag{position:absolute;top:-13px;right:calc(var(--stub) + 26px);display:flex;align-items:center;gap:7px;padding:6px 9px 6px 7px;background:var(--tissue);color:var(--ink);border:1px solid #d6dae0;border-radius:4px;font:700 13px/1 var(--mono);letter-spacing:.04em;transform:rotate(4deg);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.size-tag::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #9aa3ae}
+
+/* countdown DD:HH:MM */
+.cd{display:flex;gap:4px}
+.cd span{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 13px/1 var(--mono);color:var(--on-paper-dim)}
+.cd b{position:relative;display:grid;place-items:center;width:34px;height:36px;border-radius:5px;background:var(--ink);color:#fff;font:700 16px/1 var(--mono)}
+.cd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.13)}
+.cd.live b{color:#5c8bff}
+
+/* flip */
+.flip{width:96px;height:96px;perspective:700px}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.flip-in.done{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border:2px dashed #b9c0ca;border-radius:50%;font:400 44px/1 var(--anton);color:#55606d}
+.face.back{transform:rotateY(180deg)}
+
+/* ── hero ────────────────────────────────────── */
+.hero{padding:44px 0 48px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:52px;align-items:start}
+.hero h1{font:400 58px/1.04 var(--anton);letter-spacing:.004em;text-wrap:balance;margin-bottom:20px}
+.hero h1 .lw{color:#b47aff}
+.lede{color:var(--on-ink-dim);font-size:20px;line-height:1.45;max-width:40ch;margin-bottom:10px}
+.ask{font:600 20px/1.45 var(--sans);color:var(--on-ink);max-width:40ch;margin-bottom:22px}
+.ls-k{font:500 13px/1.4 var(--mono);color:var(--on-ink-dim);margin-bottom:10px}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ls a{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 16px 10px 10px;background:var(--lid);border:1px solid var(--lid-edge);border-radius:11px;text-decoration:none;transition:border-color .25s,transform .35s var(--ease)}
+.ls a:hover{border-color:#6b4aa8;transform:translateX(4px)}
+.ls .mini{width:42px;height:42px}
+.ls b{font:600 16px/1.3 var(--sans)}
+.ls small{font:500 13px/1.3 var(--mono);color:var(--on-ink-dim);text-align:right}
+
+.retail .tk-main{padding:22px 24px 18px}
+.rt-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px}
+.rt-head b{font:400 24px/1 var(--anton);letter-spacing:.01em}
+.rt-head span{font:500 13px/1.3 var(--mono);color:var(--on-paper-dim)}
+.rt{width:100%;border-collapse:collapse;table-layout:fixed}
+.rt th{font:700 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-paper-dim);text-align:left;padding:4px 0 8px}
+.rt td{padding:11px 10px 11px 0;border-top:1px dashed var(--perf);vertical-align:top}
+.rt td small{display:block;font:500 13px/1.2 var(--mono);color:var(--on-paper-dim);margin-bottom:5px}
+.rt td b{font:400 24px/1 var(--anton);letter-spacing:.01em}
+.rt .them b{color:#4a5563}
+.src-line{margin-top:10px;font:500 13px/1.45 var(--mono);color:var(--on-paper-dim)}
+.tk a,.restock a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:2px;text-underline-offset:3px}
+.tk a:hover{color:var(--link)}
+
+.cal{position:relative;list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 66px repeat(2,minmax(0,1.22fr));gap:6px}
+.d{position:relative;background:var(--paper-2);color:var(--ink);border-radius:8px;padding:17px 7px 11px;min-height:96px}
+.d::before{content:"";position:absolute;left:7px;right:7px;top:5px;height:5px;background:radial-gradient(circle,var(--ink) 1.7px,transparent 2.2px) left center/9px 5px repeat-x}
+.d small,.d em{display:block;font:500 13px/1.3 var(--mono);font-style:normal;color:var(--on-paper-dim)}
+.d b{display:block;font:400 20px/1.05 var(--anton);letter-spacing:.01em;margin:6px 0 5px}
+.d.after{background:transparent;color:var(--on-ink);border:1.5px dashed #3a4757}
+.d.after::before{display:none}
+.d.after small{color:var(--on-ink-dim)}
+.d.after em{color:var(--on-ink)}
+.gap{display:grid;place-items:center}
+.gap .stamp-wrap{width:52px;height:52px;flex:none}
+.cal-cap{margin-top:12px;font:500 13px/1.5 var(--mono);color:var(--on-ink-dim)}
+.cal-cap b{color:#c9a4ff;font-weight:700}
+
+/* ── L drops ─────────────────────────────────── */
+.drop{padding:48px 0;border-top:1px solid #141b24}
+.drop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}
+.drop h2,.big{font:400 44px/1.05 var(--anton);letter-spacing:.005em;text-wrap:balance;margin-bottom:28px}
+.drop h2 .hs{display:inline-block;width:.95em;height:.95em;vertical-align:-.14em;margin-right:.18em}
+.tk-head{margin-bottom:6px;padding-bottom:12px;border-bottom:1px dashed var(--perf)}
+.tk-head h3{font:400 24px/1.1 var(--anton);letter-spacing:.01em}
+.ev{padding:13px 0;border-bottom:1px solid var(--rule)}
+.ev:last-child{border-bottom:0;padding-bottom:0}
+.ev .k{display:block;font:500 13px/1.45 var(--mono);color:var(--on-paper-dim);margin-bottom:5px}
+.ev p{font-size:16px;line-height:1.45}
+.ev .q{font:600 20px/1.35 var(--sans);letter-spacing:-.01em}
+.ev .note{color:var(--on-paper-dim);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.chip{font:700 13px/1 var(--mono);padding:7px 8px;border-radius:5px;background:var(--tissue);border:1px solid #d3d8df}
+.chip.plus{border:1.5px solid var(--l)}
+
+.restock{position:relative;background:var(--paper-2);color:var(--ink);border-radius:14px;padding:18px 20px 22px;box-shadow:0 26px 40px -30px #000}
+.restock::before{content:"";position:absolute;left:20px;right:20px;top:0;height:5px;border-radius:0 0 4px 4px;background:var(--w)}
+.restock-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
+.restock-head b{font:400 24px/1.1 var(--anton);letter-spacing:.01em}
+.concept{flex:none;font:700 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:#fff;padding:7px 10px;border-radius:999px}
+.move{display:flex;align-items:center;gap:10px;margin-top:16px;font:500 13px/1.45 var(--mono);color:var(--on-ink-dim)}
+.move b{color:var(--on-ink);font-weight:700}
+.move svg{color:#5c8bff}
+
+/* concept: paywall */
+.rs-body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:center}
+.phone{width:250px;border-radius:34px;padding:9px;background:#05080b;box-shadow:inset 0 0 0 1.5px #2a333e,0 24px 36px -24px rgba(0,0,0,.65)}
+.ph-screen{border-radius:26px;background:var(--ink);color:#fff;padding:11px 12px 14px;overflow:hidden}
+.ph-bar{display:flex;justify-content:center;margin-bottom:12px}
+.ph-bar i{width:62px;height:16px;border-radius:9px;background:#000;box-shadow:inset 0 0 0 1px #1b222b}
+.pay-top{display:grid;justify-items:center;gap:5px;text-align:center;margin-bottom:12px}
+.pay-top b{font:700 20px/1.2 var(--sans)}
+.pay-top small{font:500 13px/1.3 var(--sans);color:#a9b8cc}
+.ladder{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px}
+.ladder li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:7px 10px;border-radius:12px;background:#111922;border:1.5px solid #222d3a}
+.ladder li.on{border-color:var(--w);background:#0d1a35}
+.ladder b{font:700 16px/1.2 var(--sans)}
+.ladder .pr{font:700 16px/1 var(--sans);white-space:nowrap}
+.ladder .pr small{font-size:13px;font-weight:500;color:#a9b8cc}
+.ladder em{grid-column:1/-1;font:500 13px/1.3 var(--sans);font-style:normal;color:#a9b8cc}
+.pay-cta{display:block;text-align:center;background:var(--w);color:#fff;font:700 16px/1 var(--sans);padding:13px;border-radius:12px}
+.rs-notes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rs-notes li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px;line-height:1.4}
+.rs-notes svg{color:var(--w);margin-top:1px}
+
+/* concept: landing hero */
+.browser{background:#fff;border:1px solid #dde1e7;border-radius:12px;overflow:hidden}
+.br-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#f1f2f4;border-bottom:1px solid #e3e6ea}
+.br-bar i{width:9px;height:9px;border-radius:50%;background:#cdd2d9}
+.br-bar span{flex:1;margin-left:10px;padding:5px 10px;border-radius:6px;background:#fff;font:500 13px/1 var(--mono);color:#4a5563;text-align:center}
+.br-page{padding:24px 20px 20px;text-align:center;background:linear-gradient(180deg,#f3f6ff,#fff 70%)}
+.br-pills{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;font:600 13px/1 var(--sans);color:#111}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--link);border-radius:8px;background:#fff;color:var(--link);font:italic 500 13px/1 var(--mono)}
+.pill svg{width:13px;height:13px}
+mark{background:#e6eeff;color:var(--ink);padding:2px 5px;border-radius:4px;font:700 13px/1 var(--mono)}
+.br-h{font:800 24px/1.12 var(--sans);letter-spacing:-.025em;color:#111;max-width:19ch;margin:16px auto 14px}
+.br-h span{color:var(--link)}
+.br-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;background:var(--link);color:#fff;font:700 16px/1 var(--sans)}
+.br-cta svg{width:16px;height:16px}
+.sellers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;text-align:left}
+.sw{position:relative;padding:12px 10px 10px;background:#f7f7f8;border:1px solid #e1e4e9;border-radius:10px}
+.sw .st{position:absolute;top:-14px;right:-6px;width:40px;height:40px}
+.sw b{display:block;font:600 16px/1.2 var(--sans);margin-bottom:6px;padding-right:22px}
+.sw span{display:block;font:500 13px/1.4 var(--mono);color:#4a5563}
+.br-note{margin-top:12px;font:500 13px/1.4 var(--mono);color:#4a5563}
+
+/* concept: X post */
+.xpost{background:#fff;border:1px solid #e1e4e9;border-radius:14px;padding:14px 16px 12px}
+.xp-head{display:flex;align-items:center;gap:10px}
+.xp-head img{width:40px;height:40px;border-radius:50%}
+.xp-head b{display:block;font:700 16px/1.2 var(--sans)}
+.xp-head span{font:500 13px/1 var(--mono);color:#4a5563}
+.xp-head .x{margin-left:auto;width:18px;height:18px;color:#111}
+.xp-text{font-size:16px;line-height:1.45;margin:10px 0 8px}
+.xp-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px;font-size:16px}
+.xp-list li{display:flex;align-items:center;gap:8px}
+.xp-list svg{width:18px;height:18px;color:var(--w)}
+.xp-media{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:12px;background:var(--ink);color:#fff}
+.xp-media > div > b{display:block;font:400 32px/1 var(--anton);letter-spacing:.02em}
+.xp-media small{font:500 13px/1.3 var(--mono);color:var(--on-ink-dim)}
+.xp-foot{margin-top:10px;font:500 13px/1.45 var(--mono);color:#4a5563}
+
+/* ── W section ───────────────────────────────── */
+.wsec{padding:64px 0 32px;border-top:1px solid #141b24}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.tk-w h3{font:400 24px/1.1 var(--anton);letter-spacing:.01em}
+.vis{margin:12px 0 14px;padding:12px;border-radius:10px;background:#eef1f5}
+.bub-u{width:fit-content;max-width:78%;margin-left:auto;padding:7px 11px;border-radius:12px 12px 3px 12px;background:var(--w);color:#fff;font:500 16px/1.35 var(--sans)}
+.picks{display:flex;gap:7px;margin-top:7px}
+.pick{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid #dce1e8;font:700 13px/1.2 var(--mono)}
+.pick svg{width:14px;height:14px;color:var(--link)}
+.bars{display:grid;gap:12px;padding:4px 2px}
+.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 104px;gap:10px;align-items:center;font:500 13px/1.25 var(--mono);color:var(--on-paper-dim)}
+.bar-row b{font:700 13px/1 var(--mono);color:var(--ink);text-align:right}
+.bar{position:relative;height:16px;border-radius:8px;background:#dce1e8;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transform-origin:left}
+.pdr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.pdr dt{font:700 13px/1.75 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on-paper-dim);padding-top:1px}
+.pdr dd{margin:0;font-size:16px;line-height:1.45}
+.num{margin-top:12px;padding-top:12px;border-top:1px dashed var(--perf);font-size:16px;line-height:1.4}
+.num b{display:block;font:400 44px/1 var(--anton);color:var(--w);letter-spacing:.01em;margin-bottom:4px}
+.bridge{margin-top:10px;font-size:16px;line-height:1.45}
+
+.proof{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:30px}
+.pf{position:relative;padding:22px 18px 18px;border-radius:10px;background:var(--paper-2);color:var(--ink)}
+.pf::before{content:"";position:absolute;left:12px;right:12px;top:6px;height:6px;background:radial-gradient(circle,var(--ink) 2px,transparent 2.5px) left center/11px 6px repeat-x}
+.pf b{display:block;font:400 44px/1 var(--anton);letter-spacing:.01em;margin-bottom:8px}
+.pf span{display:block;font-size:16px;line-height:1.4;color:var(--on-paper-dim)}
+
+.plan-h{font:400 32px/1.1 var(--anton);letter-spacing:.01em;margin:48px 0 16px}
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan li{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:12px;background:var(--lid);border:1px solid var(--lid-edge)}
+.plan small{font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5c8bff}
+.plan span{font-size:16px;line-height:1.45}
+
+/* ── close ───────────────────────────────────── */
+.close{padding:40px 0 60px}
+.close .tk{--stub:170px}
+.close .tk-main{padding:34px 38px}
+.close h2{font:400 58px/1 var(--anton);letter-spacing:.01em;margin-bottom:12px}
+.close p{max-width:44ch;color:var(--on-paper-dim);font-size:20px;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.close .tk-stub{justify-content:center}
+.barcode{width:110px;height:70px}
+
+footer{padding:0 0 48px}
+.me{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid #1b232e;color:var(--on-ink-dim);font-size:16px}
+.me b{color:var(--on-ink)}
+.src{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font:500 13px/1.5 var(--mono);color:var(--on-ink-dim)}
+.src a{color:#c3cfdc;text-decoration:underline;text-decoration-color:var(--w);text-underline-offset:3px;overflow-wrap:anywhere}
+.src a:hover{color:#fff}
+
+/* ── responsive ──────────────────────────────── */
+@media (max-width:1040px){
+  .lid-note{display:none}
+}
+@media (max-width:960px){
+  .hero-grid,.drop-grid,.ws{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+  .drop-grid{gap:30px}
+  .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .lid .wrap{gap:10px;min-height:58px}
+  .logo-crop{width:92px}
+  .lid .icon{width:30px;height:30px;border-radius:8px}
+  .lid .btn{min-height:40px;padding:0 14px}
+  .btn .lg{display:none}.btn .sm{display:inline}
+  .hero{padding:24px 0 44px}
+  /* phone: the drop strip comes right under the ask, then its caption, then the three L's and the retail card */
+  .hero-grid{gap:0}
+  .hero-grid > div{display:contents}
+  .hero h1{order:1;font-size:36px;margin-bottom:12px}
+  .lede{order:2;font-size:16px;margin-bottom:8px}
+  .ask{order:2;font-size:16px;margin-bottom:0}
+  .cal{order:3;margin:18px 0 0}
+  .cal-cap{order:4;margin-top:10px}
+  .ls-k{order:5;margin:16px 0 8px}
+  .ls{order:6;gap:8px}
+  .retail{order:7;margin-top:56px}
+  .retail .size-tag{display:none}
+  .ls a{grid-template-columns:38px minmax(0,1fr);padding:6px 12px 6px 8px}
+  .ls .mini{width:38px;height:38px}
+  .ls small{display:none}
+  .tk{--stubh:88px;grid-template-columns:1fr}
+  .tk::before,.tk::after{right:auto;top:auto;margin:0;bottom:calc(var(--stubh) - 11px)}
+  .tk::before{left:-11px}.tk::after{right:-11px}
+  .tk-main{padding:20px 18px}
+  .tk-stub{flex-direction:row;height:var(--stubh);padding:10px 18px;border-radius:0 0 14px 14px}
+  .tk-stub::before{left:18px;right:18px;top:-3px;bottom:auto;width:auto;height:6px;background:radial-gradient(circle,var(--ink) 2.2px,transparent 2.7px) left center/12px 6px repeat-x}
+  .stub-cd{display:flex;flex-direction:column;gap:8px}
+  .flip{width:66px;height:66px}
+  .face.front{font-size:32px}
+  .sku{writing-mode:horizontal-tb;transform:none}
+  .size-tag{right:22px}
+  /* 12 columns: row 1 three equal drops, row 2 a narrow L gap and two wide paid drops */
+  .cal{grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+  .cal > li{grid-column:span 4}
+  .cal > .gap{grid-column:span 2}
+  .cal > .d.after{grid-column:span 5}
+  .d{min-height:0;padding:17px 9px 10px}
+  .d::before{left:9px;right:9px}
+  .gap .stamp-wrap{width:48px;height:48px}
+  .d.after em{font:700 16px/1.3 var(--mono);white-space:nowrap}
+  .d.after em .rl{display:none}
+  .drop{padding:48px 0}
+  .drop h2,.big{font-size:32px;margin-bottom:24px}
+  .rs-body{grid-template-columns:1fr;justify-items:center}
+  .rs-notes{display:none}
+  /* mock-ups run full width on phones, with 16px text inside */
+  .phone{width:100%}
+  .pay-top small,.ladder em,.ladder .pr small{font-size:16px}
+  .br-page{padding:20px 12px 16px}
+  .br-pills,.pill,mark,.br-note{font-size:16px}
+  .pill svg{width:16px;height:16px}
+  .sellers{grid-template-columns:1fr;gap:12px}
+  .restock{padding:16px 14px 18px}
+  .restock-head b{font-size:20px}
+  .bar-row{grid-template-columns:1fr 104px}
+  .bar-row .bar{grid-column:1/-1;order:3}
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .proof .pf:first-child{grid-column:1/-1}
+  .pf{padding:20px 14px 14px}
+  .pf b{font-size:32px}
+  .plan{grid-template-columns:1fr;gap:10px}
+  .plan li{padding:14px 16px}
+  .sw{padding:14px 12px 12px}
+  .sw .st{top:10px;right:10px;width:34px;height:34px}
+  .sw b{margin:0 0 6px;padding-right:44px}
+  .sw span{font:700 16px/1.4 var(--mono);color:#1f2731}
+  .plan-h{font-size:32px;margin-top:40px}
+  .wsec{padding:56px 0 28px}
+  .close{padding:40px 0 60px}
+  .close .tk{--stubh:88px}
+  .close .tk-main{padding:26px 20px}
+  .close h2{font-size:44px}
+  .close p{font-size:16px}
+  .acts .btn{flex:1 1 100%;justify-content:center}
+  .barcode{height:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<!--
+THESIS: SellRaze's goal told as a release calendar with draw results: funnel steps are dated drops, each problem an L card, each fix a Restock card. Refuses hero + three feature tiles + testimonial carousel.
+OWN-WORLD: shoebox interior ink #080c10, paper raffle tickets with perforated stubs, SKU and size-tag stickers, a shoebox-lid header with the real logo and app icon, tissue texture at 4%. Anton for drops and W/L marks, JetBrains Mono for Retail lines and sources, Archivo for reading and mock-ups.
+SIGNATURE: the draw reveal. Countdown ticks to 00:00:00, the stub flips to a stamped W or L, Restock slides up from under the L.
+-->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="inky" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+    </filter>
+    <symbol id="stamp-l" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="60" y="81" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="56" fill="currentColor">L</text>
+    </symbol>
+    <symbol id="stamp-w" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="60" y="81" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="56" fill="currentColor">W</text>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></g></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.5l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<a class="sr" href="#l1">Skip to the first L</a>
+
+<header class="lid">
+  <div class="wrap">
+    <span class="sticker"><span class="logo-crop"><img src="assets/logo.webp" width="2400" height="1260" alt="SellRaze"></span></span>
+    <img class="icon" src="assets/app-icon.webp" width="36" height="36" alt="SellRaze app icon">
+    <span class="lid-note"><b>Drop calendar for Jeff and Tyler</b><br>From Bhagyashree Nandoskar, growth and product marketer, San Francisco</span>
+    <a class="btn btn-w" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=SellRaze%20vs%20Vendoo%3A%20the%20drop%20calendar">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+      <span class="lg">Enter the draw: reply by email</span><span class="sm">Reply by email</span>
+    </a>
+  </div>
+</header>
+
 <main>
-<p class="for">For Jeff and Tyler at SellRaze</p>
-<header class="hero"><p class="kicker">The fastest way to sell your stuff</p><p class="label">SellRaze's goal right now</p><h1>Turn 200,000+ signups into repeat sellers</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Watch a flip</div><div class="vf-stage" style="width:88%">Download the app</div><div class="vf-stage" style="width:75%">Snap one item</div><div class="vf-stage" style="width:63%">First listing</div><div class="vf-stage" style="width:50%">Second listing</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. TikTok</span><p class="hook">What&#39;s it worth? A closet item, priced in seconds</p><span class="accent small">Comment WORTH</span></article><article class="card"><span class="muted">2. Instagram Reel</span><p class="hook">$4,000 of unused stuff at home. Start with one.</p><span class="accent small">DM CLOSET</span></article><article class="card"><span class="muted">3. Onboarding email</span><p class="hook">Your first item is worth more than you think.</p><span class="accent small">Scan now</span></article></div></section>
-<section class="sec sec-storyboard"><p class="label">A first video, shot by shot</p><div class="phones"><figure class="phone"><span class="muted">Shot 1</span><p>Hand pulls a jacket from a closet</p><figcaption class="caption">What&#39;s it worth?</figcaption></figure><figure class="phone"><span class="muted">Shot 2</span><p>Phone scans the jacket</p><figcaption class="caption">Priced in seconds</figcaption></figure><figure class="phone"><span class="muted">Shot 3</span><p>Live on eBay, Poshmark and Mercari</p><figcaption class="caption">One snap, many marketplaces</figcaption></figure></div></section>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">Keyword DM</div><p>Reply with app link and <span class="nw">one-item</span> challenge</p></div><div class="ff-row"><div class="ff-bar" style="width:78%">First scan</div><p>Day one email: snap the easiest item</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">Listing two</div><p>Nudge listing two within 48 hours</p></div></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">I'd make SellRaze vs Vendoo your main drop. Resellers take <span class="lw">an L</span> before they pay.</h1>
+      <p class="lede">Your price already wins on retail. Trust loses the draw.</p>
+      <p class="ask">I want to run these drops as your growth marketer. 20 minutes?</p>
+      <p class="ls-k">Three L's from your own pages:</p>
+      <ul class="ls">
+        <li><a href="#l1"><svg class="mini stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l"/></svg><b>Elite promised “Unlimited”, now says 250.</b><small>App Store reviews</small></a></li>
+        <li><a href="#l2"><svg class="mini stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l"/></svg><b>600,000+ or 200,000?</b><small>homepage · YC launch</small></a></li>
+        <li><a href="#l3"><svg class="mini stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l"/></svg><b>1-star reviews undercut “in seconds”.</b><small>App Store reviews</small></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <article class="tk retail" data-cd="3757">
+        <span class="size-tag" aria-hidden="true">SKU SR-PREMIUM</span>
+        <div class="tk-main">
+          <div class="rt-head"><b>SellRaze vs Vendoo</b><span>Retail, from your comparison post</span></div>
+          <table class="rt">
+            <thead><tr><th scope="col">SellRaze</th><th scope="col">Vendoo</th></tr></thead>
+            <tbody>
+              <tr><td><small>Premium</small><b>$44.99/year</b></td><td class="them"><small>Starter</small><b>$149.88/year</b></td></tr>
+              <tr><td><small>Pro</small><b>$20/month</b></td><td class="them"><small>Growth</small><b>$29.99/month</b></td></tr>
+            </tbody>
+          </table>
+          <p class="src-line">Source: <a href="https://sellraze.com/blog/vendoo-vs-sellraze-which-app-saves-more-time" rel="noopener">sellraze.com/blog/vendoo-vs-sellraze</a></p>
+        </div>
+        <div class="tk-stub">
+          <div class="stub-cd"><span class="stub-k">Draw</span>
+            <div class="cd" aria-hidden="true"><span><b>00</b>DD</span><span><b>00</b>HH</span><span><b>00</b>MM</span></div></div>
+          <div class="flip" aria-hidden="true"><div class="flip-in done">
+            <div class="face front">?</div>
+            <div class="face back"><svg class="stamp w" viewBox="0 0 120 120"><use href="#stamp-w" filter="url(#inky)"/></svg></div>
+          </div></div>
+          <span class="sr">Price: W</span>
+        </div>
+      </article>
+
+      <ol class="cal" aria-label="Your drop calendar, from scan to paid plan">
+        <li class="d"><small>Drop 1</small><b>Scan</b></li>
+        <li class="d"><small>Drop 2</small><b>Crosslist</b></li>
+        <li class="d"><small>Drop 3</small><b>Free trial</b></li>
+        <li class="gap" aria-label="L: trust breaks here"><span class="stamp-wrap"><svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l" filter="url(#inky)"/></svg></span></li>
+        <li class="d after"><small>Drop 4</small><b>Premium</b><em><span class="rl">Retail </span>$44.99<wbr>/year</em></li>
+        <li class="d after"><small>Drop 5</small><b>Pro</b><em><span class="rl">Retail </span>$20<wbr>/month</em></li>
+      </ol>
+      <p class="cal-cap"><b>The L</b> lands after the free trial, before the first payment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- L1 -->
+<section class="drop" id="l1" aria-labelledby="l1h">
+  <div class="wrap drop-grid">
+    <div class="drop-left">
+      <h2 id="l1h" class="rise"><svg class="hs stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l"/></svg>Elite promised “Unlimited”. A reviewer hit 300; pricing now says 250. One price ladder wins it back.</h2>
+      <article class="tk tk-l">
+        <span class="size-tag" aria-hidden="true">CAP 250</span>
+        <div class="tk-main">
+          <div class="tk-head"><h3>What resellers see today</h3></div>
+          <div class="ev"><span class="k"><a href="https://sellraze.com/pricing" rel="noopener">sellraze.com/pricing</a></span>
+            <p>Elite now shows “Up to 250 new listings/month”. <b>Unlimited is Enterprise only.</b></p></div>
+          <div class="ev"><span class="k">Elite subscriber ·<a href="https://apps.apple.com/us/app/sellraze-list-sell-earn/id6455042085?see-all=reviews" rel="noopener">App Store reviews</a></span>
+            <p>Paid for Elite because it <b>“clearly advertised "Unlimited Listings"”</b>, then hit a 300-listing cap.</p></div>
+          <div class="ev"><span class="k"><a href="https://apps.apple.com/us/app/sellraze-list-sell-earn/id6455042085" rel="noopener">App Store in-app purchases</a></span>
+            <div class="chips"><span class="chip">$9.99</span><span class="chip">$11.99</span><span class="chip">$24.99</span><span class="chip">$44.99</span><span class="chip plus">Plus $19.99</span></div>
+            <p class="note">The web shows Premium at $3.75/month or $44.99/year, and no Plus.</p></div>
+        </div>
+        <div class="tk-stub">
+          <div class="flip" aria-hidden="true"><div class="flip-in done">
+            <div class="face front">?</div>
+            <div class="face back"><svg class="stamp" viewBox="0 0 120 120"><use href="#stamp-l" filter="url(#inky)"/></svg></div>
+          </div></div>
+          <span class="sku" aria-hidden="true">SR-L1</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="drop-right">
+      <div class="restock" data-concept>
+        <div class="restock-head"><b>Restock: one ladder, exact counts</b><span class="concept">Concept</span></div>
+        <div class="rs-body">
+          <div class="phone" role="img" aria-label="Concept App Store paywall with four plans and a listing count on each">
+            <div class="ph-screen">
+              <div class="ph-bar"><i></i></div>
+              <div class="pay-top"><b>Pick your plan</b><small>Start free. No credit card.</small></div>
+              <ul class="ladder">
+                <li class="on"><b>Premium</b><span class="pr">$44.99<small>/year</small></span><em>Up to 25 new listings/month</em></li>
+                <li><b>Pro</b><span class="pr">$20<small>/month</small></span><em>Up to 125 new listings/month</em></li>
+                <li><b>Elite</b><span class="pr">$30<small>/month</small></span><em>Up to 250 new listings/month</em></li>
+                <li><b>Enterprise</b><span class="pr">Custom</span><em>Unlimited listings</em></li>
+              </ul>
+              <span class="pay-cta">Start free trial</span>
+            </div>
+          </div>
+          <ul class="rs-notes">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Every plan prints its exact listing count.</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Same plans on web, iOS and Android. No extra Plus tier.</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>“Unlimited” only where it is true: Enterprise.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="move rise"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span>Number to move: <b>free trial to Premium</b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- L2 -->
+<section class="drop" id="l2" aria-labelledby="l2h">
+  <div class="wrap drop-grid">
+    <div class="drop-left">
+      <h2 id="l2h" class="rise"><svg class="hs stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l"/></svg>600,000+ or 200,000? Date one count and let sellers prove it.</h2>
+      <article class="tk tk-l">
+        <span class="size-tag" aria-hidden="true">QTY 2 COUNTS</span>
+        <div class="tk-main">
+          <div class="tk-head"><h3>What resellers see today</h3></div>
+          <div class="ev"><span class="k"><a href="https://sellraze.com" rel="noopener">sellraze.com</a>, homepage</span>
+            <p class="q">“Join 600,000+ sellers”</p></div>
+          <div class="ev"><span class="k"><a href="https://www.ycombinator.com/launches/OhK-sellraze-sell-your-stuff-in-seconds" rel="noopener">YC launch post</a></span>
+            <p class="q">“Over 200,000 users have already listed 500,000+ items”</p></div>
+          <div class="ev"><span class="k">Homepage · <a href="https://www.producthunt.com/products/sellraze/reviews" rel="noopener">Product Hunt</a></span>
+            <p>One testimonial, from Tonykidd2801. Product Hunt: 3.0 stars from 1 review.</p></div>
+        </div>
+        <div class="tk-stub">
+          <div class="flip" aria-hidden="true"><div class="flip-in done">
+            <div class="face front">?</div>
+            <div class="face back"><svg class="stamp" viewBox="0 0 120 120"><use href="#stamp-l" filter="url(#inky)"/></svg></div>
+          </div></div>
+          <span class="sku" aria-hidden="true">SR-L2</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="drop-right">
+      <div class="restock" data-concept>
+        <div class="restock-head"><b>Restock: one dated count, real seller W's</b><span class="concept">Concept</span></div>
+        <div class="browser" role="img" aria-label="Concept SellRaze homepage hero with one dated seller count and three seller result cards">
+          <div class="br-bar"><i></i><i></i><i></i><span>sellraze.com</span></div>
+          <div class="br-page">
+            <div class="br-pills"><span class="pill"><svg aria-hidden="true"><use href="#i-star"/></svg>4.8 on the App Store</span><span>Join <mark>[count]</mark> sellers, as of <mark>[date]</mark></span></div>
+            <p class="br-h">The <span>fastest, all-in-one tool</span> for selling secondhand online.</p>
+            <span class="br-cta">Get SellRaze free<svg aria-hidden="true"><use href="#i-out"/></svg></span>
+            <div class="sellers">
+              <div class="sw"><svg class="st stamp w" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-w"/></svg><b>[Seller, city]</b><span>[items sold] in [days]</span></div>
+              <div class="sw"><svg class="st stamp w" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-w"/></svg><b>[Seller, city]</b><span>[hours saved a week]</span></div>
+              <div class="sw"><svg class="st stamp w" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-w"/></svg><b>[Seller, city]</b><span>[minutes per listing]</span></div>
+            </div>
+            <p class="br-note">Filled only with real, dated seller results.</p>
+          </div>
+        </div>
+      </div>
+      <p class="move rise"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span>Number to move: <b>homepage visit to trial start</b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- L3 -->
+<section class="drop" id="l3" aria-labelledby="l3h">
+  <div class="wrap drop-grid">
+    <div class="drop-left">
+      <h2 id="l3h" class="rise"><svg class="hs stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-l"/></svg>1-star reviews undercut “in seconds”. Ship each fix as a Restock.</h2>
+      <article class="tk tk-l">
+        <span class="size-tag" aria-hidden="true">GRADE 1-STAR</span>
+        <div class="tk-main">
+          <div class="tk-head"><h3>What resellers see today</h3></div>
+          <div class="ev"><span class="k">1-star review · <a href="https://apps.apple.com/us/app/sellraze-list-sell-earn/id6455042085?see-all=reviews" rel="noopener">App Store reviews</a></span>
+            <p class="q">“up until 3AM last night adjusting listings”</p>
+            <p class="note">Others describe “tons of glitches” and failed posts.</p></div>
+          <div class="ev"><span class="k"><a href="https://apps.apple.com/us/app/sellraze-list-sell-earn/id6455042085" rel="noopener">App Store listing</a></span>
+            <p><b>4.8 out of 5 • 45K Ratings</b> sits above those reviews.</p></div>
+          <div class="ev"><span class="k">Version 5.32 release note</span>
+            <p>“bug fixes, performance improvements, and a few small upgrades”</p>
+            <p class="note">Your review replies already name the fixes.</p></div>
+        </div>
+        <div class="tk-stub">
+          <div class="flip" aria-hidden="true"><div class="flip-in done">
+            <div class="face front">?</div>
+            <div class="face back"><svg class="stamp" viewBox="0 0 120 120"><use href="#stamp-l" filter="url(#inky)"/></svg></div>
+          </div></div>
+          <span class="sku" aria-hidden="true">SR-L3</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="drop-right">
+      <div class="restock" data-concept>
+        <div class="restock-head"><b>Restock: drop-day post for X and Discord</b><span class="concept">Concept</span></div>
+        <div class="xpost">
+          <div class="xp-head"><img src="assets/app-icon.webp" width="40" height="40" alt="" loading="lazy"><div><b>SellRaze</b><span>Drop day</span></div>
+            <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></div>
+          <p class="xp-text">Restock is live. Straight from your reviews, today's update fixes:</p>
+          <ul class="xp-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Image cropping</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Back button resets</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Duplicate posts</li>
+          </ul>
+          <div class="xp-media"><div><b>RESTOCK</b><small>update the app</small></div></div>
+          <p class="xp-foot">Reply FIXED once you've listed an item.</p>
+        </div>
+      </div>
+      <p class="move rise"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span>Number to move: <b>share of 1-star ratings in new reviews</b></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- W -->
+<section class="wsec" id="w" aria-labelledby="wh">
+  <div class="wrap">
+    <h2 id="wh" class="big rise">I have done this before: two W's.</h2>
+    <div class="ws">
+      <article class="tk tk-w">
+        <div class="tk-main">
+          <h3>Help that turns into sales</h3>
+          <div class="vis" aria-hidden="true">
+            <div class="bub-u">My baby has a headache</div>
+            <div class="picks"><span class="pick">Amazon pick<svg><use href="#i-out"/></svg></span><span class="pick">Amazon pick<svg><use href="#i-out"/></svg></span></div>
+          </div>
+          <dl class="pdr">
+            <dt>What I did</dt><dd>At Nibble &amp; Nurture LLC, I made product picks part of the AI chat's answer in My Curated Haven.</dd>
+          </dl>
+          <p class="num"><b>~$250K</b> in Amazon affiliate commissions from product picks inside the AI chat</p>
+          <p class="bridge"><b>For SellRaze:</b> the price check after a scan is the moment to offer Premium.</p>
+        </div>
+        <div class="tk-stub">
+          <div class="flip" aria-hidden="true"><div class="flip-in done">
+            <div class="face front">?</div>
+            <div class="face back"><svg class="stamp w" viewBox="0 0 120 120"><use href="#stamp-w" filter="url(#inky)"/></svg></div>
+          </div></div>
+          <span class="sku" aria-hidden="true">BN-W1</span>
+        </div>
+      </article>
+
+      <article class="tk tk-w">
+        <div class="tk-main">
+          <h3>A measured ask</h3>
+          <div class="vis bars" aria-hidden="true">
+            <div class="bar-row"><span>With a keyword ask</span><span class="bar"><i style="width:100%;background:var(--w)"></i></span><b>1.4%</b></div>
+            <div class="bar-row"><span>Without one</span><span class="bar"><i style="width:4%;background:var(--l)"></i></span><b>under 0.05%</b></div>
+          </div>
+          <dl class="pdr">
+            <dt>What I did</dt><dd>Each post asked for a comment keyword, and I counted every step.</dd>
+          </dl>
+          <p class="num"><b>1.4%</b> of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</p>
+          <p class="bridge"><b>For SellRaze:</b> every Restock post on Discord and X gets one keyword ask.</p>
+        </div>
+        <div class="tk-stub">
+          <div class="flip" aria-hidden="true"><div class="flip-in done">
+            <div class="face front">?</div>
+            <div class="face back"><svg class="stamp w" viewBox="0 0 120 120"><use href="#stamp-w" filter="url(#inky)"/></svg></div>
+          </div></div>
+          <span class="sku" aria-hidden="true">BN-W2</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="proof">
+      <p class="pf rise"><b>9,453</b><span>parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers</span></p>
+      <p class="pf rise"><b>70,000+</b><span>downloads of My Curated Haven</span></p>
+      <p class="pf rise"><b>+30%</b><span>conversion at Urbanholds</span></p>
+    </div>
+
+    <h3 class="plan-h rise">My first 30 days: one drop a week</h3>
+    <ol class="plan">
+      <li class="rise"><small>Week 1</small><span>Match plans and counts on web and app.</span></li>
+      <li class="rise"><small>Week 2</small><span>Date one count, collect seller results.</span></li>
+      <li class="rise"><small>Week 3</small><span>First Restock post, with a keyword ask.</span></li>
+      <li class="rise"><small>Week 4</small><span>Report the three numbers to move.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="close" id="reply" aria-labelledby="ch">
+  <div class="wrap">
+    <article class="tk rise">
+      <div class="tk-main">
+        <h2 id="ch">I want to own growth marketing at SellRaze.</h2>
+        <p>Could I have 20 minutes of your time? Reply to my email or message me on LinkedIn.</p>
+        <div class="acts">
+          <a class="btn btn-w" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=SellRaze%20vs%20Vendoo%3A%20the%20drop%20calendar">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+            Reply by email</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>
+            Message on LinkedIn</a>
+          <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Resume (PDF)</a>
+        </div>
+      </div>
+      <div class="tk-stub">
+        <span class="stub-k">Admit one</span>
+        <svg class="barcode" viewBox="0 0 110 70" preserveAspectRatio="none" aria-hidden="true" fill="#080c10"><rect x="0" width="3" height="70"/><rect x="5" width="1.5" height="70"/><rect x="9" width="4" height="70"/><rect x="15" width="1.5" height="70"/><rect x="19" width="2.5" height="70"/><rect x="24" width="5" height="70"/><rect x="31" width="1.5" height="70"/><rect x="35" width="3" height="70"/><rect x="41" width="1.5" height="70"/><rect x="45" width="4" height="70"/><rect x="51" width="2" height="70"/><rect x="56" width="1.5" height="70"/><rect x="60" width="5" height="70"/><rect x="67" width="2" height="70"/><rect x="72" width="1.5" height="70"/><rect x="76" width="3.5" height="70"/><rect x="82" width="1.5" height="70"/><rect x="86" width="4" height="70"/><rect x="92" width="2" height="70"/><rect x="97" width="1.5" height="70"/><rect x="101" width="4" height="70"/><rect x="107" width="3" height="70"/></svg>
+        <span class="sku" aria-hidden="true">BN-SF</span>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p class="me"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer, San Francisco. Founder of Nibble &amp; Nurture LLC; before that, Urbanholds and Shoppers Stop.</span><span>Concept means a draft I made, not a SellRaze asset.</span></p>
+    <div class="src">
+      <span>Sources:</span>
+      <a href="https://sellraze.com" rel="noopener">sellraze.com</a>
+      <a href="https://sellraze.com/pricing" rel="noopener">sellraze.com/pricing</a>
+      <a href="https://sellraze.com/blog/vendoo-vs-sellraze-which-app-saves-more-time" rel="noopener">Vendoo comparison post</a>
+      <a href="https://sellraze.com/blog" rel="noopener">sellraze.com/blog</a>
+      <a href="https://apps.apple.com/us/app/sellraze-list-sell-earn/id6455042085" rel="noopener">App Store listing</a>
+      <a href="https://apps.apple.com/us/app/sellraze-list-sell-earn/id6455042085?see-all=reviews" rel="noopener">App Store reviews</a>
+      <a href="https://www.ycombinator.com/launches/OhK-sellraze-sell-your-stuff-in-seconds" rel="noopener">YC launch post</a>
+      <a href="https://www.ycombinator.com/companies/sellraze" rel="noopener">YC company page</a>
+      <a href="https://www.producthunt.com/products/sellraze/reviews" rel="noopener">Product Hunt</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return; // final, stamped state is the HTML default
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  var wide = window.matchMedia('(min-width: 961px) and (min-height: 700px)').matches;
+  var LID = 64;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function setCd(cells, m){
+    cells[0].textContent = pad(Math.floor(m / 1440));
+    cells[1].textContent = pad(Math.floor(m % 1440 / 60));
+    cells[2].textContent = pad(m % 60);
+  }
+
+  // The draw: the countdown (hero card only) ticks to 00:00:00, the stub flips, the stamp lands.
+  function draw(tk, paused){
+    var cd = tk.querySelector('.tk-stub .cd');
+    var flip = tk.querySelector('.flip-in'), stamp = tk.querySelector('.face.back .stamp');
+    flip.classList.remove('done'); gsap.set(flip, { rotationY: 0 });
+    gsap.set(stamp, { scale: 1.7, opacity: 0 });
+    var tl = gsap.timeline({ paused: paused });
+    if (cd){
+      var cells = cd.querySelectorAll('b'), start = +tk.dataset.cd || 1440, o = { v: start };
+      setCd(cells, start); cd.classList.add('live');
+      tl.to(o, { v: 0, duration: 1.15, ease: 'power2.inOut', onUpdate: function(){ setCd(cells, Math.round(o.v)); }, onComplete: function(){ cd.classList.remove('live'); } });
+    }
+    return tl
+      .to(flip, { rotationY: 180, duration: .7, ease: 'back.out(1.5)' })
+      .to(stamp, { scale: 1, opacity: 1, duration: .26, ease: 'power4.in' }, '-=.32')
+      .fromTo(stamp, { rotation: -20 }, { rotation: -12, duration: .4, ease: 'elastic.out(1,.5)' }, '>-.02');
+  }
+
+  // Hero: headline words rise, the price draw lands a W, and the calendar's L
+  // (visible from first paint) gets stamped again.
+  var split = new SplitText('.hero h1', { type: 'words' });
+  var calStamp = document.querySelector('.gap .stamp');
+  var hero = gsap.timeline({ paused: true })
+    .from(split.words, { yPercent: 45, opacity: 0, duration: .6, stagger: .028, ease: 'power3.out' })
+    .from('.lede, .ask, .ls-k, .ls li', { opacity: 0, y: 12, duration: .5, stagger: .08, ease: 'power2.out' }, '-=.35')
+    .add(draw(document.querySelector('.retail'), false), '-=.4')
+    .fromTo(calStamp, { scale: 1.3, rotation: -24 }, { scale: 1, rotation: -12, duration: .5, ease: 'elastic.out(1,.5)', immediateRender: false }, '-=.1');
+  var started = false;
+  function go(){ if (!started){ started = true; hero.play(); } }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  setTimeout(go, 700);
+
+  // L drops: pin the ticket, draw it, then the Restock slides up from under it.
+  document.querySelectorAll('.drop').forEach(function(sec){
+    var tk = sec.querySelector('.tk'), rs = sec.querySelector('.restock'), grid = sec.querySelector('.drop-grid');
+    var tl = draw(tk, true);
+    gsap.set(rs, { clipPath: 'inset(100% 0% 0% 0%)', y: 56 });
+    var lid = gsap.to(rs, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: .95, ease: 'power3.out', paused: true, clearProps: 'clipPath,transform' });
+    if (wide){
+      tl.add(function(){ lid.play(); }, '-=.25');
+      ScrollTrigger.create({ trigger: tk, start: 'top ' + (LID + 24) + 'px', endTrigger: grid,
+        end: function(){ return 'bottom ' + (LID + 24 + tk.offsetHeight) + 'px'; },
+        pin: true, pinSpacing: false, invalidateOnRefresh: true });
+    } else {
+      ScrollTrigger.create({ trigger: rs, start: 'top 88%', end: 'max', once: true, onEnter: function(){ lid.play(); } });
+    }
+    ScrollTrigger.create({ trigger: tk, start: 'top 72%', end: 'max', once: true, onEnter: function(){ tl.play(); } });
+  });
+
+  // W tickets draw on arrival
+  document.querySelectorAll('.tk-w').forEach(function(tk){
+    var tl = draw(tk, true);
+    gsap.from(tk.querySelectorAll('.bar i'), { scaleX: 0, duration: 1, ease: 'power3.out', stagger: .15, scrollTrigger: { trigger: tk, start: 'top 72%', end: 'max', once: true } });
+    ScrollTrigger.create({ trigger: tk, start: 'top 72%', end: 'max', once: true, onEnter: function(){ tl.play(); } });
+  });
+
+  // Everything else: a quiet fade with a 12px rise
+  gsap.utils.toArray('.rise').forEach(function(el){
+    gsap.from(el, { opacity: 0, y: 12, duration: .7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', end: 'max', once: true } });
+  });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>

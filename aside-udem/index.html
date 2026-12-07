@@ -5,89 +5,815 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Aside · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#111111;--accent:#2c64ef;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --side:#1d1c1d; --side-ink:#ffffff; --side-dim:#cbc7cb; --side-line:#3a383a; --side-hover:#2c2a2c;
+  --pane:#ffffff; --panel:#fafafa; --line:#e1e3e1; --line-2:#c4c7c5; --dim:#4b4b4b; --ink:#000000;
+  --ok:#3d9a3f;
+  --text:'Figtree',system-ui,-apple-system,sans-serif; --mono:'Red Hat Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --emoji:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --comp-h:76px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scroll-padding-bottom:calc(var(--comp-h) + 12px)}
+body{margin:0;background:var(--pane);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:var(--ink)}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:50;background:#fff;padding:10px 14px;border-radius:8px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--mono)}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── app frame ─────────────────────────────── */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:14px 10px 16px;overflow-y:auto}
+.ws{display:flex;align-items:center;gap:11px;padding:4px 8px 16px;border-bottom:1px solid var(--side-line);margin:0 -10px 14px;padding-inline:18px}
+.ws img{width:38px;height:38px;border-radius:10px;background:#fff;padding:3px}
+.ws b{display:block;font:900 18px/1.1 var(--text);letter-spacing:-.01em}
+.ws span{display:block;font:400 13px/1.3 var(--mono);color:var(--side-dim);margin-top:3px}
+.side-h{font:700 14px/1 var(--text);color:var(--side-dim);padding:10px 10px 8px;margin:6px 0 0}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;align-items:center;gap:9px;min-height:32px;padding:4px 10px;border-radius:6px;text-decoration:none;color:var(--side-dim);font:400 15px/1.2 var(--mono)}
+.side li a:hover{background:var(--side-hover);color:var(--side-ink)}
+.side li a .hash{opacity:.85}
+.side .chan a.on{background:#ffffff;color:#000000;font-weight:600}
+.side .thr a{font-family:var(--text);font-size:15px}
+.side .thr a.on{color:var(--side-ink);background:var(--side-hover)}
+.side .thr .rg{width:20px;height:20px;font-size:16px}
+.side-foot{margin-top:auto;padding:16px 8px 0;border-top:1px solid var(--side-line);display:flex;gap:10px;align-items:center}
+.side-foot b{display:block;font:700 14px/1.25 var(--text)}
+.side-foot span{display:block;font:400 13px/1.35 var(--text);color:var(--side-dim)}
+
+/* avatars */
+.av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:var(--side);color:#fff;font:900 15px/1 var(--text);letter-spacing:.02em}
+.av.sm{width:24px;height:24px;border-radius:6px;font-size:13px}
+.av.lt{background:var(--line);color:var(--ink)}
+.av.img{background:#fff;border:1px solid var(--line);overflow:hidden;padding:2px}
+.av.img img{width:100%;height:100%}
+
+/* pane */
+.pane{min-width:0;display:flex;flex-direction:column}
+.chead{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 32px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.cname{font:600 18px/1.2 var(--mono);white-space:nowrap}
+.topic{font-size:15px;color:var(--dim);line-height:1.35;min-width:0}
+.members{margin-left:auto;display:flex;align-items:center}
+.members .av{width:30px;height:30px;border-radius:7px;font-size:13px;border:2px solid #fff}
+.members .av+.av{margin-left:-6px}
+.pinbar{display:flex;align-items:center;gap:10px;padding:9px 32px;border-bottom:1px solid var(--line);background:var(--panel);font:400 14px/1.3 var(--mono);color:var(--dim)}
+.pinbar .ico{width:16px;height:16px;color:var(--ink)}
+.pinbar b{color:var(--ink);font-weight:500}
+
+.feed{padding:8px 32px 24px;flex:1}
+.day{display:flex;align-items:center;gap:12px;margin:14px 0 10px;font:500 13px/1 var(--mono);color:var(--dim)}
+.day::before,.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.day span{border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;background:#fff;color:var(--ink)}
+
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:8px 0}
+.meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin-bottom:4px}
+.meta b{font:900 16px/1.3 var(--text)}
+time,.ts{font:400 13px/1.3 var(--mono);color:var(--dim)}
+.pin-tag{display:inline-flex;align-items:center;gap:5px;font:500 13px/1 var(--mono);color:var(--dim)}
+.pin-tag .ico{width:14px;height:14px}
+
+h1{font:900 clamp(1.8rem,3.1vw,2.6rem)/1.13 var(--text);letter-spacing:-.022em;margin:2px 0 10px;max-width:24em;text-wrap:balance}
+h1 span{font-weight:700}
+.lede{color:var(--ink);max-width:62ch;margin-bottom:14px}
+h2{font:900 clamp(1.45rem,2.3vw,1.9rem)/1.18 var(--text);letter-spacing:-.016em;margin:0 0 8px;text-wrap:balance}
+.msg p+p{margin-top:8px}
+
+/* continuation lines */
+.cont{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:5px 0;border-radius:6px}
+.cont time{text-align:right;padding-top:4px;font-size:13px}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.line p{font-size:17px}
+.line p b{font-weight:900}
+
+/* reaction pills */
+.react{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 7px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font:500 13px/1 var(--mono);color:var(--ink);white-space:nowrap}
+.rg{position:relative;display:inline-grid;place-items:center;flex:none;width:18px;height:18px;font:400 15px/1 var(--emoji);perspective:80px}
+.rg>span{grid-area:1/1;line-height:1}
+.rg .g-eyes{display:none}
+.is-found .rg .g-eyes{display:inline}
+.is-found .rg .g-check{display:none}
+.react .n{display:inline-block;min-width:1ch}
+.react .w{color:var(--dim);font-weight:400}
+.replies{display:inline-flex;align-items:center;gap:7px;font:700 15px/1 var(--text);text-decoration:none;color:var(--ink)}
+.replies:hover span{text-decoration:underline}
+.replies .av{width:22px;height:22px}
+.msg-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:12px}
+
+/* link unfurl */
+.unfurl{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px 12px;margin-top:12px;max-width:620px}
+.unfurl.funnel{border:0;border-radius:0;background:none;padding:0}
+.uf-site{display:flex;align-items:center;gap:8px;font:400 13px/1.3 var(--mono);color:var(--dim)}
+.uf-site img{width:16px;height:16px;border-radius:50%}
+.uf-site a{color:var(--dim)}
+.uf-title{display:block;font:700 16px/1.35 var(--text);margin:5px 0 4px;text-decoration:none}
+.uf-title:hover{text-decoration:underline}
+.unfurl blockquote{margin:6px 0 0;font-size:17px;line-height:1.5}
+.unfurl blockquote footer{margin-top:6px;font:400 13px/1.3 var(--mono);color:var(--dim)}
+.uf-shot{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:440px}
+.crop{position:relative;display:block;overflow:hidden}
+.crop img{position:absolute;max-width:none;height:auto}
+.uf-shot.tall{max-width:560px;padding:14px 16px;background:#fff}
+.c-head{aspect-ratio:720/124}
+.c-head img{width:calc(1280 / 720 * 100%);left:calc(-280 / 720 * 100%);top:calc(-150 / 124 * 100%)}
+.c-box{aspect-ratio:340/44;margin-top:12px;border:1px solid var(--line);border-radius:8px}
+.c-box img{width:calc(1280 / 340 * 100%);left:calc(-410 / 340 * 100%);top:0;margin-top:calc(-678 / 340 * 100%);filter:url(#ink)}
+.box-txt{margin:8px 0 0;font:400 15px/1.4 var(--mono);color:var(--ink)}
+.uf-cap{margin-top:8px;font:400 15px/1.45 var(--text);color:var(--ink)}
+.uf-cap b{font-weight:700}
+.uf-cap small{display:block;margin-top:4px;font:400 13px/1.4 var(--mono);color:var(--dim)}
+.uf-cap a{color:var(--dim)}
+
+/* funnel unfurl */
+.funnel{max-width:none;margin-top:4px}
+.fn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0;margin:12px 0 10px}
+.stage{border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;background:#fff;min-width:0}
+.stage b{display:block;font:900 16px/1.2 var(--text)}
+.stage span{display:block;font:400 13px/1.35 var(--mono);color:var(--dim);margin-top:3px}
+.stage.end{background:var(--side);border-color:var(--side);color:#fff}
+.stage.end span{color:var(--side-dim)}
+.join{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;min-width:46px}
+.join .arrow{width:32px;height:14px;color:var(--line-2)}
+.leak{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 6px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font:500 13px/1 var(--mono);white-space:nowrap}
+.fn-foot{display:flex;flex-wrap:wrap;gap:6px 16px;font:400 13px/1.4 var(--mono);color:var(--dim)}
+.fn-foot a{color:var(--dim)}
+.fn-foot span{display:inline-flex;align-items:center;gap:5px}
+.fn-foot .rg{width:16px;height:16px;font-size:14px}
+.leak .rg{width:16px;height:16px;font-size:14px}
+
+/* screens 2-4 */
+.screen{scroll-margin-top:64px;scroll-margin-bottom:calc(var(--comp-h) + 12px)}
+.screen h2{scroll-margin:72px 0 calc(var(--comp-h) + 12px)}
+.tscreen{padding:36px 0 30px;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:22px;align-items:start}
+.tpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tp-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+.tp-head b{font:900 16px/1 var(--text)}
+.tp-head .mono{font-size:14px;color:var(--dim)}
+.tp-head .ico{margin-left:auto;color:var(--dim)}
+.tp-body{padding:10px 16px 16px}
+.tp-body .msg{grid-template-columns:32px minmax(0,1fr);gap:10px}
+.tp-body .av{width:32px;height:32px;border-radius:8px;font-size:13px}
+.tp-body .cont{grid-template-columns:32px minmax(0,1fr);gap:10px}
+.moves{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:17px}
+.moves b{font-weight:900}
+.typing{display:flex;align-items:center;gap:8px;padding:8px 0 4px;font:400 14px/1 var(--mono);color:var(--dim)}
+.typing[hidden]{display:none}
+.typing .dots{display:inline-flex;gap:4px}
+.typing .dots i{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:pulse 1s infinite ease-in-out}
+.typing .dots i:nth-child(2){animation-delay:.15s}.typing .dots i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+
+/* concept mock frame */
+.mock{margin:10px 0 0;background:#fff;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;box-shadow:0 18px 36px -28px rgba(0,0,0,.35)}
+.m-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.m-bar .dots{display:flex;gap:5px}
+.m-bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.m-bar .url{flex:1;min-width:0;font:400 13px/1 var(--mono);color:var(--dim);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctag{flex:none;font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#000;color:#fff;padding:6px 8px;border-radius:5px}
+.slot{display:inline-flex;align-items:center;gap:4px;border:1px dashed #8a8c8a;border-radius:5px;padding:2px 6px;font:500 13px/1.3 var(--mono);color:var(--ink);background:#fff;white-space:nowrap}
+.blank{display:inline-block;min-width:2.4em;border-bottom:2px solid var(--ink);font-style:normal;text-align:center;color:var(--dim)}
+
+/* mock: proof band */
+.m-band{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0}
+.m-count{padding:20px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.m-count b{font:600 clamp(1.7rem,3vw,2.2rem)/1 var(--mono);letter-spacing:-.03em}
+.m-count span{font:700 15px/1.3 var(--text);margin-top:6px}
+.m-count small{font:500 14px/1.3 var(--mono);color:var(--dim);margin-top:10px}
+.m-quote{margin:0;padding:16px}
+.m-task{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;font:500 13px/1 var(--mono);border:1px solid var(--line-2);border-radius:999px;padding:5px 9px;background:#fff}
+.chip.dk{background:#000;color:#fff;border-color:#000}
+.chip .rg{width:15px;height:15px;font-size:13px}
+.m-quote p{font:700 16px/1.45 var(--text)}
+.m-quote footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:12px;font:500 14px/1.3 var(--text);color:var(--dim)}
+
+/* mock: pricing */
+.m-pbody{padding:14px}
+.m-ph{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font:900 15px/1.2 var(--text);margin-bottom:8px}
+.m-tasks{list-style:none;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:8px}
+.m-tasks li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;font-size:14px;line-height:1.3}
+.m-tasks li+li{border-top:1px solid var(--line)}
+.m-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plan{border:1px solid var(--line-2);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.35}
+.plan b{font:900 15px/1 var(--text)}
+.plan .price{font:600 20px/1.1 var(--mono);letter-spacing:-.02em}
+.plan .price small{font-size:14px;font-weight:400;color:var(--dim)}
+.plan .tk{font-weight:700;font-size:14px}
+.plan .ft{color:var(--dim)}
+.plan.hl{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.m-pfoot{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font:500 14px/1.3 var(--text);color:var(--dim)}
+
+/* mock: task hero */
+.m-h{padding:18px 16px 16px;text-align:center}
+.m-h1{font:900 clamp(1.25rem,2.1vw,1.55rem)/1.15 var(--text);letter-spacing:-.02em;margin-bottom:12px}
+.m-prompt{text-align:left;border:1px solid var(--line-2);border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.45;box-shadow:0 6px 18px -12px rgba(0,0,0,.3);min-height:72px}
+.caret{display:inline-block;width:2px;height:1.05em;background:#000;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.m-result{text-align:left;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px}
+.m-rh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font:700 14px/1.3 var(--text);margin-bottom:6px}
+.m-rh .rg{width:16px;height:16px;font-size:14px}
+.m-rh .mono{font-weight:500;font-size:14px;color:var(--dim)}
+.m-result ol{margin:0;padding:0;list-style:none}
+.m-result li{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.3;padding:6px 0;border-top:1px solid var(--line)}
+.m-result li span{font:500 14px/1.3 var(--mono);white-space:nowrap}
+.m-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin-top:12px}
+.m-btn{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:#000;color:#fff;font:700 14px/1 var(--text)}
+.m-btn.gh{background:#fff;color:#000;border:1px solid var(--line-2)}
+.m-cta .mono{font-weight:500;font-size:14px;color:var(--dim)}
+
+/* screen 5 */
+.chan-div{display:flex;align-items:center;gap:12px;margin:0 0 10px;font:600 14px/1 var(--mono)}
+.chan-div::before,.chan-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.chan-div span{border:1px solid #000;border-radius:999px;padding:6px 12px}
+.s5{padding:30px 0 10px;border-top:1px solid var(--line)}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.story{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.st-body{padding:16px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5;flex:1}
+.st-body h3{font:900 18px/1.25 var(--text);margin:0}
+.st-num{font:600 15px/1.45 var(--mono);background:var(--panel);border-bottom:1px solid var(--line);margin:-16px -16px 6px;padding:14px 16px}
+.st-num strong{display:block;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.03em;margin-bottom:4px}
+.bridge{color:var(--ink)}
+.bridge a{font-family:var(--mono);font-size:13px;color:var(--dim)}
+
+.proof{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.proof li{padding:13px 14px;font-size:14px;line-height:1.45}
+.proof li+li{border-left:1px solid var(--line)}
+.proof b{display:block;font:600 22px/1.15 var(--mono);letter-spacing:-.02em;margin-bottom:4px}
+.proof .rg{display:inline-block;vertical-align:-3px;margin-right:4px;width:16px;height:16px}
+
+.plan30{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plan30 li{display:grid;grid-template-columns:5.6rem minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;font-size:16px;line-height:1.4}
+.plan30 li+li{border-top:1px solid var(--line)}
+.plan30 .wk{font:600 14px/1 var(--mono)}
+.plan30 .num{font:600 15px/1 var(--mono)}
+.plan30 .watch{font:400 13px/1.3 var(--mono);color:var(--dim);text-align:right}
+
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;align-items:start;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:10px;font:700 16px/1 var(--text);text-decoration:none;transition:transform .25s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-dk{background:#000;color:#fff}
+.btn-ln{border:1px solid var(--line-2);color:#000;background:#fff}
+.btn-ln:hover{border-color:#000}
+.profile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.profile .top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.profile .av{width:48px;height:48px;border-radius:11px;font-size:17px}
+.profile .top b{display:block;font:900 17px/1.2 var(--text)}
+.profile .top div span{font-size:14px;color:var(--dim)}
+.profile ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}
+.profile li{padding:5px 0;border-top:1px solid var(--line)}
+.profile li span{font-family:var(--mono);font-size:14px}
+.sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font:400 13px/1.6 var(--mono);color:var(--dim)}
+.sources p{margin-bottom:4px}
+.sources ul{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+.sources li{break-inside:avoid;margin-bottom:3px}
+.sources a{color:var(--dim);text-underline-offset:3px}
+.sources a:hover{color:#000}
+
+/* composer */
+.feed{padding-bottom:calc(var(--comp-h) + 8px)}
+.composer{position:sticky;bottom:0;z-index:20;padding:10px 32px 14px;background:linear-gradient(rgba(255,255,255,0),#fff 30%);transition:transform .3s var(--ease)}
+.composer.tuck{transform:translateY(110%);transition:none}
+.cbox{display:flex;align-items:center;gap:8px;background:var(--side);border-radius:12px;padding:8px 8px 8px 14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.cbox .ico{color:var(--side-dim)}
+.cin{flex:1;min-width:0;font-size:16px;color:var(--side-dim);text-decoration:none;padding:10px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cin:hover{color:#fff}
+.cbtn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:8px;font:700 15px/1 var(--text);text-decoration:none;white-space:nowrap}
+.cbtn.pri{background:#fff;color:#000}
+.cbtn.sec{color:#fff;border:1px solid #5a575a}
+.cbtn.sec:hover{border-color:#fff}
+
+@media (max-width:1100px){
+  .split{grid-template-columns:1fr}
+  .unfurl{max-width:none}
+  .sources ul{columns:1}
+}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;padding:8px 16px;overflow:visible}
+  .ws{border:0;margin:0;padding:0;gap:9px}
+  .ws img{width:30px;height:30px;border-radius:8px}
+  .ws b{font-size:16px}
+  .ws span{display:none}
+  .side-h,.side ul,.side-foot{display:none}
+  .chead{position:static;flex-wrap:nowrap;gap:10px;min-height:0;padding:9px 16px}
+  .cname{font-size:16px}
+  .topic{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .members,.pinbar{display:none}
+  :root{--comp-h:66px}
+  .feed{padding:2px 16px calc(var(--comp-h) + 8px)}
+  .composer{padding:8px 12px 10px}
+  .fn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:8px 0 6px}
+  .stage{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px}
+  .stage b{font-size:14px}
+  .stage span{display:none}
+  .join{flex-direction:row;gap:4px;padding:0;min-width:0}
+  .join .arrow{width:16px;height:10px;color:var(--dim)}
+  .leak{height:24px;padding:0 7px 0 5px}
+  .fn-foot{display:none}
+  .s1 .line{gap:6px 12px}
+  .s1 .line p{flex:0 0 100%}
+  .uf-shot{max-width:none}
+  .stories{grid-template-columns:1fr}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof li:nth-child(3){border-left:0}
+  .proof li:nth-child(n+3){border-top:1px solid var(--line)}
+  .close-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:1.5rem;line-height:1.15;margin-bottom:8px}
+  .msg,.cont{grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .msg>.av{width:34px;height:34px;border-radius:8px;font-size:13px}
+  .s1 .cont{grid-template-columns:1fr;padding:4px 0}
+  .s1 .cont time{display:none}
+  .unfurl{padding:10px 10px 12px}
+  .tp-body{padding:8px 12px 14px}
+  .tp-body .msg,.tp-body .cont{grid-template-columns:1fr}
+  .tp-body .msg>.av,.tp-body .cont>span{display:none}
+  .split{gap:16px}
+  .tscreen{padding:28px 0 22px}
+  .m-band{grid-template-columns:1fr}
+  .m-count{border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .m-plans{grid-template-columns:1fr}
+  .plan{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+  .plan .tk,.plan .ft{grid-column:1/-1}
+  .proof{grid-template-columns:1fr}
+  .proof li+li{border-left:0;border-top:1px solid var(--line)}
+  .plan30 li{grid-template-columns:4.4rem minmax(0,1fr);gap:4px 10px}
+  .plan30 .watch{grid-column:2;text-align:left}
+  .cin{display:none}
+  .cbox{padding:8px;justify-content:stretch}
+  .cbox>.ico{display:none}
+  .cbtn{flex:1;justify-content:center}
+  .day{margin:10px 0 6px}
+  time,.cont time,.pin-tag,.day,.react,.leak,.uf-site,.unfurl blockquote footer,.uf-cap small,.ctag,.slot,.chip,.m-bar .url,.bridge a,.plan30 .watch,.sources,.av.sm,.msg>.av{font-size:14px}
+  .uf-shot.tall{padding:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Jun and Chanhee at Aside</p>
-<header class="hero"><p class="kicker">The most intelligent AI assistant, but it&#39;s a browser</p><p class="label">Aside's goal right now</p><h1>Turn 150K monthly users into Pro subscribers</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Watch task demo</div><div class="vf-stage" style="width:88%">Comment for DM</div><div class="vf-stage" style="width:75%">Download free</div><div class="vf-stage" style="width:63%">Run a routine</div><div class="vf-stage" style="width:50%">Upgrade to Pro</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. X demo clip</span><p class="hook">Aside clears an inbox, signed in, uncut.</p><span class="accent small">Reply INBOX</span></article><article class="card"><span class="muted">2. Demo clip</span><p class="hook">One routine moves dashboard numbers into a sheet.</p><span class="accent small">Comment ROUTINE</span></article><article class="card"><span class="muted">3. LinkedIn clip</span><p class="hook">Agent signs in by autofill, never sees passwords.</p><span class="accent small">Comment SAFE</span></article></div></section>
-<section class="sec sec-funnel-fix"><p class="label">Where I&#39;d fix the funnel</p><div class="ff"><div class="ff-row"><div class="ff-bar" style="width:100%">DM reply</div><p>Send download link plus the clip&#39;s routine</p></div><div class="ff-row"><div class="ff-bar" style="width:78%">Credit limit</div><p>At 500 credits, show Pro: 3x usage, $20</p></div><div class="ff-row"><div class="ff-bar" style="width:55%">Day 7</div><p>Email unlimited routines and Ultrabrowse, Pro only</p></div></div></section>
-<section class="sec sec-thirty-days"><p class="label">My first 30 days</p><div class="weeks"><article class="week"><span class="accent small"><b>Week 1</b></span><p>Record five real runs, ship two clips</p></article><article class="week"><span class="accent small"><b>Week 2</b></span><p>Launch keyword DMs and email sequence</p></article><article class="week"><span class="accent small"><b>Week 3</b></span><p>Repeat the top <span class="nw">DM-reply</span> clip</p></article><article class="week"><span class="accent small"><b>Week 4</b></span><p>Report Free to Pro rate versus Week 1</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div><div class="stat"><b>+40%</b><span>product adoption at Urbanholds</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
-</main>
+<!--
+THESIS: The page is a working channel, #aside-growth, where Bhagyashree already sits on the team. Every screen is a thread: a stuck point she found, her fix as a reply, emoji-style reactions showing status. Refuses hero + three cards + testimonial.
+OWN-WORLD: Aside's monochrome (#1d1c1d, #fff, #fafafa, #e1e3e1, #c4c7c5, #666, #000). Figtree messages, Red Hat Mono for channels, timestamps, sources, numbers. Aside logo as workspace icon. Emoji reactions are the only color.
+SIGNATURE MOTION: typing indicator, reply posts, reaction flips eyes to check and ticks up (GSAP ScrollTrigger). Reduced motion and no-JS show the final state.
+-->
+<a class="sr skip" href="#proof">Skip to the threads</a>
+
+
+<div class="app">
+  <nav class="side" aria-label="Workspace">
+    <div class="ws">
+      <img src="assets/logo.webp" alt="Aside logo" width="512" height="512">
+      <div><b>Aside</b><span>a growth thread</span></div>
+    </div>
+    <p class="side-h">Channels</p>
+    <ul class="chan">
+      <li><a class="on" href="#top" aria-current="page"><span class="hash">#</span>aside-growth</a></li>
+      <li><a href="#proof"><span class="hash">#</span>homepage</a></li>
+      <li><a href="#pricing"><span class="hash">#</span>pricing</a></li>
+      <li><a href="#results"><span class="hash">#</span>results</a></li>
+    </ul>
+    <p class="side-h">Threads</p>
+    <ul class="thr">
+      <li><a href="#proof" data-nav="proof"><span class="rg" data-side="proof"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span>Proof is buried</a></li>
+      <li><a href="#pricing" data-nav="pricing"><span class="rg" data-side="pricing"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span>Credits, not tasks</a></li>
+      <li><a href="#tasks" data-nav="tasks"><span class="rg" data-side="tasks"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span>No example task</a></li>
+    </ul>
+    <div class="side-foot">
+      <span class="av" aria-hidden="true">BN</span>
+      <div><b>Bhagyashree Nandoskar</b><span>Growth and product marketer, San Francisco</span></div>
+    </div>
+  </nav>
+
+  <main class="pane" id="top">
+    <header class="chead">
+      <span class="cname"># aside-growth</span>
+      <span class="topic">For Jun, Chanhee and Sanghun</span>
+      <span class="members" aria-hidden="true"><span class="av img"><img src="assets/logo.webp" alt="" width="512" height="512"></span><span class="av">BN</span></span>
+    </header>
+    <div class="pinbar">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3.5 3.5H6.5L10 10 9 4Z"/><path d="M12 13.5V20"/></svg>
+      <span><b>1 pinned</b> · the goal</span>
+    </div>
+
+    <div class="feed">
+      <!-- SCREEN 1 -->
+      <section class="screen s1" aria-labelledby="goal">
+        <div class="day"><span>Friday, December 4</span></div>
+        <article class="msg">
+          <span class="av" aria-hidden="true">BN</span>
+          <div>
+            <p class="meta"><b>Bhagyashree Nandoskar</b><time>9:02 AM</time><span class="pin-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3.5 3.5H6.5L10 10 9 4Z"/><path d="M12 13.5V20"/></svg>Pinned</span></p>
+            <h1 id="goal">Goal: turn the $6M seed and Aside 2.0 into paid Pro and Max users. <span>250,000+ people use Aside, and a buyer never sees one finished task.</span></h1>
+            <div class="unfurl funnel">
+              <p class="uf-site"><img src="assets/logo.webp" alt="" width="512" height="512">the path a buyer takes today</p>
+              <div class="fn" role="list" aria-label="Aside's funnel today">
+                <div class="stage" role="listitem"><b>Homepage</b><span>aside.com</span></div>
+                <div class="join"><svg class="arrow" viewBox="0 0 32 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h27M23 2l6 5-6 5"/></svg><span class="leak"><span class="rg"><span aria-hidden="true">👀</span></span>2 leaks</span></div>
+                <div class="stage" role="listitem"><b>Download</b><span>Mac · Windows</span></div>
+                <div class="join"><svg class="arrow" viewBox="0 0 32 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h27M23 2l6 5-6 5"/></svg></div>
+                <div class="stage" role="listitem"><b>Free</b><span>$0 · 500 credits</span></div>
+                <div class="join"><svg class="arrow" viewBox="0 0 32 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h27M23 2l6 5-6 5"/></svg><span class="leak"><span class="rg"><span aria-hidden="true">👀</span></span>1 leak</span></div>
+                <div class="stage end" role="listitem"><b>Pro / Max</b><span>$20 · $200 a month</span></div>
+              </div>
+              <p class="fn-foot"><span><span class="rg"><span aria-hidden="true">👀</span></span>found</span><span><span class="rg"><span aria-hidden="true">✅</span></span>fixed in a thread below</span></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="cont">
+          <time>9:04</time>
+          <div class="line"><p><b>Proof is buried:</b> the Verizon win sits in a blog post.</p><span class="react is-found" aria-label="1 reaction: found"><span class="rg"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span><span class="n">1</span></span><a class="replies" href="#proof"><span class="av sm" aria-hidden="true">BN</span><span>2 replies</span></a></div>
+        </div>
+        <div class="cont">
+          <time>9:05</time>
+          <div class="line"><p><b>Credits</b> never say how many tasks they buy.</p><span class="react is-found" aria-label="1 reaction: found"><span class="rg"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span><span class="n">1</span></span><a class="replies" href="#pricing"><span class="av sm" aria-hidden="true">BN</span><span>2 replies</span></a></div>
+        </div>
+        <div class="cont">
+          <time>9:06</time>
+          <div class="line"><p><b>The homepage</b> shows no example task.</p><span class="react is-found" aria-label="1 reaction: found"><span class="rg"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span><span class="n">1</span></span><a class="replies" href="#tasks"><span class="av sm" aria-hidden="true">BN</span><span>2 replies</span></a></div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: PROOF -->
+      <section class="screen tscreen" id="proof" aria-labelledby="h-proof" data-thread="proof">
+        <div class="split">
+          <article class="msg">
+            <span class="av" aria-hidden="true">BN</span>
+            <div>
+              <p class="meta"><b>Bhagyashree Nandoskar</b><time>9:14 AM</time></p>
+              <h2 id="h-proof">Proof is buried: the Verizon win sits in a blog post</h2>
+              <p>Your homepage leads with benchmark scores, not the 250,000+ users from your seed post.</p>
+              <div class="unfurl">
+                <p class="uf-site"><img src="assets/logo.webp" alt="" width="512" height="512"><a href="https://aside.com/blog/aside-vs-dia">aside.com/blog/aside-vs-dia</a></p>
+                <a class="uf-title" href="https://aside.com/blog/aside-vs-dia">Aside vs Dia</a>
+                <blockquote>"Dealt with Verizon support, canceled my unused watch line, and gotten me another $120/year off my bill."<footer>an Aside user, quoted in the post</footer></blockquote>
+              </div>
+              <div class="msg-foot"><span class="react" data-flip aria-label="Reactions: fixed"><span class="rg"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span><span class="n">3</span></span><a class="replies" href="#t-proof"><span class="av sm" aria-hidden="true">BN</span><span>2 replies</span></a></div>
+            </div>
+          </article>
+
+          <aside class="tpanel" id="t-proof" aria-label="Thread: proof band">
+            <div class="tp-head"><b>Thread</b><span class="mono"># homepage</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <div class="tp-body">
+              <div class="typing" hidden><span class="dots"><i></i><i></i><i></i></span>Bhagyashree is typing…</div>
+              <div class="msg reply">
+                <span class="av" aria-hidden="true">BN</span>
+                <div>
+                  <p class="meta"><b>Bhagyashree Nandoskar</b><time>9:21 AM</time></p>
+                  <p>Your Verizon story as a homepage proof band:</p>
+                  <figure class="mock" data-concept>
+                    <div class="m-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">aside.com</span><span class="ctag">Concept</span></div>
+                    <div class="m-band">
+                      <div class="m-count"><b>250,000+</b><span>people use Aside</span><small>Backed by Y Combinator</small></div>
+                      <blockquote class="m-quote">
+                        <div class="m-task"><span class="chip dk">Task: lower my phone bill</span><span class="chip"><span class="rg"><span aria-hidden="true">✅</span></span>$120/year saved</span></div>
+                        <p>"Dealt with Verizon support, canceled my unused watch line, and gotten me another $120/year off my bill."</p>
+                        <footer><span class="av sm lt" aria-hidden="true">?</span>Aside user <span class="slot">Aside to confirm</span></footer>
+                      </blockquote>
+                    </div>
+                  </figure>
+                </div>
+              </div>
+              <div class="cont reply">
+                <span aria-hidden="true"></span>
+                <p class="moves">Should move: <b>homepage-to-download rate</b></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: PRICING -->
+      <section class="screen tscreen" id="pricing" aria-labelledby="h-pricing" data-thread="pricing">
+        <div class="split">
+          <article class="msg">
+            <span class="av" aria-hidden="true">BN</span>
+            <div>
+              <p class="meta"><b>Bhagyashree Nandoskar</b><time>10:02 AM</time></p>
+              <h2 id="h-pricing">Credits never say how many tasks they buy</h2>
+              <p>Plans are sold in credits and multiples, so a buyer can't tell if $20 covers ten errands or a hundred.</p>
+              <div class="unfurl">
+                <p class="uf-site"><img src="assets/logo.webp" alt="" width="512" height="512"><a href="https://aside.com/pricing">aside.com/pricing</a></p>
+                <a class="uf-title" href="https://aside.com/pricing">Pricing</a>
+                <p class="mono" style="font-size:14px;line-height:1.7">Free · $0 · "500 credits each month"<br>Pro · $20/month · "3× the usage"<br>Max · $200/month · "40x Free usage"</p>
+              </div>
+              <div class="msg-foot"><span class="react" data-flip aria-label="Reactions: fixed"><span class="rg"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span><span class="n">3</span></span><a class="replies" href="#t-pricing"><span class="av sm" aria-hidden="true">BN</span><span>2 replies</span></a></div>
+            </div>
+          </article>
+
+          <aside class="tpanel" id="t-pricing" aria-label="Thread: pricing in tasks">
+            <div class="tp-head"><b>Thread</b><span class="mono"># pricing</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <div class="tp-body">
+              <div class="typing" hidden><span class="dots"><i></i><i></i><i></i></span>Bhagyashree is typing…</div>
+              <div class="msg reply">
+                <span class="av" aria-hidden="true">BN</span>
+                <div>
+                  <p class="meta"><b>Bhagyashree Nandoskar</b><time>10:09 AM</time></p>
+                  <p>Same plans, priced in tasks:</p>
+                  <figure class="mock" data-concept>
+                    <div class="m-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">aside.com/pricing</span><span class="ctag">Concept</span></div>
+                    <div class="m-pbody">
+                      <p class="m-ph">What one task costs</p>
+                      <ul class="m-tasks">
+                        <li>Find my returnable November Amazon orders <span class="slot">__ credits</span></li>
+                        <li>Get me on the fastest flight to Boston <span class="slot">__ credits</span></li>
+                        <li>Prep me for tomorrow's calendar <span class="slot">__ credits</span></li>
+                      </ul>
+                      <div class="m-plans">
+                        <div class="plan"><b>Free</b><span class="price">$0</span><span class="tk">About <i class="blank">__</i> tasks a month</span><span class="ft">Up to 3 routines</span></div>
+                        <div class="plan hl"><b>Pro</b><span class="price">$20<small>/mo</small></span><span class="tk">About <i class="blank">__</i> tasks a month</span><span class="ft">Unlimited routines, deep research</span></div>
+                        <div class="plan"><b>Max</b><span class="price">$200<small>/mo</small></span><span class="tk">About <i class="blank">__</i> tasks a month</span><span class="ft">Early access</span></div>
+                      </div>
+                      <p class="m-pfoot">Every blank: <span class="slot">Aside to confirm</span></p>
+                    </div>
+                  </figure>
+                </div>
+              </div>
+              <div class="cont reply">
+                <span aria-hidden="true"></span>
+                <p class="moves">Should move: <b>Free-to-Pro upgrade rate</b></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: EXAMPLE TASKS -->
+      <section class="screen tscreen" id="tasks" aria-labelledby="h-tasks" data-thread="tasks">
+        <div class="split">
+          <article class="msg">
+            <span class="av" aria-hidden="true">BN</span>
+            <div>
+              <p class="meta"><b>Bhagyashree Nandoskar</b><time>10:40 AM</time></p>
+              <h2 id="h-tasks">The homepage shows no example task</h2>
+              <p>Your homepage shows an empty box that says "Give Aside a task or ask anything." Your best tasks sit in a blog post.</p>
+              <div class="unfurl">
+                <p class="uf-site"><img src="assets/logo.webp" alt="" width="512" height="512"><a href="https://aside.com">aside.com</a></p>
+                <div class="uf-shot tall">
+                  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="2.6"/><feFuncG type="gamma" exponent="2.6"/><feFuncB type="gamma" exponent="2.6"/></feComponentTransfer></filter></svg>
+                  <span class="crop c-head"><img src="assets/site.png" alt="Aside's homepage headline: The agentic browser that finishes the work other agents can't." width="1280" height="800" loading="lazy" decoding="async"></span>
+                  <span class="crop c-box"><img src="assets/site.png" alt="The empty task box: Give Aside a task or ask anything, @ for context" width="1280" height="800" loading="lazy" decoding="async"></span>
+                  <p class="box-txt" aria-hidden="true">Give Aside a task or ask anything, @ for context</p>
+                </div>
+                <p class="uf-cap">↑ The box under the headline holds no example task.<small><a href="https://aside.com">aside.com</a>, December 2026. Cropped; grey placeholder darkened to read.</small></p>
+              </div>
+              <div class="unfurl">
+                <p class="uf-site"><a href="https://aside.com/blog/how-to-use-aside-as-a-personal-agent">aside.com/blog/how-to-use-aside-as-a-personal-agent</a></p>
+                <blockquote>"Go through my Amazon orders from November and list what I can still return, with the last day for each."</blockquote>
+              </div>
+              <div class="msg-foot"><span class="react" data-flip aria-label="Reactions: fixed"><span class="rg"><span class="g-eyes" aria-hidden="true">👀</span><span class="g-check" aria-hidden="true">✅</span></span><span class="n">3</span></span><a class="replies" href="#t-tasks"><span class="av sm" aria-hidden="true">BN</span><span>2 replies</span></a></div>
+            </div>
+          </article>
+
+          <aside class="tpanel" id="t-tasks" aria-label="Thread: task-led hero">
+            <div class="tp-head"><b>Thread</b><span class="mono"># homepage</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <div class="tp-body">
+              <div class="typing" hidden><span class="dots"><i></i><i></i><i></i></span>Bhagyashree is typing…</div>
+              <div class="msg reply">
+                <span class="av" aria-hidden="true">BN</span>
+                <div>
+                  <p class="meta"><b>Bhagyashree Nandoskar</b><time>10:48 AM</time></p>
+                  <p>A hero that runs your blog's task live:</p>
+                  <figure class="mock m-hero-fig" data-concept>
+                    <div class="m-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">aside.com</span><span class="ctag">Concept</span></div>
+                    <div class="m-h">
+                      <p class="m-h1">Give it the errand.<br>Get back the finished list.</p>
+                      <div class="m-prompt"><span class="m-typed">Go through my Amazon orders from November and list what I can still return, with the last day for each.</span><i class="caret" aria-hidden="true"></i></div>
+                      <div class="m-result">
+                        <p class="m-rh"><span class="rg"><span aria-hidden="true">✅</span></span>Done: 3 orders can still go back <span class="mono">sample orders</span></p>
+                        <ol>
+                          <li>Wool sweater, size M <span>last day Dec 18</span></li>
+                          <li>Bluetooth speaker <span>last day Dec 22</span></li>
+                          <li>Desk lamp <span>last day Dec 29</span></li>
+                        </ol>
+                      </div>
+                      <div class="m-cta"><span class="m-btn">Download for Mac</span><span class="m-btn gh">Windows</span><span class="mono">250,000+ users</span></div>
+                    </div>
+                  </figure>
+                </div>
+              </div>
+              <div class="cont reply">
+                <span aria-hidden="true"></span>
+                <p class="moves">Should move: <b>download rate</b></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: RESULTS -->
+      <section class="screen s5" id="results" aria-labelledby="h-results">
+        <div class="chan-div"><span># results</span></div>
+        <article class="msg">
+          <span class="av" aria-hidden="true">BN</span>
+          <div>
+            <p class="meta"><b>Bhagyashree Nandoskar</b><time>11:30 AM</time></p>
+            <h2 id="h-results">I have done this before</h2>
+            <p>Two of my launches had Aside's shape.</p>
+            <div class="stories">
+              <div class="story">
+                <div class="st-body">
+                  <p class="st-num"><strong>~$250K</strong> in Amazon affiliate commissions from product picks inside the AI chat</p>
+                  <h3>An AI chat that paid for itself</h3>
+                  <p>Parents trusted my app's AI chat, but answers earned nothing. I made product picks part of the help.</p>
+                  <p class="bridge">At Aside, the finished task is that answer. I would make it the moment a Free user upgrades.</p>
+                </div>
+              </div>
+              <div class="story">
+                <div class="st-body">
+                  <p class="st-num"><strong>239,529</strong> accounts reached and 12,463 comments on one keyword carousel</p>
+                  <h3>Comment for a guide, then follow</h3>
+                  <p>My reels drew views, but viewers left. I added a keyword ask, a DM with a guide, then a follow ask.</p>
+                  <p class="bridge">Aside's own comment-to-DM routine is the funnel I ran, so I can sell it to creators. <a href="https://aside.com/blog/free-manychat-alternative-instagram-comment-link">source</a></p>
+                </div>
+              </div>
+            </div>
+            <ul class="proof" aria-label="More results">
+              <li><b>1.4%</b> of a reel's reach turned into comments with a keyword ask, vs under 0.05% without one</li>
+              <li><b>46 of 50</b> sampled new followers still following after 21 days</li>
+              <li><b>9,453</b> parents asked for a guide in 30 days; 4,847 said yes; 3,296 received it; 1,187 became new followers</li>
+              <li><b>70,000+</b> downloads of My Curated Haven</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="msg" style="margin-top:14px">
+          <span class="av" aria-hidden="true">BN</span>
+          <div>
+            <p class="meta"><b>Bhagyashree Nandoskar</b><time>11:32 AM</time></p>
+            <h2>My first 30 days, one number a week</h2>
+            <ol class="plan30">
+              <li><span class="wk">Week 1</span><span>Audit <span class="num">4</span> buyer pages and ship the proof band</span><span class="watch">homepage-to-download</span></li>
+              <li><span class="wk">Week 2</span><span>Rewrite <span class="num">3</span> plans as tasks, not credits</span><span class="watch">Free-to-Pro</span></li>
+              <li><span class="wk">Week 3</span><span>Launch the task-led hero and <span class="num">3</span> ads from your blog's tasks</span><span class="watch">download rate</span></li>
+              <li><span class="wk">Week 4</span><span>Measure and report <span class="num">3</span> rates against week 0</span><span class="watch">all three</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="msg" style="margin-top:14px">
+          <span class="av" aria-hidden="true">BN</span>
+          <div>
+            <p class="meta"><b>Bhagyashree Nandoskar</b><time>11:35 AM</time></p>
+            <div class="close-grid">
+              <div>
+                <h2>Reply to my email, or message me on LinkedIn</h2>
+                <p>If these threads look right, I can start on week 1 right away.</p>
+                <div class="btns">
+                  <a class="btn btn-dk" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Aside%20growth%3A%20replying%20to%20your%20page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Reply by email</a>
+                  <a class="btn btn-ln" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/></svg>Message on LinkedIn</a>
+                  <a class="btn btn-ln" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume (PDF)</a>
+                </div>
+              </div>
+              <div class="profile">
+                <div class="top"><span class="av" aria-hidden="true">BN</span><div><b>Bhagyashree Nandoskar</b><span>Growth and product marketer, San Francisco</span></div></div>
+                <ul>
+                  <li>Founder, Nibble &amp; Nurture LLC</li>
+                  <li>Independent product marketing strategist</li>
+                  <li>Urbanholds: <span>+40%</span> product adoption, <span>+30%</span> conversion</li>
+                  <li>Shoppers Stop: <span>10+</span> product lines launched</li>
+                </ul>
+              </div>
+            </div>
+            <div class="sources" id="sources">
+              <p>Concept marks a draft I made for this page, not an Aside asset. Sources:</p>
+              <ul>
+                <li><a href="https://aside.com/blog/aside-raises-6m-seed-round">aside.com/blog/aside-raises-6m-seed-round</a> · seed, users</li>
+                <li><a href="https://aside.com/changelog/261204">aside.com/changelog/261204</a> · Aside 2.0</li>
+                <li><a href="https://aside.com">aside.com</a> · homepage</li>
+                <li><a href="https://aside.com/pricing">aside.com/pricing</a> · plans, credits</li>
+                <li><a href="https://aside.com/blog/aside-vs-dia">aside.com/blog/aside-vs-dia</a> · Verizon quote</li>
+                <li><a href="https://aside.com/blog/how-to-use-aside-as-a-personal-agent">aside.com/blog/how-to-use-aside-as-a-personal-agent</a> · example tasks</li>
+                <li><a href="https://aside.com/blog/free-manychat-alternative-instagram-comment-link">aside.com/blog/free-manychat-alternative-instagram-comment-link</a> · comment-to-DM routine</li>
+                <li><a href="https://www.ycombinator.com/companies/aside">ycombinator.com/companies/aside</a> · founders</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <div class="composer">
+      <div class="cbox">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <a class="cin" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Aside%20growth%3A%20replying%20to%20your%20page">Reply to Bhagyashree…</a>
+        <a class="cbtn pri" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Aside%20growth%3A%20replying%20to%20your%20page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email</a>
+        <a class="cbtn sec" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/></svg>LinkedIn</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Sidebar: highlight the thread on screen
+  var navs = {};
+  document.querySelectorAll('[data-nav]').forEach(function(a){ navs[a.dataset.nav] = a; });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var a = navs[e.target.id]; if (!a) return;
+        a.classList.toggle('on', e.isIntersecting);
+      });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('[data-thread]').forEach(function(s){ io.observe(s); });
+  }
+
+  // Composer steps aside while reading down, returns on scroll up and at the end
+  var comp = document.querySelector('.composer'), lastY = window.scrollY;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY, de = document.documentElement;
+    var atEnd = y + window.innerHeight >= de.scrollHeight - 160;
+    if (y > lastY && y > 120 && !atEnd) comp.classList.add('tuck');
+    else if (y < lastY - 4 || atEnd || y <= 120) comp.classList.remove('tuck');
+    lastY = y;
+  }, {passive:true});
+  comp.addEventListener('focusin', function(){ comp.classList.remove('tuck'); });
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Hero lines post one after another
+  gsap.from('.s1 .cont', {autoAlpha:0, y:8, duration:.45, ease:'power2.out', stagger:.14, delay:.25});
+
+  // Quiet fade for unfurls in the thread screens
+  document.querySelectorAll('.tscreen .unfurl, .s5 .story, .s5 .proof, .s5 .plan30').forEach(function(el){
+    gsap.from(el, {autoAlpha:0, y:10, duration:.7, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+
+  // Signature: typing, reply posts, reaction flips from found to fixed
+  document.querySelectorAll('[data-thread]').forEach(function(sec){
+    var key = sec.dataset.thread;
+    var typing = sec.querySelector('.typing');
+    var replies = sec.querySelectorAll('.reply');
+    var pill = sec.querySelector('.react[data-flip]');
+    var n = pill.querySelector('.n');
+    var side = document.querySelector('[data-side="' + key + '"]');
+    var typed = sec.querySelector('.m-typed');
+    var rows = sec.querySelectorAll('.m-result, .m-cta');
+    var split = null;
+
+    pill.classList.add('is-found'); n.textContent = '1';
+    if (side) side.parentNode.classList.add('is-found');
+    gsap.set(replies, {autoAlpha:0, y:14});
+    if (typed){
+      split = new SplitText(typed, {type:'words,chars'});
+      gsap.set(split.chars, {autoAlpha:0});
+      gsap.set(rows, {autoAlpha:0, y:8});
+    }
+
+    function flip(){
+      var g = pill.querySelector('.rg');
+      var t = gsap.timeline();
+      t.to(g, {rotateY:90, duration:.16, ease:'power1.in'})
+       .add(function(){ pill.classList.remove('is-found'); if (side) side.parentNode.classList.remove('is-found'); pill.setAttribute('aria-label','Reactions: fixed'); })
+       .to(g, {rotateY:0, duration:.22, ease:'back.out(3)'})
+       .add(function(){ n.textContent = '2'; }, '+=.18')
+       .fromTo(n, {y:-6, autoAlpha:.2}, {y:0, autoAlpha:1, duration:.2})
+       .add(function(){ n.textContent = '3'; }, '+=.22')
+       .fromTo(n, {y:-6, autoAlpha:.2}, {y:0, autoAlpha:1, duration:.2});
+      return t;
+    }
+
+    var tl = gsap.timeline({paused:true});
+    tl.add(function(){ typing.hidden = false; })
+      .fromTo(typing, {autoAlpha:0}, {autoAlpha:1, duration:.2})
+      .to({}, {duration:1.1})
+      .to(typing, {autoAlpha:0, duration:.15})
+      .add(function(){ typing.hidden = true; })
+      .to(replies[0], {autoAlpha:1, y:0, duration:.5, ease:'power3.out'});
+    if (split){
+      tl.to(split.chars, {autoAlpha:1, duration:.01, stagger:.022, ease:'none'})
+        .to(rows, {autoAlpha:1, y:0, duration:.45, stagger:.15, ease:'power2.out'}, '+=.2');
+    }
+    tl.to(replies[1], {autoAlpha:1, y:0, duration:.4, ease:'power3.out'}, split ? '-=.1' : '+=.25')
+      .add(flip());
+
+    ScrollTrigger.create({trigger:sec.querySelector('.tpanel'), start:'top 72%', once:true, onEnter:function(){ tl.play(); }});
+  });
+})();
+</script>
 </body>
 </html>

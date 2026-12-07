@@ -5,87 +5,679 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Fort · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f2ec;--ink:#1a1a1a;--accent:#81632c;--radius:2px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --paper:#f4f1eb; --board:#f3e8c8; --rule:#a9ddf8; --grid:#7faae3;
+  --ink:#17628d; --pencil:#1a1a1a; --print:#000000; --soft:#4a463d; --faint:#5a5548;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif; --text:'Barlow',system-ui,sans-serif; --hand:'Kalam','Bradley Hand',cursive;
+  --pencil-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0 7.2C18 5.6 34 7.4 52 6.1S84 5.2 100 6.6' fill='none' stroke='%231a1a1a' stroke-width='1.2' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E");
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--board);color:var(--pencil);font:17px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(120% 80% at 50% 0,rgba(255,255,255,.35),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img,svg{display:block}
+a{color:inherit}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--soft)}
-.caption{align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:flex;flex-direction:column;gap:10px}
-.bench-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) auto;gap:12px;align-items:center;font-size:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench-row{grid-template-columns:1fr auto}.bench-track{grid-column:1 / -1;order:3}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+
+/* ── the sheet ─────────────────────────────────── */
+.sheet{position:relative;width:min(1180px,100% - 72px);margin:48px auto 48px;padding:62px 56px 32px 136px;background-color:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(169,221,248,.55) 33px 34px);background-position:0 230px;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 14px -10px rgba(0,0,0,.25)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:104px;width:5px;border-left:1px solid var(--grid);border-right:1px solid var(--grid);pointer-events:none}
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+.spiral{position:absolute;top:18px;bottom:18px;left:-20px;width:62px;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='42'%3E%3Ccircle cx='40' cy='21' r='6.5' fill='%23e2d4ab' stroke='%23000' stroke-opacity='.18'/%3E%3Ccircle cx='40' cy='22' r='4.2' fill='%23d4c497'/%3E%3Cpath d='M3 30C1 12 24 6 39 16' fill='none' stroke='%237b7f86' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M5 27C6 14 22 9 35 14' fill='none' stroke='%23c9ccd1' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y 0 0/62px 42px}
+.clip{position:absolute;top:-34px;left:50%;width:132px;height:78px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+.smudge{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(26,26,26,.06),rgba(26,26,26,.025) 60%,transparent);filter:blur(2px)}
+
+/* ── printed header ────────────────────────────── */
+.pad-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:14px;border-bottom:3px solid var(--print);box-shadow:0 4px 0 -3px var(--print)}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{position:relative;width:96px;height:48px;overflow:hidden}
+.logo img{position:absolute;left:-12px;top:-36px;width:120px;height:120px;object-fit:cover;filter:grayscale(1) brightness(1.12) contrast(1.25);mix-blend-mode:multiply}
+.pad-name{font:700 22px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--print);padding-left:16px;border-left:2px solid var(--print)}
+.reply-box{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;color:var(--ink);text-decoration:none;font:700 20px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;transition:transform .25s ease}
+.reply-box svg.box{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reply-box .ico{width:20px;height:20px}
+.reply-box:hover{transform:translateY(-2px)}
+.reply-box:hover svg.box path{stroke-width:3.4}
+
+.fields{display:flex;flex-wrap:wrap;gap:12px 32px;padding:18px 0 4px}
+.field{display:flex;align-items:baseline;gap:10px;font:600 14px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--print)}
+.field .val{font:400 23px/1.1 var(--hand);letter-spacing:0;text-transform:none;color:var(--ink);border-bottom:1px solid var(--print);padding:0 6px 2px;min-width:7ch}
+
+h1{font:600 64px/1.02 var(--cond);letter-spacing:-.005em;color:var(--print);margin:24px 0 12px;max-width:1000px;text-wrap:balance}
+.sub{max-width:66ch;color:var(--soft);font-size:18px}
+
+/* ── the log grid ──────────────────────────────── */
+.log{position:relative;margin-top:26px;border-top:2px solid var(--print);border-bottom:2px solid var(--print)}
+.log-head,.row{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 3.4rem 15.5rem;align-items:center}
+.log-head{font:600 14px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--print);border-bottom:1px solid var(--print)}
+.log-head span,.row>span{padding:9px 14px}
+.log-head span+span,.row>span+span{border-left:1px solid var(--grid);align-self:stretch;display:flex;align-items:center}
+.row{border-bottom:1px solid var(--grid)}
+.row:last-child{border-bottom:0}
+.step{display:flex;align-items:baseline;gap:10px;font:600 23px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.03em;color:var(--print)}
+.step b{font:600 15px/1 var(--cond);color:var(--print);border:1.5px solid var(--print);padding:3px 5px;letter-spacing:.04em}
+.big{font:700 26px/1 var(--cond);letter-spacing:.02em;color:var(--print);margin-right:8px}
+.mark{justify-content:center}
+.mark svg{width:30px;height:30px;overflow:visible}
+.next{font:400 21px/1.15 var(--hand);color:var(--ink)}
+.next a{text-decoration:none;border-bottom:1.5px solid rgba(23,98,141,.45)}
+.next a:hover{border-bottom-color:var(--ink)}
+
+/* pencil strike: one stroke per wrapped line */
+s.strike{text-decoration:none;background:var(--pencil-line) no-repeat 0 58%/100% .62em;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.fix{display:inline-block;font:400 21px/1.15 var(--hand);color:var(--ink)}
+.draw{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ink-s{stroke:var(--ink);stroke-width:2.6}
+.pen-s{stroke:var(--pencil);stroke-width:2.2;opacity:.85}
+
+/* hand-drawn PR circle */
+.circ{position:relative;display:inline-block;padding:0 .18em;margin:0 .5em}
+.circ .ring{position:absolute;left:-.42em;top:-.32em;width:calc(100% + .84em);height:calc(100% + .62em);overflow:visible;pointer-events:none}
+.circ .ring path{stroke:var(--ink);stroke-width:2.2}
+
+/* ── exercise sections ─────────────────────────── */
+.ex{position:relative;padding-top:40px;margin-top:36px;border-top:2px solid var(--print)}
+.ex::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid var(--print)}
+.setno{position:absolute;left:-104px;top:38px;width:62px;height:62px;display:grid;place-items:center;border:2px solid var(--print);font:700 34px/1 var(--cond);color:var(--print);background:var(--paper)}
+h2{font:600 46px/1.05 var(--cond);letter-spacing:-.005em;color:var(--print);margin:0 0 14px;max-width:880px;text-wrap:balance}
+.rep{font-size:19px;line-height:1.7;color:var(--pencil)}
+.rep .arrow{display:inline-block;vertical-align:middle;width:40px;height:18px;margin:0 10px 0 8px;overflow:visible}
+.lead{max-width:96ch;margin-top:12px;color:var(--soft)}
+.lead q{color:var(--pencil)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:44px;row-gap:0;margin-top:28px;align-items:start}
+.pair>.mk{grid-column:2;grid-row:1 / span 2}
+.pair>.move{grid-column:1;grid-row:2}
+.move{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:24px;padding:12px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.move .lbl{font:600 15px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--print)}
+.move svg{width:26px;height:26px}
+.move b{font:600 24px/1.2 var(--cond);letter-spacing:.01em;color:var(--ink)}
+
+/* evidence */
+.shot{position:relative;margin:0}
+.shot img{width:100%;height:auto;border:1px solid rgba(0,0,0,.18);box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}
+.tape{position:absolute;width:78px;height:24px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.cap-src{margin-top:10px;font-size:14px;color:var(--faint)}
+.cap-src a{text-underline-offset:3px}
+.note{display:flex;gap:16px;align-items:flex-start;margin-top:20px}
+.note .fix{flex:none;font-size:22px;line-height:1.2;padding-top:2px}
+.note p{font-size:16px;color:var(--soft)}
+.clipping{position:relative;background:#fff;border:1px solid rgba(0,0,0,.14);padding:18px 20px;box-shadow:0 4px 10px -6px rgba(0,0,0,.25)}
+.clipping+.clipping{margin-top:24px}
+.clipping .from{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:600 14px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--print);margin-bottom:10px}
+.clipping .from a{color:var(--faint);text-transform:none;letter-spacing:.02em;font-weight:500}
+.clipping ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px;line-height:1.45}
+.clipping li{padding-left:16px;position:relative}
+.clipping li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1.5px;background:var(--print)}
+.ph-big{font:700 40px/1 var(--cond);color:var(--print);margin:4px 0 8px}
+.quote{font:500 21px/1.35 var(--text);color:var(--print)}
+.clipping .aside{position:absolute;right:16px;bottom:-15px;transform:rotate(-3deg);background:var(--paper);padding:0 6px}
+
+/* concept frames */
+.mock{position:relative}
+.stamp{display:inline-block;font:700 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--print);border:1.5px solid var(--print);padding:5px 8px;margin-bottom:10px;background:var(--paper)}
+.test{display:block;font:600 15px/1.25 var(--cond);letter-spacing:.04em;color:var(--print);margin-bottom:10px}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ig{background:#fff;border:1px solid #dbdbdb;border-radius:8px;overflow:hidden;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111}
+.ig-top{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.ig-av{width:30px;height:30px;border-radius:50%;overflow:hidden;border:1px solid #ddd;background:var(--paper);flex:none}
+.ig-av img{width:100%;height:100%;object-fit:contain;transform:scale(1.08);mix-blend-mode:multiply}
+.ig-top b{font-weight:600;display:block}
+.ig-top small{font-size:12px;color:#555}
+.ig-top .dots{margin-left:auto;width:16px;height:16px}
+.ig-img{position:relative;aspect-ratio:4/5;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.ig-img h4{margin:0;font:700 34px/.98 var(--cond);letter-spacing:-.005em}
+.ig-img .sub-ad{font:600 15px/1.25 var(--text)}
+.ig-cta{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-bottom:1px solid #efefef;font-weight:600;font-size:13px}
+.ig-cta svg{width:14px;height:14px}
+.ig-act{display:flex;gap:12px;padding:8px 10px 2px}
+.ig-act svg{width:21px;height:21px}
+.ig-act svg:last-child{margin-left:auto}
+.ig-cap{padding:4px 10px 10px}
+.ig-cap b{font-weight:600}
+.notes{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.4);transform:rotate(-2deg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#222;align-self:center;width:78%}
+.notes small{display:block;font-size:12px;color:#7a6200;font-weight:600;letter-spacing:.02em}
+.notes s{text-decoration:line-through 2px #111}
+.chips{display:grid;gap:8px;align-self:stretch}
+.chip{display:flex;justify-content:space-between;align-items:center;background:var(--paper);color:var(--ink);border-radius:6px;padding:7px 10px;font:600 15px/1 var(--text)}
+.chip svg{width:18px;height:18px}
+
+.mail{background:#fff;border:1px solid rgba(0,0,0,.16);border-radius:10px;overflow:hidden;box-shadow:0 4px 10px -6px rgba(0,0,0,.25);font-size:15px;line-height:1.5}
+.mail-meta{padding:12px 16px;border-bottom:1px solid #e8e8e8;display:grid;gap:3px;font-size:14px;color:#444}
+.mail-meta b{color:#111;font-weight:600}
+.mail-subj{font:700 19px/1.25 var(--text);color:#111;padding:14px 16px 0;margin:0}
+.mail-body{padding:10px 16px 18px;color:#222}
+.mail-body ol{margin:8px 0 10px;padding-left:22px}
+.mail-btn{display:inline-block;margin-top:10px;background:#000;color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px}
+.reserve{background:#fff;border:1px solid rgba(0,0,0,.16);border-radius:14px;padding:24px;box-shadow:0 4px 10px -6px rgba(0,0,0,.25);color:#111}
+.reserve-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.reserve h4{margin:0;font:600 22px/1.2 var(--text)}
+.reserve .batch{font-size:14px;color:#555}
+.price{font:700 54px/1 var(--cond);letter-spacing:-.01em}
+.incl{font-size:14px;color:#444;margin:4px 0 16px}
+.checks{list-style:none;margin:0 0 18px;padding:14px 0 0;border-top:1px solid #e6e6e6;display:grid;gap:10px;font-size:15px;line-height:1.4}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.checks svg{width:20px;height:20px;margin-top:1px}
+.res-btn{display:block;text-align:center;background:#000;color:#fff;border-radius:999px;padding:14px 18px;font-weight:600;font-size:16px}
+.res-fine{margin-top:12px;font-size:15px;line-height:1.4;color:#111;text-align:center}
+
+/* ── proof ─────────────────────────────────────── */
+.stories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:28px;align-items:start}
+.stories .sets{margin-top:0}
+.sets .circ{margin:0}
+.story h3{font:600 26px/1.15 var(--cond);color:var(--print);margin:0 0 12px}
+.story dl{margin:0;display:grid;gap:8px}
+.story dt{display:inline;font:600 14px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--print);margin-right:6px}
+.story dd{display:inline;margin:0;font-size:16px;color:var(--soft)}
+.story .bridge{margin-top:16px;padding-top:12px;border-top:1px dashed var(--grid);font-size:16px;color:var(--pencil)}
+.story .bridge b{font-weight:600}
+.sets{margin-top:18px;border-top:2px solid var(--print);border-bottom:2px solid var(--print)}
+.sets div{display:grid;grid-template-columns:4.2rem 6.6rem minmax(0,1fr);align-items:center;border-bottom:1px solid var(--grid)}
+.sets div:last-child{border-bottom:0}
+.sets span{padding:8px 12px}
+.sets>div>span+span{border-left:1px solid var(--grid)}
+.sets .n{font:600 14px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--print)}
+.sets .v{font:700 27px/1 var(--cond);color:var(--print);text-align:right}
+.sets .w{font-size:15px;color:var(--soft);line-height:1.3}
+
+.prs{display:grid;grid-template-columns:5rem repeat(3,minmax(0,1fr));margin-top:36px;border-top:2px solid var(--print);border-bottom:2px solid var(--print)}
+.prs>*{padding:16px 16px}
+.prs>*+*{border-left:1px solid var(--grid)}
+.prs .lab{font:700 30px/1 var(--cond);color:var(--print);display:flex;align-items:center}
+.pr b{display:inline-block;font:700 40px/1 var(--cond);color:var(--print);margin:6px 0 12px 6px;white-space:nowrap}
+.pr b.wide{padding:0 .5em;margin-left:.3em}
+.pr b.wide .ring{left:-.3em;width:calc(100% + .6em);top:-.36em;height:calc(100% + .72em)}
+.pr span{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+
+.plan{margin-top:36px}
+.plan h3{font:600 30px/1.1 var(--cond);color:var(--print);margin:0 0 14px}
+.plan .log-head,.plan .row{grid-template-columns:5rem minmax(0,1fr) 17rem 3.6rem}
+.wk{font:700 24px/1 var(--cond);color:var(--print)}
+.tgt{font:600 20px/1.2 var(--cond);color:var(--ink)}
+.box{display:block;width:22px;height:22px;border:1.5px solid var(--print);margin:auto}
+
+.close{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:end;margin-top:44px;padding-top:28px;border-top:3px solid var(--print)}
+.close h2{font-size:56px;margin-bottom:12px}
+.close p{max-width:70ch;color:var(--soft)}
+.acts{display:flex;flex-direction:column;gap:10px;min-width:260px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 22px;font:700 19px/1 var(--cond);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border:2px solid var(--print);color:var(--print);background:var(--paper);transition:transform .25s ease,background-color .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn-ink:hover{background:#0f4c6e;border-color:#0f4c6e}
+.btn-line:hover{background:var(--print);color:var(--paper)}
+
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--print);font-size:13px;line-height:1.6;color:var(--faint)}
+.foot p+p{margin-top:6px}
+.foot a{color:var(--faint);text-underline-offset:2px}
+.foot a:hover{color:var(--print)}
+
+@media (max-width:1100px){
+  .log-head,.row{grid-template-columns:9rem minmax(0,1fr) 3rem 12.5rem}
+  h1{font-size:56px}
+}
+@media (max-width:900px){
+  .sheet{padding:64px 32px 36px 108px}
+  .sheet::before{left:82px}
+  .setno{left:-74px;width:46px;height:46px;font-size:26px}
+  .pair,.stories{grid-template-columns:1fr;gap:28px}
+  .pair{grid-template-rows:none}
+  .pair>.mk,.pair>.move{grid-column:auto;grid-row:auto}
+  .pair>.move{margin-top:0}
+  .prs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prs .lab{grid-column:1/-1;border-bottom:1px solid var(--grid)}
+  .prs>*+*{border-left:0}
+  .prs .pr:nth-child(2){grid-column:1/-1}
+  .prs .pr:nth-child(n+3){border-top:1px solid var(--grid)}
+  .prs .pr:nth-child(4){border-left:1px solid var(--grid)}
+  .close{grid-template-columns:1fr}
+  .acts{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .sheet{width:calc(100% - 26px);margin:40px 8px 32px 18px;padding:46px 16px 24px 50px;background-position:0 200px}
+  .sheet::before{left:38px;width:4px}
+  .spiral{left:-14px;width:44px;background-size:44px 30px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='30'%3E%3Ccircle cx='28' cy='15' r='4.6' fill='%23e2d4ab' stroke='%23000' stroke-opacity='.18'/%3E%3Ccircle cx='28' cy='16' r='3' fill='%23d4c497'/%3E%3Cpath d='M2 22C1 9 17 4 27 11' fill='none' stroke='%237b7f86' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+  .clip{width:96px;height:56px;top:-26px}
+  .pad-head{flex-wrap:nowrap;gap:10px;padding-bottom:12px}
+  .logo{width:72px;height:36px}
+  .logo img{width:90px;height:90px;left:-9px;top:-27px}
+  .pad-name{display:none}
+  .reply-box{min-height:46px;padding:0 16px;font-size:18px}
+  .fields{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 0 2px}
+  .field.opt{display:none}
+  .field .val{font-size:20px}
+  h1{font-size:38px;line-height:1.04;margin-top:16px}
+  .sub{font-size:16px}
+  .log{margin-top:16px}
+  .log-head{display:none}
+  .row{grid-template-columns:minmax(0,1fr) 2.6rem;padding:6px 0}
+  .row>span{padding:3px 2px}
+  .row-ok .seen,.row-ok .next{display:none}
+  .row>span+span{border-left:0}
+  .row .step{grid-column:1;grid-row:1}
+  .row .mark{grid-column:2;grid-row:1}
+  .row .seen{grid-column:1/-1;font-size:18px;font-weight:500;color:#1a1a1a;line-height:1.45}
+  .log .smudge{display:none}
+  .row .next{grid-column:1/-1}
+  .step{font-size:20px}
+  .next{font-size:20px}
+  .ex{padding-top:58px;margin-top:32px}
+  .setno{left:auto;right:0;top:12px;width:40px;height:40px;font-size:26px}
+  h2{font-size:34px}
+  .rep{font-size:17px}
+  .note{flex-direction:column;gap:6px}
+  .ads{grid-template-columns:1fr;max-width:330px;gap:28px}
+  .prs>*{padding:14px 10px}
+  .prs .lab{padding:12px 10px}
+  .pr b{font-size:36px;margin-left:2px}
+  .plan .log-head{display:none}
+  .plan .row{grid-template-columns:3.4rem minmax(0,1fr) 2.4rem}
+  .plan .row>span:nth-child(1){grid-column:1;grid-row:1 / span 2}
+  .plan .row>span:nth-child(2){grid-column:2;grid-row:1}
+  .plan .row>span:nth-child(3){grid-column:2;grid-row:2}
+  .plan .row>span:nth-child(4){grid-column:3;grid-row:1}
+  .close h2{font-size:40px}
+  .acts{flex-direction:column;min-width:0}
+  .btn{justify-content:center}
+  .sets div{grid-template-columns:3.6rem 5.4rem minmax(0,1fr)}
+  .sets span{padding:8px 8px}
+  .sets .v{font-size:23px}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Miranda, Paul and Zac at Fort</p>
-<header class="hero"><p class="kicker">The first wearable designed for strength training</p><p class="label">Fort's goal right now</p><h1>Fill Batch 2 <span class="nw">pre-orders</span> before Q2 2027 shipping</h1><div class="ba"><div class="ba-box"><span class="muted small">Now</span><p>Read as a Whoop rival in press headlines</p></div><i class="ti ti-arrow-right accent" aria-hidden="true"></i><div class="ba-box next"><span class="small accent">Next</span><p>The wearable that logs every set for you</p></div></div></header>
-<section class="sec sec-loop"><p class="label">The loop I&#39;d build in week 1</p><ol class="loop" style="--n:5"><li class="step"><i class="ti ti-brand-instagram" aria-hidden="true"></i><span>Reel: lift, Fort logs sets</span></li><li class="step"><i class="ti ti-message-circle" aria-hidden="true"></i><span>Viewer comments SETS</span></li><li class="step"><i class="ti ti-send" aria-hidden="true"></i><span>Auto DM with <span class="nw">pre-order</span> link</span></li><li class="step"><i class="ti ti-users" aria-hidden="true"></i><span>Buyers share session recaps</span></li><li class="step last"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Batch 2 <span class="nw">pre-order</span> at $309</span></li></ol></section>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. Reel</span><p class="hook">Full deadlift session, phone in bag, every set logged</p><span class="accent small">Comment SETS</span></article><article class="card"><span class="muted">2. Carousel</span><p class="hook">40+ exercises Fort recognizes automatically, swipe for yours</p><span class="accent small">Comment LIST</span></article><article class="card"><span class="muted">3. Founder Reel</span><p class="hook">Two engineers met at a squat rack, then built this</p><span class="accent small">Comment BUILT</span></article></div></section>
-<section class="sec sec-seeding"><p class="label">Creators I&#39;d seed first</p><div class="cards"><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Longevity and healthspan podcasters</b><p class="muted">Audience already values lifelong strength</p></article><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Women strength coaches</b><p class="muted">Oura data ranks strength third for women</p></article><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Garage gym YouTubers</b><p class="muted">Full sessions show automatic set logging</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>~$75K</b><span>brand partnerships in 6 months</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!--
+THESIS: Fort exists to retire the paper training log, so this page is one: every exercise row is a step toward a Batch 2 pre-order. Marketing gaps are failed reps struck in pencil; fixes are next session's plan in ballpoint ink. Refuses hero + three feature cards, and the dark neon look of fitness apps.
+OWN-WORLD: paper #f4f1eb on a #f3e8c8 clipboard, ruled #a9ddf8, margin and sets grid #7faae3, ballpoint #17628d, graphite #1a1a1a, print #000. Spiral holes, binder clip, grain, eraser smudges. Barlow Condensed print and numbers, Barlow body, Kalam for short ink marks only.
+MOTION: GSAP + ScrollTrigger, stroke-dashoffset drawing in the manner of DrawSVG. Screen 1 loads fully inked. Each later screen: pencil strikes the failed rep, the ink fix writes itself, the PR circle closes. Rows tick in top to bottom. No Three.js. Reduced motion: the finished, fully inked sheet.
+-->
+<main class="sheet" id="top">
+  <div class="spiral" aria-hidden="true"></div>
+  <svg class="clip" viewBox="0 0 132 78" aria-hidden="true">
+    <path d="M30 40 C26 14 40 4 52 6 M102 40 C106 14 92 4 80 6" fill="none" stroke="#9aa0a8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M52 6 H80" stroke="#9aa0a8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M14 36 H118 L110 74 H22 Z" fill="#111"/>
+    <path d="M18 40 H114" stroke="#3a3a3a" stroke-width="2"/>
+    <path d="M24 70 H108" stroke="#2a2a2a" stroke-width="2"/>
+  </svg>
+
+  <!-- ══ SCREEN 1 ═════════════════════════════════ -->
+  <header>
+    <div class="pad-head">
+      <div class="brand">
+        <span class="logo"><img src="assets/logo.webp" alt="Fort" width="120" height="120"></span>
+        <span class="pad-name">Training log</span>
+      </div>
+      <a class="reply-box" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Fort%20Batch%202">
+        <svg class="box" viewBox="0 0 200 52" preserveAspectRatio="none" aria-hidden="true"><path class="draw ink-s" pathLength="1" d="M4 5 C60 2 140 4 196 3 C198 18 197 34 197 48 C140 50 60 49 3 49 C2 34 3 18 5 3"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+        Reply by email
+      </a>
+    </div>
+    <div class="fields">
+      <span class="field">Date <time class="val" id="today" datetime="2026-12-04">Dec 4, 2026</time></span>
+      <span class="field">Program <span class="val">Fort, Batch 2</span></span>
+      <span class="field opt">For <span class="val">Miranda, Paul &amp; Zac</span></span>
+      <span class="field opt">Coach <span class="val">Bhagyashree</span></span>
+    </div>
+
+    <h1>I want to help you fill Batch 2. Today a lifter can find Fort but can't tell it's for them.</h1>
+    <p class="sub">I'm Bhagyashree Nandoskar, a growth and product marketer in San Francisco.</p>
+
+    <div class="log" id="log" role="table" aria-label="Buyer steps toward a Batch 2 pre-order">
+      <span class="smudge" style="width:46%;height:64px;left:18%;top:70px" aria-hidden="true"></span>
+      <span class="smudge" style="width:30%;height:56px;left:38%;top:170px" aria-hidden="true"></span>
+      <div class="log-head" role="row"><span role="columnheader">Step</span><span role="columnheader">What a buyer meets today</span><span role="columnheader">Rep</span><span role="columnheader">Next session</span></div>
+      <div class="row row-ok" role="row">
+        <span class="step" role="cell"><b>01</b>Discover</span>
+        <span class="seen" role="cell">Press in WIRED, Glossy and Fitt Insider. 4,047 Instagram followers.</span>
+        <span class="mark" role="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="draw ink-s" pathLength="1" d="M5 17 C8 19 11 22 13 25 C17 17 22 10 28 5"/></svg><span class="sr">Done</span></span>
+        <span class="next" role="cell"><span class="fix">press is doing its job</span></span>
+      </div>
+      <div class="row" role="row">
+        <span class="step" role="cell"><b>02</b>Understand</span>
+        <span class="seen" role="cell"><span><s class="strike">Build strength For life: for who?</s></span></span>
+        <span class="mark" role="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="draw pen-s" pathLength="1" d="M7 7 C13 13 19 19 25 26"/><path class="draw pen-s" pathLength="1" d="M25 6 C19 13 13 19 7 25"/></svg><span class="sr">Missed</span></span>
+        <span class="next" role="cell"><a class="fix" href="#understand">name one buyer</a></span>
+      </div>
+      <div class="row" role="row">
+        <span class="step" role="cell"><b>03</b>Trust</span>
+        <span class="seen" role="cell"><span><s class="strike">No owner reviews. Product Hunt: No reviews yet.</s></span></span>
+        <span class="mark" role="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="draw pen-s" pathLength="1" d="M7 7 C13 13 19 19 25 26"/><path class="draw pen-s" pathLength="1" d="M25 6 C19 13 13 19 7 25"/></svg><span class="sr">Missed</span></span>
+        <span class="next" role="cell"><a class="fix" href="#trust">ask Batch 1 owners</a></span>
+      </div>
+      <div class="row" role="row">
+        <span class="step" role="cell"><b>04</b>Reserve</span>
+        <span class="seen" role="cell"><span><s class="strike">Reserve now, no price on the page.</s></span></span>
+        <span class="mark" role="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="draw pen-s" pathLength="1" d="M7 7 C13 13 19 19 25 26"/><path class="draw pen-s" pathLength="1" d="M25 6 C19 13 13 19 7 25"/></svg><span class="sr">Missed</span></span>
+        <span class="next" role="cell"><a class="fix" href="#reserve">$309 by the button</a></span>
+      </div>
+      <div class="row" role="row">
+        <span class="step" role="cell"><b>05</b>Wait</span>
+        <span class="seen" role="cell"><span><span class="big">Q2 2027</span>estimated ship date for a Batch 2 order</span></span>
+        <span class="mark" role="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="draw pen-s" pathLength="1" d="M7 16 C13 15 19 17 25 16"/></svg><span class="sr">Holding</span></span>
+        <span class="next" role="cell"><a class="fix" href="#reserve">say it at Reserve</a></span>
+      </div>
+      <div class="row" role="row">
+        <span class="step" role="cell"><b>06</b>Join the list</span>
+        <span class="seen" role="cell">A free sport band with eligible purchases.</span>
+        <span class="mark" role="cell"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/></svg><span class="sr">Not started</span></span>
+        <span class="next" role="cell"><a class="fix" href="#proof">ask for it on reels</a></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ SCREEN 2: UNDERSTAND ═════════════════════ -->
+  <section class="ex" id="understand" aria-labelledby="h-u">
+    <span class="setno" aria-hidden="true">02</span>
+    <h2 id="h-u">Understand: tell a lifter Fort is for them</h2>
+    <p class="rep"><s class="strike">Build strength For life: for who?</s><svg class="arrow" viewBox="0 0 40 18" aria-hidden="true"><path class="draw ink-s" pathLength="1" d="M2 10 C12 8 24 9 36 9 M29 3 C32 6 34 8 37 9 C34 11 31 13 29 16"/></svg><span class="fix">one buyer per ad</span></p>
+    <p class="lead">Your hero names no one, so the press names four buyers: longevity (YC), women doing strength, pilates and HIIT (Glossy), Gen Z, Millennials and women lifters (Athletech News), serious lifters (The Gadgeteer).</p>
+
+    <div class="pair">
+      <div class="ev">
+        <figure class="shot">
+          <span class="tape" style="left:-14px;top:-8px;transform:rotate(-24deg)" aria-hidden="true"></span>
+          <span class="tape" style="right:-14px;top:-8px;transform:rotate(22deg)" aria-hidden="true"></span>
+          <img src="assets/site.webp" alt="The fort.cx homepage: a wrist wearing Fort, the headline Build strength for life, and a Reserve now button." width="1280" height="800" loading="lazy">
+          <figcaption class="cap-src">fort.cx homepage, December 2026. <a href="https://fort.cx" rel="noopener">fort.cx</a></figcaption>
+        </figure>
+        <div class="note">
+          <span class="fix"><span class="circ">40+<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></span> or 50+?</span>
+          <p>How it works promises to "detect sets and estimate rep ranges" for 40+ exercises. Press says 50+. A buyer who reads press first finds less here.</p>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="ads">
+          <div class="mock" data-concept>
+            <span class="stamp">Concept</span>
+            <span class="test">Ad A · lifters who log by hand</span>
+            <article class="ig" aria-label="Concept Instagram ad A">
+              <div class="ig-top"><span class="ig-av"><img src="assets/logo.webp" alt="" width="30" height="30" loading="lazy"></span><div><b>fortwearable</b><small>Sponsored</small></div><svg class="dots" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+              <div class="ig-img" style="background:#7faae3;color:#000">
+                <h4>Stop typing your sets.</h4>
+                <div class="notes" aria-hidden="true"><small>Notes · Leg day</small><s>Squat 5 x 5</s><br><s>RDL 3 x 10</s><br><s>Lunge 3 x 12</s></div>
+                <p class="sub-ad">Fort catches them on your wrist.</p>
+              </div>
+              <div class="ig-cta">Reserve Batch 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
+              <div class="ig-act" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9-9A4.8 4.8 0 0 1 12 6.5 4.8 4.8 0 0 1 21 11c-1.5 4.4-9 9-9 9Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12Zm0 0v7l-3-2"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4 3 11l7 2.5L12.5 21 21 4Zm-11 9.5L21 4"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.5L6 21Z"/></svg>
+              </div>
+              <p class="ig-cap"><b>fortwearable</b> Fort detects your exercises and sets on its own. $309, ships Q2 2027.</p>
+            </article>
+          </div>
+          <div class="mock ad-b" data-concept>
+            <span class="stamp">Concept</span>
+            <span class="test">Ad B · strength, pilates and HIIT</span>
+            <article class="ig" aria-label="Concept Instagram ad B">
+              <div class="ig-top"><span class="ig-av"><img src="assets/logo.webp" alt="" width="30" height="30" loading="lazy"></span><div><b>fortwearable</b><small>Sponsored</small></div><svg class="dots" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+              <div class="ig-img" style="background:#17628d;color:#f4f1eb">
+                <h4>Stop typing your sets.</h4>
+                <div class="chips" aria-hidden="true">
+                  <span class="chip">Strength · Tue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                  <span class="chip">Pilates · Thu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                  <span class="chip">HIIT · Sat<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+                </div>
+                <p class="sub-ad">One screenless band for the whole week.</p>
+              </div>
+              <div class="ig-cta">Reserve Batch 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></div>
+              <div class="ig-act" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9-9A4.8 4.8 0 0 1 12 6.5 4.8 4.8 0 0 1 21 11c-1.5 4.4-9 9-9 9Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.2-6.4A8 8 0 0 1 20 12Zm0 0v7l-3-2"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4 3 11l7 2.5L12.5 21 21 4Zm-11 9.5L21 4"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.5L6 21Z"/></svg>
+              </div>
+              <p class="ig-cap"><b>fortwearable</b> Strength, pilates, HIIT. $309, ships Q2 2027.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <p class="move"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="lbl">Number to move</span><b>click rate from the homepage to Reserve</b></p>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 3: TRUST ══════════════════════════ -->
+  <section class="ex" id="trust" aria-labelledby="h-t">
+    <span class="setno" aria-hidden="true">03</span>
+    <h2 id="h-t">Trust: let Batch 1 owners say it first</h2>
+    <p class="rep"><s class="strike">No owner reviews. Product Hunt: No reviews yet.</s><svg class="arrow" viewBox="0 0 40 18" aria-hidden="true"><path class="draw ink-s" pathLength="1" d="M2 10 C12 8 24 9 36 9 M29 3 C32 6 34 8 37 9 C34 11 31 13 29 16"/></svg><span class="fix">three lines from each owner</span></p>
+    <p class="lead">Batch 1 sold out, yet fort.cx and the shop page show no owner reviews.</p>
+
+    <div class="pair">
+      <div class="ev">
+        <div class="clipping">
+          <p class="from">Product Hunt · Fort <a href="https://www.producthunt.com/products/fort-2/reviews" rel="noopener">producthunt.com</a></p>
+          <p class="ph-big">"No reviews yet"</p>
+          <p style="font-size:16px;color:var(--soft)">38 followers on the page.</p>
+        </div>
+        <div class="clipping">
+          <p class="from">fort.cx homepage <a href="https://fort.cx" rel="noopener">fort.cx</a></p>
+          <p class="quote">One quote on the page, from Men's Fitness.</p>
+          <p style="margin-top:8px;font-size:15px;color:var(--soft)">No owner name, no rating, no review.</p>
+          <span class="aside fix">a magazine, not an owner</span>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="mock" data-concept>
+          <span class="stamp">Concept</span>
+          <article class="mail" aria-label="Concept email to Batch 1 owners">
+            <div class="mail-meta"><span><b>From</b> Miranda at Fort</span><span><b>To</b> Batch 1 owners</span></div>
+            <p class="mail-subj">Three lines about your first week?</p>
+            <div class="mail-body">
+              <p>You were one of the first people to train with Fort. After your first week, would you hit reply with three lines?</p>
+              <ol><li>What you trained.</li><li>What Fort picked up on its own.</li><li>One thing you didn't expect.</li></ol>
+              <p>With your OK, we'll share your words on fort.cx and Product Hunt, first name only.</p>
+              <span class="mail-btn">Reply with three lines</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="move"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="lbl">Number to move</span><b>Product Hunt reviews, from <span class="circ">0<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></span></b></p>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 4: RESERVE AND WAIT ═══════════════ -->
+  <section class="ex" id="reserve" aria-labelledby="h-r">
+    <span class="setno" aria-hidden="true">04</span>
+    <h2 id="h-r">Reserve: every answer by the button</h2>
+    <p class="rep"><s class="strike">Reserve now, no price on the page.</s><svg class="arrow" viewBox="0 0 40 18" aria-hidden="true"><path class="draw ink-s" pathLength="1" d="M2 10 C12 8 24 9 36 9 M29 3 C32 6 34 8 37 9 C34 11 31 13 29 16"/></svg><span class="fix">every answer on one card</span></p>
+    <p class="lead">The answers live on other pages. The Gadgeteer tells buyers <q>needing a device shipping immediately</q> to skip Fort, so the wait has to feel safe.</p>
+
+    <div class="pair">
+      <div class="ev">
+        <div class="clipping">
+          <p class="from">FAQ <a href="https://fort.cx/pages/faq" rel="noopener">fort.cx/pages/faq</a></p>
+          <ul>
+            <li>Starts at <span class="circ" style="font-weight:600">$309<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></span> with a year of premium software, then $80 a year.</li>
+            <li>iPhone on iOS 18 or later. Android "by April 2027".</li>
+            <li>Batch 2 ships in Q2 2027, estimated.</li>
+            <li>Free sport band for email list members, eligible purchases.</li>
+          </ul>
+        </div>
+        <div class="clipping">
+          <p class="from">Refund policy <a href="https://fort.cx/policies/refund-policy" rel="noopener">fort.cx/policies/refund-policy</a></p>
+          <ul>
+            <li>Charged in full, refundable before shipping by email.</li>
+            <li>30-day returns. The buyer pays return shipping.</li>
+          </ul>
+          <span class="aside fix">move all of this up</span>
+        </div>
+      </div>
+      <div class="mk">
+        <div class="mock" data-concept>
+          <span class="stamp">Concept</span>
+          <article class="reserve" aria-label="Concept reserve card">
+            <div class="reserve-top">
+              <div><h4>Fort</h4><span class="batch">Batch 2 pre-order</span></div>
+              <span class="price">$309</span>
+            </div>
+            <p class="incl">Device, band, charging dock and one year of premium software. $80 a year after that.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#17628d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Works with iPhone on iOS 18 or later. Android by April 2027.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#17628d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Estimated to ship Q2 2027.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#17628d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changed your mind? Full refund any time before it ships.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="#17628d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Join the list first for a free sport band with eligible purchases.</span></li>
+            </ul>
+            <span class="res-btn">Reserve Batch 2 · $309</span>
+            <p class="res-fine">Charged today. Refundable until it ships.</p>
+          </article>
+        </div>
+      </div>
+      <p class="move"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="lbl">Number to move</span><b>the rate from Reserve click to paid order</b></p>
+    </div>
+  </section>
+
+  <!-- ══ SCREEN 5: PROOF, PLAN, REPLY ═════════════ -->
+  <section class="ex" id="proof" aria-labelledby="h-p">
+    <span class="setno" aria-hidden="true">05</span>
+    <h2 id="h-p">I have done this before</h2>
+    <p class="rep"><s class="strike">4,047 followers, so every sale waits on press.</s><svg class="arrow" viewBox="0 0 40 18" aria-hidden="true"><path class="draw ink-s" pathLength="1" d="M2 10 C12 8 24 9 36 9 M29 3 C32 6 34 8 37 9 C34 11 31 13 29 16"/></svg><span class="fix">build the audience between articles</span></p>
+
+    <div class="stories">
+      <article class="story">
+        <h3>Nibble &amp; Nurture: a keyword ask, measured set by set</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>My posts got views but few new followers.</dd></div>
+          <div><dt>What I did</dt><dd>Each post asked for a keyword comment. A DM sent a free guide, and anyone not yet following was asked to follow first.</dd></div>
+        </dl>
+        <p class="bridge"><b>For Fort:</b> your free sport band is the guide. A reel says comment BAND, a DM sends the list sign-up, and each press hit turns into followers before the next article.</p>
+      </article>
+      <div class="sets" role="table" aria-label="Nibble &amp; Nurture guide funnel, 30 days">
+        <div role="row"><span class="n" role="cell">Set 1</span><span class="v" role="cell">9,453</span><span class="w" role="cell">parents asked for a guide in 30 days</span></div>
+        <div role="row"><span class="n" role="cell">Set 2</span><span class="v" role="cell">4,847</span><span class="w" role="cell">said yes</span></div>
+        <div role="row"><span class="n" role="cell">Set 3</span><span class="v" role="cell">3,296</span><span class="w" role="cell">received it</span></div>
+        <div role="row"><span class="n" role="cell">Set 4</span><span class="v" role="cell"><span class="circ">1,187<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></span></span><span class="w" role="cell">became new followers</span></div>
+      </div>
+    </div>
+
+    <div class="prs" role="list" aria-label="Personal records">
+      <span class="lab" aria-hidden="true">PRs</span>
+      <div class="pr" role="listitem"><b class="circ wide">0 → 50K<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></b><span>followers grown · Nibble &amp; Nurture Instagram</span></div>
+      <div class="pr" role="listitem"><b class="circ">2.39M<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></b><span>accounts reached in 30 days · Nibble &amp; Nurture Instagram</span></div>
+      <div class="pr" role="listitem"><b class="circ">+30%<svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M84 8 C56 1 12 8 7 30 C3 50 48 58 86 52 C116 46 118 16 90 9 C78 6 64 6 54 9"/></svg></b><span>conversion at Urbanholds</span></div>    </div>
+
+    <div class="plan">
+      <h3>Next week's program: my first 30 days</h3>
+      <div class="log" role="table" aria-label="30-day plan">
+        <div class="log-head" role="row"><span role="columnheader">Week</span><span role="columnheader">Session</span><span role="columnheader">Target</span><span role="columnheader">Done</span></div>
+        <div class="row" role="row"><span class="wk" role="cell">W1</span><span role="cell">Name one buyer and put the price on the homepage.</span><span class="tgt" role="cell">$309 beside Reserve now</span><span role="cell"><i class="box" aria-hidden="true"></i></span></div>
+        <div class="row" role="row"><span class="wk" role="cell">W2</span><span role="cell">Owner review asks to Batch 1 buyers.</span><span class="tgt" role="cell">Product Hunt reviews, up from 0</span><span role="cell"><i class="box" aria-hidden="true"></i></span></div>
+        <div class="row" role="row"><span class="wk" role="cell">W3</span><span role="cell">A keyword ask on every reel.</span><span class="tgt" role="cell">1.4% of a reel's reach turned into comments</span><span role="cell"><i class="box" aria-hidden="true"></i></span></div>
+        <div class="row" role="row"><span class="wk" role="cell">W4</span><span role="cell">A press fact sheet, then measure.</span><span class="tgt" role="cell">up from 4,047 followers</span><span role="cell"><i class="box" aria-hidden="true"></i></span></div>
+      </div>
+    </div>
+
+    <div class="close">
+      <div>
+        <h2>Reply about Batch 2</h2>
+        <p>If this log matches what you see, reply by email or on LinkedIn. I run product marketing at Nibble &amp; Nurture LLC, after Urbanholds and Shoppers Stop. I'd start W1 the week you say yes.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-ink" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Fort%20Batch%202">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+          Reply by email
+        </a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.7V17"/></svg>
+          Message on LinkedIn
+        </a>
+        <a class="btn btn-line" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>
+          Resume (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Anything marked Concept is a mock-up I made for this page, not a real Fort ad, email or screen.</p>
+    <p>Fort facts, checked December 2026:
+      <a href="https://fort.cx" rel="noopener">fort.cx</a> ·
+      <a href="https://fort.cx/pages/how-it-works" rel="noopener">How it works</a> ·
+      <a href="https://fort.cx/pages/faq" rel="noopener">FAQ</a> ·
+      <a href="https://fort.cx/policies/refund-policy" rel="noopener">Refund policy</a> ·
+      <a href="https://fort.cx/collections/all" rel="noopener">Shop</a> ·
+      <a href="https://fort.cx/pages/why-fort" rel="noopener">Why Fort</a> ·
+      <a href="https://www.producthunt.com/products/fort-2/reviews" rel="noopener">Product Hunt</a> ·
+      <a href="https://www.instagram.com/fortwearable/" rel="noopener">Instagram</a> ·
+      <a href="https://www.ycombinator.com/launches/PKj-fort-automatic-strength-tracking-for-people-who-care-about-longevity" rel="noopener">Launch YC</a> ·
+      <a href="https://www.ycombinator.com/companies/fort" rel="noopener">YC company page</a> ·
+      <a href="https://www.glossy.co/beauty/wellness/wellness-briefing-former-tesla-engineers-look-to-crack-strength-training-tracking-with-fort-wearable-plus-news/" rel="noopener">Glossy</a> ·
+      <a href="https://athletechnews.com/tesla-engineers-launch-fort-screenless-strength-training-wearable/" rel="noopener">Athletech News</a> ·
+      <a href="https://the-gadgeteer.com/2026/07/25/fort-wearable-screenless-strength-band/" rel="noopener">The Gadgeteer</a></p>
+  </footer>
 </main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  // Today's date, in ink
+  var t = document.getElementById('today');
+  if (t) {
+    var d = new Date();
+    t.textContent = d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+    t.setAttribute('datetime', d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return; // the finished, fully inked sheet
+  gsap.registerPlugin(ScrollTrigger);
+
+  var HIDE = 'inset(-30% 100% -30% -6%)', SHOW = 'inset(-30% -6% -30% -6%)';
+  function arr(list){ return Array.prototype.slice.call(list); }
+
+  // Start state is set here, only when motion is allowed
+  function prep(scope){
+    var o = {
+      rows: arr(scope.querySelectorAll('.log .row')),
+      strikes: arr(scope.querySelectorAll('s.strike')),
+      fixes: arr(scope.querySelectorAll('.fix')),
+      lines: arr(scope.querySelectorAll('.mark .draw, .arrow .draw, .reply-box .draw')),
+      rings: arr(scope.querySelectorAll('.ring .draw'))
+    };
+    if (o.rows.length) gsap.set(o.rows, {autoAlpha:0, y:10});
+    if (o.strikes.length) gsap.set(o.strikes, {backgroundSize:'0% .62em'});
+    if (o.fixes.length) gsap.set(o.fixes, {clipPath:HIDE});
+    var paths = o.lines.concat(o.rings);
+    if (paths.length) gsap.set(paths, {strokeDasharray:'1 1', strokeDashoffset:1, opacity:0});
+    return o;
+  }
+
+  // Pencil strikes the failed rep, the fix writes itself in ink, the PR circle closes
+  function ink(o){
+    var tl = gsap.timeline();
+    if (o.rows.length) tl.to(o.rows, {autoAlpha:1, y:0, duration:.45, ease:'power2.out', stagger:.09});
+    if (o.strikes.length) tl.to(o.strikes, {backgroundSize:'100% .62em', duration:.55, ease:'power1.inOut', stagger:.28}, o.rows.length ? '-=.2' : 0);
+    // Each path turns visible only as its own stroke starts, so no pen dot waits on the page
+    if (o.lines.length) tl.to(o.lines, {opacity:1, duration:.01, stagger:.12}, '<').to(o.lines, {strokeDashoffset:0, duration:.35, ease:'power1.out', stagger:.12}, '<');
+    if (o.fixes.length) tl.to(o.fixes, {clipPath:SHOW, duration:.7, ease:'power1.inOut', stagger:.22, onComplete:function(){ gsap.set(o.fixes, {clearProps:'clipPath'}); }}, '-=.2');
+    if (o.rings.length) tl.to(o.rings, {opacity:1, duration:.01, stagger:.14}, '-=.3').to(o.rings, {strokeDashoffset:0, duration:.6, ease:'power2.inOut', stagger:.14}, '<');
+    return tl;
+  }
+
+  // Screen 1 is already fully inked on load, so no mark is ever caught half-written
+
+  // Each later screen inks once as it enters
+  document.querySelectorAll('.ex').forEach(function(sec){
+    var o = prep(sec);
+    ScrollTrigger.create({trigger:sec, start:'top 68%', once:true, onEnter:function(){ ink(o); }});
+  });
+})();
+</script>
 </body>
 </html>

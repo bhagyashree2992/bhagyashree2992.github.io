@@ -5,89 +5,791 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Astor · Bhagyashree Nandoskar</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<meta name="theme-color" content="#0a0c15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--ink:#0f172a;--accent:#2563eb;--radius:14px;--gap:44px;--pad:16px;--display:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,var(--bg));--soft:color-mix(in srgb,var(--ink) 7%,var(--bg));--muted:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+:root{
+  --night:#0a0c15; --panel:#18181b; --ink:#e4e7ee; --rule:#c5ccdb; --blue:#3b6fff; --green:#17c964;
+  --dim:#a3abbf; --rule-soft:rgba(197,204,219,.2); --rule-mid:rgba(197,204,219,.38);
+  --blue-soft:#8aa6ff; --btn:#2f62f0;
+  --head:'Schibsted Grotesk',system-ui,sans-serif; --mono:'Martian Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-main{max-width:780px;margin:0 auto;padding:28px 20px 44px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--head);font-variant-numeric:normal;font-feature-settings:"tnum" 0;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.show-s{display:none}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue)}
 p{margin:0}
-.for{font-size:13px;color:var(--muted);margin-bottom:26px}
-.kicker{font-size:15px;color:var(--accent);margin-bottom:14px}
-.label{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
-h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.15;margin:0 0 20px}
-.muted{color:var(--muted)}.accent{color:var(--accent)}.small{font-size:13px}
-.sec{margin-top:var(--gap)}
-.meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
-.cell{height:8px;border-radius:2px;background:var(--line)}
-.meter-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
-.vfunnel{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vf-stage{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;text-align:center;font-size:14px;min-width:120px}
-.vf-stage:last-child{border-color:var(--accent);color:var(--accent)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.ba-box{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.ba-box.next{border-color:var(--accent)}
-.ba .ti{font-size:24px}
-.vfly{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.node{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
-.vfly .ti{font-size:20px}
-.fly-step{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;font-size:14px}
-.step .ti{display:block;font-size:24px;margin-bottom:6px}
-.step.last{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.cards.two{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);display:flex;flex-direction:column;gap:8px}
-.card .ti{font-size:22px}
-.card ul{margin:0;padding-left:18px}
-.hook{font-family:var(--display);font-size:19px;line-height:1.3}
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.phone{margin:0;border:1.5px solid var(--line);border-radius:calc(var(--radius) * 2);padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;background:var(--soft)}
-.caption{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:4px 10px;font-size:13px;font-weight:600}
-.ff{display:flex;flex-direction:column;gap:10px}
-.ff-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:center}
-.ff-bar{background:var(--soft);border-left:4px solid var(--accent);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-weight:600;min-width:96px}
-.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.bench{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) max-content;gap:10px 12px;align-items:center;font-size:14px}
-.bench-row{display:contents}
-.bench-source{margin-top:14px}
-.bench-track{background:var(--soft);border-radius:var(--radius);height:14px;overflow:hidden}
-.bench-bar{background:var(--accent);height:100%}
-.pos{width:100%;border-collapse:collapse;font-size:14px}
-.pos th,.pos td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.pos thead th{font-size:12px;color:var(--muted);font-weight:500}
-.pos .win{color:var(--accent);font-weight:600}
-.story{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.story li{border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
-.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:8px}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.week{border-top:3px solid var(--accent);padding-top:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--soft);border-radius:var(--radius);padding:14px}
-.stat b{display:block;font-size:26px;font-weight:650}
-.stat span{font-size:13px;color:var(--muted)}
-.nw{white-space:nowrap}
-footer{margin-top:var(--gap);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.who b{display:block}
-.who span,.cta{font-size:14px;color:var(--muted)}
-.cta{margin-left:auto}
-@media (max-width:640px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:last-child:nth-child(odd){grid-column:1 / -1}.cards,.phones,.story{grid-template-columns:1fr}.phone{min-height:0}.cta{margin-left:0;flex-basis:100%}}
-@media (max-width:520px){.ff-row{grid-template-columns:1fr;gap:6px}.ba{grid-template-columns:1fr}.ba .ti{transform:rotate(90deg);justify-self:center}.bench{grid-template-columns:1fr}.bench-row{display:grid;grid-template-columns:1fr max-content;grid-column:1 / -1;gap:6px 12px;align-items:center}.bench-track{grid-column:1 / -1;order:3}}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px;border-radius:4px}
+
+/* footnote markers */
+sup.fn{font:500 12px/0 var(--mono);font-stretch:87.5%;vertical-align:super;margin-left:1px}
+sup.fn a{color:var(--blue-soft);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:500 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.05em;text-transform:uppercase;padding:6px 10px 5px;border-radius:999px;border:1px solid var(--rule);color:var(--rule);background:transparent}
+.chip.live{background:var(--green);border-color:var(--green);color:var(--night);font-weight:600}
+.chip svg{width:11px;height:11px}
+.cc{display:inline-flex;font:600 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px 5px;border-radius:999px;background:var(--ink);color:var(--night)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;font:600 16px/1 var(--head);text-decoration:none;white-space:nowrap;transition:transform .3s var(--ease),background-color .2s,border-color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-blue{background:var(--btn);color:#fff}
+.btn-blue:hover{background:#2553d6;transform:translateY(-1px)}
+.btn-line{color:var(--ink);border:1px solid var(--rule-mid)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-big{min-height:54px;padding:0 24px;font-size:17px}
+
+/* ── wire header ─────────────────────────────── */
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,12,21,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule-soft)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.mark{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;min-width:0}
+.mark img{width:36px;height:36px;border-radius:9px;flex:none}
+.slug{font:500 14px/1.2 var(--mono);font-stretch:87.5%;letter-spacing:.08em}
+.slug i{font-style:normal;color:var(--dim);padding:0 4px}
+.acts{display:flex;gap:10px;flex:none}
+
+/* ticker tape: sourced figures only, standing still */
+.tape{border-bottom:1px solid var(--rule-soft)}
+.tape ul{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:6px 24px;list-style:none;margin:0 auto;padding:11px 0 10px}
+.tape li{display:flex;align-items:center;gap:10px;font:400 12.5px/1.3 var(--mono);font-stretch:87.5%;color:var(--dim);white-space:nowrap}
+.tape li b{color:var(--ink);font-weight:600}
+.tape li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;border:1px solid var(--rule)}
+.wire{font:600 13px/1.3 var(--mono);font-stretch:87.5%;letter-spacing:.06em;color:var(--ink);padding-top:10px}
+
+/* closing-bell line */
+.bell{position:relative;height:1px;background:var(--rule);transform-origin:left center}
+.bell::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--rule)}
+
+/* ── release (screen 1) ──────────────────────── */
+.release{padding:26px 0 48px}
+.dateline{font:400 13px/1.6 var(--mono);font-stretch:87.5%;letter-spacing:.04em;color:var(--dim);margin-bottom:22px}
+.dateline b{color:var(--ink);font-weight:600;letter-spacing:.08em}
+h1{margin:0 0 30px;font-family:var(--head);letter-spacing:-.025em;text-wrap:balance}
+.h1a{display:block;font-weight:800;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.02;color:#fff}
+.h1b{display:block;margin-top:14px;font-weight:500;font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.22;color:var(--rule);letter-spacing:-.012em;max-width:48ch}
+
+.results{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);background:var(--panel);border:1px solid var(--rule-soft);border-radius:14px;overflow:hidden}
+.rs-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;padding:12px 22px 11px;border-bottom:1px solid var(--rule-mid);font:500 12px/1.3 var(--mono);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.line-item{padding:24px 22px;border-right:1px solid var(--rule-soft);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.li-name{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font:700 clamp(1.7rem,3vw,2.3rem)/1.05 var(--head);letter-spacing:-.02em;color:#fff}
+.li-name svg{width:30px;height:30px;color:var(--blue-soft)}
+.prices{display:flex;gap:26px;margin-top:auto;font-family:var(--mono);font-stretch:87.5%}
+.prices > span{display:flex;flex-direction:column;gap:4px}
+.prices small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.prices b{font-size:17px;font-weight:600;color:var(--ink)}
+.segs{list-style:none;margin:0;padding:0}
+.seg{display:grid;grid-template-columns:5.8rem minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--rule-soft)}
+.seg:last-child{border-bottom:0}
+.seg-k{font:500 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.seg-t{font-size:1.08rem;line-height:1.35;color:var(--ink)}
+.seg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.seg-go{font:500 13px/1 var(--mono);font-stretch:87.5%;color:var(--blue-soft);text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:8px 0}
+.seg-go svg{width:14px;height:14px}
+.seg-go:hover{color:#fff}
+
+/* rolling figures: digit columns are drawn with CSS, so the page text stays the real figure */
+.roll{white-space:nowrap}
+.rl{display:inline-flex;vertical-align:-.24em}
+.rl > span{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden}
+.dg-s{display:block}
+.dg-s::before{display:block;white-space:pre;text-align:center;line-height:1.2em;content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"}
+
+/* ── Q&A sections ────────────────────────────── */
+.q{padding:0 0 48px}
+.q > .wrap{padding-top:40px}
+.qcard{display:grid;grid-template-columns:5.5rem minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:start;margin-bottom:28px}
+.q-n{display:flex;flex-direction:column;gap:6px;font:500 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;padding-top:8px}
+.q-n b{font:600 30px/1 var(--mono);font-stretch:87.5%;color:var(--ink);letter-spacing:0}
+h2{margin:0;font:700 clamp(1.8rem,3.4vw,2.7rem)/1.06 var(--head);letter-spacing:-.022em;color:#fff;text-wrap:balance}
+h2 .qm{font-family:var(--mono);font-stretch:87.5%;font-weight:500;color:var(--dim);margin-right:.25em;font-size:.8em}
+.ans{border-top:1px solid var(--blue);padding-top:14px}
+.who{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.who i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--blue);font-size:12px}
+.ans .lead{font:600 1.35rem/1.3 var(--head);color:var(--blue);margin-bottom:8px;letter-spacing:-.01em}
+
+/* split layout: question and evidence left, concept and what it moves right */
+.qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.qs > .qmain{grid-column:1;grid-row:1 / span 2}
+.qs > .cside{grid-column:2;grid-row:1}
+.qs > .moves{grid-column:2;grid-row:2;margin-top:0}
+.qs .qcard{grid-template-columns:1fr;gap:14px;margin-bottom:24px}
+.qs .q-n{flex-direction:row;align-items:baseline;gap:10px;padding:0}
+.qs .q-n b{font-size:24px}
+
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+h3{margin:0;font:600 1rem/1.3 var(--head);color:var(--ink)}
+.pnl{background:var(--panel);border:1px solid var(--rule-soft);border-radius:12px;overflow:hidden;margin:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 9px;border-bottom:1px solid var(--rule-mid);font:500 12px/1.3 var(--mono);font-stretch:87.5%;letter-spacing:.05em;color:var(--dim)}
+.ph b{color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.ph a{color:var(--blue-soft);text-decoration:none;white-space:nowrap}
+.ph a:hover{text-decoration:underline}
+.ph .s{white-space:nowrap}
+.crop{position:relative;aspect-ratio:600/420;overflow:hidden;background:#0b1230}
+.crop img{position:absolute;top:0;left:0;width:213.333%;max-width:none;height:auto;transform:translate(-1.5625%,-30.625%)}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid var(--rule-soft)}
+.crop + .notes{position:absolute;right:14px;bottom:14px;flex-direction:column;align-items:flex-end;padding:0;border:0}
+.crop + .notes .chip{background:rgba(10,12,21,.88)}
+figure.pnl{position:relative}
+
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-stretch:87.5%;font-size:13.5px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--rule-soft);vertical-align:middle}
+th{font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+td{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+td .chip{font-size:12px;padding:5px 8px 4px}
+td .alt{display:block;margin-top:3px;font-size:12px;color:var(--dim)}
+.tnote{padding:11px 16px;border-top:1px solid var(--rule-soft);font:400 12.5px/1.5 var(--mono);font-stretch:87.5%;color:var(--dim)}
+.tnote b{color:var(--ink);font-weight:500}
+
+.cside{display:flex;flex-direction:column;align-items:stretch}
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.phones{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+
+.moves{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:24px;padding:14px 0;border-top:1px solid var(--rule-mid);border-bottom:1px solid var(--rule-soft)}
+.moves .k{font:500 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.moves svg{width:18px;height:18px;color:var(--blue-soft)}
+.moves b{font:600 1.2rem/1.3 var(--head);color:#fff}
+
+/* concept: homepage hero */
+.browser{border-radius:12px;overflow:hidden;border:1px solid var(--rule-soft);background:#0b0e1a}
+.b-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#14161c;border-bottom:1px solid var(--rule-soft)}
+.b-dots{display:flex;gap:5px}.b-dots i{width:9px;height:9px;border-radius:50%;background:#3a3d48}
+.b-url{flex:1;text-align:center;font:400 12px/1 var(--mono);font-stretch:87.5%;color:var(--dim);background:#0b0e1a;border-radius:6px;padding:6px}
+.cp{position:relative;padding:18px 22px 22px;background:radial-gradient(120% 90% at 85% 120%,#2f5bf0 0%,#14245e 42%,#0a0c15 78%)}
+.cp-nav{display:flex;align-items:center;gap:16px;font-size:13px;color:#cfd6e6;margin-bottom:24px}
+.cp-nav .lg{display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:#fff;margin-right:auto}
+.cp-nav .lg img{width:22px;height:22px;border-radius:6px}
+.cp-nav .dl{background:#fff;color:#0a0c15;border-radius:999px;padding:6px 11px;font-weight:600}
+.cp-h{font:700 clamp(1.5rem,2.6vw,2rem)/1.05 var(--head);color:#fff;letter-spacing:-.02em;margin-bottom:10px;max-width:15ch}
+.cp-s{font-size:14px;line-height:1.5;color:#cdd5e7;max-width:40ch;margin-bottom:18px}
+.cp-proof{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(197,204,219,.22);border:1px solid rgba(197,204,219,.22);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.cp-proof div{background:rgba(10,12,21,.72);padding:11px 13px;font-size:13px;line-height:1.35;color:#cdd5e7}
+.cp-proof b{display:flex;align-items:center;gap:6px;font:700 19px/1.15 var(--head);color:#fff;margin-bottom:4px}
+.stars{display:flex;gap:2px}.stars svg{width:13px;height:13px}
+.press{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;color:#dfe4ef}
+.press small{font:400 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.06em;text-transform:uppercase;color:#aeb7cc}
+.pm-f{font:700 15px/1 Georgia,'Times New Roman',serif;letter-spacing:.14em}
+.pm-i{font:800 14px/1 var(--head);letter-spacing:-.01em}
+.pm-b{font:600 14px/1 var(--head);letter-spacing:.02em}
+
+/* phones */
+.phone{position:relative;width:240px;aspect-ratio:9/18.6;border-radius:40px;padding:9px;background:#05060b;box-shadow:inset 0 0 0 1px #2c2f3a,0 30px 60px -32px #000;flex:none}
+.scr{position:relative;height:100%;border-radius:32px;overflow:hidden;background:#000;color:#fff}
+.island{position:absolute;top:9px;left:50%;width:74px;height:21px;margin-left:-37px;border-radius:12px;background:#05060b;z-index:4}
+.scr > .cc{position:absolute;top:40px;left:12px;z-index:5}
+
+/* paywall */
+.pw{background:linear-gradient(180deg,#0f1530 0%,#0a0c15 46%);padding:70px 13px 16px;display:flex;flex-direction:column;gap:10px}
+.pw-top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.pw-top img{width:44px;height:44px;border-radius:11px}
+.pw-top b{font:700 18px/1.15 var(--head)}
+.pw-top span{font-size:13px;color:#d3d9e6}
+.pw-rate{display:flex;align-items:center;justify-content:center;gap:6px;font:500 12.5px/1 var(--head);color:#e4e7ee;white-space:nowrap}
+.plan{border:1px solid rgba(197,204,219,.28);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:baseline;background:rgba(24,24,27,.8)}
+.plan.sel{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.plan b{font:700 16px/1.2 var(--head)}
+.plan .pm{font:700 16px/1.2 var(--head);text-align:right}
+.plan .py{grid-column:2;font-size:12.5px;line-height:1.2;color:#d3d9e6;text-align:right}
+.plan small{grid-column:1/-1;font-size:12.5px;line-height:1.3;color:#d3d9e6}
+.pw-btn{margin-top:auto;display:block;text-align:center;background:var(--btn);color:#fff;border-radius:999px;padding:11px;font-weight:600;font-size:14px}
+.pw-free{text-align:center;font-size:13px;line-height:1.3;color:#d3d9e6}
+
+/* iMessage */
+.im{background:#000;padding:40px 10px 12px;display:flex;flex-direction:column;gap:6px}
+.im-h{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 0 9px;border-bottom:1px solid #1c1c1f;margin:0 -10px 4px}
+.im-h img{width:32px;height:32px;border-radius:50%}
+.im-h b{color:#fff;font-weight:600;font-size:13px;line-height:1.2}
+.bub{max-width:86%;padding:8px 11px;border-radius:17px;font-size:13px;line-height:1.35}
+.bub.in{background:#26252a;color:#f2f2f7;border-bottom-left-radius:5px}
+.bub.out{align-self:flex-end;background:var(--btn);color:#fff;border-bottom-right-radius:5px}
+.link{max-width:90%;display:flex;align-items:center;gap:9px;border-radius:15px;padding:9px 11px;background:#26252a;color:#f2f2f7;font-size:13px;line-height:1.3}
+.link img{width:28px;height:28px;border-radius:7px;flex:none}
+.link b{display:block;font-weight:600}
+.link span{display:block;color:#b4b4bc;font-size:12px}
+
+/* reel */
+.reel{background:#0a0c15}
+.reel svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:12px;right:46px;z-index:3;font:700 15px/26px var(--head)}
+.cap span{background:#fff;color:#0a0c15;padding:3px 7px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rail{position:absolute;right:10px;bottom:150px;z-index:3;display:flex;flex-direction:column;gap:16px}
+.rail svg{width:24px;height:24px}
+.reel-foot{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.kw{display:flex;gap:8px;align-items:center;background:#fff;color:#0a0c15;border-radius:13px;padding:9px 10px;font-size:13px;line-height:1.3}
+.kw b{font-weight:800}
+.kw i{flex:none;width:24px;height:24px;border-radius:50%;background:url(assets/app-icon.webp) center/cover}
+.disc{text-align:center;font-size:13px;font-weight:600;line-height:1.3;color:#fff;background:rgba(5,6,11,.88);border-radius:9px;padding:7px 8px}
+
+/* ── prior quarters ──────────────────────────── */
+.prior{padding:0 0 60px}
+.prior > .wrap{padding-top:44px}
+.prior > .wrap > h2{margin-bottom:28px}
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.story{background:var(--panel);border:1px solid var(--rule-soft);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.story h3{font:700 1.3rem/1.2 var(--head);color:#fff}
+.vis{border:1px solid var(--rule-soft);border-radius:12px;padding:12px 14px 16px;background:var(--night);display:flex;flex-direction:column;gap:10px}
+.vis .cc{align-self:flex-end;background:transparent;color:var(--dim);border:1px solid var(--rule-soft)}
+.sq{margin:0}
+.sq div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule-soft)}
+.sq dt{font:500 12px/1.6 var(--mono);font-stretch:87.5%;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.sq dd{margin:0;font-size:15.5px;line-height:1.5}
+.sq dd.num{font-weight:600;color:#fff}
+.bridge{margin-top:auto;padding-top:14px;border-top:1px solid var(--blue);color:var(--blue-soft);font-weight:500;line-height:1.45}
+
+.mini-chat{display:flex;flex-direction:column;gap:7px;max-width:300px}
+.mc{font-size:13px;line-height:1.35;padding:7px 11px;border-radius:15px;max-width:85%}
+.mc.u{align-self:flex-end;background:var(--btn);color:#fff;border-bottom-right-radius:4px}
+.mc.a{background:#26252a;color:#f2f2f7;border-bottom-left-radius:4px}
+.cards{display:flex;gap:8px}
+.pc{flex:1;display:flex;gap:8px;align-items:center;border:1px solid var(--rule-soft);border-radius:10px;padding:7px;background:var(--panel)}
+.pc i{flex:none;width:30px;height:30px;border-radius:7px;background:#2b2f3c}
+.pc span{display:flex;flex-direction:column;gap:4px;flex:1}
+.pc span u{display:block;height:5px;border-radius:3px;background:#3a3f4d;text-decoration:none}
+.pc span u + u{width:60%}
+.pc em{font:500 12px/1 var(--mono);font-stretch:87.5%;font-style:normal;color:var(--dim)}
+
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rel div{border:1px solid var(--rule-soft);border-radius:10px;padding:10px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.rel .chip{align-self:flex-start;padding:4px 7px 3px}
+.rel span{font-size:14px;line-height:1.25;font-weight:600;color:#fff}
+.size{display:flex;gap:3px}
+.size u{display:block;flex:1;height:4px;border-radius:2px;background:#2b2f3c}
+.size u.on{background:var(--blue-soft)}
+.rel small{font:400 12px/1.3 var(--mono);font-stretch:87.5%;color:var(--dim)}
+
+.after{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 56px;margin-top:52px;align-items:start}
+.record{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule-soft)}
+.record div{padding:18px 18px 18px 0;display:flex;flex-direction:column;gap:6px}
+.record div + div{padding-left:18px;border-left:1px solid var(--rule-soft)}
+.record b{font:600 clamp(1.3rem,2.2vw,1.7rem)/1.1 var(--mono);font-stretch:87.5%;color:#fff}
+.record span{font-size:14.5px;line-height:1.4;color:var(--dim)}
+.roles{margin-top:16px;font-size:15px;color:var(--dim)}
+.roles b{color:var(--ink);font-weight:600}
+.after .k{display:block;margin-bottom:12px;font:500 12px/1 var(--mono);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+/* guidance */
+.guide h2{margin-bottom:8px}
+.guide .sub{color:var(--dim);margin-bottom:18px}
+.gl{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.gl li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule-soft)}
+.gl .w{font:600 15px/1 var(--mono);font-stretch:87.5%;color:var(--blue-soft)}
+.gl .t{font-size:1.05rem;line-height:1.4;color:#fff;font-weight:500}
+
+/* close */
+.close{padding:0 0 40px}
+.close > .wrap{padding-top:48px}
+.close-in{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;margin-bottom:32px}
+.close h2{font-size:clamp(2.1rem,4.4vw,3.4rem);margin-bottom:12px}
+.close p{color:var(--dim);max-width:52ch}
+.close .acts{flex-wrap:wrap;justify-content:flex-start}
+.src{border-top:1px solid var(--rule-soft);padding-top:18px;font:400 12.5px/1.6 var(--mono);font-stretch:87.5%;color:var(--dim)}
+.src ol{margin:10px 0 0;padding:0;list-style:none;columns:3;column-gap:32px}
+.src li{display:grid;grid-template-columns:2em minmax(0,1fr);break-inside:avoid;margin-bottom:6px}
+.src li > span:first-child{color:var(--ink)}
+.src a{color:var(--blue-soft);word-break:break-word}
+.src .note{margin-top:14px}
+
+@media (max-width:1000px){
+  .qcard{grid-template-columns:4rem minmax(0,1fr)}
+  .qcard .ans{grid-column:2}
+  .qs .qcard .ans{grid-column:1}
+  .ev,.qs,.after{grid-template-columns:1fr}
+  .qs > .qmain,.qs > .cside,.qs > .moves{grid-column:auto;grid-row:auto}
+  .stories{grid-template-columns:1fr}
+  .src ol{columns:2}
+}
+@media (max-width:1100px){
+  .tape ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .hide-s{display:none}
+  .show-s{display:inline}
+  .tape .wire{display:none}
+  .dateline.show-s{display:block;white-space:nowrap}
+  .slug{font-size:13px;letter-spacing:.05em}
+  .acts .btn-line span{display:none}
+  .acts .btn-line{padding:0 12px}
+  .btn{padding:0 15px}
+  .tape ul{display:flex;gap:22px;padding:10px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tape ul::-webkit-scrollbar{display:none}
+  .tape li{flex:none}
+  sup.fn,.chip,td .chip,.cc,.rs-head,.prices small,.seg-k,.q-n,.who,.who i,.ph,th,.b-url,.press small,.link span,.sq dt,.pc em,.rel small,.after .k,.moves .k,.tape li,.pw-rate,.plan .py,.plan small,.tnote,td .alt,.src,.dateline{font-size:13px}
+  .ph{flex-direction:column;align-items:flex-start;gap:4px}
+  td:first-child{white-space:nowrap}
+  .crop{aspect-ratio:450/360}
+  .crop img{width:284.444%;transform:translate(-2.34375%,-36.875%)}
+  .release{padding:20px 0 44px}
+  .results{grid-template-columns:1fr}
+  h1{margin-bottom:22px}
+  .line-item{border-right:0;border-bottom:1px solid var(--rule-soft);padding:16px 18px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  .prices{display:none}
+  .rs-head{padding:11px 18px}
+  .seg{grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;padding:14px 18px}
+  .seg-k{grid-column:1;grid-row:1}
+  .seg-chips{grid-column:2;grid-row:1;justify-content:flex-start}
+  .seg-go{grid-column:3;grid-row:1;justify-self:end;padding:4px 0}
+  .seg-t{grid-column:1/-1;grid-row:2}
+  .qcard{grid-template-columns:1fr;gap:14px;margin-bottom:24px}
+  .qcard .ans{grid-column:1}
+  .q-n{flex-direction:row;align-items:baseline;gap:10px;padding:0}
+  .q-n b{font-size:22px}
+  .q > .wrap,.prior > .wrap{padding-top:32px}
+  .q,.prior{padding-bottom:40px}
+  .crop + .notes{position:static;flex-direction:row;padding:12px 14px;border-top:1px solid var(--rule-soft)}
+  .gl{grid-template-columns:1fr}
+  table{font-size:13px}
+  th,td{padding:9px 10px}
+  .cp{padding:16px}
+  .cp-proof{grid-template-columns:1fr}
+  .story{padding:18px}
+  .rel{grid-template-columns:1fr 1fr}
+  .after{margin-top:40px}
+  .close-in{grid-template-columns:1fr}
+  .close .acts{justify-content:flex-start}
+  .src ol{columns:1}
+  .sq div{grid-template-columns:1fr;gap:2px}
+  .phone{width:min(250px,76vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="for">For Bruno and Daniel at Astor</p>
-<header class="hero"><p class="kicker">Your personal investing agent, in iMessage.</p><p class="label">Astor's goal right now</p><h1>Reach <span class="nw">under-35</span> investors who pick stocks from social media</h1><div class="vfunnel"><div class="vf-stage" style="width:100%">Alert clip</div><div class="vf-stage" style="width:83%">Comment ALERT</div><div class="vf-stage" style="width:67%">DM free plan</div><div class="vf-stage" style="width:50%">Link brokerage</div></div></header>
-<section class="sec sec-ideas"><p class="label">Three ideas to ship first</p><div class="cards"><article class="card"><span class="muted">1. TikTok</span><p class="hook">The text that flagged my 10% META limit</p><span class="accent small">Comment ALERT</span></article><article class="card"><span class="muted">2. Reel</span><p class="hook">Nothing is bought until I say so</p><span class="accent small">Comment TRADE</span></article><article class="card"><span class="muted">3. Carousel</span><p class="hook">One day of Astor texts, morning to close</p><span class="accent small">Comment BRIEF</span></article></div></section>
-<section class="sec sec-storyboard"><p class="label">A first video, shot by shot</p><div class="phones"><figure class="phone"><span class="muted">Shot 1</span><p>Lock screen, Astor iMessage alert lands</p><figcaption class="caption">My investing agent just texted</figcaption></figure><figure class="phone"><span class="muted">Shot 2</span><p>Scroll to TSM earnings note</p><figcaption class="caption">TSM beat after the close</figcaption></figure><figure class="phone"><span class="muted">Shot 3</span><p>Free plan screen, brokerage connect</p><figcaption class="caption">Free. Comment ALERT</figcaption></figure></div></section>
-<section class="sec sec-seeding"><p class="label">Creators I&#39;d seed first</p><div class="cards"><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Robinhood tutorial creators</b><p class="muted">Text to Trade runs in Robinhood agentic accounts</p></article><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Gen Z money creators</b><p class="muted"><span class="nw">Under-35s</span> now get stock picks from social</p></article><article class="card"><i class="ti ti-users accent" aria-hidden="true"></i><b>Crypto portfolio creators</b><p class="muted">Coinbase accounts connect for monitoring</p></article></div></section>
-<section class="sec"><p class="label">Why Bhagyashree can run it</p><div class="stats"><div class="stat"><b>0 → 50K</b><span>followers grown</span></div><div class="stat"><b>2.39M</b><span>accounts reached in 30 days</span></div><div class="stat"><b>95%</b><span>of carousel comments from her CTAs</span></div><div class="stat"><b>+30%</b><span>conversion at Urbanholds</span></div></div></section>
-<footer><div class="avatar" aria-hidden="true">BN</div><div class="who"><b>Bhagyashree Nandoskar</b><span>Growth and product marketer · San Francisco</span></div><span class="cta">Reply to my email or on LinkedIn</span></footer>
+<!--
+THESIS: Astor's growth problem told as a release and earnings call. Header, results, analyst Q&A, prior quarters, guidance. Refuses hero + three feature cards + testimonial strip.
+OWN-WORLD: after-hours #0a0c15, release panels #18181b, thin #c5ccdb table rules, #3b6fff for links and her answers, #17c964 only on live/shipped chips, gaps as hollow chips. Schibsted Grotesk over Martian Mono figures. Astor icon as the company mark.
+RISK: no Astor ticker, no charts, no beats or misses. Every Astor figure is footnoted. Her plan is "Guidance (my plan)" with no forecasts.
+-->
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top" aria-label="Back to top">
+      <img src="assets/app-icon.webp" width="36" height="36" alt="Astor app icon">
+      <span class="slug">ASTOR<span class="hide-s"><i>·</i>Q4 2026<i>·</i>REPORTS AFTER THE CLOSE</span></span>
+    </a>
+    <nav class="acts" aria-label="Reply">
+      <a class="btn btn-blue" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Astor%3A%20free%20to%20Pro%20and%20Max">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        Email me
+      </a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener" aria-label="Message me on LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.2 16.5 13v3"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<div class="tape">
+  <p class="wire wrap show-s">Q4 2026 · REPORTS AFTER THE CLOSE</p>
+  <ul class="wrap" aria-label="Sourced figures about Astor">
+    <li><span><b>Around 4,000</b> customers<sup class="fn"><a href="#src-1">1</a></sup></span></li>
+    <li><span><b>$200M+</b> in connected accounts<sup class="fn"><a href="#src-2">2</a></sup></span></li>
+    <li><span><b>4.7/5</b> from 360 ratings<sup class="fn"><a href="#src-3">3</a></sup></span></li>
+    <li><span><b>$5M seed</b> led by Monashees<sup class="fn"><a href="#src-4">4</a></sup></span></li>
+  </ul>
+</div>
+
+<main id="top">
+<!-- ── Screen 1: the release ── -->
+<section class="release" data-bell aria-labelledby="h1">
+  <div class="wrap">
+    <p class="dateline hide-s"><b>SAN FRANCISCO, DEC 4, 2026</b> · For Bruno and Daniel at Astor<sup class="fn"><a href="#src-5">5</a></sup>, from Bhagyashree Nandoskar, growth and product marketer</p>
+    <p class="dateline show-s"><b>SF · DEC 4, 2026</b> · For Bruno &amp; Daniel<sup class="fn"><a href="#src-5">5</a></sup></p>
+    <h1 id="h1"><span class="h1a">I'd help Astor turn free users into Pro and Max.</span> <span class="h1b">Today the proof sits in the App Store, each plan shows two prices, and Thesis shipped quietly.</span></h1>
+
+    <div class="results">
+      <div class="rs-head"><span>Results<span class="hide-s"> · Free-to-paid</span></span><span>As of Dec 4, 2026</span></div>
+      <div class="line-item">
+        <p class="li-name">Free <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="to"><path d="M4 12h15M13 6l6 6-6 6"/></svg> Pro / Max</p>
+        <span class="chip"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="4.3"/></svg>Pending</span>
+        <p class="prices">
+          <span><small>Free</small><b class="roll">$0</b></span>
+          <span><small>Pro</small><b class="roll">$19</b></span>
+          <span><small>Max<sup class="fn"><a href="#src-7">7</a></sup></small><b class="roll">$29</b></span>
+        </p>
+      </div>
+      <ol class="segs">
+        <li class="seg">
+          <span class="seg-k">Proof</span>
+          <span class="seg-t">The 4.7 rating<sup class="fn"><a href="#src-3">3</a></sup> isn't on the homepage.</span>
+          <span class="seg-chips"><span class="chip">Not shown</span></span>
+          <a class="seg-go" href="#q1">Q1<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </li>
+        <li class="seg">
+          <span class="seg-k">Pricing</span>
+          <span class="seg-t">Pro: $19 on the site<sup class="fn"><a href="#src-7">7</a></sup>, $14.99 in the App Store<sup class="fn"><a href="#src-3">3</a></sup>.</span>
+          <span class="seg-chips"><span class="chip">Two prices</span></span>
+          <a class="seg-go" href="#q2">Q2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </li>
+        <li class="seg">
+          <span class="seg-k">Launch</span>
+          <span class="seg-t">Thesis has no announcement.<sup class="fn"><a href="#src-9">9</a></sup></span>
+          <span class="seg-chips"><span class="chip live">Shipped</span><span class="chip">No post</span></span>
+          <a class="seg-go" href="#q3">Q3<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ── Q1: proof ── -->
+<section class="q" id="q1" data-bell aria-labelledby="q1h">
+  <div class="bell" aria-hidden="true"></div>
+  <div class="wrap qs">
+    <div class="qmain">
+      <div class="qcard">
+        <p class="q-n"><b>Q1</b>of 3</p>
+        <h2 id="q1h"><span class="qm" aria-hidden="true">Q:</span>Where is the proof?</h2>
+        <div class="ans">
+          <p class="who"><i aria-hidden="true">A</i>Bhagyashree Nandoskar</p>
+          <p class="lead">In the App Store, not on the homepage.</p>
+          <p>The homepage<sup class="fn"><a href="#src-6">6</a></sup> skips the 4.7 rating<sup class="fn"><a href="#src-3">3</a></sup>, the connected-accounts total<sup class="fn"><a href="#src-2">2</a></sup> and the press. I'd put all three by the download button.</p>
+        </div>
+      </div>
+      <figure class="pnl">
+        <div class="ph"><span><b>Today</b> · astor.app</span><a href="https://astor.app" rel="noopener">Source 6</a></div>
+        <div class="crop"><img src="assets/site.webp" width="1280" height="800" loading="lazy" alt="The astor.app hero today: 'Your personal investing agent', the headline 'Don't miss the next big thing', one line of copy, and Download Astor and Sign up buttons. No rating, account total or press near the button."></div>
+        <figcaption class="notes"><span class="chip">No rating</span><span class="chip">No account total</span><span class="chip">No press</span></figcaption>
+      </figure>
+    </div>
+      <div class="cside" data-concept>
+        <div class="c-top"><h3>The fix: proof above the fold</h3><span class="cc">Concept</span></div>
+        <div class="browser">
+          <div class="b-bar"><span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="b-url">astor.app</span></div>
+          <div class="cp">
+            <div class="cp-nav"><span class="lg"><img src="assets/app-icon.webp" width="22" height="22" alt="" loading="lazy">Astor</span><span>Thesis</span><span>Pricing</span><span class="dl">Download</span></div>
+            <p class="cp-h">Your personal investing agent</p>
+            <p class="cp-s">Astor knows your portfolio, watches the market around the clock, and texts you when there's something worth acting on.</p>
+            <div class="cp-proof">
+              <div><b>4.7<span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" opacity=".55" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg></span></b>out of 5 from 360 App Store ratings</div>
+              <div><b>More than $200 million</b>in connected accounts</div>
+            </div>
+            <div class="press"><small>As covered in</small><span class="pm-f">FORTUNE</span><span class="pm-i">InvestmentNews</span><span class="pm-b">IT Brief</span></div>
+          </div>
+        </div>
+      </div>
+    <p class="moves"><span class="k">Moves</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b>Homepage-to-App-Store taps</b></p>
+  </div>
+</section>
+
+<!-- ── Q2: pricing ── -->
+<section class="q" id="q2" data-bell aria-labelledby="q2h">
+  <div class="bell" aria-hidden="true"></div>
+  <div class="wrap qs">
+    <div class="qmain">
+      <div class="qcard">
+        <p class="q-n"><b>Q2</b>of 3</p>
+        <h2 id="q2h"><span class="qm" aria-hidden="true">Q:</span>Why does each plan show two prices?</h2>
+        <div class="ans">
+          <p class="who"><i aria-hidden="true">A</i>Bhagyashree Nandoskar</p>
+          <p class="lead">The site and the App Store are priced apart.</p>
+          <p>I'd show one monthly and one yearly price per plan, everywhere.</p>
+        </div>
+      </div>
+      <div class="pnl">
+        <div class="ph"><span><b>Today</b> · site vs. App Store</span><span class="s"><a href="https://astor.app/pricing" rel="noopener">Source 7</a> · <a href="https://apps.apple.com/us/app/id6753963161" rel="noopener">3</a></span></div>
+        <table>
+          <thead><tr><th>Plan</th><th class="r">astor.app</th><th class="r">App Store</th></tr></thead>
+          <tbody>
+            <tr><td>Pro <span class="hide-s">monthly</span><span class="show-s">mo</span></td><td class="r"><span class="roll">$19</span></td><td class="r"><span class="roll">$14.99</span><span class="alt">2nd listing <span class="roll">$9.99</span></span></td></tr>
+            <tr><td>Max <span class="hide-s">monthly</span><span class="show-s">mo</span></td><td class="r"><span class="roll">$29</span></td><td class="r"><span class="roll">$39.00</span></td></tr>
+            <tr><td>Max <span class="hide-s">yearly</span><span class="show-s">yr</span></td><td class="r"><span class="roll">$228</span></td><td class="r"><span class="roll">$229.00</span><span class="alt">2nd listing <span class="roll">$379.99</span></span></td></tr>
+          </tbody>
+        </table>
+        <p class="tnote">The App Store lists Pro Monthly and Max Annual twice, at different prices. The site leads with yearly billing shown per month: <b>Pro $10/mo, Max $19/mo</b>. Monthly prices sit in the FAQ.</p>
+      </div>
+    </div>
+    <div class="cside" data-concept>
+      <div class="c-top"><h3>The fix: one paywall, the site's prices</h3></div>
+      <div class="phones">
+        <div class="phone">
+          <div class="scr pw">
+            <span class="island" aria-hidden="true"></span>
+            <span class="cc">Concept</span>
+            <div class="pw-top"><img src="assets/app-icon.webp" width="44" height="44" alt="" loading="lazy"><b>Astor Pro and Max</b><span>Same prices as astor.app</span></div>
+            <p class="pw-rate"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 2.8 2.8 5.8 6.3.8-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.8Z"/></svg></span>4.7 out of 5 · 360 ratings</p>
+            <div class="plan sel"><b>Pro</b><span class="pm">$19/mo</span><span class="py">or $120/year</span></div>
+            <div class="plan"><b>Max</b><span class="pm">$29/mo</span><span class="py">or $228/year</span><small>Includes Text to Trade</small></div>
+            <span class="pw-btn">Continue with Pro</span>
+            <p class="pw-free">Or keep Free. No time limit, no card.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="moves"><span class="k">Moves</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b>Free-to-Pro upgrade rate</b></p>
+  </div>
+</section>
+
+<!-- ── Q3: launch ── -->
+<section class="q" id="q3" data-bell aria-labelledby="q3h">
+  <div class="bell" aria-hidden="true"></div>
+  <div class="wrap qs">
+    <div class="qmain">
+      <div class="qcard">
+        <p class="q-n"><b>Q3</b>of 3</p>
+        <h2 id="q3h"><span class="qm" aria-hidden="true">Q:</span>Thesis shipped Nov 21. Who heard?</h2>
+        <div class="ans">
+          <p class="who"><i aria-hidden="true">A</i>Bhagyashree Nandoskar</p>
+          <p class="lead">People who read release notes.</p>
+          <p>61% of investors under 35 rely on social media for investment decisions<sup class="fn"><a href="#src-4">4</a></sup>, yet Instagram and TikTok sit in the footer<sup class="fn"><a href="#src-6">6</a></sup>. I'd launch Thesis in texts and feeds.</p>
+        </div>
+      </div>
+      <div class="pnl">
+        <div class="ph"><span><b>Today</b> · blog vs. app releases</span><span class="s"><a href="https://astor.app/blog" rel="noopener">Source 9</a> · <a href="https://apps.apple.com/us/app/id6753963161" rel="noopener">3</a></span></div>
+        <table>
+          <thead><tr><th>Shipped in the app</th><th class="r">Blog post</th></tr></thead>
+          <tbody>
+            <tr><td>Text to Trade, Oct 19</td><td class="r"><span class="chip">Posted</span></td></tr>
+            <tr><td>Thesis, v3.0, Nov 21</td><td class="r"><span class="chip">None</span></td></tr>
+            <tr><td>Custom skills, v3.1</td><td class="r"><span class="chip">None</span></td></tr>
+          </tbody>
+        </table>
+        <p class="tnote">Posts since then: comparisons like <b>Astor vs. Wealthfront</b>.</p>
+      </div>
+    </div>
+    <div class="cside" data-concept>
+      <div class="c-top"><h3>The fix: a text to free users, then a reel<sup class="fn"><a href="#src-10">10</a></sup></h3></div>
+      <div class="phones">
+        <div class="phone">
+          <div class="scr im">
+            <span class="island" aria-hidden="true"></span>
+            <span class="cc">Concept</span>
+            <div class="im-h"><img src="assets/app-icon.webp" width="32" height="32" alt="" loading="lazy"><b>Astor</b></div>
+            <p class="bub in">New in Astor: Thesis. Tell me what you believe and I'll draft a portfolio for it.</p>
+            <p class="bub in">You approve every trade. Nothing is bought until you say so.</p>
+            <p class="bub out">Show me Grid Bottleneck</p>
+            <p class="link"><img src="assets/app-icon.webp" width="28" height="28" alt="" loading="lazy"><span><b>Thesis: Grid Bottleneck</b>astor.app/thesis</span></p>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="scr reel">
+            <svg class="scene" viewBox="0 0 232 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0c15"/><stop offset=".55" stop-color="#14245e"/><stop offset="1" stop-color="#3b6fff"/></linearGradient></defs>
+              <rect width="232" height="480" fill="url(#sky)"/>
+              <g fill="none" stroke="#c5ccdb" stroke-width="1" opacity=".35">
+                <path d="M0 400 116 330 232 400M-40 440 116 330 272 440M-120 480 116 330 352 480M40 480 116 330 192 480"/>
+                <path d="M0 372h232M0 392h232M0 420h232M0 456h232"/>
+              </g>
+              <g fill="none" stroke="#e4e7ee" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M58 330 72 200 86 330M62 290h20M66 250h12M60 312l20-40M84 312l-20-40M54 214h36M50 230h44"/>
+                <path d="M164 336 176 236 188 336M167 300h18M170 266h12M160 246h32M157 258h38"/>
+              </g>
+              <g fill="none" stroke="#e4e7ee" stroke-width="1" opacity=".8">
+                <path d="M54 214Q120 250 160 246M90 214Q130 246 192 246M50 230Q120 270 157 258M94 230Q140 266 195 258"/>
+                <path d="M0 196Q30 214 54 214M0 214Q26 230 50 230M195 258Q215 262 232 254"/>
+              </g>
+            </svg>
+            <span class="island" aria-hidden="true"></span>
+            <span class="cc">Concept</span>
+            <p class="cap" style="top:76px"><span>Everyone is building data centers.</span><br><span>Who is building the grid?</span></p>
+            <div class="rail" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.5-9A5.5 5.5 0 0 1 12 5.5 5.5 5.5 0 0 1 21.5 11c-2 4.4-9.5 9-9.5 9Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4 3 11l7 3 3 7Z"/></svg>
+            </div>
+            <div class="reel-foot">
+              <div class="kw"><i aria-hidden="true"></i><span><b>Comment GRID</b> to see how a Grid Bottleneck Thesis works</span></div>
+              <p class="disc">Illustrative. Not a recommendation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="moves"><span class="k">Moves</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><b>Thesis portfolios started and Max upgrades</b></p>
+  </div>
+</section>
+
+<!-- ── Screen 5: prior quarters + guidance ── -->
+<section class="prior" id="prior" data-bell aria-labelledby="ph">
+  <div class="bell" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 id="ph">Prior quarters: I have done this before</h2>
+
+    <div class="stories">
+      <article class="story fu">
+        <h3>My Curated Haven: AI answers became revenue</h3>
+        <div class="vis" aria-hidden="true">
+          <span class="cc">Illustration</span>
+          <div class="mini-chat">
+            <p class="mc u">My baby has a headache</p>
+            <p class="mc a">Here's what helps at this age, and when to call the doctor.</p>
+            <div class="cards"><span class="pc"><i></i><span><u></u><u></u></span><em>Amazon</em></span><span class="pc"><i></i><span><u></u><u></u></span><em>Amazon</em></span></div>
+          </div>
+        </div>
+        <dl class="sq">
+          <div><dt>What I did</dt><dd>Help first, shopping second: the answer for the child's age, then product cards under it.</dd></div>
+          <div><dt>Result</dt><dd class="num">~$250K in Amazon affiliate commissions from product picks inside the AI chat</dd></div>
+        </dl>
+        <p class="bridge">For Astor: the answer to "Is my NVDA position too big now?"<sup class="fn"><a href="#src-3">3</a></sup> is where Pro and Max belong.</p>
+      </article>
+
+      <article class="story fu">
+        <h3>A feature a month, each launch sized to it</h3>
+        <div class="vis" aria-hidden="true">
+          <span class="cc">Illustration</span>
+          <div class="rel">
+            <div><span class="chip live">Shipped</span><span>Milestones</span><span class="size"><u class="on"></u><u class="on"></u><u class="on"></u></span><small>Full campaign</small></div>
+            <div><span class="chip live">Shipped</span><span>Shop</span><span class="size"><u class="on"></u><u class="on"></u><u class="on"></u></span><small>Full campaign</small></div>
+            <div><span class="chip live">Shipped</span><span>Wishlist, search</span><span class="size"><u class="on"></u><u></u><u></u></span><small>In-app message</small></div>
+          </div>
+        </div>
+        <dl class="sq">
+          <div><dt>What I did</dt><dd>One brief and one success metric per feature. Full campaigns for big ones, in-app messages for small ones.</dd></div>
+          <div><dt>Result</dt><dd class="num">122 milestones, 70 recipes and about 170 curated products in the app</dd></div>
+        </dl>
+        <p class="bridge">For Astor: Text to Trade, Thesis and custom skills each get a size, a message and a number.</p>
+      </article>
+    </div>
+
+    <div class="after">
+      <div class="guide" id="guidance">
+        <h2>Guidance (my plan)</h2>
+        <p class="sub">No forecasts. Each week ends with something you can check.</p>
+        <ol class="gl">
+          <li class="fu"><span class="w">W1</span><span class="t">Match prices across the site and App Store.</span></li>
+          <li class="fu"><span class="w">W2</span><span class="t">Put proof on the homepage and paywall.</span></li>
+          <li class="fu"><span class="w">W3</span><span class="t">Launch Thesis by blog, iMessage and reel.</span></li>
+          <li class="fu"><span class="w">W4</span><span class="t">Read upgrades by surface and pick the next fix.</span></li>
+        </ol>
+      </div>
+      <div class="fu">
+        <span class="k">More on the record</span>
+        <div class="record" role="list" aria-label="Proof">
+          <div role="listitem"><b class="roll">12,650</b><span>parent recipe requests planned into a 20-book line</span></div>
+          <div role="listitem"><b class="roll">+30%</b><span>conversion at Urbanholds</span></div>
+        </div>
+        <p class="roles"><b>Roles:</b> founder of Nibble &amp; Nurture LLC; independent product marketing strategist; Urbanholds; Shoppers Stop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Close ── -->
+<section class="close" id="reply" data-bell aria-labelledby="ch">
+  <div class="bell" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="close-in fu">
+      <div>
+        <h2 id="ch">That's the call. Your questions next.</h2>
+        <p>Reply to my email or message me on LinkedIn. I'd start with prices in week one.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-blue btn-big" href="mailto:bhagyashreebhagat21.bb@gmail.com?subject=Astor%3A%20free%20to%20Pro%20and%20Max">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          Reply by email
+        </a>
+        <a class="btn btn-line btn-big" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.2 16.5 13v3"/></svg>
+          Message on LinkedIn
+        </a>
+        <a class="btn btn-line btn-big" href="https://bhagyashree2992.github.io/Bhagyashree-Nandoskar-Resume.pdf" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          Resume (PDF)
+        </a>
+      </div>
+    </div>
+
+    <div class="src">
+      <span>Sources, read December 2026</span>
+      <ol>
+        <li id="src-1"><span>1</span><span><a href="https://fortune.com/2026/04/23/jjjj/" rel="noopener">Fortune, Apr 23, 2026</a>: customers</span></li>
+        <li id="src-2"><span>2</span><span><a href="https://www.investmentnews.com/fintech/y-combinator-backed-ai-robo-advisor-astor-raises-5-million/266329" rel="noopener">InvestmentNews</a>: connected accounts</span></li>
+        <li id="src-3"><span>3</span><span><a href="https://apps.apple.com/us/app/id6753963161" rel="noopener">App Store</a>: rating, in-app prices, versions, NVDA question</span></li>
+        <li id="src-4"><span>4</span><span><a href="https://itbrief.news/story/astor-raises-usd-5-million-to-guide-retail-investors" rel="noopener">IT Brief</a>: seed round, the 61% figure</span></li>
+        <li id="src-5"><span>5</span><span><a href="https://www.ycombinator.com/companies/astor" rel="noopener">Y Combinator</a>: founders</span></li>
+        <li id="src-6"><span>6</span><span><a href="https://astor.app" rel="noopener">astor.app</a>: homepage, footer links</span></li>
+        <li id="src-7"><span>7</span><span><a href="https://astor.app/pricing" rel="noopener">astor.app/pricing</a>: prices, free plan</span></li>
+        <li id="src-8"><span>8</span><span><a href="https://astor.app/blog/introducing-text-to-trade" rel="noopener">Introducing Text to Trade</a>: Oct 19, Max plan</span></li>
+        <li id="src-9"><span>9</span><span><a href="https://astor.app/blog" rel="noopener">astor.app/blog</a>: recent posts</span></li>
+        <li id="src-10"><span>10</span><span><a href="https://astor.app/thesis" rel="noopener">astor.app/thesis</a>: Grid Bottleneck, trade approval</span></li>
+      </ol>
+      <p class="note">Anything marked Concept is my draft, not an Astor asset.</p>
+    </div>
+  </div>
+</section>
 </main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // Quote-board digits: each digit becomes a CSS-drawn column that rolls to its value.
+  // The real figure stays in a screen-reader copy and comes back as plain text when the roll ends.
+  document.querySelectorAll('.roll').forEach(function(el){
+    var txt = el.textContent, html = '<span class="sr">' + txt + '</span><span class="rl" aria-hidden="true">';
+    el.dataset.v = txt;
+    txt.split('').forEach(function(ch){
+      html += /\d/.test(ch) ? '<span><span class="dg-s" data-d="' + ch + '"></span></span>' : '<span>' + ch + '</span>';
+    });
+    el.innerHTML = html + '</span>';
+  });
+  function settle(sec){
+    sec.querySelectorAll('.roll').forEach(function(el){ if (el.dataset.v) el.textContent = el.dataset.v; });
+  }
+
+  // Signature: the bell line sweeps, figures roll, status chips settle.
+  function build(sec){
+    var tl = gsap.timeline({paused:true, onComplete:function(){ settle(sec); }});
+    var bell = sec.querySelector('.bell');
+    var strips = sec.querySelectorAll('.dg-s');
+    var chips = sec.querySelectorAll('.chip');
+    if (bell) tl.fromTo(bell, {scaleX:0}, {scaleX:1, duration:.9, ease:'power2.inOut'});
+    if (strips.length) tl.to(strips, {yPercent:function(i, t){ return -(10 + +t.dataset.d) * 5; }, duration:1.15, ease:'power3.out', stagger:.025}, bell ? '-=.3' : .3);
+    if (chips.length) tl.fromTo(chips, {autoAlpha:0, y:-8, scale:.9}, {autoAlpha:1, y:0, scale:1, duration:.55, ease:'back.out(2.4)', stagger:.04}, '-=.6');
+    return tl;
+  }
+
+  // Screen 1: headline lines rise once fonts are in, then the release settles.
+  var hero = document.querySelector('.release');
+  var h1 = hero.querySelector('h1');
+  var heroTl = build(hero);
+  var started = false;
+  gsap.set(h1, {autoAlpha:0});
+  function startHero(){
+    if (started) return;
+    started = true;
+    gsap.set(h1, {autoAlpha:1});
+    try {
+      SplitText.create(h1.querySelectorAll('.h1a, .h1b'), {
+        type:'lines', mask:'lines', autoSplit:true,
+        onSplit:function(self){ return gsap.from(self.lines, {yPercent:110, duration:.9, ease:'power3.out', stagger:.07}); }
+      });
+    } catch (e) {}
+    heroTl.play();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(startHero);
+  setTimeout(startHero, 1200);
+
+  document.querySelectorAll('section[data-bell]:not(.release)').forEach(function(sec){
+    var tl = build(sec);
+    ScrollTrigger.create({trigger:sec, start:'top 72%', once:true, onEnter:function(){ tl.play(); }});
+  });
+
+  // Quiet fade-up for everything else.
+  document.querySelectorAll('.qcard, .ev > *, .qmain > .pnl, .qs > .cside, .moves, .guide h2, .guide .sub, .fu').forEach(function(el){
+    gsap.from(el, {autoAlpha:0, y:22, duration:.8, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>
