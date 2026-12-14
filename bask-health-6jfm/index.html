@@ -200,6 +200,22 @@ a:hover{text-decoration-thickness:2px}
 .pb-from,.pb-per{font:500 .9375rem/1 var(--body);letter-spacing:0;color:var(--ink-2)}
 .pb-per{margin-left:2px}
 .pb-note{margin-top:12px;font-size:.8125rem;color:var(--ink-2)}
+
+/* Plain-words rewrite */
+.rewrite{padding:clamp(18px,2.4vw,30px);display:grid;gap:20px}
+.rw-label{font-size:.75rem;font-weight:600;color:var(--ink-2);margin-bottom:8px}
+.rw-before{background:var(--pale);border-radius:10px;padding:14px 16px}
+.rw-before blockquote{margin:0;font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+.rw-before blockquote+blockquote{margin-top:8px}
+.rw-before b{font-weight:600;color:var(--ink)}
+.rw-after h3{font-size:clamp(1.3rem,2.3vw,1.65rem);color:var(--blue-deep)}
+.rw-after p{margin-top:10px;font-size:1rem;line-height:1.55}
+.rw-after .chip{vertical-align:1px;margin-left:4px}
+.rw-ex{background:var(--amber-wash);border-radius:8px;padding:10px 12px}
+.rw-steps{counter-reset:rw;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px;font-size:.9375rem;line-height:1.45}
+.rw-steps li{counter-increment:rw;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.rw-steps li::before{content:counter(rw);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-deep);color:#fff;font-size:.75rem;font-weight:600}
+.rw-note{margin-top:12px;font-size:.8125rem;color:var(--on-blue)}
 .pb-visit{margin-top:6px;font-size:.9375rem;font-weight:600;color:var(--blue-deep)}
 .pb-chart{margin-top:22px}
 .pb-plot{position:relative;height:clamp(150px,18vw,190px);margin:26px 0 0 0}
@@ -286,7 +302,7 @@ a:hover{text-decoration-thickness:2px}
         </ul>
       </div>
       <nav class="open-index" aria-labelledby="index-h">
-        <h2 id="index-h">Four things I'd make in my first month</h2>
+        <h2 id="index-h">Five things I'd make in my first month</h2>
         <ul>
           <li><a href="#sample-numbers">
             <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><rect x="9" y="9" width="38" height="4" rx="2" fill="#1a59bf"/><rect x="9" y="17" width="38" height="2.5" rx="1.25" fill="#9fbde6"/><rect x="9" y="23" width="38" height="2.5" rx="1.25" fill="#9fbde6"/><rect x="9" y="29" width="24" height="2.5" rx="1.25" fill="#9fbde6"/><rect x="37" y="28.5" width="10" height="3.5" rx="1.75" fill="#f7b954"/></svg>
@@ -303,6 +319,10 @@ a:hover{text-decoration-thickness:2px}
           <li><a href="#sample-pricing">
             <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><path d="M8 32L48 9" stroke="#080808" stroke-width="2" stroke-linecap="round"/><path d="M8 24L48 15" stroke="#2272d4" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="20.5" r="2.8" fill="#fff" stroke="#1a59bf" stroke-width="1.6"/></svg>
             <span>What you'll pay</span>
+            <svg class="go" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="#1a59bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#sample-plain">
+            <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><rect x="6" y="11" width="18" height="18" rx="2.5" fill="#d7e6fd"/><rect x="9" y="15" width="12" height="2" rx="1" fill="#9fbde6"/><rect x="9" y="19" width="12" height="2" rx="1" fill="#9fbde6"/><rect x="9" y="23" width="8" height="2" rx="1" fill="#9fbde6"/><path d="M27 20h5M30 17.5l2.5 2.5-2.5 2.5" fill="none" stroke="#db8c0a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="35" y="11" width="15" height="18" rx="2.5" fill="#2272d4"/><rect x="38" y="16" width="9" height="2.5" rx="1.25" fill="#fff"/><rect x="38" y="21" width="7" height="2.5" rx="1.25" fill="#fff"/></svg>
+            <span>Developer docs, in plain words</span>
             <svg class="go" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="#1a59bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
         </ul>
       </nav>
@@ -550,6 +570,48 @@ a:hover{text-decoration-thickness:2px}
   </div>
 </section>
 
+<section id="sample-plain" class="sample split on-white" aria-labelledby="h-plain">
+  <div class="wrap sample-grid">
+    <h2 id="h-plain" class="s-title">Developer docs, in plain words</h2>
+    <div class="s-noticed">
+      <p class="s-label">What I noticed</p>
+      <p class="s-sentence">Bask's Developers page explains integrations in engineer terms: webhooks, event types, a dead-letter queue. A founder deciding whether Bask fits their tools needs the same facts in plain words, and the integration guides in the docs sit behind a login.</p>
+      <p class="s-source">Sources: <a href="https://bask.health/developers" target="_blank" rel="noopener">bask.health/developers</a> · <a href="https://docs.bask.health/platform" target="_blank" rel="noopener">docs.bask.health</a></p>
+    </div>
+    <div class="stage stage-blue" data-concept>
+      <div class="stage-bar"><span class="concept-tag">Concept</span><span class="stage-cap">The webhooks part of bask.health/developers, rewritten for a founder</span></div>
+      <article class="paper rewrite">
+        <div class="rw-before">
+          <p class="rw-label">Before: Bask's developer copy</p>
+          <blockquote><b>Webhooks.</b> “24 event types, from new patient and new prescription to order shipped, payment failed, dispute created and abandoned session.”</blockquote>
+          <blockquote><b>Queued delivery.</b> “Webhooks go out through a queue, and failed events land in a dead-letter queue.”</blockquote>
+        </div>
+        <div class="rw-after">
+          <p class="rw-label">After: for a founder</p>
+          <h3>Bask can tell your other tools the moment something happens</h3>
+          <p>When a new patient signs up, a prescription is written or an order ships, Bask can send an update to the tools you already use, like your CRM, support desk or email tool. There are 24 kinds of updates, including a failed payment and a patient who left partway through. Your developer sets it up once.</p>
+          <p class="rw-ex"><strong>Example from Bask's page:</strong> when an order ships, your CRM marks the patient as shipped, they get a shipping email, and a text with the tracking number.</p>
+          <p>If an update can't be delivered, it goes to a separate holding queue instead of being dropped. <span class="chip">check with engineering</span></p>
+        </div>
+        <ol class="rw-steps">
+          <li><span>Read the engineer's version and the code sample on the page.</span></li>
+          <li><span>Rewrite it for a founder: what happens, one real example, why it matters to them.</span></li>
+          <li><span>Check every line with the engineer who owns webhooks before it ships.</span></li>
+        </ol>
+      </article>
+      <p class="rw-note">Before: quoted word for word from bask.health/developers, read Dec 14, 2026. After: my draft.</p>
+    </div>
+    <p class="s-why"><strong>Why I can do this:</strong> I turned my brand's message automation into one line parents could follow: comment a word like SLEEP and the guide arrives in your messages. 9,453 parents asked for a guide that way in one month.</p>
+    <div class="s-posting">
+      <p class="s-label">From the posting:</p>
+      <ul>
+        <li>“Work with engineering and design teams to gather accurate product information.”</li>
+        <li>“Support customer onboarding and product education initiatives.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="method" class="method" aria-labelledby="h-method">
   <div class="wrap">
     <h2 id="h-method">How I made this</h2>
@@ -557,7 +619,7 @@ a:hover{text-decoration-thickness:2px}
       <li><p><strong>Collect:</strong> AI research agents (Claude) read Bask's public footprint: the website (plans page, 33-question FAQ, help center, 1,040 blog URLs by sitemap), social channels, review sites and 7 competitors' sites.</p></li>
       <li><p><strong>Sort:</strong> The AI grouped what it found into six themes.</p></li>
       <li><p><strong>Check:</strong> Every finding links to the public page it came from, read on Dec 10, 2026. Anything that couldn't be confirmed was left out.</p></li>
-      <li><p><strong>Choose:</strong> I kept four ideas a junior product marketer can ship in month one, and that are fair to say in public.</p></li>
+      <li><p><strong>Choose:</strong> I kept five ideas a junior product marketer can ship in month one, and that are fair to say in public.</p></li>
     </ol>
   </div>
 </section>
