@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>How I'd help Retell AI · Bhagyashree Nandoskar</title>
 <meta property="og:title" content="How I'd help Retell AI · Bhagyashree Nandoskar">
-<meta property="og:description" content="Four things I'd work on first, with concept mock-ups, for Retell AI's Senior Product Marketing Manager role.">
+<meta property="og:description" content="Four ideas, with concept mock-ups, for Retell AI's Senior Product Marketing Manager role.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -31,14 +31,15 @@
   .kicker { color: var(--muted); }
   .eyebrow { color: var(--accent); margin-bottom: 14px; }
   .label { color: var(--muted); margin-bottom: 10px; display: block; }
-  .lead { font-size: 20px; color: var(--slate); max-width: 680px; margin-top: 22px; }
+  .lead { font-size: 20px; color: var(--slate); max-width: 640px; margin-top: 22px; }
   .src { font-size: 12px; font-weight: 500; white-space: nowrap; text-decoration: none; border-bottom: 1px solid currentColor; margin-left: 2px; }
-  .chip { display: inline-block; margin-top: 18px; padding: 7px 14px; border-radius: 12px; background: var(--soft); color: var(--slate); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { display: inline-block; padding: 7px 14px; border-radius: 12px; background: var(--soft); color: var(--slate); font-size: 14px; }
   .chip b { font-weight: 600; }
 
   /* Opening */
   header { padding: 64px 0 56px; }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 44px; border-top: 1px solid var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--ink); }
   .stat { padding: 18px 16px 0 0; }
   .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1; }
   .stat span { font-size: 14px; color: var(--slate); }
@@ -47,28 +48,42 @@
   .index a span { color: var(--accent); margin-right: 6px; }
 
   /* Cards */
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 36px; align-items: stretch; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 26px; }
-  .card.good { border-top: 4px solid var(--accent); }
-  .card.next { border-top: 4px solid var(--slate); }
   .buyer b { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
   .buyer p { font-family: var(--serif); font-size: 25px; line-height: 1.2; margin: 0; }
   .sub { margin-top: 48px; }
 
+  /* Conductor vs Dialer */
+  .vs { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  .vs table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .vs th, .vs td { padding: 13px 18px; border-bottom: 1px solid #e6e6e6; text-align: left; }
+  .vs thead th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--ink); }
+  .vs td.y { color: var(--accent); font-weight: 700; font-size: 18px; }
+  .vs td.n { color: #a9a9a9; font-size: 18px; }
+  .vs td.f { font-family: var(--serif); font-size: 22px; line-height: 1; }
+  .vs tbody tr:last-child td { border-bottom: 0; }
+  .vs .ft { padding: 12px 18px; background: var(--soft); font-size: 14px; color: var(--slate); }
+  .proofcard { background: var(--slate); color: #fff; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .proofcard .label { color: #b9c6d4; margin: 0; }
+  .proofcard .big { font-family: var(--serif); font-size: 84px; line-height: 0.9; }
+  .proofcard p { margin: 0; font-size: 17px; }
+  .proofcard a { color: #fff; }
+
   /* Timeline */
-  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 18px; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--card); }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--card); }
   .day { padding: 20px 18px; border-right: 1px solid var(--rule); }
   .day:last-child { border-right: 0; }
   .day .n { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--accent); }
-  .day h4 { margin: 8px 0 8px; font-size: 16px; }
+  .day h4 { margin: 8px 0 6px; font-size: 16px; }
   .day p { font-size: 15px; color: var(--slate); margin: 0; }
   .day em { display: block; margin-top: 10px; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
   /* Concept mock-ups */
   .mock { position: relative; padding-top: 34px; }
   .concept-tag { position: absolute; top: 0; left: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); border: 1px dashed var(--slate); border-radius: 6px; padding: 3px 9px; background: var(--bg); }
-  .mocks { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-top: 18px; align-items: start; }
+  .mocks { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: start; }
 
   .li { background: #fff; border: 1px solid #d9d9d9; border-radius: 10px; overflow: hidden; font-size: 15px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
   .li-head { display: flex; gap: 12px; align-items: center; padding: 14px 16px 8px; }
@@ -82,40 +97,25 @@
   .li-art .proof { display: inline-block; align-self: flex-start; background: #fff; color: var(--slate); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 10px; }
   .li-bar { display: flex; gap: 22px; padding: 10px 16px; border-top: 1px solid #eee; color: #666; font-size: 13px; font-weight: 600; }
 
-  .onepager { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 26px 24px; box-shadow: 0 10px 30px rgba(41,56,74,.10); }
-  .onepager .top { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-  .onepager h5 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.05; margin: 10px 0 18px; }
-  .onepager .row { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid #eee; font-size: 15px; }
-  .onepager .row i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); color: var(--slate); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-  .onepager .proofbar { margin-top: 16px; background: var(--slate); color: #fff; border-radius: 6px; padding: 12px 14px; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .onepager .proofbar b { font-family: var(--serif); font-weight: 400; font-size: 22px; }
-  .onepager .foot { margin-top: 14px; font-size: 12px; color: var(--muted); }
-
-  .story { margin-top: 30px; }
-  .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .frame .screen { aspect-ratio: 16 / 9; border-radius: 8px; background: var(--ink); color: #fff; display: flex; align-items: flex-end; padding: 14px 16px; position: relative; overflow: hidden; }
-  .frame .screen .what { position: absolute; top: 12px; left: 14px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
-  .frame .screen p { font-family: var(--serif); font-size: 22px; line-height: 1.1; margin: 0; }
-  .frame .screen.ring::after { content: ""; position: absolute; right: 22px; top: 30%; width: 46px; height: 46px; border: 2px solid rgba(255,255,255,.55); border-radius: 50%; }
+  .frames { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .frame { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: center; }
+  .frame .screen { aspect-ratio: 16 / 9; border-radius: 8px; background: var(--ink); color: #fff; display: flex; align-items: flex-end; padding: 12px 14px; position: relative; overflow: hidden; }
+  .frame .screen .what { position: absolute; top: 10px; left: 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+  .frame .screen p { font-family: var(--serif); font-size: 20px; line-height: 1.1; margin: 0; }
+  .frame .screen.ring::after { content: ""; position: absolute; right: 18px; top: 26%; width: 40px; height: 40px; border: 2px solid rgba(255,255,255,.55); border-radius: 50%; }
   .frame .screen.ui { background: var(--slate); }
-  .frame .screen.ui::before { content: ""; position: absolute; top: 34px; left: 14px; right: 14px; height: 46%; border-radius: 6px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0 10px, transparent 10px 22px); }
+  .frame .screen.ui::before { content: ""; position: absolute; top: 30px; left: 12px; right: 12px; height: 40%; border-radius: 6px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0 10px, transparent 10px 22px); }
   .frame .screen.end { background: var(--accent); }
-  .frame small { display: block; margin-top: 8px; font-size: 14px; color: var(--slate); }
-
-  .mine { margin-top: 40px; background: var(--slate); color: #fff; border-radius: 14px; padding: 26px 28px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
-  .mine .k { font-family: var(--serif); font-size: 52px; line-height: 1; }
-  .mine p { margin: 0; font-size: 17px; }
-  .mine .label { color: #b9c6d4; margin-bottom: 6px; }
+  .frame small { font-size: 14px; color: var(--slate); }
 
   /* Quick wins */
   .wins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; align-items: start; }
   .win { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; }
   .win .num { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--accent); }
-  .win h3 { margin: 8px 0 16px; }
+  .win h3 { margin: 8px 0 14px; }
   .win .noticed { font-size: 15.5px; color: var(--slate); }
-  .win .mock { margin-top: 10px; }
-  .win .chip { align-self: flex-start; margin-top: 0; }
-  .win .spacer { height: 18px; }
+  .win .mock { margin-top: 6px; }
+  .win .chips { margin-top: 18px; }
 
   .house { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font-size: 13.5px; background: #fff; }
   .house .roof { background: var(--slate); color: #fff; text-align: center; padding: 16px 10px; font-family: var(--serif); font-size: 21px; line-height: 1.1; clip-path: polygon(0 28%, 50% 0, 100% 28%, 100% 100%, 0 100%); padding-top: 30px; }
@@ -124,7 +124,6 @@
   .house .pillar:last-child { border-right: 0; }
   .house .pillar b { display: block; color: var(--accent); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
   .house .base { background: var(--soft); text-align: center; padding: 10px; font-weight: 600; color: var(--slate); }
-  .house + .note { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--slate); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; background: #fff; }
 
   .battle { background: #fff; border: 1px solid var(--rule); border-radius: 8px; font-size: 14px; overflow: hidden; }
   .battle .hd { background: var(--ink); color: #fff; padding: 10px 14px; font-weight: 600; letter-spacing: .04em; display: flex; justify-content: space-between; }
@@ -143,19 +142,22 @@
 
   /* Method */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 18px; margin-top: 36px; }
-  .step { padding: 22px 22px 22px 0; border-top: 2px solid var(--ink); }
+  .step { padding: 20px 22px 20px 0; border-top: 2px solid var(--ink); }
   .step .n { font-family: var(--serif); font-size: 40px; line-height: 1; }
-  .step h4 { margin: 8px 0 6px; font-size: 17px; }
+  .step h4 { margin: 8px 0 4px; font-size: 17px; }
   .step p { font-size: 15px; color: var(--slate); margin: 0; }
   .digest { margin-top: 36px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px 26px; }
+  .digest .intro { font-size: 16px; color: var(--slate); margin: 0 0 6px; }
   .digest table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin-top: 8px; }
   .digest th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); }
   .digest td { padding: 13px 10px 13px 0; border-bottom: 1px solid #e6e6e6; vertical-align: top; }
   .digest td.c { font-family: var(--serif); font-size: 26px; line-height: 1; width: 120px; }
+  .digest .foot { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 
   /* Her launches */
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
-  .tile { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; }
+  .tile { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px 24px; }
+  .tile i { display: block; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
   .tile b { display: block; font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1; margin-bottom: 10px; }
   .tile span { color: var(--slate); font-size: 15.5px; }
   .more { margin-top: 22px; font-size: 16px; }
@@ -172,7 +174,7 @@
     .stats { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
     .wins, .grid3, .tiles { grid-template-columns: 1fr 1fr; }
     .steps { grid-template-columns: 1fr 1fr; row-gap: 10px; }
-    .mocks { grid-template-columns: 1fr; }
+    .mocks, .grid2 { grid-template-columns: 1fr; }
     .wins .win:last-child, .grid3 .card:last-child { grid-column: 1 / -1; }
   }
   @media (max-width: 680px) {
@@ -182,14 +184,16 @@
     header { padding: 40px 0 40px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat b { font-size: 38px; }
-    .grid2, .grid3, .wins, .tiles, .steps, .frames { grid-template-columns: 1fr; }
+    .grid3, .wins, .tiles, .steps { grid-template-columns: 1fr; }
+    .vs th, .vs td { padding: 11px 12px; font-size: 15px; }
+    .proofcard .big { font-size: 68px; }
     .days { grid-template-columns: 1fr; }
     .day { border-right: 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 54px 1fr; column-gap: 12px; }
     .day:last-child { border-bottom: 0; }
     .day .n { grid-row: span 3; }
     .day h4 { margin-top: 2px; }
     .li-art .big { font-size: 52px; }
-    .mine { grid-template-columns: 1fr; }
+    .frame { grid-template-columns: 1fr; gap: 6px; }
     .step { margin-right: 0; }
     .digest { padding: 18px 16px; }
     .digest td.c { width: 64px; font-size: 22px; }
@@ -206,7 +210,7 @@
   <div class="wrap">
     <div class="kicker">Bhagyashree Nandoskar · <span style="white-space:nowrap">Product marketer</span> · <span style="white-space:nowrap">San Francisco Bay Area</span></div>
     <h1 style="margin-top:18px">Retell already has the proof. Here's how I'd package it.</h1>
-    <p class="lead">I'm interviewing for the Senior Product Marketing Manager role, and I wanted to show how I'd start. I went through how Retell shows up to developers, CX leaders and CIOs. These are the four things I'd work on first.</p>
+    <p class="lead">Four ideas for the Senior Product Marketing Manager role. I found fifteen, ranked them, and these four made the cut.</p>
 
     <nav class="index" aria-label="On this page">
       <a href="#dialer"><span>01</span>Dialer's second wave</a>
@@ -216,36 +220,45 @@
     </nav>
 
     <span class="label" style="margin-top:40px">What I went through</span>
-    <div class="stats" style="margin-top:0">
+    <div class="stats">
       <div class="stat"><b>18</b><span>customer stories</span></div>
       <div class="stat"><b>155</b><span>LinkedIn posts</span></div>
       <div class="stat"><b>104</b><span>YouTube videos</span></div>
       <div class="stat"><b>50</b><span>community forum topics</span></div>
       <div class="stat"><b>9</b><span>competitors</span></div>
     </div>
-
   </div>
 </header>
 
 <section id="dialer">
   <div class="wrap">
-    <div class="eyebrow">01 · If I started Monday</div>
-    <h2>Give Dialer a second wave, built on what worked for Conductor</h2>
+    <div class="eyebrow">01 · The launch I'd start with</div>
+    <h2>Give Dialer the launch Conductor got</h2>
 
     <div class="grid2">
-      <div class="card good">
-        <span class="label">What's working</span>
-        <p>Conductor launched on June 23 with a blog post, a 90-second demo video, docs and a customer quote, and a press release followed on June 29. Its LinkedIn launch post drew 367 reactions, the most of any Retell company post in the past 11 months. <a class="src" href="https://www.retellai.com/blog/introducing-conductor" target="_blank" rel="noopener">source</a> <a class="src" href="https://www.linkedin.com/company/retellai/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a></p>
+      <div class="vs">
+        <table>
+          <thead><tr><th>Launch piece</th><th>Conductor · Jun 23</th><th>Dialer · Nov 18</th></tr></thead>
+          <tbody>
+            <tr><td>Blog announcement</td><td class="y" aria-label="Yes">✓</td><td class="n" aria-label="No">—</td></tr>
+            <tr><td>Press release</td><td class="y" aria-label="Yes">✓</td><td class="n" aria-label="No">—</td></tr>
+            <tr><td>Customer quote</td><td class="y" aria-label="Yes">✓</td><td class="n" aria-label="No">—</td></tr>
+            <tr><td>Docs</td><td class="y" aria-label="Yes">✓</td><td class="y" aria-label="Yes">✓</td></tr>
+            <tr><td>LinkedIn launch post</td><td class="f">367</td><td class="f">123</td></tr>
+          </tbody>
+        </table>
+        <div class="ft">Reactions on LinkedIn. Dialer also has a product page and two buyer's guides. <a class="src" href="https://www.retellai.com/blog/introducing-conductor" target="_blank" rel="noopener">Conductor</a> <a class="src" href="https://www.retellai.com/changelog/retell-dialer" target="_blank" rel="noopener">Dialer</a> <a class="src" href="https://www.linkedin.com/company/retellai/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
-      <div class="card next">
-        <span class="label">Where it could go further</span>
-        <p>Dialer went live on November 18 with a product page, docs and a LinkedIn demo (123 reactions), and two dialer buyer's guides went up on the blog in the days before. <a class="src" href="https://www.retellai.com/changelog/retell-dialer" target="_blank" rel="noopener">source</a> <a class="src" href="https://www.linkedin.com/company/retellai/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a> A blog announcement, a press release and a customer story would give it the same depth as Conductor's launch. Retell already has outbound proof: the San Antonio Spurs used Batch Call, which Dialer replaces, to call season-ticket members about unpaid balances, and recovered 504.7 times what the agent cost. <a class="src" href="https://www.retellai.com/case-study/the-san-antonio-spurs-transformed-season-ticket-transactions-for-a-better-fan-experience" target="_blank" rel="noopener">source</a></p>
+      <div class="proofcard">
+        <span class="label">The proof already exists</span>
+        <div class="big">504.7x</div>
+        <p>The San Antonio Spurs' return on payment calls to season-ticket members, run on Batch Call, which Dialer replaces. <a class="src" href="https://www.retellai.com/case-study/the-san-antonio-spurs-transformed-season-ticket-transactions-for-a-better-fan-experience" target="_blank" rel="noopener">source</a></p>
       </div>
     </div>
 
     <div class="sub">
       <span class="label">One line for each buyer</span>
-      <div class="grid3" style="margin-top:0">
+      <div class="grid3">
         <div class="card buyer"><b>Developers</b><p>The voice agents you already built can now run outbound call and text campaigns.</p></div>
         <div class="card buyer"><b>CX and operations leaders</b><p>The agents that answer your phones can now call and text your customers too.</p></div>
         <div class="card buyer"><b>CIOs and CTOs</b><p>Inbound and outbound calls on one platform, with local calling-hour checks built in.</p></div>
@@ -255,11 +268,11 @@
     <div class="sub">
       <span class="label">Five-day launch burst</span>
       <div class="days">
-        <div class="day"><div class="n">1</div><h4>Founder video</h4><p>A founder explains in 60 seconds why voice agents need their own dialer.</p><em>LinkedIn · X</em></div>
-        <div class="day"><div class="n">2</div><h4>Customer proof</h4><p>The Spurs payment calls (run on Batch Call, which Dialer replaces), retold as a launch story with a customer quote.</p><em>LinkedIn carousel</em></div>
-        <div class="day"><div class="n">3</div><h4>Build it live</h4><p>A tutorial with Retell's developer evangelist: a first campaign, start to finish.</p><em>YouTube · X thread</em></div>
-        <div class="day"><div class="n">4</div><h4>Calling rules, explained</h4><p>A plain-English guide to calling hours and consent, built from the compliance content already on the Dialer page.</p><em>LinkedIn · Blog</em></div>
-        <div class="day"><div class="n">5</div><h4>Live demo</h4><p>A 30-minute live demo with questions, recorded so sales can reuse it.</p><em>LinkedIn Live · YouTube</em></div>
+        <div class="day"><div class="n">1</div><h4>Founder video</h4><p>Why voice agents need their own dialer, in 60 seconds.</p><em>LinkedIn · X</em></div>
+        <div class="day"><div class="n">2</div><h4>Customer proof</h4><p>The Spurs payment calls, retold with a customer quote.</p><em>LinkedIn carousel</em></div>
+        <div class="day"><div class="n">3</div><h4>Build it live</h4><p>A first campaign with Retell's developer evangelist.</p><em>YouTube · X thread</em></div>
+        <div class="day"><div class="n">4</div><h4>Calling rules</h4><p>Calling hours and consent, in plain English.</p><em>LinkedIn · Blog</em></div>
+        <div class="day"><div class="n">5</div><h4>Live demo</h4><p>30 minutes, recorded so sales can reuse it.</p><em>LinkedIn Live · YouTube</em></div>
       </div>
     </div>
 
@@ -270,7 +283,7 @@
           <span class="concept-tag">Concept</span>
           <div class="li">
             <div class="li-head"><div class="li-ava">R</div><div><b>Retell AI</b><small>Concept · Company page · Launch day</small></div></div>
-            <div class="li-body">Your voice agents take calls. Now they make them too. Dialer runs outbound call and text campaigns from the agents you've already built. See what outbound payment calls did for the San Antonio Spurs. They ran on Batch Call, which Dialer replaces ↓</div>
+            <div class="li-body">Your voice agents take calls. Now they make them too. See what outbound payment calls did for the San Antonio Spurs (run on Batch Call, which Dialer replaces) ↓</div>
             <div class="li-art">
               <div class="big">Dialer</div>
               <div class="line">Outbound campaigns, run by the voice agents you already have.</div>
@@ -281,34 +294,20 @@
         </div>
         <div class="mock">
           <span class="concept-tag">Concept</span>
-          <div class="onepager">
-            <div class="top">Retell Dialer · One-pager</div>
-            <h5>Outbound calls, run by your voice agents</h5>
-            <div class="row"><i>1</i><div><b>For developers:</b> the agents you already built can now run outbound call and text campaigns.</div></div>
-            <div class="row"><i>2</i><div><b>For CX leaders:</b> the agents that answer your phones can call and text your customers too.</div></div>
-            <div class="row"><i>3</i><div><b>For CIOs:</b> inbound and outbound on one platform, within each contact's local calling hours.</div></div>
-            <div class="proofbar"><span>Outbound proof: San Antonio Spurs, on Batch Call (which Dialer replaces)</span><b>504.7x ROI</b></div>
-            <div class="foot">Concept by Bhagyashree Nandoskar · retellai.com</div>
+          <span class="label" style="margin-left:96px;margin-top:-30px;margin-bottom:22px">Founder video storyboard</span>
+          <div class="frames">
+            <div class="frame"><div class="screen ring"><span class="what">Frame 1</span><p>Voice agents answer calls. Who makes them?</p></div><small>A phone that never rings.</small></div>
+            <div class="frame"><div class="screen ui"><span class="what">Frame 2</span><p>Dialer: outbound for your voice agents.</p></div><small>The campaign screen, in motion.</small></div>
+            <div class="frame"><div class="screen end"><span class="what">Frame 3</span><p>Spurs: 504.7x ROI on payment calls.</p></div><small>Proof card (Batch Call, which Dialer replaces), then retellai.com.</small></div>
           </div>
         </div>
       </div>
-
-      <div class="mock story">
-        <span class="concept-tag">Concept</span>
-        <span class="label">Concept: founder video, three frames</span>
-        <div class="frames">
-          <div class="frame"><div class="screen ring"><span class="what">Frame 1</span><p>Voice agents answer calls. Who makes them?</p></div><small>A phone that never rings.</small></div>
-          <div class="frame"><div class="screen ui"><span class="what">Frame 2</span><p>Dialer: outbound for your voice agents.</p></div><small>The campaign screen, in motion.</small></div>
-          <div class="frame"><div class="screen end"><span class="what">Frame 3</span><p>Spurs: 504.7x ROI on payment calls.</p></div><small>Proof card (made with Batch Call, which Dialer replaces), then the end card: retellai.com.</small></div>
-        </div>
-      </div>
     </div>
 
-    <div class="mine">
-      <div class="k">4 months</div>
-      <div><span class="label">I've owned a launch end to end</span><p>I took My Curated Haven, an AI parenting app, from concept to the App Store in four months and owned its positioning, pricing and launch.</p></div>
+    <div class="chips">
+      <span class="chip">From the posting: <b>“Lead product launches end to end”</b></span>
+      <span class="chip"><b>“storyboards that hold up across channels”</b></span>
     </div>
-    <span class="chip">From the posting: <b>“Lead product launches end to end”</b></span>
   </div>
 </section>
 
@@ -321,7 +320,7 @@
       <article class="win" id="story">
         <div class="num">02</div>
         <h3>One story: AI workers</h3>
-        <p class="noticed">Retell's 2026 vision is AI workers that run a contact center. That phrase hasn't appeared yet in the 155 LinkedIn posts reviewed from the past 11 months. <a class="src" href="https://www.linkedin.com/company/retellai/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a> The QA product launched as Retell Assure, the product page calls it AI QA, and the changelog calls it AI QA Analyst, a name that already fits the worker story. <a class="src" href="https://www.retellai.com/newsroom" target="_blank" rel="noopener">newsroom</a> <a class="src" href="https://www.retellai.com/features/ai-qa" target="_blank" rel="noopener">product page</a> <a class="src" href="https://www.retellai.com/changelog" target="_blank" rel="noopener">changelog</a></p>
+        <p class="noticed">Retell's 2026 vision is AI workers that run a contact center. The phrase hasn't appeared in 155 LinkedIn posts, and the QA product goes by three names. <a class="src" href="https://www.linkedin.com/company/retellai/posts/?feedView=all" target="_blank" rel="noopener">LinkedIn</a> <a class="src" href="https://www.retellai.com/newsroom" target="_blank" rel="noopener">newsroom</a> <a class="src" href="https://www.retellai.com/features/ai-qa" target="_blank" rel="noopener">product page</a> <a class="src" href="https://www.retellai.com/changelog" target="_blank" rel="noopener">changelog</a></p>
         <div class="mock">
           <span class="concept-tag">Concept</span>
           <div class="house">
@@ -333,16 +332,14 @@
             </div>
             <div class="base">Proof: Asbury · Spurs · Matic</div>
           </div>
-          <span class="note">One name for QA, used everywhere</span>
         </div>
-        <div class="spacer"></div>
-        <span class="chip">“so every channel says one cohesive thing”</span>
+        <div class="chips"><span class="chip">“so every channel says one cohesive thing”</span></div>
       </article>
 
       <article class="win" id="compare">
         <div class="num">03</div>
         <h3>Keep comparisons current</h3>
-        <p class="noticed">Retell already publishes comparison pages against at least eight rivals, and the six in its footer carry a “Data as of” date. <a class="src" href="https://www.retellai.com/comparisons/competitors-overview" target="_blank" rel="noopener">source</a> Two competitors updated their own Retell comparisons this fall. A quarterly refresh keeps those dates recent, and the same research feeds the sales battlecards.</p>
+        <p class="noticed">Retell compares itself with at least eight rivals, and two of them updated their own Retell comparisons this fall. A quarterly refresh keeps the pages and the battlecards current. <a class="src" href="https://www.retellai.com/comparisons/competitors-overview" target="_blank" rel="noopener">source</a></p>
         <div class="mock">
           <span class="concept-tag">Concept</span>
           <div class="battle">
@@ -353,14 +350,13 @@
             <div class="ft">Refreshed every quarter</div>
           </div>
         </div>
-        <div class="spacer"></div>
-        <span class="chip">“Keep competitive differentiation sharp”</span>
+        <div class="chips"><span class="chip">“Keep competitive differentiation sharp”</span></div>
       </article>
 
       <article class="win" id="auto">
         <div class="num">04</div>
         <h3>Put the industry pages to work</h3>
-        <p class="noticed">The posting names six industries. Retell has live pages for law firms and car dealerships that the Industries menu doesn't link to yet, and no utilities page. <a class="src" href="https://www.retellai.com/industry/industry-overview" target="_blank" rel="noopener">source</a> The dealership page already cites Asbury in its FAQ: 60,000+ service appointments a month across 157 dealerships. <a class="src" href="https://www.retellai.com/industry/car-dealerships" target="_blank" rel="noopener">source</a> Putting those numbers and the Asbury customer video (posted November 16) in the hero would show every dealer who lands there Retell's strongest automotive proof. <a class="src" href="https://www.youtube.com/watch?v=BqwoNTERX_k" target="_blank" rel="noopener">video</a></p>
+        <p class="noticed">Pages for law firms and car dealerships are live but missing from the Industries menu, and there's no utilities page. Lead the dealership page with Asbury's numbers and video. <a class="src" href="https://www.retellai.com/industry/industry-overview" target="_blank" rel="noopener">menu</a> <a class="src" href="https://www.retellai.com/industry/car-dealerships" target="_blank" rel="noopener">page</a> <a class="src" href="https://www.youtube.com/watch?v=BqwoNTERX_k" target="_blank" rel="noopener">video</a></p>
         <div class="mock">
           <span class="concept-tag">Concept</span>
           <div class="auto">
@@ -373,8 +369,7 @@
             <div class="nx">Menu: add Car dealerships and Law firms · Next: utilities</div>
           </div>
         </div>
-        <div class="spacer"></div>
-        <span class="chip">“Build case studies and proof points across key verticals”</span>
+        <div class="chips"><span class="chip">“Build case studies and proof points across key verticals”</span></div>
       </article>
     </div>
   </div>
@@ -383,18 +378,18 @@
 <section id="method">
   <div class="wrap">
     <div class="eyebrow">How this page was made</div>
-    <h2>An AI research workflow, with every claim traced to a source</h2>
-    <p class="lead">The posting asks for an AI-native marketing system, with the judgment to review what AI produces. This page was made that way.</p>
+    <h2>An AI research workflow. Every fact links to its source.</h2>
 
     <div class="steps">
-      <div class="step"><div class="n">1</div><h4>Collect</h4><p>AI research agents read Retell's site and docs, LinkedIn, X, YouTube, Instagram, the community forum, review sites, and pages from nine competitors.</p></div>
-      <div class="step"><div class="n">2</div><h4>Sort</h4><p>AI grouped the findings into themes and tied each to a line in the job posting.</p></div>
-      <div class="step"><div class="n">3</div><h4>Check</h4><p>Every claim was traced to a public source, and anything that couldn't be confirmed was cut.</p></div>
+      <div class="step"><div class="n">1</div><h4>Collect</h4><p>Site, docs, social, forum, reviews and nine competitors.</p></div>
+      <div class="step"><div class="n">2</div><h4>Sort</h4><p>Themes, each tied to a line in the posting.</p></div>
+      <div class="step"><div class="n">3</div><h4>Check</h4><p>Every claim traced to a public source. The rest was cut.</p></div>
       <div class="step"><div class="n">4</div><h4>Choose</h4><p>Four of fifteen ideas made this page.</p></div>
     </div>
 
     <div class="digest">
-      <span class="label">Sample: what builders asked in the past year, the start of a weekly digest</span>
+      <span class="label">Sample weekly digest · where builders get stuck</span>
+      <p class="intro">Retell sells two ways: “Sign up for free” and “Book a Demo.” <a class="src" href="https://www.retellai.com/pricing" target="_blank" rel="noopener">pricing</a> For the self-serve side, the community forum shows what to fix first.</p>
       <table>
         <thead><tr><th>Topics</th><th>What builders ask about</th><th>What I'd make</th></tr></thead>
         <tbody>
@@ -403,9 +398,12 @@
           <tr><td class="c">6</td><td>Looking for a Retell expert</td><td>A bigger push for the partner directory</td></tr>
         </tbody>
       </table>
-      <p style="margin:14px 0 0;font-size:14px;color:var(--muted)">Counted from the 50 top topics of the past 12 months on Retell's public community forum, December 10. <a class="src" href="https://community.retellai.com/top?period=yearly" target="_blank" rel="noopener">source</a></p>
+      <p class="foot">From the 50 top topics of the past year on Retell's community forum, December 10. <a class="src" href="https://community.retellai.com/top?period=yearly" target="_blank" rel="noopener">source</a></p>
     </div>
-    <span class="chip">From the posting: <b>“customer pain-point mining”</b></span>
+    <div class="chips">
+      <span class="chip">From the posting: <b>“customer pain-point mining”</b></span>
+      <span class="chip"><b>“product-led growth”</b></span>
+    </div>
   </div>
 </section>
 
@@ -414,12 +412,12 @@
     <div class="eyebrow">Why me</div>
     <h2>What I've launched</h2>
     <div class="tiles">
-      <div class="tile"><b>4 months</b><span>My Curated Haven, an AI parenting app, from concept to the App Store</span></div>
-      <div class="tile"><b>2.39 million</b><span>accounts reached in 30 days by an audience I grew to 50,000</span></div>
-      <div class="tile"><b>~$75K</b><span>in partnerships over six months, with brands like Johnson &amp; Johnson</span></div>
-      <div class="tile"><b>9,453</b><span>parents asked for a guide in one month through a comment funnel I designed</span></div>
-      <div class="tile"><b>+40%</b><span>product adoption at Urbanholds after I fixed its onboarding funnel, with conversion up 30%</span></div>
-      <div class="tile"><b>10+</b><span>product lines taken from idea to the store floor at Shoppers Stop</span></div>
+      <div class="tile"><i>Launch, end to end</i><b>4 months</b><span>My Curated Haven, an AI parenting app, from concept to the App Store. I owned positioning, pricing and launch.</span></div>
+      <div class="tile"><i>Business buyers</i><b>~$75K</b><span>in partnerships over six months, with brands like Johnson &amp; Johnson</span></div>
+      <div class="tile"><i>Product adoption</i><b>+40%</b><span>at Urbanholds after I rewrote its onboarding, with conversion up 30%</span></div>
+      <div class="tile"><i>Organic reach</i><b>2.39 million</b><span>accounts reached in 30 days by an audience I grew to 50,000</span></div>
+      <div class="tile"><i>Funnel design</i><b>9,453</b><span>parents asked for a guide in one month through a comment funnel I designed</span></div>
+      <div class="tile"><i>Product</i><b>10+</b><span>product lines taken from idea to the store floor at Shoppers Stop</span></div>
     </div>
     <p class="more">More at <a href="https://bhagyashree2992.github.io/" target="_blank" rel="noopener">bhagyashree2992.github.io</a></p>
   </div>
