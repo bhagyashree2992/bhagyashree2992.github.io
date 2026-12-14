@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bask Health · Bhagyashree Nandoskar</title>
+<meta name="theme-color" content="#1a59bf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#080808;
+  --ink-2:#364152;
+  --pale:#EFF6FF;
+  --blue:#2272d4;
+  --blue-deep:#1a59bf;
+  --blue-light:#73aef9;
+  --amber:#db8c0a;
+  --amber-light:#f7b954;
+  --amber-ink:#6b4300;
+  --amber-wash:#fdf0d9;
+  --on-blue:#d7e6fd;
+  --on-ink:#c9d3e1;
+  --line:rgba(26,89,191,.16);
+  --line-on-blue:rgba(255,255,255,.22);
+  --display:"Inter Tight",system-ui,sans-serif;
+  --body:"Inter Tight",system-ui,sans-serif;
+  --gut:clamp(20px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--blue-deep);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber-light);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gut)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Opening screen */
+.open{background:var(--blue-deep);color:#fff;padding-block:clamp(18px,2.6vw,28px) clamp(56px,8vw,96px)}
+.open-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:clamp(40px,7vw,84px)}
+.open-name{font:600 1rem/1.2 var(--display);letter-spacing:-.01em}
+.open-contact{display:flex;gap:20px;font-size:.9375rem}
+.open-contact a{color:#fff}
+.open-grid{display:grid;gap:40px}
+.open h1{font-size:clamp(2.05rem,4.3vw,3.55rem);line-height:1.05;letter-spacing:-.03em;max-width:19ch}
+.open-intro{margin-top:24px;font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.5;color:var(--on-blue);max-width:44ch}
+.open-stats{margin-top:clamp(36px,5vw,56px);display:grid;gap:18px}
+.open-stats li{padding-top:14px;border-top:1px solid var(--line-on-blue);font:500 clamp(1.25rem,1.9vw,1.55rem)/1.2 var(--display);letter-spacing:-.015em;color:#c9dcfa}
+.open-stats b{font-weight:700;color:#fff}
+.open-index{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,2.4vw,28px);box-shadow:0 24px 48px -24px rgba(8,8,8,.55)}
+.open-index h2{font-size:1.3rem;letter-spacing:-.015em;margin-bottom:10px}
+.open-index a{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 1.0625rem/1.25 var(--display);letter-spacing:-.01em}
+.open-index a:hover{color:var(--blue-deep)}
+.open-index a:hover .go{transform:translateX(3px)}
+.thumb{flex:none;width:56px;height:40px;border-radius:8px;background:var(--pale)}
+.go{margin-left:auto;flex:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+@media (min-width:720px){.open-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+@media (min-width:980px){.open-grid{grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);column-gap:clamp(40px,5vw,80px);align-items:end}}
+
+/* Sample sections */
+.sample{padding-block:clamp(72px,10vw,128px)}
+.sample.on-white{background:#fff}
+.sample-grid{display:grid;gap:24px}
+.s-title{font-size:clamp(1.95rem,3.3vw,2.8rem);letter-spacing:-.025em}
+.s-label{font-size:.875rem;font-weight:600;color:var(--blue-deep);margin-bottom:6px}
+.s-sentence{font:500 clamp(1.15rem,1.6vw,1.375rem)/1.45 var(--display);letter-spacing:-.01em;max-width:40ch}
+.s-source{margin-top:10px;font-size:.875rem;color:var(--ink-2)}
+.s-why{font-size:1rem;line-height:1.6;max-width:46ch}
+.s-why strong{font-weight:600;color:var(--blue-deep)}
+.s-posting{font-size:.9375rem;line-height:1.5;background:rgba(34,114,212,.07);border-radius:12px;padding:14px 16px;max-width:52ch}
+.s-posting ul{display:grid;gap:4px}
+@media (min-width:980px){
+  .sample-grid{column-gap:clamp(40px,5vw,72px);row-gap:20px}
+  .s-title{grid-area:title}.s-noticed{grid-area:noticed}.stage{grid-area:stage}.s-why{grid-area:why}.s-posting{grid-area:posting}
+  .split .sample-grid{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"title stage" "noticed stage" "why stage" "posting stage" ". stage"}
+  .split .s-why{margin-top:12px}
+  .split .stage{align-self:start}
+  .split .s-noticed{margin-top:8px}
+  .wide .sample-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"title noticed" "stage stage" "why posting";row-gap:36px}
+  .wide .s-why{align-self:start}
+}
+
+/* Mock-up stages */
+.stage{min-width:0;border-radius:22px;padding:clamp(14px,2.2vw,28px)}
+.stage-blue{background:var(--blue-deep);color:#fff}
+.stage-ink{background:var(--ink);color:#fff}
+.stage-plain{padding:0}
+.stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:clamp(14px,2vw,22px)}
+.concept-tag{display:inline-block;background:var(--amber-light);color:var(--ink);font:600 .8125rem/1 var(--body);padding:7px 11px;border-radius:999px}
+.stage-cap{font-size:.875rem;line-height:1.4;color:var(--on-blue)}
+.stage-ink .stage-cap{color:var(--on-ink)}
+.stage-plain .stage-cap{color:var(--ink-2)}
+.paper{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 22px 44px -22px rgba(8,8,8,.5)}
+
+/* Sample 1: numbers sheet */
+.sheet{padding:clamp(18px,2.4vw,30px)}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.sheet-head h3{font-size:1.375rem}
+.sheet-meta{font-size:.8125rem;color:var(--ink-2)}
+.sheet-line{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.sheet-pos{font:700 clamp(1.45rem,2.5vw,2rem)/1.08 var(--display);letter-spacing:-.025em;color:var(--blue-deep)}
+.sheet-credit{margin-top:8px;font-size:.8125rem;color:var(--ink-2)}
+.sheet-table{width:100%;border-collapse:collapse;font-size:.875rem;line-height:1.4}
+.sheet-table th{text-align:left;font-size:.75rem;font-weight:600;color:var(--ink-2);padding:14px 10px 8px 0;border-bottom:1px solid var(--line)}
+.sheet-table td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.sheet-table td:first-child{font-weight:600}
+.chip{display:inline-block;white-space:nowrap;background:var(--amber-wash);color:var(--amber-ink);font-size:.75rem;font-weight:600;line-height:1.2;padding:4px 9px;border-radius:999px}
+.sheet-names{display:grid;gap:14px 28px;margin-top:18px}
+.sheet-names dt{font-size:.75rem;font-weight:600;color:var(--ink-2)}
+.sheet-names dd{margin-top:3px;font:600 1.0625rem/1.3 var(--display);letter-spacing:-.01em}
+@media (min-width:560px){.sheet-names{grid-template-columns:1fr 1fr}}
+@media (max-width:639px){
+  .sheet-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sheet-table,.sheet-table tbody,.sheet-table tr{display:block}
+  .sheet-table tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .sheet-table td{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:10px;padding:3px 0;border:0}
+  .sheet-table td::before{content:attr(data-label);font-size:.75rem;font-weight:600;color:var(--ink-2);padding-top:2px}
+  .sheet-table td:first-child{font-size:1rem}
+}
+
+/* Sample 2: launch kit */
+.kit{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,2.6vw,30px)}
+.kit>*{min-width:0}
+.kit-h{font:600 1rem/1.25 var(--display);letter-spacing:-.01em;color:#fff;margin-bottom:12px}
+.carousel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slide{aspect-ratio:auto;min-height:104px;min-width:0;background:#fff;color:var(--ink);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.slide-n{font-size:.75rem;font-weight:600;color:var(--blue-deep)}
+.slide p{font:600 .8125rem/1.3 var(--display);letter-spacing:-.005em}
+.slide-cover{background:var(--blue);color:#fff}
+.slide-cover .slide-n{color:#fff}
+.slide-cover p{font-size:1.15rem;line-height:1.1;letter-spacing:-.02em;margin-top:auto}
+.slide-cta{background:var(--amber-light)}
+.slide-cta .slide-n{color:var(--amber-ink)}
+.slide-cta p{font-size:.95rem;line-height:1.2;margin-top:auto}
+.countdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.countdown li{border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px}
+.cd-when{font-size:.8125rem;font-weight:600;color:var(--blue-light)}
+.countdown p:last-child{margin-top:4px;font:600 .9375rem/1.3 var(--display);letter-spacing:-.005em}
+.kit-posts{margin-top:22px}
+.posts{display:grid;gap:8px}
+.posts li{font-size:.9375rem;line-height:1.45;color:#e9eef6;background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px}
+.faq{padding:clamp(18px,2.2vw,26px)}
+.faq h3{font-size:1.25rem;letter-spacing:-.015em}
+.faq dt{margin-top:16px;font-weight:600;font-size:.9375rem;line-height:1.35}
+.faq dd{margin-top:3px;font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+.faq .to-confirm{color:var(--amber-ink);font-weight:500}
+@media (min-width:860px){.kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"car car" "left faq"}.kit-carousel{grid-area:car}.kit-left{grid-area:left}.faq{grid-area:faq}}
+@media (min-width:640px){.carousel{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.slide{aspect-ratio:1;min-height:0}}
+@media (min-width:1180px){.carousel{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.slide{padding:10px}.slide p{font-size:.78rem}.slide-cover p{font-size:1.05rem}.slide-cta p{font-size:.875rem}}
+
+/* Sample 3: storyboard */
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.frame{display:flex;flex-direction:column;gap:8px;min-width:0}
+.screen{position:relative;aspect-ratio:16/10;background:#fff;border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.screen i{display:block;border-radius:3px;background:#dce7f6}
+.screen .b{background:var(--blue)}
+.screen .a{background:var(--amber-light)}
+.w-top{height:6px;width:45%}
+.w-row{height:5px}
+.w-tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.w-tiles i{height:auto;border-radius:4px}
+.w-tiles .on{background:#fff;box-shadow:inset 0 0 0 2px var(--blue)}
+.w-field{height:12px;background:#fff!important;box-shadow:inset 0 0 0 1.5px #c5d6ee}
+.w-split{display:flex;gap:6px;align-items:center}
+.w-dot{width:16px;height:16px;border-radius:50%!important;flex:none}
+.w-dot-s{width:8px;height:8px;border-radius:50%!important;flex:none}
+.w-grow{flex:1;height:5px}
+.w-pill{height:12px;flex:1;border-radius:999px!important}
+.w-btn{height:16px;border-radius:5px!important;margin-top:auto}
+.w-hl{background:#eaf2fd;border-radius:5px;padding:4px;display:flex;gap:6px;align-items:center}
+.frame-title{font:600 .9375rem/1.25 var(--display);letter-spacing:-.01em;color:#fff}
+.frame-vo{font-size:.8125rem;line-height:1.45;color:var(--on-blue)}
+.frame-t{font-weight:600;color:#fff;font-variant-numeric:tabular-nums;margin-right:4px}
+.whatsnew{margin-top:clamp(24px,3vw,36px);padding-top:clamp(20px,2.6vw,28px);border-top:1px solid var(--line-on-blue)}
+.whatsnew h3{font-size:1.3rem;letter-spacing:-.015em;color:#fff;margin-bottom:6px}
+.wn-list{display:grid;column-gap:28px}
+.wn-list a{display:block;height:100%;padding:12px 0 13px;border-bottom:1px solid var(--line-on-blue);color:#fff;text-decoration:none}
+.wn-name{display:block;font:600 1rem/1.3 var(--display);letter-spacing:-.01em}
+.wn-benefit{display:block;margin-top:2px;font-size:.875rem;line-height:1.45;color:var(--on-blue)}
+.wn-url{display:block;margin-top:5px;font-size:.8125rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+.wn-list a:hover .wn-url{text-decoration-color:#fff}
+@media (min-width:720px){.story{grid-template-columns:repeat(3,minmax(0,1fr))}.wn-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1180px){.story{grid-template-columns:repeat(6,minmax(0,1fr))}.wn-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Sample 4: pricing module */
+.pricebox{padding:clamp(20px,2.8vw,34px)}
+.pricebox h3{font-size:1.6rem;letter-spacing:-.02em}
+.pb-plans{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pb-plan{padding:16px 16px 16px 0}
+.pb-plan+.pb-plan{padding-left:18px;border-left:1px solid var(--line)}
+.pb-name{font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.pb-price{margin-top:4px;font-size:.9375rem;color:var(--ink-2)}
+.pb-price b{display:block;font:700 clamp(1.7rem,3vw,2.25rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.pb-from,.pb-per{font:500 .9375rem/1 var(--body);letter-spacing:0;color:var(--ink-2)}
+.pb-per{margin-left:2px}
+.pb-note{margin-top:12px;font-size:.8125rem;color:var(--ink-2)}
+.pb-visit{margin-top:6px;font-size:.9375rem;font-weight:600;color:var(--blue-deep)}
+.pb-chart{margin-top:22px}
+.pb-plot{position:relative;height:clamp(150px,18vw,190px);margin:26px 0 0 0}
+.pb-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pb-plot .ax{stroke:#9fb3cf;stroke-width:1}
+.pb-plot .guide{stroke:#9fb3cf;stroke-width:1;stroke-dasharray:3 4}
+.pb-plot .l-core{stroke:var(--ink);stroke-width:2.5}
+.pb-plot .l-bask{stroke:var(--blue);stroke-width:3.5}
+.pb-plot .zone{fill:rgba(34,114,212,.13)}
+.pb-lab{position:absolute;right:0;font-size:.8125rem;font-weight:600;line-height:1}
+.pb-lab-core{top:calc(8% - 20px);color:var(--ink)}
+.pb-lab-bask{top:calc(26% + 10px);color:var(--blue-deep)}
+.pb-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--blue-deep)}
+.pb-cross{position:absolute;right:calc(50% + 12px);bottom:calc(50% + 10px);font-size:.8125rem;font-weight:600;line-height:1.3;text-align:right;color:var(--ink);background:#fff;padding:2px 0 2px 4px}
+.pb-axis{display:flex;justify-content:space-between;margin-top:8px;font-size:.75rem;color:var(--ink-2);position:relative}
+.pb-axis .mid{position:absolute;left:50%;transform:translateX(-50%);font-weight:600;color:var(--ink)}
+.pb-chart figcaption{margin-top:14px;font:600 1.0625rem/1.4 var(--display);letter-spacing:-.01em}
+.pb-math{margin-top:6px;font-size:.8125rem;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pb-rows{margin-top:18px;border-top:1px solid var(--line)}
+.pb-rows div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.pb-rows dd{background:var(--amber-wash);color:var(--amber-ink);font-size:.8125rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pb-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:600 1rem/1.2 var(--display);color:var(--blue-deep);text-decoration:none}
+.pb-link:hover{text-decoration:underline}
+
+/* Method */
+.method{background:var(--ink);color:#fff;padding-block:clamp(72px,9vw,120px)}
+.method h2{font-size:clamp(1.95rem,3.3vw,2.8rem);letter-spacing:-.025em;margin-bottom:clamp(28px,3.4vw,44px)}
+.steps{display:grid;gap:30px}
+.steps li{padding-top:18px;border-top:2px solid var(--blue-light)}
+.steps strong{font:700 1.0625rem/1.6 var(--display);letter-spacing:-.005em;color:var(--blue-light)}
+.steps p{font-size:1rem;line-height:1.6;color:#dfe5ee;max-width:42ch}
+@media (min-width:860px){.steps{grid-template-columns:1.45fr 1fr 1fr 1fr;column-gap:clamp(24px,3vw,40px)}}
+
+/* Library (markup inserted by the build step) */
+.library{background:#fff;padding-block:clamp(72px,9vw,120px)}
+.lib-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 32px;margin-bottom:28px}
+.lib-head h2{font-size:clamp(1.95rem,3.3vw,2.8rem);letter-spacing:-.025em}
+.lib-head p{color:var(--ink-2)}
+.lib{margin-top:4px}
+.lib-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.lib-filters[hidden]{display:none}
+.lib-filter{font:500 .875rem/1.2 var(--body);color:var(--blue-deep);background:#fff;border:1.5px solid rgba(26,89,191,.35);border-radius:999px;padding:9px 14px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.lib-filter:hover{border-color:var(--blue-deep)}
+.lib-filter[aria-pressed="true"]{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.lib-list{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px}
+@media (min-width:640px){.lib-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.lib-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lib-card{display:flex;flex-direction:column;gap:5px;padding:13px 0 15px;border-top:1px solid var(--line)}
+.lib-card[hidden]{display:none}
+.lib-theme{font-size:.8125rem;font-weight:600;color:var(--blue-deep)}
+.lib-finding{font-size:.9375rem;line-height:1.45}
+.lib-source{margin-top:auto;font-size:.8125rem;line-height:1.45;color:var(--ink-2);overflow-wrap:anywhere}
+
+/* Close */
+.close{background:var(--blue-deep);color:#fff;padding-block:clamp(80px,11vw,140px) clamp(40px,5vw,56px)}
+.close h2{font-size:clamp(2.2rem,5.2vw,4.25rem);line-height:1.02;letter-spacing:-.035em;max-width:14ch}
+.close-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3.6vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:999px;font:600 1rem/1.2 var(--display);letter-spacing:-.005em;text-decoration:none;overflow-wrap:anywhere}
+.btn-light{background:#fff;color:var(--blue-deep)}
+.btn-light:hover{background:var(--pale)}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.close-note{margin-top:clamp(64px,8vw,104px);padding-top:18px;border-top:1px solid var(--line-on-blue);font-size:.875rem;line-height:1.55;color:var(--on-blue);max-width:72ch}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="open" class="open" aria-labelledby="open-h">
+  <div class="wrap">
+    <div class="open-top">
+      <p class="open-name">Bhagyashree Nandoskar</p>
+      <p class="open-contact"><a href="mailto:bhagyashreebhagat21.bb@gmail.com">Email</a><a href="https://www.linkedin.com/in/bhagyashree-nandoskar/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="open-grid">
+      <div class="open-main">
+        <h1 id="open-h">I've launched a direct-to-consumer brand myself, so I went through Bask the way your customers do.</h1>
+        <p class="open-intro">I'm Bhagyashree Nandoskar, a product marketer in the San Francisco Bay Area, applying for Bask's Junior Product Marketing Specialist role. I founded Nibble &amp; Nurture and launched an AI parenting app.</p>
+        <ul class="open-stats">
+          <li><b>50,000 followers</b>, from zero</li>
+          <li><b>2.39 million accounts</b> reached in 30 days</li>
+          <li>Recipe book live in <b>under 24 hours</b></li>
+        </ul>
+      </div>
+      <nav class="open-index" aria-labelledby="index-h">
+        <h2 id="index-h">Four things I'd make in my first month</h2>
+        <ul>
+          <li><a href="#sample-numbers">
+            <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><rect x="9" y="9" width="38" height="4" rx="2" fill="#1a59bf"/><rect x="9" y="17" width="38" height="2.5" rx="1.25" fill="#9fbde6"/><rect x="9" y="23" width="38" height="2.5" rx="1.25" fill="#9fbde6"/><rect x="9" y="29" width="24" height="2.5" rx="1.25" fill="#9fbde6"/><rect x="37" y="28.5" width="10" height="3.5" rx="1.75" fill="#f7b954"/></svg>
+            <span>Bask by the numbers</span>
+            <svg class="go" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="#1a59bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#sample-launch">
+            <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><rect x="7" y="12" width="13" height="13" rx="2.5" fill="#2272d4"/><rect x="22" y="12" width="13" height="13" rx="2.5" fill="#9fbde6"/><rect x="37" y="12" width="13" height="13" rx="2.5" fill="#f7b954"/><rect x="7" y="29" width="43" height="2.5" rx="1.25" fill="#9fbde6"/></svg>
+            <span>Telehealth.com launch kit</span>
+            <svg class="go" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="#1a59bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#sample-walkthrough">
+            <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><rect x="6" y="11" width="13" height="10" rx="2" fill="#1a59bf"/><rect x="21.5" y="11" width="13" height="10" rx="2" fill="#9fbde6"/><rect x="37" y="11" width="13" height="10" rx="2" fill="#9fbde6"/><path d="M10.5 13.5l4 2.5-4 2.5z" fill="#fff"/><rect x="6" y="26" width="44" height="2.5" rx="1.25" fill="#9fbde6"/></svg>
+            <span>60-second Studio walkthrough</span>
+            <svg class="go" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="#1a59bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#sample-pricing">
+            <svg class="thumb" viewBox="0 0 56 40" aria-hidden="true"><path d="M8 32L48 9" stroke="#080808" stroke-width="2" stroke-linecap="round"/><path d="M8 24L48 15" stroke="#2272d4" stroke-width="2.6" stroke-linecap="round"/><circle cx="27.5" cy="20.5" r="2.8" fill="#fff" stroke="#1a59bf" stroke-width="1.6"/></svg>
+            <span>What you'll pay</span>
+            <svg class="go" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="#1a59bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section id="sample-numbers" class="sample split on-white" aria-labelledby="h-numbers">
+  <div class="wrap sample-grid">
+    <h2 id="h-numbers" class="s-title">Bask by the numbers</h2>
+    <div class="s-noticed">
+      <p class="s-label">What I noticed</p>
+      <p class="s-sentence">Bask states its scale several ways: $1B in transactions in comparison posts updated Nov 24, more than $2B in cumulative transactions in the Nov 17 press release, and $1,535,000,000+ processed through Bask Payments on the homepage counter on Dec 10. One dated numbers sheet would show which figure each page should use.</p>
+      <p class="s-source">Sources: <a href="https://bask.health/" target="_blank" rel="noopener">bask.health</a> · <a href="https://bask.health/blog/bask-health-vs-telegra" target="_blank" rel="noopener">vs Telegra post</a> · <a href="https://www.prnewswire.com/news-releases/bask-health-acquires-telehealthcom-to-connect-500-brands-with-ai-agents-302941444.html" target="_blank" rel="noopener">PR Newswire, Nov 17, 2026</a></p>
+    </div>
+    <div class="stage stage-blue" data-concept>
+      <div class="stage-bar"><span class="concept-tag">Concept</span><span class="stage-cap">A one-page messaging sheet every page, post and deck can pull from</span></div>
+      <article class="paper sheet">
+        <div class="sheet-head">
+          <h3>Bask by the numbers</h3>
+          <p class="sheet-meta">Messaging sheet · product marketing</p>
+        </div>
+        <div class="sheet-line">
+          <p class="sheet-pos">One platform instead of six vendors</p>
+          <p class="sheet-credit">Positioning line, from <a href="https://bask.health/founders" target="_blank" rel="noopener">bask.health/founders</a></p>
+        </div>
+        <table class="sheet-table" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Figure</th><th scope="col" role="columnheader">Use this wording</th><th scope="col" role="columnheader">Source</th><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Status</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" data-label="Figure">Cumulative transactions</td><td role="cell" data-label="Use this wording">More than $2 billion in cumulative transactions</td><td role="cell" data-label="Source">Press release</td><td role="cell" data-label="Date">Nov 17, 2026</td><td role="cell" data-label="Status"><span class="chip">confirm with Bask</span></td></tr>
+            <tr role="row"><td role="cell" data-label="Figure">Companies</td><td role="cell" data-label="Use this wording">500+ telehealth companies</td><td role="cell" data-label="Source">Homepage</td><td role="cell" data-label="Date">Seen Dec 10, 2026</td><td role="cell" data-label="Status"><span class="chip">confirm with Bask</span></td></tr>
+            <tr role="row"><td role="cell" data-label="Figure">Orders</td><td role="cell" data-label="Use this wording">12.08M+ orders fulfilled</td><td role="cell" data-label="Source">Homepage counter</td><td role="cell" data-label="Date">Seen Dec 10, 2026</td><td role="cell" data-label="Status"><span class="chip">confirm with Bask</span></td></tr>
+          </tbody>
+        </table>
+        <dl class="sheet-names">
+          <div><dt>Plan names</dt><dd>Bask Core · Bask · Bask Enterprise</dd></div>
+          <div><dt>Product groups</dt><dd>Build · Growth · Scale</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="s-why"><strong>Why I can do this:</strong> I ran about $75,000 in brand partnerships over 6 months, with brands like Johnson &amp; Johnson, and priced each one from the same audience, engagement and conversion numbers.</p>
+    <div class="s-posting">
+      <p class="s-label">From the posting:</p>
+      <ul>
+        <li>“Maintain product marketing documentation and messaging libraries.”</li>
+        <li>“Review marketing materials for accuracy, clarity, and consistency.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sample-launch" class="sample wide" aria-labelledby="h-launch">
+  <div class="wrap sample-grid">
+    <h2 id="h-launch" class="s-title">Telehealth.com launch kit</h2>
+    <div class="s-noticed">
+      <p class="s-label">What I noticed</p>
+      <p class="s-sentence">Bask announced the Telehealth.com marketplace on Nov 17, and it is planned for early 2027, so there is time for a launch that builds all the way to opening day.</p>
+      <p class="s-source">Source: <a href="https://www.prnewswire.com/news-releases/bask-health-acquires-telehealthcom-to-connect-500-brands-with-ai-agents-302941444.html" target="_blank" rel="noopener">PR Newswire, Nov 17, 2026</a></p>
+    </div>
+    <div class="stage stage-ink" data-concept>
+      <div class="stage-bar"><span class="concept-tag">Concept</span><span class="stage-cap">Built from the Nov 17 press release; lines marked 'to confirm' are my suggestions.</span></div>
+      <div class="kit">
+        <div class="kit-carousel">
+          <h3 class="kit-h">Carousel, seven slides</h3>
+          <ol class="carousel">
+            <li class="slide slide-cover"><span class="slide-n">1/7</span><p>Telehealth.com is coming</p></li>
+            <li class="slide"><span class="slide-n">2/7</span><p>Patients will find brands from the AI assistants they already use: ChatGPT, Claude and Grok</p></li>
+            <li class="slide"><span class="slide-n">3/7</span><p>500+ brands on Bask</p></li>
+            <li class="slide"><span class="slide-n">4/7</span><p>How a brand gets listed</p></li>
+            <li class="slide"><span class="slide-n">5/7</span><p>Will run with HIPAA and LegitScript compliance controls</p></li>
+            <li class="slide"><span class="slide-n">6/7</span><p>A licensed clinician makes every clinical decision (to confirm)</p></li>
+            <li class="slide slide-cta"><span class="slide-n">7/7</span><p>Planned for early 2027. Get your store ready.</p></li>
+          </ol>
+        </div>
+        <div class="kit-left">
+          <div class="kit-countdown">
+            <h3 class="kit-h">Countdown, four posts</h3>
+            <ol class="countdown">
+              <li><p class="cd-when">4 weeks out</p><p>What Telehealth.com is</p></li>
+              <li><p class="cd-when">3 weeks</p><p>Find a brand from ChatGPT, Claude or Grok</p></li>
+              <li><p class="cd-when">2 weeks</p><p>How Bask brands get listed</p></li>
+              <li><p class="cd-when">launch week</p><p>Doors open on Telehealth.com</p></li>
+            </ol>
+          </div>
+          <div class="kit-posts">
+            <h3 class="kit-h">Ready-to-post lines for the founders</h3>
+            <ul class="posts">
+              <li>“Telehealth.com will connect patients with 500+ telehealth brands.”</li>
+              <li>“Patients will reach brands built on Bask from the AI assistants they already use: ChatGPT, Claude and Grok.”</li>
+              <li>“Coming in early 2027: Telehealth.com, where patients find brands built on Bask.”</li>
+            </ul>
+          </div>
+        </div>
+        <article class="paper faq">
+          <h3>Telehealth.com: what it means for Bask brands</h3>
+          <dl>
+            <dt>What is Telehealth.com?</dt>
+            <dd>A patient marketplace from Bask, planned for early 2027, that will connect patients with 500+ brands.</dd>
+            <dt>When does it open?</dt>
+            <dd>It is planned for early 2027.</dd>
+            <dt>How do brands on Bask get listed?</dt>
+            <dd class="to-confirm">Bask to fill in.</dd>
+            <dt>How do patients reach a store from ChatGPT, Claude or Grok?</dt>
+            <dd>The marketplace will connect to those AI assistants through Model Context Protocol (MCP). <span class="to-confirm">Steps to confirm with Bask.</span></dd>
+            <dt>Who makes the clinical decisions?</dt>
+            <dd>A licensed clinician makes every clinical decision. <span class="to-confirm">Wording to confirm with Bask.</span></dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+    <p class="s-why"><strong>Why I can do this:</strong> I took my recipe book from final recipe list to live sale in under 24 hours, and I reached 2.39 million accounts in 30 days.</p>
+    <div class="s-posting">
+      <p class="s-label">From the posting:</p>
+      <ul>
+        <li>“Support the preparation of product launch materials.”</li>
+        <li>“Draft and update product descriptions, feature announcements, and customer-facing content.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sample-walkthrough" class="sample wide on-white" aria-labelledby="h-walk">
+  <div class="wrap sample-grid">
+    <h2 id="h-walk" class="s-title">60-second Studio walkthrough</h2>
+    <div class="s-noticed">
+      <p class="s-label">What I noticed</p>
+      <p class="s-sentence">The Fall '26 Edition presents its new features as an illustrated tour of 13 rooms, one per product area, and the help center says video tutorials are on the way.</p>
+      <p class="s-source">Sources: <a href="https://bask.health/editions/studio" target="_blank" rel="noopener">bask.health/editions/studio</a> · <a href="https://help.bask.health/" target="_blank" rel="noopener">help.bask.health</a></p>
+    </div>
+    <div class="stage stage-blue" data-concept>
+      <div class="stage-bar"><span class="concept-tag">Concept</span><span class="stage-cap">Concept brand: Sample Skin Co. · six frames in Studio, Bask's no-code store builder, one line of voiceover each</span></div>
+      <ol class="story">
+        <li class="frame">
+          <div class="screen" aria-hidden="true"><i class="w-top b"></i><div class="w-tiles"><i></i><i class="on"></i><i></i></div></div>
+          <h3 class="frame-title">Pick a template in Studio</h3>
+          <p class="frame-vo"><span class="frame-t">0:00</span>Sample Skin Co. starts from a template in Bask Studio.</p>
+        </li>
+        <li class="frame">
+          <div class="screen" aria-hidden="true"><i class="w-top b"></i><i class="w-row" style="width:55%"></i><i class="w-field"></i><i class="w-row" style="width:40%"></i><div class="w-split"><i class="w-pill b"></i><i class="w-pill"></i><i class="w-pill"></i></div></div>
+          <h3 class="frame-title">Build the intake form</h3>
+          <p class="frame-vo"><span class="frame-t">0:10</span>Add the skin questions patients answer before a visit.</p>
+        </li>
+        <li class="frame">
+          <div class="screen" aria-hidden="true"><i class="w-top b"></i><div class="w-hl"><i class="w-dot b"></i><i class="w-grow"></i></div><div class="w-split"><i class="w-dot"></i><i class="w-grow"></i></div><div class="w-split" style="margin-top:auto"><i class="w-pill b"></i><i class="w-pill"></i></div></div>
+          <h3 class="frame-title">Connect a doctor</h3>
+          <p class="frame-vo"><span class="frame-t">0:20</span>Use Bask's licensed doctors, or bring your own.</p>
+        </li>
+        <li class="frame">
+          <div class="screen" aria-hidden="true"><i class="w-top b"></i><div class="w-split"><i class="w-dot-s"></i><i class="w-grow"></i></div><div class="w-hl"><i class="w-dot-s b"></i><i class="w-grow"></i></div><div class="w-split"><i class="w-dot-s"></i><i class="w-grow"></i></div><div class="w-split"><i class="w-dot-s"></i><i class="w-grow"></i></div></div>
+          <h3 class="frame-title">Choose the pharmacy</h3>
+          <p class="frame-vo"><span class="frame-t">0:30</span>Pick a licensed partner pharmacy to fill and ship orders.</p>
+        </li>
+        <li class="frame">
+          <div class="screen" aria-hidden="true"><i class="w-top b"></i><i class="w-row" style="width:35%"></i><i class="w-field"></i><div class="w-split"><i class="w-field" style="flex:1"></i><i class="w-field" style="flex:1"></i></div><i class="w-btn b"></i></div>
+          <h3 class="frame-title">Turn on checkout</h3>
+          <p class="frame-vo"><span class="frame-t">0:40</span>Turn on payments so patients can check out on your site.</p>
+        </li>
+        <li class="frame">
+          <div class="screen" aria-hidden="true"><div class="w-split"><i class="w-dot-s a"></i><i class="w-dot-s"></i><i class="w-field" style="flex:1;height:9px"></i></div><i class="w-row" style="width:70%;height:9px;margin-top:6px"></i><i class="w-row" style="width:50%"></i><i class="w-btn b" style="width:40%"></i></div>
+          <h3 class="frame-title">Go live</h3>
+          <p class="frame-vo"><span class="frame-t">0:50</span>Add your custom domain and publish. Sample Skin Co. is open.</p>
+        </li>
+      </ol>
+      <div class="whatsnew">
+        <h3>What's new in Fall '26</h3>
+        <ul class="wn-list">
+          <li><a href="https://bask.health/studio" target="_blank" rel="noopener"><span class="wn-name">Build, Brand and Template rooms</span><span class="wn-benefit">Build the whole brand on one canvas, without writing code.</span><span class="wn-url">bask.health/studio</span></a></li>
+          <li><a href="https://bask.health/basky-ai" target="_blank" rel="noopener"><span class="wn-name">Basky's desk</span><span class="wn-benefit">Ask for a page and get one. Basky drafts, your team approves.</span><span class="wn-url">bask.health/basky-ai</span></a></li>
+          <li><a href="https://bask.health/app-store" target="_blank" rel="noopener"><span class="wn-name">Marketplace for apps (replaces the App Store)</span><span class="wn-benefit">Extend Bask with the tools you already run.</span><span class="wn-url">bask.health/app-store</span></a></li>
+          <li><a href="https://bask.health/labs" target="_blank" rel="noopener"><span class="wn-name">Labs</span><span class="wn-benefit">Lab testing, built into your intake.</span><span class="wn-url">bask.health/labs</span></a></li>
+          <li><a href="https://bask.health/pharmacy-fulfillment" target="_blank" rel="noopener"><span class="wn-name">Pharmacies and shipping</span><span class="wn-benefit">Licensed partner pharmacies in the US, Canada and the UK.</span><span class="wn-url">bask.health/pharmacy-fulfillment</span></a></li>
+          <li><a href="https://bask.health/studio" target="_blank" rel="noopener"><span class="wn-name">Domain room</span><span class="wn-benefit">Publish to a live domain from the same canvas.</span><span class="wn-url">bask.health/studio</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="s-why"><strong>Why I can do this:</strong> Parents kept asking me the same questions, so I turned the answers into guides they could get themselves: 9,453 parents asked for a guide in one month.</p>
+    <div class="s-posting">
+      <p class="s-label">From the posting:</p>
+      <ul>
+        <li>“Help develop tutorials, guides, and feature walkthroughs.”</li>
+        <li>“Assist with preparing product demonstrations and supporting materials.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sample-pricing" class="sample split" aria-labelledby="h-pricing">
+  <div class="wrap sample-grid">
+    <h2 id="h-pricing" class="s-title">What you'll pay</h2>
+    <div class="s-noticed">
+      <p class="s-label">What I noticed</p>
+      <p class="s-sentence">Founders weigh total cost, not only the monthly fee. Bask's own Plans Compared post already has the full math, and the plans page doesn't link to it yet.</p>
+      <p class="s-source">Sources: <a href="https://bask.health/plans" target="_blank" rel="noopener">bask.health/plans</a> · <a href="https://bask.health/blog/bask-health-plans-compared" target="_blank" rel="noopener">Plans Compared</a></p>
+    </div>
+    <div class="stage stage-plain" data-concept>
+      <div class="stage-bar"><span class="concept-tag">Concept</span><span class="stage-cap">A "What you'll pay" box for bask.health/plans</span></div>
+      <article class="paper pricebox">
+        <h3>What you'll pay</h3>
+        <div class="pb-plans">
+          <div class="pb-plan">
+            <p class="pb-name">Core</p>
+            <p class="pb-price"><b><span class="pb-from">From </span>$499<span class="pb-per">/month</span></b></p>
+            <p class="pb-visit">+ $35 per doctor visit</p>
+          </div>
+          <div class="pb-plan">
+            <p class="pb-name">Bask</p>
+            <p class="pb-price"><b>$3,499<span class="pb-per">/month</span></b></p>
+            <p class="pb-visit">+ $20 per doctor visit</p>
+          </div>
+        </div>
+        <figure class="pb-chart">
+          <div class="pb-plot">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+              <polygon class="zone" points="200,100 400,16 400,52"/>
+              <line class="ax" x1="0" y1="199.5" x2="400" y2="199.5" vector-effect="non-scaling-stroke"/>
+              <line class="guide" x1="200" y1="100" x2="200" y2="199" vector-effect="non-scaling-stroke"/>
+              <line class="l-core" x1="0" y1="184" x2="400" y2="16" vector-effect="non-scaling-stroke"/>
+              <line class="l-bask" x1="0" y1="148" x2="400" y2="52" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="pb-lab pb-lab-core" aria-hidden="true">Core</span>
+            <span class="pb-lab pb-lab-bask" aria-hidden="true">Bask</span>
+            <span class="pb-dot" aria-hidden="true"></span>
+            <span class="pb-cross" aria-hidden="true">Same cost: $7,499</span>
+          </div>
+          <p class="pb-axis" aria-hidden="true"><span>0</span><span class="mid">200</span><span>Doctor visits a month</span></p>
+          <figcaption>At 200 doctor visits a month, both plans cost $7,499 a month. Above that, the Bask plan costs less.</figcaption>
+        </figure>
+        <p class="pb-math">Core: $499 + 200 × $35 = $7,499 · Bask: $3,499 + 200 × $20 = $7,499</p>
+        <dl class="pb-rows">
+          <div><dt>Card processing</dt><dd>Bask to fill in</dd></div>
+          <div><dt>Pharmacy</dt><dd>Bask to fill in</dd></div>
+        </dl>
+        <a class="pb-link" href="https://bask.health/blog/bask-health-plans-compared" target="_blank" rel="noopener">See the full comparison <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <p class="pb-note">Monthly prices from <a href="https://bask.health/plans" target="_blank" rel="noopener">bask.health/plans</a>. Per-visit fees from Bask's <a href="https://bask.health/blog/bask-health-plans-compared" target="_blank" rel="noopener">Plans Compared</a> post. Both read Dec 10, 2026.</p>
+    </div>
+    <p class="s-why"><strong>Why I can do this:</strong> I've priced my own product and changed it: I lowered the recipe book from $6.99 to $5.99 and moved checkout to pay first, create the account after.</p>
+    <div class="s-posting">
+      <p class="s-label">From the posting:</p>
+      <ul>
+        <li>“Translate product functionality into clear customer benefits.”</li>
+        <li>“Support website and landing page content updates.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="method" aria-labelledby="h-method">
+  <div class="wrap">
+    <h2 id="h-method">How I made this</h2>
+    <ol class="steps">
+      <li><p><strong>Collect:</strong> AI research agents (Claude) read Bask's public footprint: the website (plans page, 33-question FAQ, help center, 1,040 blog URLs by sitemap), social channels, review sites and 7 competitors' sites.</p></li>
+      <li><p><strong>Sort:</strong> The AI grouped what it found into six themes.</p></li>
+      <li><p><strong>Check:</strong> Every finding links to the public page it came from, read on Dec 10, 2026. Anything that couldn't be confirmed was left out.</p></li>
+      <li><p><strong>Choose:</strong> I kept four ideas a junior product marketer can ship in month one, and that are fair to say in public.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="library-section" class="library" aria-labelledby="h-library">
+  <div class="wrap">
+    <div class="lib-head">
+      <h2 id="h-library">What I found, by theme</h2>
+      <p>Filter by theme. Every finding links to its source.</p>
+    </div>
+    <div class="lib" id="library"><div class="lib-filters" role="group" aria-label="Filter findings by theme" hidden><button type="button" class="lib-filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="lib-filter" data-filter="messaging-and-numbers" aria-pressed="false">Messaging and numbers (8)</button><button type="button" class="lib-filter" data-filter="launches" aria-pressed="false">Launches (5)</button><button type="button" class="lib-filter" data-filter="education" aria-pressed="false">Education (5)</button><button type="button" class="lib-filter" data-filter="pricing-questions" aria-pressed="false">Pricing questions (5)</button><button type="button" class="lib-filter" data-filter="competitors" aria-pressed="false">Competitors (6)</button><button type="button" class="lib-filter" data-filter="social" aria-pressed="false">Social (5)</button></div><ul class="lib-list"><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">Bask's Nov 17, 2026 press release says Bask has processed more than $2 billion in cumulative transactions, up from $1 billion in March 2026.</p><p class="lib-source"><a href="https://www.prnewswire.com/news-releases/bask-health-acquires-telehealthcom-to-connect-500-brands-with-ai-agents-302941444.html" rel="noopener" target="_blank">PR Newswire, Nov 17, 2026</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">Bask's homepage says “Trusted by 500+ telehealth companies” and shows a $1,535,000,000+ processed counter, and an “as of” date beside each would show how current they are.</p><p class="lib-source"><a href="https://bask.health/" rel="noopener" target="_blank">bask.health</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">Bask's site navigation groups products as Build, Growth and Scale, with Telehealth Engine, Patient Management and Order Management under Growth.</p><p class="lib-source"><a href="https://bask.health/" rel="noopener" target="_blank">bask.health</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">The Bask vs Telegra post, updated Nov 24, 2026, cites “more than 250 U.S. telehealth companies”, and one shared numbers sheet could keep every post current.</p><p class="lib-source"><a href="https://bask.health/blog/bask-health-vs-telegra" rel="noopener" target="_blank">bask.health/blog/bask-health-vs-telegra</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">Bask's founders page states the differentiator plainly as “One platform instead of six vendors”, a line that could also lead other pages.</p><p class="lib-source"><a href="https://bask.health/founders" rel="noopener" target="_blank">bask.health/founders</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">Bask's public docs group its products as Sell, Operate and Grow, and a shared product-names guide could line those groups up across the site and docs.</p><p class="lib-source"><a href="https://docs.bask.health/platform" rel="noopener" target="_blank">docs.bask.health/platform</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">The Fall '26 Edition describes room 11 as “Marketplace: Replaces the App Store”, a name a shared product-names guide could carry across the site.</p><p class="lib-source"><a href="https://bask.health/editions/studio" rel="noopener" target="_blank">bask.health/editions/studio</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="messaging-and-numbers"><span class="lib-theme">Messaging and numbers</span><p class="lib-finding">Bask's customer stories page collects eight brand quotes in their own words, a base that could grow into case studies with launch times and results.</p><p class="lib-source"><a href="https://bask.health/start-a-telehealth-company/customer-stories" rel="noopener" target="_blank">bask.health/start-a-telehealth-company/customer-stories</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="launches"><span class="lib-theme">Launches</span><p class="lib-finding">Bask's Nov 17, 2026 press release says Telehealth.com is planned for early 2027 and will connect patients with 500+ brands through ChatGPT, Claude and Grok.</p><p class="lib-source"><a href="https://www.prnewswire.com/news-releases/bask-health-acquires-telehealthcom-to-connect-500-brands-with-ai-agents-302941444.html" rel="noopener" target="_blank">PR Newswire, Nov 17, 2026</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="launches"><span class="lib-theme">Launches</span><p class="lib-finding">Bask's blog sitemap lists 1,040 URLs and none is a post about Telehealth.com, so a Bask-owned explainer and FAQ would give founders one place to read about it.</p><p class="lib-source"><a href="https://bask.health/blog/sitemap.xml" rel="noopener" target="_blank">bask.health/blog/sitemap.xml</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="launches"><span class="lib-theme">Launches</span><p class="lib-finding">The Fall '26 Edition page is an illustrated tour of 13 rooms, and a dated, plain list of what shipped would sit well beside it.</p><p class="lib-source"><a href="https://bask.health/editions/studio" rel="noopener" target="_blank">bask.health/editions/studio</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="launches"><span class="lib-theme">Launches</span><p class="lib-finding">The product changelog opens after sign-in, and a public what's-new page would let prospects see how often Bask ships.</p><p class="lib-source"><a href="https://feedback.bask.health/changelog" rel="noopener" target="_blank">feedback.bask.health/changelog</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="launches"><span class="lib-theme">Launches</span><p class="lib-finding">Bask's blog last ran a numbered release note in April 2023, and a dated Fall '26 what's-new post would bring that format back.</p><p class="lib-source"><a href="https://bask.health/blog/release-118" rel="noopener" target="_blank">bask.health/blog/release-118</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="education"><span class="lib-theme">Education</span><p class="lib-finding">Bask's help center says tutorial videos and walkthroughs are planned, along with a Bask University, and short walkthrough videos could fill that slot.</p><p class="lib-source"><a href="https://help.bask.health/" rel="noopener" target="_blank">help.bask.health</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="education"><span class="lib-theme">Education</span><p class="lib-finding">Bask's public docs page offers a “Get started overview” (“Your guided path from first setup to a live store”), and a public quickstart could show buyers those steps before they sign in.</p><p class="lib-source"><a href="https://docs.bask.health/platform" rel="noopener" target="_blank">docs.bask.health/platform</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="education"><span class="lib-theme">Education</span><p class="lib-finding">Bask's founders page already lists a six-step setup path: build your storefront, add intake and catalog, choose a clinic partner, turn on payments, get a custom domain, publish your site.</p><p class="lib-source"><a href="https://bask.health/founders" rel="noopener" target="_blank">bask.health/founders</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="education"><span class="lib-theme">Education</span><p class="lib-finding">Bask's Start a telehealth company hub holds 648 location guides covering 50 states, 250 US cities, 150 Canadian municipalities, the UK, Brazil and Mexico, and short product videos could sit beside them.</p><p class="lib-source"><a href="https://bask.health/start-a-telehealth-company" rel="noopener" target="_blank">bask.health/start-a-telehealth-company</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="education"><span class="lib-theme">Education</span><p class="lib-finding">OpenLoop's video library lists 8 videos, including 4 “Getting Started” tutorials and 3 patient-POV walkthroughs.</p><p class="lib-source"><a href="https://openloophealth.com/videos" rel="noopener" target="_blank">openloophealth.com/videos</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="pricing-questions"><span class="lib-theme">Pricing questions</span><p class="lib-finding">Bask's own Plans Compared post walks through the full cost of each plan, and the plans page does not link to it yet.</p><p class="lib-source"><a href="https://bask.health/blog/bask-health-plans-compared" rel="noopener" target="_blank">bask.health/blog/bask-health-plans-compared</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="pricing-questions"><span class="lib-theme">Pricing questions</span><p class="lib-finding">The plans page lists Bask Core from $499/month, the Bask plan at $3,499/month with $1/month for the first 3 months if signed by Dec 31, 2026, and custom Enterprise pricing.</p><p class="lib-source"><a href="https://bask.health/plans" rel="noopener" target="_blank">bask.health/plans</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="pricing-questions"><span class="lib-theme">Pricing questions</span><p class="lib-finding">Plans Compared maps $35 per doctor visit and $1.50 per ID check to Core, $20 and $1.00 to the Bask plan, and notes that Core does not include live video visits.</p><p class="lib-source"><a href="https://bask.health/blog/bask-health-plans-compared" rel="noopener" target="_blank">bask.health/blog/bask-health-plans-compared</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="pricing-questions"><span class="lib-theme">Pricing questions</span><p class="lib-finding">Plans Compared works out 12-month costs: $31,494 for the Bask plan on the promotion, $41,988 at list price, and $5,988 for Core.</p><p class="lib-source"><a href="https://bask.health/blog/bask-health-plans-compared" rel="noopener" target="_blank">bask.health/blog/bask-health-plans-compared</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="pricing-questions"><span class="lib-theme">Pricing questions</span><p class="lib-finding">Bask offers a free Telehealth Cost Calculator that lets buyers model setup costs, monthly expenses and first-year costs.</p><p class="lib-source"><a href="https://bask.health/tools/telehealth-cost-calculator" rel="noopener" target="_blank">bask.health/tools/telehealth-cost-calculator</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="competitors"><span class="lib-theme">Competitors</span><p class="lib-finding">OpenLoop's homepage promotes “600+ nationwide insurance plans, including Medicare &amp; Medicaid”, so a cash-pay message with published prices is an open lane for Bask.</p><p class="lib-source"><a href="https://openloophealth.com" rel="noopener" target="_blank">openloophealth.com</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="competitors"><span class="lib-theme">Competitors</span><p class="lib-finding">OpenLoop promises launches “in just days” and Launchpad “in as little as 24 hours”, so launch speed is a crowded claim and a launch-to-scale message is open.</p><p class="lib-source"><a href="https://openloophealth.com" rel="noopener" target="_blank">openloophealth.com</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="competitors"><span class="lib-theme">Competitors</span><p class="lib-finding">MD Integrations leads with “The only white-label telemedicine platform powered exclusively by physicians”, and Bask's own “One platform instead of six vendors” answers it for brands that also need a storefront, payments and a pharmacy.</p><p class="lib-source"><a href="https://mdintegrations.com" rel="noopener" target="_blank">mdintegrations.com</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="competitors"><span class="lib-theme">Competitors</span><p class="lib-finding">Healthie's homepage describes an “AI-powered platform” designed to help health and wellness providers grow their practice.</p><p class="lib-source"><a href="https://www.gethealthie.com" rel="noopener" target="_blank">gethealthie.com</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="competitors"><span class="lib-theme">Competitors</span><p class="lib-finding">Bask's blog sitemap lists at least 14 “Bask Health vs” comparison posts, and a /compare hub could gather them in one place.</p><p class="lib-source"><a href="https://bask.health/blog/sitemap.xml" rel="noopener" target="_blank">bask.health/blog/sitemap.xml</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="competitors"><span class="lib-theme">Competitors</span><p class="lib-finding">Bask's OpenLoop comparison post includes a section listing what it corrected, a candid format the other comparison posts could share.</p><p class="lib-source"><a href="https://bask.health/blog/bask-health-vs-openloop" rel="noopener" target="_blank">bask.health/blog/bask-health-vs-openloop</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="social"><span class="lib-theme">Social</span><p class="lib-finding">Bask's Instagram account has posted daily since Dec 3, with 12 posts from Nov 23 to Dec 10, 2026, including 3 reels.</p><p class="lib-source"><a href="https://www.instagram.com/baskhealth/" rel="noopener" target="_blank">instagram.com/baskhealth</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="social"><span class="lib-theme">Social</span><p class="lib-finding">Bask's LinkedIn page has 63,472 followers and posts about once a day, and 9 of the 10 posts visible on Dec 10 shared blog articles, so product-in-action posts would add variety.</p><p class="lib-source"><a href="https://www.linkedin.com/company/bask-health" rel="noopener" target="_blank">linkedin.com/company/bask-health</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="social"><span class="lib-theme">Social</span><p class="lib-finding">Bask's website footer links four social channels, X, Facebook, Instagram and LinkedIn, and a newsletter link there could carry a monthly what's-new update.</p><p class="lib-source"><a href="https://bask.health" rel="noopener" target="_blank">bask.health</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="social"><span class="lib-theme">Social</span><p class="lib-finding">Bask's Substack published 12 posts between Feb 10 and Apr 1, 2025, and its archive could be linked from the blog or refreshed as a monthly what's-new newsletter.</p><p class="lib-source"><a href="https://baskhealth.substack.com/archive" rel="noopener" target="_blank">baskhealth.substack.com/archive</a> · checked 2026-12-10</p></li><li class="lib-card" data-theme="social"><span class="lib-theme">Social</span><p class="lib-finding">Healthie counted down to its Automate launch on LinkedIn with posts at 6, 5 and 4 days out, a burst format Bask could use for Telehealth.com.</p><p class="lib-source"><a href="https://www.linkedin.com/company/get-healthie" rel="noopener" target="_blank">linkedin.com/company/get-healthie</a> · checked 2026-12-10</p></li></ul></div>
+<script>(()=>{const root=document.getElementById('library');if(!root)return;const bar=root.querySelector('.lib-filters');bar.hidden=false;const btns=[...bar.querySelectorAll('.lib-filter')];const cards=[...root.querySelectorAll('.lib-card')];bar.addEventListener('click',(e)=>{const b=e.target.closest('.lib-filter');if(!b)return;const f=b.dataset.filter;btns.forEach((x)=>x.setAttribute('aria-pressed',String(x===b)));cards.forEach((c)=>{c.hidden=f!=='all'&&c.dataset.theme!==f;});});})();</script>
+  </div>
+</section>
+
+<section id="close" class="close" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close">Happy to walk through any of this.</h2>
+    <p class="close-links">
+      <a class="btn btn-light" href="mailto:bhagyashreebhagat21.bb@gmail.com">bhagyashreebhagat21.bb@gmail.com</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/bhagyashree-nandoskar/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p class="close-note">Bhagyashree Nandoskar, San Francisco Bay Area. Mock-ups marked Concept are my drafts, not Bask materials. Every finding on this page links to its public source.</p>
+  </div>
+</section>
+</main>
+</body>
+</html>
